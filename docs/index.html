@@ -1,0 +1,938 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Cyber Genesis Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: app shell. Dark ledger band on top (clock + key numbers), a section rail on the left (top strip on phones),
+   one working pane on the right. Same identity as the investor demo: ink-teal accent, seal green for verified. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --sunk:#eef2f4; --ink:#14212b; --muted:#5b6b77; --line:#dde4e8;
+  --accent:#0b6b8a; --accent-soft:#e2f0f5; --seal:#1d7a52; --seal-soft:#e3f3ea; --warn:#9a5b06; --warn-soft:#fbf0dc;
+  --bad:#a63a2a; --bad-soft:#f8e4e0; --base:#8a97a1;
+  --band:#13232e; --band-ink:#e8f1f5; --band-muted:#9fb4c0; --band-line:#2c4452; --clock:#7fd6a9;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif; --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#152129; --sunk:#111c23; --ink:#e3ebef; --muted:#93a6b2; --line:#26353f;
+  --accent:#5bb8d6; --accent-soft:#173341; --seal:#5cc795; --seal-soft:#16352a; --warn:#e0a450; --warn-soft:#3a2b14;
+  --bad:#ef8a78; --bad-soft:#3d1f1a; --base:#6f818c;
+  --band:#0a1217; --band-ink:#e8f1f5; --band-muted:#8aa1ae; --band-line:#22343e; --clock:#7fd6a9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#152129; --sunk:#111c23; --ink:#e3ebef; --muted:#93a6b2; --line:#26353f;
+  --accent:#5bb8d6; --accent-soft:#173341; --seal:#5cc795; --seal-soft:#16352a; --warn:#e0a450; --warn-soft:#3a2b14;
+  --bad:#ef8a78; --bad-soft:#3d1f1a; --base:#6f818c;
+  --band:#0a1217; --band-ink:#e8f1f5; --band-muted:#8aa1ae; --band-line:#22343e; --clock:#7fd6a9; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:1.45rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:70ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--f-mono);font-size:.84em}
+.hash{font-family:var(--f-mono);font-size:.76rem;overflow-wrap:anywhere;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.84rem}
+
+/* band */
+.band{background:var(--band);color:var(--band-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1rem);padding-bottom:1rem}
+.band .in{display:flex;gap:1rem 2rem;align-items:center;flex-wrap:wrap;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;flex-direction:column;gap:.15rem;margin-right:auto}
+.eyebrow{font:500 .7rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--band-muted)}
+.brand b{font:700 1.3rem/1.1 var(--f-display);letter-spacing:.01em}
+.kpis{display:flex;gap:.4rem 1.6rem;flex-wrap:wrap}
+.kpi{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.kpi b{font:600 1.25rem/1 var(--f-display);color:var(--band-ink)}
+.kpi b.clock{color:var(--clock)}
+.kpi span{font:400 .72rem/1.2 var(--f-mono);color:var(--band-muted)}
+.fresh{font:400 .72rem/1.3 var(--f-mono);color:var(--band-muted);display:flex;gap:.6rem;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--clock);display:inline-block}
+
+/* shell */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:70vh}
+.rail{border-right:1px solid var(--line);background:var(--surface);padding:1rem .6rem;position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto}
+.rail .grp{font:500 .66rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.9rem .7rem .4rem}
+.rail a{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.45rem .7rem;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.92rem}
+.rail a:hover{background:var(--sunk)}
+.rail a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.rail a small{font:400 .7rem/1 var(--f-mono);color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.pane{min-width:0;padding-block:1.6rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pane > section{max-width:1120px;margin:0 auto;display:grid;gap:1.3rem}
+.head{display:grid;gap:.45rem}
+.lede{color:var(--muted)}
+
+/* components */
+.card{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1rem 1.1rem;min-width:0;display:grid;gap:.7rem;align-content:start}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tile{background:var(--surface);padding:.85rem 1rem;display:grid;gap:.2rem;align-content:start}
+.tile b{font:600 1.45rem/1.1 var(--f-display)}
+.tile span{font-size:.8rem;color:var(--muted)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tablebox.tall{max-height:560px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:.87rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .68rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface);position:sticky;top:0;z-index:1;white-space:nowrap}
+td.num,th.num{text-align:right}
+td.mono{white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover,tr[aria-selected="true"]{background:var(--accent-soft)}
+.tag{display:inline-block;font:500 .68rem/1 var(--f-mono);padding:.24rem .42rem;border-radius:5px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.seal{background:var(--seal-soft);color:var(--seal)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.plain{background:var(--sunk);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.chip{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:.42rem .72rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn{font:500 .85rem/1 var(--f-body);border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:.6rem .9rem;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+input[type="search"],textarea,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;min-width:0}
+textarea{width:100%;resize:vertical}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.toolbar input[type="search"]{flex:1 1 220px}
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:.35rem 1rem;font-size:.87rem;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.note{background:var(--sunk);border-radius:8px;padding:.7rem .85rem;font-size:.86rem;color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:1.2rem;color:var(--muted);font-size:.9rem;display:grid;gap:.4rem}
+ul.plain{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+svg text{font-family:var(--f-mono)}
+.bars{display:grid;gap:.5rem}
+.bar{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr) 4.6rem;gap:.8rem;align-items:center;font-size:.85rem}
+.bar .track{height:12px;background:var(--sunk);border-radius:3px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--seal)}
+.bar .fill.neg{background:var(--warn)}
+.bar .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.bar .val{font-family:var(--f-mono);text-align:right}
+.detail{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1.1rem 1.2rem;display:grid;gap:1rem}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.vs > div{border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;display:grid;gap:.25rem}
+.vs b.big{font:600 1.3rem/1.1 var(--f-display)}
+.lbl{font:500 .66rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+pre.cmd{position:relative;margin:0;background:var(--band);color:#d7e6ee;border-radius:8px;padding:.75rem 3.2rem .75rem .9rem;overflow-x:auto;font:400 .8rem/1.55 var(--f-mono)}
+pre.cmd button{position:absolute;top:.45rem;right:.45rem;font:500 .7rem/1 var(--f-body);background:#24404f;color:#d7e6ee;border:0;border-radius:5px;padding:.35rem .5rem;cursor:pointer}
+.steps{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.6rem;align-items:start;font-size:.88rem}
+.steps .st{font:600 .8rem/1.5 var(--f-mono)}
+.st.ok{color:var(--seal)} .st.fail{color:var(--bad)} .st.run{color:var(--accent)} .st.wait{color:var(--muted)}
+.answer{display:grid;gap:.55rem;font-size:.93rem}
+.answer p{max-width:none}
+.cite{font:500 .72rem/1 var(--f-mono);color:var(--accent);background:var(--accent-soft);border:0;border-radius:4px;padding:.15rem .3rem;cursor:pointer;margin-left:.15rem}
+.passage{border-left:3px solid var(--line);padding:.35rem .7rem;font-size:.84rem;display:grid;gap:.2rem}
+.passage.hit{border-left-color:var(--accent);background:var(--accent-soft)}
+.passage b{font:500 .72rem/1 var(--f-mono);color:var(--accent)}
+.gapbar{height:8px;border-radius:2px;background:var(--sunk);position:relative;min-width:80px}
+.gapbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--bad)}
+footer{padding-block:1.5rem 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:.2rem;overflow-x:auto;padding:.4rem max(12px,env(safe-area-inset-left,0px))}
+  .rail .grp{display:none}
+  .rail a{white-space:nowrap;padding:.4rem .6rem}
+  .rail a small{display:none}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4,.vs{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .kv dt{margin-top:.35rem}
+  .bar{grid-template-columns:minmax(0,1fr) 4rem}
+  .bar .track{grid-column:1 / -1;order:3}
+  .hide-sm{display:none}
+  .kpis{gap:.6rem 1.1rem}
+}
+@media (prefers-reduced-motion:no-preference){tr.click,.rail a,.chip{transition:background .12s}}
+</style>
+
+<header class="band">
+  <div class="in">
+    <div class="brand"><span class="eyebrow">Cyber Genesis · forecast lab console</span><b>Cyber Genesis Console</b></div>
+    <div class="kpis" aria-label="Ledger at a glance">
+      <div class="kpi"><b class="clock" id="kClock">Day –</b><span>ledger clock</span></div>
+      <div class="kpi"><b id="kOpen">–</b><span>open questions</span></div>
+      <div class="kpi"><b id="kEvents">–</b><span>signed events</span></div>
+      <div class="kpi"><b id="kCps">–</b><span>anchored checkpoints</span></div>
+    </div>
+    <div class="fresh"><span class="dot" aria-hidden="true"></span><span id="kFresh">loading data…</span></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections" id="rail">
+    <div class="grp">Ledger</div>
+    <a href="#overview">Overview</a>
+    <a href="#forecasts">Forecasts <small id="nQ"></small></a>
+    <a href="#scores">Scores and backtests</a>
+    <a href="#verify">Verify the record</a>
+    <div class="grp">Research</div>
+    <a href="#atlas">Gap map</a>
+    <a href="#signals">Signals</a>
+    <a href="#kev">Exploited CVEs <small id="nKev"></small></a>
+    <a href="#copilot">Ask the copilot</a>
+    <div class="grp">Platform</div>
+    <a href="#sources">Sources and licences</a>
+    <a href="#admin" id="navAdmin">Admin</a>
+  </nav>
+  <main class="pane" id="pane">
+    <section><div class="empty">Loading the latest ledger data…</div></section>
+  </main>
+</div>
+<footer>Forecasts are probabilistic statements, not assertions of fact. No public forecast names a vendor, product, threat actor or person.
+Sources: CISA KEV; FIRST EPSS; MITRE ATT&amp;CK® and ATLAS™ © The MITRE Corporation; CVE records © MITRE under the CVE Program Terms of Use; arXiv metadata.
+Platform content CC BY 4.0 [A]. <span id="fCommit"></span></footer>
+
+<script>
+"use strict";
+/* ───────────── helpers ───────────── */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d = 0) => n == null || !isFinite(n) ? "–" : Number(n).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (p, d = 1) => p == null ? "–" : (p * 100).toFixed(d) + "%";
+const sgn = (n, d = 3) => n == null || !isFinite(n) ? "–" : (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d);
+const day = s => s ? String(s).slice(0, 10) : "–";
+const dt = s => s ? String(s).slice(0, 16).replace("T", " ") + " UTC" : "–";
+const short = h => h ? String(h).replace("sha256:", "").slice(0, 10) + "…" + String(h).slice(-6) : "–";
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
+const CLOCK_START = Date.UTC(2026, 10, 28, 15, 38);
+const PUBLIC_REPO = "https://github.com/ilanelkayam-create/cyber-genesis-ledger";
+let D = null;            // the data document
+const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all"};
+try { const s = JSON.parse(localStorage.getItem("cg-console") || "{}"); Object.assign(state, {fam: s.fam || "all", gapD: s.gapD || "D2"}); } catch (e) {}
+function remember() { try { localStorage.setItem("cg-console", JSON.stringify({fam: state.fam, gapD: state.gapD})); } catch (e) {} }
+
+function family(q) {
+  const s = q.slug;
+  if (s.startsWith("d2-")) return "atlas";
+  if (s.includes("epss")) return "epss";
+  if (s.includes("ransom")) return "ransomware";
+  if (/-w\d\d/.test(s)) return "kev-week";
+  return "kev-month";
+}
+const FAMILIES = {"all": "All", "kev-week": "KEV weekly", "kev-month": "KEV monthly and quarterly", "epss": "EPSS weekly", "ransomware": "Ransomware share", "atlas": "AI-system attacks (ATLAS)"};
+const FORECASTER = {
+  "stat.negbin_trend": "Platform: negative binomial trend", "stat.beta_binomial": "Platform: beta-binomial share",
+  "stat.linear_trend": "Platform: linear trend", "stat.epss_recal_logit": "Platform: recalibrated EPSS",
+  "baseline.base_rate": "Base rate", "baseline.seasonal_naive": "Seasonal naive", "baseline.random_walk": "Random walk",
+  "external.epss": "EPSS as-is", "llm.judgmental.sonnet-5.5": "LLM judgmental", "human.analyst": "Analyst"};
+const fname = id => FORECASTER[id] || id;
+
+function valueText(v, html = true) {
+  if (!v) return "–";
+  if (v.committed) return html ? '<span class="tag warn">hash only, revealed later</span>' : "committed as a hash only";
+  const B = x => html ? `<b>${x}</b>` : x, M = x => html ? `<span class="muted">${x}</span>` : x;
+  if (v.kind === "probability") return B(pct(v.p));
+  if (v.kind === "share") return `${B(pct(v.mean))} ${M(`(90% ${pct(v.lo, 0)}–${pct(v.hi, 0)})`)}`;
+  if (v.kind === "count" || v.kind === "normal") return `${B(fmt(v.median))} ${M(`(90% ${fmt(v.lo)}–${fmt(v.hi)})`)}`;
+  return "–";
+}
+const latest = (q, series) => { const f = q.forecasts.filter(f => f.series === series); return f[f.length - 1]; };
+
+/* ───────────── SHA-256, JCS (for the in-browser verifier) ───────────── */
+const K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256(msg) {
+  const l = msg.length, nb = ((l + 9 + 63) >> 6) << 6, b = new Uint8Array(nb);
+  b.set(msg); b[l] = 0x80;
+  const bits = l * 8; const dv = new DataView(b.buffer);
+  dv.setUint32(nb - 4, bits >>> 0); dv.setUint32(nb - 8, Math.floor(bits / 4294967296));
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const W = new Uint32Array(64);
+  for (let o = 0; o < nb; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = W[i-15], c = W[i-2];
+      const s0 = ((a>>>7)|(a<<25)) ^ ((a>>>18)|(a<<14)) ^ (a>>>3);
+      const s1 = ((c>>>17)|(c<<15)) ^ ((c>>>19)|(c<<13)) ^ (c>>>10);
+      W[i] = (W[i-16] + s0 + W[i-7] + s1) | 0;
+    }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+      const t1 = (h + S1 + ((e & f) ^ (~e & g)) + K256[i] + W[i]) | 0;
+      const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+      const t2 = (S0 + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    H[0]+=a; H[1]+=bb; H[2]+=c; H[3]+=d; H[4]+=e; H[5]+=f; H[6]+=g; H[7]+=h;
+  }
+  const out = new Uint8Array(32); const ov = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) ov.setUint32(i * 4, H[i]);
+  return out;
+}
+const enc = new TextEncoder();
+const hex = u => Array.from(u, x => x.toString(16).padStart(2, "0")).join("");
+const unhex = s => { const u = new Uint8Array(s.length / 2); for (let i = 0; i < u.length; i++) u[i] = parseInt(s.substr(i * 2, 2), 16); return u; };
+const cat = (...a) => { const n = a.reduce((s, x) => s + x.length, 0), u = new Uint8Array(n); let o = 0; for (const x of a) { u.set(x, o); o += x.length; } return u; };
+function jcs(v) {   // RFC 8785: ECMAScript number and string serialisation, keys sorted by UTF-16 code units
+  if (v === null || typeof v !== "object") return JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(jcs).join(",") + "]";
+  return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + jcs(v[k])).join(",") + "}";
+}
+function mth(leaves, start, n, memo) {
+  const key = start + ":" + n;
+  if (memo.has(key)) return memo.get(key);
+  let r;
+  if (n === 1) r = sha256(cat(new Uint8Array([0]), leaves[start]));
+  else { let k = 1; while (k * 2 < n) k *= 2; r = sha256(cat(new Uint8Array([1]), mth(leaves, start, k, memo), mth(leaves, start + k, n - k, memo))); }
+  memo.set(key, r); return r;
+}
+
+/* ───────────── charts (inline SVG, scaled from the data) ───────────── */
+function lineChart(series, {w = 640, h = 220, yLabel = "", fmtY = v => fmt(v), dates = true, band = null} = {}) {
+  const all = series.flatMap(s => s.pts.map(p => p.v)).filter(v => v != null && isFinite(v));
+  if (!all.length) return '<div class="empty">No data yet.</div>';
+  let lo = Math.min(0, ...all), hi = Math.max(...all);
+  if (band) { hi = Math.max(hi, ...band.map(b => b.hi)); }
+  if (hi === lo) hi = lo + 1;
+  const n = Math.max(...series.map(s => s.pts.length));
+  const L = 52, R = 12, T = 12, B = 28, iw = w - L - R, ih = h - T - B;
+  const x = i => L + (n <= 1 ? iw / 2 : i * iw / (n - 1)), y = v => T + ih - (v - lo) / (hi - lo) * ih;
+  const ticks = [lo, lo + (hi - lo) / 2, hi];
+  let g = ticks.map(t => `<line x1="${L}" x2="${w - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${esc(fmtY(t))}</text>`).join("");
+  const ref = series[0].pts;
+  if (dates && ref.length) {
+    const idx = [0, Math.floor((ref.length - 1) / 2), ref.length - 1];
+    g += [...new Set(idx)].map(i => `<text x="${x(i)}" y="${h - 8}" font-size="10" text-anchor="${i === 0 ? "start" : i === ref.length - 1 ? "end" : "middle"}" fill="var(--muted)">${esc(String(ref[i].t).slice(0, 7))}</text>`).join("");
+  }
+  if (band) {
+    const top = band.map((b, i) => `${x(i)},${y(b.hi)}`).join(" "), bot = band.map((b, i) => `${x(i)},${y(b.lo)}`).reverse().join(" ");
+    g += `<polygon points="${top} ${bot}" fill="var(--accent)" opacity=".12"/>`;
+  }
+  for (const s of series) {
+    const pts = s.pts.map((p, i) => p.v == null ? null : [x(i), y(p.v)]).filter(Boolean);
+    if (s.area && pts.length) g += `<polygon points="${pts[0][0]},${y(lo)} ${pts.map(p => p.join(",")).join(" ")} ${pts[pts.length - 1][0]},${y(lo)}" fill="${s.color}" opacity=".12"/>`;
+    g += `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2}" ${s.dash ? 'stroke-dasharray="4 3"' : ""} stroke-linejoin="round"/>`;
+    if (pts.length) { const p = pts[pts.length - 1]; g += `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${s.color}"/>`; }
+  }
+  if (yLabel) g += `<text x="${L}" y="9" font-size="10" fill="var(--muted)">${esc(yLabel)}</text>`;
+  return `<div style="overflow-x:auto"><svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;min-width:320px" role="img">${g}</svg></div>`;
+}
+function legend(items) { return `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join("")}</div>`; }
+function distChart(p, b, w = 560, h = 170) {   // forecast distribution vs baseline: density bars (counts) or interval bars
+  const L = 10, R = 10, T = 10, Bm = 26, iw = w - L - R, ih = h - T - Bm;
+  if (p?.pmf && b?.pmf) {
+    const n = Math.max(p.pmf.length, b.pmf.length), mx = Math.max(...p.pmf, ...b.pmf);
+    const bw = iw / n, y = v => T + ih - v / mx * ih;
+    let g = "";
+    b.pmf.forEach((v, i) => g += `<rect x="${L + i * bw}" y="${y(v)}" width="${Math.max(bw - 1, 1)}" height="${T + ih - y(v)}" fill="var(--base)" opacity=".45"/>`);
+    g += `<polyline points="${p.pmf.map((v, i) => `${L + (i + .5) * bw},${y(v)}`).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;
+    const step = n > 40 ? 10 : 5;
+    for (let i = 0; i < n; i += step) g += `<text x="${L + (i + .5) * bw}" y="${h - 8}" font-size="10" text-anchor="middle" fill="var(--muted)">${i}</text>`;
+    return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px" role="img" aria-label="Forecast distribution">${g}</svg>`;
+  }
+  const rows = [["Platform", p, "var(--accent)"], ["Baseline", b, "var(--base)"]].filter(r => r[1] && !r[1].committed);
+  if (!rows.length) return "";
+  const vals = rows.flatMap(([, v]) => v.kind === "probability" ? [0, 1] : [v.lo, v.hi, v.median ?? v.mean]);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
+  const isP = rows[0][1].kind === "probability" || rows[0][1].kind === "share";
+  const x = v => L + (v - lo) / (hi - lo) * iw;
+  let g = "";
+  rows.forEach(([name, v, c], i) => {
+    const yy = T + 18 + i * 44;
+    g += `<text x="${L}" y="${yy - 8}" font-size="10" fill="var(--muted)">${name}</text>`;
+    if (v.kind === "probability") {
+      g += `<rect x="${x(0)}" y="${yy}" width="${x(1) - x(0)}" height="10" rx="2" fill="var(--sunk)"/><rect x="${x(0)}" y="${yy}" width="${x(v.p) - x(0)}" height="10" rx="2" fill="${c}"/>`;
+    } else {
+      g += `<line x1="${x(v.lo)}" x2="${x(v.hi)}" y1="${yy + 5}" y2="${yy + 5}" stroke="${c}" stroke-width="6" stroke-linecap="round" opacity=".55"/><circle cx="${x(v.median ?? v.mean)}" cy="${yy + 5}" r="6" fill="${c}"/>`;
+    }
+  });
+  [lo + pad, (lo + hi) / 2, hi - pad].forEach(t => g += `<text x="${x(t)}" y="${h - 8}" font-size="10" text-anchor="middle" fill="var(--muted)">${isP ? pct(t, 0) : fmt(t)}</text>`);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px" role="img" aria-label="Forecast and baseline intervals">${g}</svg>`;
+}
+
+/* ───────────── sections ───────────── */
+const S = {};
+
+S.overview = () => {
+  const qs = D.questions, open = qs.filter(q => q.status === "open"), resolved = qs.filter(q => q.resolution);
+  const cps = D.ledger.checkpoints, last = cps[cps.length - 1];
+  const anchored = Object.values(D.ledger.anchors || {});
+  const next = [...open].sort((a, b) => a.resolves_at.localeCompare(b.resolves_at)).slice(0, 6);
+  const bt3 = D.backtests.find(b => /3-month/.test(b.name));
+  const skill3 = bt3?.pooled?.["stat.negbin_trend"]?.crpss_vs_base_rate;
+  const days = Object.entries(D.ledger.events_by_day || {});
+  return `
+  <div class="head"><h2>The record so far</h2>
+  <p class="lede">Every forecast here was hashed, signed and put in a Merkle checkpoint before its outcome existed, then stamped by Bitcoin and two time-stamp authorities. Scores accumulate as questions resolve.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(open.length)}</b><span>open public questions</span></div>
+    <div class="tile"><b>${fmt(resolved.length)}</b><span>live questions resolved</span></div>
+    <div class="tile"><b>${sgn(skill3)}</b><span>CRPS skill vs base rate, 3-month KEV backtest</span></div>
+    <div class="tile"><b>${fmt(D.ledger.events)}</b><span>signed events on the public chain</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Next to resolve</h3>
+      <div class="tablebox"><table><thead><tr><th>Question</th><th>Platform</th><th>Resolves</th></tr></thead><tbody>
+      ${next.map(q => `<tr class="click" data-go="forecasts" data-q="${esc(q.slug)}"><td>${esc(q.title)}</td><td>${valueText(latest(q, "platform")?.value)}</td><td class="mono">${day(q.resolves_at)}</td></tr>`).join("")}
+      </tbody></table></div></div>
+    <div class="card"><h3>Latest checkpoint</h3>
+      ${last ? `<dl class="kv"><dt>Checkpoint</dt><dd><b>#${last.checkpoint_seq}</b> covering ${fmt(last.tree_size)} entries</dd>
+      <dt>Signed</dt><dd>${esc(dt((last.signed_note.match(/time (\S+)/) || [])[1]))}</dd>
+      <dt>Merkle root</dt><dd class="hash">${esc(last.root)}</dd>
+      <dt>External stamps</dt><dd>${anchorTags(D.ledger.anchors[last.checkpoint_seq])}</dd></dl>` : '<div class="empty">No checkpoint yet.</div>'}
+      <div class="toolbar"><a class="btn" href="#verify">Verify it in this browser</a><a class="btn ghost" href="${PUBLIC_REPO}" target="_blank" rel="noopener">Public ledger repository</a></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Exploited vulnerabilities added per month (CISA KEV)</h3>
+      ${lineChart([{pts: (D.series["kev.monthly_additions"] || []), color: "var(--accent)", area: true}], {h: 190})}
+      <p class="small muted">The D1 questions forecast this series and its weekly and quarterly cuts.</p></div>
+    <div class="card"><h3>Ledger activity per day</h3>
+      ${lineChart([{pts: days.map(([t, v]) => ({t, v})), color: "var(--seal)", area: true}], {h: 190, dates: true})}
+      <p class="small muted">${fmt(anchored.length)} checkpoints anchored since the clock started on 28 Nov 2026. First evaluation point E1: 23 Jan 2027.</p></div>
+  </div>`;
+};
+function anchorTags(a) {
+  if (!a) return '<span class="tag plain">not anchored yet</span>';
+  const t = Object.entries(a.tsa || {}).map(([k, v]) => `<span class="tag ${v.status === "complete" ? "seal" : "warn"}">${esc(k)} ${v.status === "complete" ? "✓" : esc(v.status)}</span>`).join(" ");
+  const o = a.ots?.status;
+  return `${t} <span class="tag ${o === "complete" ? "seal" : "warn"}">Bitcoin ${o === "complete" ? "✓" : esc(o || "–")}</span>`;
+}
+
+S.forecasts = () => {
+  const qs = D.questions.filter(q => (state.fam === "all" || family(q) === state.fam) &&
+    (!state.q || (q.title + " " + q.slug + " " + q.criterion).toLowerCase().includes(state.q.toLowerCase())));
+  const counts = {}; D.questions.forEach(q => counts[family(q)] = (counts[family(q)] || 0) + 1);
+  const sel = D.questions.find(q => q.slug === state.sel) || qs[0];
+  return `
+  <div class="head"><h2>Forecasts</h2>
+  <p class="lede">Each question has a written rule and one machine-readable source that settles it. Every platform forecast is paired with a naive baseline it has to beat. Select a question to see its record, distribution and hashes.</p></div>
+  <div class="toolbar">
+    <div class="chips" role="group" aria-label="Question family">${Object.entries(FAMILIES).filter(([k]) => k === "all" || counts[k]).map(([k, t]) =>
+      `<button class="chip" data-fam="${k}" aria-pressed="${state.fam === k}">${esc(t)}${k !== "all" ? ` · ${counts[k]}` : ""}</button>`).join("")}</div>
+    <input type="search" id="qSearch" placeholder="Search questions" value="${esc(state.q)}" aria-label="Search questions">
+  </div>
+  <div class="tablebox tall"><table><thead><tr><th>Question</th><th class="hide-sm">Platform</th><th class="hide-sm">Baseline</th><th>Resolves</th><th>Status</th></tr></thead><tbody>
+  ${qs.map(q => `<tr class="click" data-q="${esc(q.slug)}" aria-selected="${sel && q.slug === sel.slug}"><td>${esc(q.title)}</td>
+    <td class="hide-sm">${valueText(latest(q, "platform")?.value)}</td><td class="hide-sm">${valueText(latest(q, "baseline")?.value)}</td>
+    <td class="mono">${day(q.resolves_at)}</td><td>${statusTag(q)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No question matches.</td></tr>'}
+  </tbody></table></div>
+  <div id="qDetail">${sel ? qDetail(sel) : ""}</div>`;
+};
+function statusTag(q) {
+  if (q.resolution) return q.resolution.ambiguous ? '<span class="tag warn">annulled</span>' : '<span class="tag seal">resolved</span>';
+  return `<span class="tag plain">${esc(q.status)}</span>`;
+}
+function qDetail(q) {
+  const p = latest(q, "platform"), b = latest(q, "baseline");
+  const checks = Object.entries(q.checks || {}).map(([k, v]) => `<span class="tag ${v.pass ? "seal" : "bad"}">${esc(k)} ${v.pass ? "pass" : "fail"}</span>`).join(" ");
+  const fw = Object.entries(q.framework_versions || {}).map(([k, v]) => `${k} ${v}`).join(", ");
+  return `<div class="detail" aria-live="polite">
+    <div class="chips"><span class="tag">${esc(q.domain)}</span><span class="tag plain">${esc(q.qclass)}</span><span class="tag plain">${esc(FAMILIES[family(q)])}</span>${statusTag(q)}</div>
+    <h3>${esc(q.title)}</h3>
+    <div class="vs">
+      <div><span class="lbl">Platform · ${esc(fname(p?.forecaster))}</span><b class="big">${valueText(p?.value)}</b></div>
+      <div><span class="lbl">Baseline · ${esc(fname(b?.forecaster))}</span><b class="big">${valueText(b?.value)}</b></div>
+    </div>
+    ${distChart(p?.value, b?.value)}
+    ${p?.value?.pmf ? legend([["var(--accent)", "platform probability per count"], ["var(--base)", "baseline"]]) : ""}
+    <dl class="kv">
+      <dt>Resolution rule</dt><dd>${esc(q.criterion)}</dd>
+      <dt>Source</dt><dd>${esc(q.resolution_source)} · closes ${day(q.closes_at)} · resolves ${day(q.resolves_at)}</dd>
+      <dt>Frameworks frozen at issue</dt><dd>${esc(fw)}</dd>
+      <dt>Checks at publication</dt><dd class="chips">${checks || "–"}</dd>
+      ${q.resolution ? `<dt>Outcome</dt><dd><b>${esc(JSON.stringify(q.resolution.outcome))}</b> · ${esc(q.resolution.method)} · source snapshot <span class="hash">${esc(q.resolution.snapshot_sha256)}</span></dd>` : ""}
+      <dt>Question record hash</dt><dd class="hash">${esc(q.record_hash)}</dd>
+    </dl>
+    <div class="tablebox"><table><thead><tr><th>Series</th><th>Version</th><th>Forecaster</th><th>Issued</th><th>Value</th><th class="hide-sm">Record hash</th><th>Checkpoint</th><th>Score</th></tr></thead><tbody>
+    ${q.forecasts.map(f => `<tr><td>${esc(f.series)}</td><td>v${f.version}</td><td>${esc(fname(f.forecaster))}</td><td class="mono">${dt(f.issued_at)}</td>
+      <td>${valueText(f.value)}</td><td class="hash hide-sm">${esc(short(f.record_hash))}</td>
+      <td>${f.ledger?.checkpoint ? `#${f.ledger.checkpoint} <span class="muted small">entry ${fmt(f.ledger.chain_seq)}</span>` : '<span class="muted">pending</span>'}</td>
+      <td class="mono">${Object.entries(f.scores || {}).map(([k, v]) => `${esc(k)} ${v.toFixed(3)}`).join("<br>") || "–"}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">Statistical model output. No generative AI produced these values. Forecast records are salted and hashed: SHA-256("cg-ledger-v1\\0" + entry type + "\\0" + JCS(record)).</p>
+  </div>`;
+}
+
+S.scores = () => {
+  const live = D.scoreboard.filter(s => s.mode === "live"), rep = D.scoreboard.filter(s => s.mode === "backtest");
+  const board = rows => {
+    const by = {}; rows.forEach(r => (by[r.qclass + "|" + r.forecaster] ||= {qclass: r.qclass, f: r.forecaster})[r.rule] = r);
+    return Object.values(by).map(o => `<tr><td>${esc(o.qclass)}</td><td>${esc(fname(o.f))}</td>${["crps", "log", "brier"].map(k => `<td class="num">${o[k] ? o[k].mean.toFixed(3) : "–"}</td>`).join("")}<td class="num">${fmt(Math.max(...["crps", "log", "brier"].map(k => o[k]?.n || 0)))}</td></tr>`).join("");
+  };
+  const bars = [];
+  for (const b of D.backtests) {
+    for (const [f, m] of Object.entries(b.pooled)) {
+      if (f.startsWith("baseline.base_rate")) continue;
+      const v = b.qclass === "binary" ? m.log_skill_vs_base_rate : m.crpss_vs_base_rate;
+      if (v == null) continue;
+      bars.push({name: `${b.name.replace(/^D1 \w+: /, "")} · ${fname(f)}`, v, metric: b.qclass === "binary" ? "log skill" : "CRPS skill"});
+    }
+  }
+  const lo = Math.max(-1, Math.min(0, ...bars.map(b => b.v))), hi = Math.max(.4, ...bars.map(b => b.v));
+  const X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
+  const COLORS = ["var(--accent)", "var(--base)", "var(--warn)", "var(--seal)"];
+  return `
+  <div class="head"><h2>Scores and backtests</h2>
+  <p class="lede">Proper scoring rules only: CRPS and log score for counts and shares, Brier and log score for yes/no questions. Lower is better for each score; skill is the improvement over the trailing base rate, so zero means no better than the base rate. Weak results are shown as they are.</p></div>
+  <div class="card"><h3>Live record</h3>
+    ${live.length ? `<div class="tablebox"><table><thead><tr><th>Class</th><th>Forecaster</th><th class="num">CRPS</th><th class="num">Log</th><th class="num">Brier</th><th class="num">n</th></tr></thead><tbody>${board(live)}</tbody></table></div>`
+      : `<div class="empty"><b>No live question has resolved yet.</b><span>The first EPSS questions resolve on 1 Dec 2026 and the first weekly KEV questions on 9 Dec 2026. Scores appear here after each daily run.</span></div>`}
+  </div>
+  <div class="card"><h3>Skill over the base rate, walk-forward backtests</h3>
+    <div class="bars">${bars.map(b => `<div class="bar"><span>${esc(b.name)} <span class="muted small">${esc(b.metric)}</span></span>
+      <span class="track"><span class="zero" style="left:${X(0)}%"></span><span class="fill ${b.v < 0 ? "neg" : ""}" style="left:${Math.min(X(0), X(b.v))}%;width:${Math.abs(X(b.v) - X(0))}%"></span></span>
+      <span class="val">${b.v < lo ? "< " + sgn(lo, 2) : sgn(b.v)}</span></div>`).join("")}</div>
+    <p class="small muted">Each window uses only data available at its issue date; a request for later data raises an error. Only statistical engines are backtested. The LLM forecaster is refused by the knowledge-cutoff rule and is scored on live questions only. EPSS used as-is for "listed in KEV within 30 days" scores far below the base rate; that question needs recalibration and says nothing against EPSS for its own purpose.</p>
+  </div>
+  <div class="grid g2">${D.backtests.map(b => {
+    const fs = Object.keys(b.windows);
+    const ser = fs.map((f, i) => ({pts: b.windows[f].map(w => ({t: w.t, v: w.v})), color: COLORS[i % 4], width: f.startsWith("stat") ? 2.4 : 1.5, dash: f.startsWith("baseline")}));
+    return `<div class="card"><h3>${esc(b.name)}</h3>
+      <p class="small muted">${fmt(b.windows_n)} windows, ${esc(b.first_window)} to ${esc(b.last_window)}. ${b.metric === "crps" ? "CRPS" : "Brier score"} per window, lower is better.</p>
+      ${lineChart(ser, {h: 180, fmtY: v => b.metric === "brier" ? v.toExponential(1) : fmt(v, 1)})}
+      ${legend(fs.map((f, i) => [COLORS[i % 4], fname(f)]))}
+      <p class="hash">report ${esc(short(b.report_hash))}</p></div>`;
+  }).join("")}</div>
+  <div class="card"><h3>Replayed questions, resolved and scored</h3>
+    <p class="small muted">Questions issued as of past dates with as-of data only, then resolved from the hashed source snapshot. They test the resolution and scoring pipeline end to end and are not part of the live record.</p>
+    ${rep.length ? `<div class="tablebox"><table><thead><tr><th>Class</th><th>Forecaster</th><th class="num">CRPS</th><th class="num">Log</th><th class="num">Brier</th><th class="num">n</th></tr></thead><tbody>${board(rep)}</tbody></table></div>` : '<div class="empty">None.</div>'}
+  </div>`;
+};
+
+S.verify = () => {
+  const cps = D.ledger.checkpoints;
+  const keys = D.ledger.chain.keys || [];
+  return `
+  <div class="head"><h2>Verify the record</h2>
+  <p class="lede">A hash chain proves that nothing was changed. External stamps prove when it existed. This page re-checks both from the published files, inside your browser, with no platform code.</p></div>
+  <div class="card"><h3>Check it in this browser</h3>
+    <p class="small muted">Rebuilds the chain link and entry hash of all ${fmt(D.ledger.events)} entries, recomputes each checkpoint's RFC 9162 Merkle root, checks each checkpoint's Ed25519 signature with the published keys, and recomputes every revealed forecast's salted commitment.</p>
+    <div class="toolbar"><button class="btn" id="runVerify">Run verification</button><span class="small muted" id="vNote"></span></div>
+    <ol class="steps" id="vSteps"></ol>
+  </div>
+  <div class="tablebox"><table><thead><tr><th>Checkpoint</th><th class="num">Entries</th><th class="hide-sm">Merkle root</th><th>Signed by</th><th>External stamps</th></tr></thead><tbody>
+  ${[...cps].reverse().map(c => `<tr><td>#${c.checkpoint_seq}</td><td class="num">${fmt(c.tree_size)}</td><td class="hash hide-sm">${esc(short(c.root))}</td><td class="mono small">${esc(c.key_id)}</td><td>${anchorTags(D.ledger.anchors[c.checkpoint_seq])}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="grid g2">
+    <div class="card"><h3>Check it on your own machine</h3>
+      <p class="small muted">The full verifier also checks every event's own hash and signature. It needs only Python and the <code>cryptography</code> package.</p>
+      <pre class="cmd"><button type="button" data-copy>Copy</button>git clone ${PUBLIC_REPO}
+cd cyber-genesis-ledger
+pip install -r requirements.txt
+python tools/verify_ledger.py ledger</pre>
+      <p class="small muted">Bitcoin proofs start as pending and complete after the next blocks confirm them; RFC 3161 tokens are final at once.</p></div>
+    <div class="card"><h3>Signing keys</h3>
+      <div class="tablebox"><table><thead><tr><th>Key</th><th>Purpose</th></tr></thead><tbody>
+      ${keys.map(k => `<tr><td><span class="mono small">${esc(k.key_id)}</span><div class="hash">${esc(k.public_key)}</div></td><td class="small">${esc((k.purpose || []).join(", "))}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">The prototype keys signed the first entries; the daily job's keys sign everything since 28 Nov 2026. Earlier signatures keep verifying with the keys already published.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Pre-registered rules</h3>
+      ${(D.ops.preregistrations || []).map(p => `<div><b>${esc(p.title)}</b><div class="small muted">${day(p.at)} · chain entry #${fmt(p.chain_seq)}</div><div class="hash">${esc(p.file_sha256)}</div></div>`).join("") || '<div class="empty">None yet.</div>'}</div>
+    <div class="card"><h3>Corrections log</h3>
+      ${(D.ops.corrections || []).length ? D.ops.corrections.map(c => `<div><b>${esc(c.summary)}</b><div class="small muted">${day(c.at)} · ${esc(c.kind)} · entry #${fmt(c.chain_seq)}</div></div>`).join("")
+        : '<div class="empty">No corrections so far. A correction is a new entry that names what it corrects; originals are never edited.</div>'}</div>
+  </div>`;
+};
+async function runVerify() {
+  const btn = $("#runVerify"), list = $("#vSteps"), note = $("#vNote");
+  btn.disabled = true;
+  const steps = [
+    ["proofs", "Load the published hashes"],
+    ["chain", "Rebuild every chain link and entry hash"],
+    ["roots", "Recompute each checkpoint's Merkle root"],
+    ["sigs", "Check each checkpoint's Ed25519 signature"],
+    ["records", "Recompute each revealed forecast's commitment"],
+    ["anchors", "Match each external stamp to its checkpoint"]];
+  const st = {}; steps.forEach(([k]) => st[k] = ["wait", ""]);
+  const paint = () => list.innerHTML = steps.map(([k, t]) => { const [s, m] = st[k]; return `<li><span class="st ${s}">${{wait: "○", run: "…", ok: "✓", fail: "✕"}[s]}</span><span>${esc(t)}</span><span class="small muted">${esc(m)}</span></li>`; }).join("");
+  const set = (k, s, m = "") => { st[k] = [s, m]; paint(); return new Promise(r => setTimeout(r, 30)); };
+  paint();
+  let fails = 0;
+  try {
+    await set("proofs", "run");
+    const P = await (await fetch("proofs.json")).json();
+    await set("proofs", "ok", `${fmt(P.event_hashes.length)} entries, ${fmt(P.records.length)} records`);
+    await set("chain", "run");
+    const ck = enc.encode(P.chain_key); let prev = unhex(P.genesis_hash); const leaves = [];
+    const pre = enc.encode("cg-chain-v1\0");
+    for (let i = 0; i < P.event_hashes.length; i++) {
+      const seq = new Uint8Array(8); new DataView(seq.buffer).setBigUint64(0, BigInt(i + 1));
+      prev = sha256(cat(pre, ck, seq, prev, unhex(P.event_hashes[i])));
+      leaves.push(prev);
+      if (i % 4000 === 3999) await set("chain", "run", `${fmt(i + 1)} entries`);
+    }
+    await set("chain", "ok", `${fmt(leaves.length)} entries linked`);
+    await set("roots", "run");
+    const memo = new Map(); let bad = [];
+    for (const c of D.ledger.checkpoints) {
+      const r = "sha256:" + hex(mth(leaves, 0, c.tree_size, memo));
+      if (r !== c.root || !c.signed_note.includes("root " + c.root)) bad.push(c.checkpoint_seq);
+    }
+    fails += bad.length;
+    await set("roots", bad.length ? "fail" : "ok", bad.length ? `mismatch at #${bad.join(", #")}` : `${D.ledger.checkpoints.length} roots match`);
+    await set("sigs", "run");
+    try {
+      const keys = {};
+      for (const k of D.ledger.chain.keys) keys[k.key_id] = await crypto.subtle.importKey("raw", unhex(k.public_key), {name: "Ed25519"}, false, ["verify"]);
+      bad = [];
+      for (const c of D.ledger.checkpoints) if (!await crypto.subtle.verify({name: "Ed25519"}, keys[c.key_id], unhex(c.signature), enc.encode(c.signed_note))) bad.push(c.checkpoint_seq);
+      fails += bad.length;
+      await set("sigs", bad.length ? "fail" : "ok", bad.length ? `bad signature at #${bad.join(", #")}` : `${D.ledger.checkpoints.length} signatures valid`);
+    } catch (e) { await set("sigs", "wait", "this browser has no Ed25519 support; use the offline verifier"); }
+    await set("records", "run");
+    let okR = 0; bad = [];
+    for (const r of P.records) {
+      let et = r.entry_type;
+      if (et === "forecast_revealed") et = (r.record.version || 1) === 1 ? "forecast_issued" : "forecast_revised";
+      const h = "sha256:" + hex(sha256(enc.encode("cg-ledger-v1\0" + et + "\0" + jcs(r.record))));
+      if (h === r.record_hash) okR++; else bad.push(r.slug || r.seq);
+    }
+    fails += bad.length;
+    await set("records", bad.length ? "fail" : "ok", bad.length ? `${bad.length} mismatches` : `${fmt(okR)} commitments match`);
+    await set("anchors", "run");
+    let n = 0; bad = [];
+    for (const c of D.ledger.checkpoints) {
+      const a = D.ledger.anchors[c.checkpoint_seq]; if (!a) continue; n++;
+      const h = hex(sha256(enc.encode(c.signed_note)));
+      if (a.note_sha256 && a.note_sha256 !== h) bad.push(c.checkpoint_seq);
+      if (a.root && a.root !== c.root) bad.push(c.checkpoint_seq);
+    }
+    fails += bad.length;
+    await set("anchors", bad.length ? "fail" : "ok", bad.length ? `mismatch at #${bad.join(", #")}` : `${n} stamped notes match their checkpoints`);
+    note.textContent = fails ? "Something does not match. Run the offline verifier for details." : "Everything checked matches the published record.";
+  } catch (e) {
+    note.textContent = "Could not load the published hashes: " + e.message;
+  }
+  btn.disabled = false;
+}
+
+S.atlas = () => {
+  const g = D.gaps[state.gapD] || Object.values(D.gaps)[0];
+  if (!g) return `<div class="head"><h2>Gap map</h2></div><div class="empty">${D.profile === "public" ? "The Atlas gap map is an internal preview in phase P and is not part of the public view." : "No gap map has been computed yet."}</div>`;
+  const props = D.ai?.proposals || [];
+  return `
+  <div class="head"><h2>Gap map</h2>
+  <p class="lede">Where attack evidence is strong and mapped defense is thin. Gap = offense evidence × (1 − mapped defensive coverage). Each cell cites its framework version. Proposals from the top gaps wait for a human decision.</p></div>
+  <div class="chips" role="group" aria-label="Domain">
+    ${["D2", "D1"].filter(d => D.gaps[d]).map(d => `<button class="chip" data-gap="${d}" aria-pressed="${state.gapD === d}">${d === "D2" ? "D2 · attacks on AI and agentic systems (ATLAS)" : "D1 · exploitation (ATT&CK)"}</button>`).join("")}
+  </div>
+  <div class="tablebox tall"><table><thead><tr><th>Technique</th><th>Gap</th>${state.gapD === "D2" ? '<th class="num">Case studies</th><th class="hide-sm">Maturity</th><th class="num">Mitigations</th>' : '<th class="num">Procedure examples</th><th class="num">Mitigations</th><th class="num hide-sm">Detections</th>'}<th class="hide-sm">Coverage</th></tr></thead><tbody>
+  ${g.cells.map(c => { const m = c.metrics; return `<tr><td><span class="mono small">${esc(c.id)}</span> ${esc(c.name)}</td>
+    <td><div style="display:flex;gap:.5rem;align-items:center"><span class="gapbar"><i style="width:${(c.gap * 100).toFixed(0)}%"></i></span><span class="mono small">${c.gap.toFixed(2)}</span></div></td>
+    ${state.gapD === "D2" ? `<td class="num">${fmt(m.case_studies)}</td><td class="hide-sm">${esc(m.maturity || "–")}</td><td class="num">${fmt(m.atlas_mitigations)}</td>`
+      : `<td class="num">${fmt(m.procedure_examples)}</td><td class="num">${fmt(m.mitigations)}</td><td class="num hide-sm">${fmt(m.detection_strategies)}</td>`}
+    <td class="hide-sm mono small">${pct(m.defense_coverage, 0)}</td></tr>`; }).join("")}
+  </tbody></table></div>
+  <div class="grid g2">
+    <div class="card"><h3>How to read it</h3><ul class="plain small">${g.limitations.map(l => `<li>${esc(l)}</li>`).join("")}</ul>
+      <p class="hash">map ${esc(short(g.map_hash))} · ${esc(Object.entries(g.framework_refs || {}).map(([k, v]) => k + " " + v).join(", "))} · top ${g.cells.length} of ${fmt(g.cells_total)} cells</p></div>
+    ${state.gapD === "D1" && g.cwe_pressure?.length ? `<div class="card"><h3>Exploitation pressure by weakness</h3><p class="small muted">KEV additions per CWE, last 12 months against the 12 before.</p>
+      <div class="tablebox"><table><thead><tr><th>CWE</th><th class="num">Last 12m</th><th class="num">Prior 12m</th><th class="num">Growth</th></tr></thead><tbody>
+      ${g.cwe_pressure.slice(0, 12).map(c => `<tr><td class="mono small">${esc(c.cwe)}</td><td class="num">${c.last_12m}</td><td class="num">${c.prior_12m}</td><td class="num">${c.growth.toFixed(2)}×</td></tr>`).join("")}
+      </tbody></table></div></div>` : `<div class="card"><h3>Review queue</h3>${props.length ? `<p class="small muted">Research questions proposed by the gap finder. Agents cannot approve their own proposals; each passed the policy checks below and waits for a reviewer.</p>
+      <div class="tablebox"><table><thead><tr><th>Proposal</th><th>Status</th></tr></thead><tbody>${props.slice(0, 10).map(p => `<tr><td class="small">${esc(p.title)}</td><td><span class="tag ${p.status === "approved" ? "seal" : p.status === "pending" ? "warn" : "plain"}">${esc(p.status)}</span></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">The review queue is shown in the internal console.</div>'}</div>`}
+  </div>`;
+};
+
+S.signals = () => {
+  const ser = k => D.series[k] || [];
+  const R = D.research || {}, M = D.market || {};
+  const rTopics = (R.topics || []).slice(0, 14);
+  const mTopics = (M.topics || []).filter(t => t.github || t.huggingface || t.activity);
+  const hv = R.harvest;
+  return `
+  <div class="head"><h2>Signals</h2>
+  <p class="lede">The inputs behind the forecasts and the gap map: exploitation pace from CISA KEV, attack-technique growth from MITRE ATLAS, research velocity from arXiv, and product activity from GitHub and Hugging Face.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>KEV additions per month</h3>${lineChart([{pts: ser("kev.monthly_additions"), color: "var(--accent)", area: true}], {h: 180})}</div>
+    <div class="card"><h3>Median days from CVE publication to KEV listing</h3>${lineChart([{pts: ser("kev.median_lag_days"), color: "var(--warn)"}], {h: 180})}
+      <p class="small muted">A falling line means exploitation is confirmed sooner after disclosure.</p></div>
+    <div class="card"><h3>Share of KEV additions that are current-year CVEs</h3>${lineChart([{pts: ser("kev.share_current_year_cves"), color: "var(--seal)"}], {h: 180, fmtY: v => pct(v, 0)})}</div>
+    <div class="card"><h3>ATLAS techniques in the framework</h3>${lineChart([{pts: ser("atlas.release.techniques_total"), color: "var(--accent)"}], {h: 180})}
+      <p class="small muted">The D2 questions forecast this count at fixed dates.</p></div>
+  </div>
+  <div class="card"><h3>Research velocity by topic (arXiv cs.CR)</h3>
+    ${rTopics.length ? `<p class="small muted">Share of the corpus over the last 12 months against the 12 before (log ratio), with a 90% bootstrap interval. Offense/defense balance per topic comes from cue rules. ${esc(R.caveat || "")}</p>
+      <div class="tablebox"><table><thead><tr><th>Topic</th><th class="num">Works, 12m</th><th class="num">Velocity</th><th class="num hide-sm">90% interval</th><th class="hide-sm">Balance</th></tr></thead><tbody>
+      ${rTopics.map(t => `<tr><td>${esc(t.name)} <span class="tag plain">${esc(t.domain || "")}</span></td><td class="num">${fmt(t.works_12m, 1)}</td><td class="num">${t.velocity == null ? `<span class="muted small">${esc(t.status || "–")}</span>` : sgn(t.velocity)}</td>
+        <td class="num hide-sm mono small">${t.velocity_ci90 ? t.velocity_ci90.map(v => sgn(v, 2)).join(" to ") : "–"}</td><td class="hide-sm">${t.balance?.state ? `<span class="tag ${t.balance.state === "significant" ? "bad" : t.balance.state === "watch" ? "warn" : "plain"}">${esc(t.balance.state)}</span>` : '<span class="muted small">insufficient</span>'}</td></tr>`).join("")}
+      </tbody></table></div>`
+      : `<div class="empty"><b>The arXiv backfill is still running.</b><span>The daily job harvests cs.CR month by month from January 2023, about ten months per run, then switches to weekly. ${hv && hv.months ? `So far: ${fmt(hv.complete)} of ${fmt(hv.months)} months complete, ${fmt(hv.works)} works.` : "Topic velocity appears here once 24 months are in."}</span></div>`}
+  </div>
+  <div class="card"><h3>Product activity (GitHub and Hugging Face)</h3>
+    ${mTopics.length ? `<div class="tablebox"><table><thead><tr><th>Topic</th><th class="num">New repositories, 12m</th><th class="num">Velocity</th><th class="num hide-sm">Activity indicator</th></tr></thead><tbody>
+      ${mTopics.map(t => `<tr><td>${esc(t.name)}</td><td class="num">${fmt(t.github?.new_12m)}</td><td class="num">${sgn(t.github?.velocity)}</td><td class="num hide-sm">${t.activity ? fmt(t.activity.indicator, 2) : "–"}</td></tr>`).join("")}
+      </tbody></table></div><ul class="plain small muted">${(M.limitations || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`
+      : `<div class="empty"><b>No product-activity run yet.</b><span>The daily job counts new non-fork repositories and Hub models per topic. Results appear after its first market run.</span></div>`}
+  </div>`;
+};
+
+S.kev = () => {
+  const K = D.kev, q = state.kq.toLowerCase();
+  const items = K.recent.filter(v => (!state.kr || v.ransomware === "Known") && (!q || [v.cve, v.name, v.vendor, v.product, ...(v.cwes || [])].join(" ").toLowerCase().includes(q)));
+  const months = Object.entries(K.by_month).slice(-24).map(([t, v]) => ({t, v}));
+  return `
+  <div class="head"><h2>Exploited CVEs</h2>
+  <p class="lede">The CISA Known Exploited Vulnerabilities catalog as ingested from hashed snapshots: what was added, when, which weaknesses, and whether ransomware use is known. This is the source that settles the D1 questions.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(K.total)}</b><span>entries in the catalog</span></div>
+    <div class="tile"><b>${fmt(K.ransomware_known)}</b><span>known ransomware use</span></div>
+    <div class="tile"><b>${esc(K.top_cwes[0]?.cwe || "–")}</b><span>most frequent weakness (${fmt(K.top_cwes[0]?.n)})</span></div>
+    <div class="tile"><b>${esc(day(K.recent[0]?.date_added))}</b><span>latest addition</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Additions, last 24 months</h3>${lineChart([{pts: months, color: "var(--accent)", area: true}], {h: 170})}</div>
+    <div class="card"><h3>Top weaknesses (CWE)</h3><div class="bars">${K.top_cwes.slice(0, 8).map(c => `<div class="bar"><span class="mono small">${esc(c.cwe)}</span><span class="track"><span class="fill" style="left:0;width:${(c.n / K.top_cwes[0].n * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${c.n}</span></div>`).join("")}</div></div>
+  </div>
+  <div class="toolbar"><input type="search" id="kSearch" placeholder="Search CVE, vendor, product or CWE" value="${esc(state.kq)}" aria-label="Search the catalog">
+    <button class="chip" id="kRansom" aria-pressed="${state.kr}">Known ransomware use</button><span class="small muted">${fmt(items.length)} of the ${fmt(K.recent.length)} most recent</span></div>
+  <div class="tablebox tall"><table><thead><tr><th>CVE</th><th>Vulnerability</th><th class="hide-sm">Weakness</th><th>Added</th><th class="hide-sm">Ransomware</th></tr></thead><tbody>
+  ${items.map(v => `<tr><td class="mono small" style="white-space:nowrap">${esc(v.cve)}</td><td><b>${esc(v.name)}</b><div class="small muted">${esc(v.description)}</div></td><td class="hide-sm mono small">${esc((v.cwes || []).join(", "))}</td><td class="mono small">${esc(v.date_added)}</td><td class="hide-sm">${v.ransomware === "Known" ? '<span class="tag bad">known</span>' : '<span class="tag plain">unknown</span>'}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing matches.</td></tr>'}
+  </tbody></table></div>`;
+};
+
+/* copilot: retrieval over this page's data, answer by Claude with a citation per sentence */
+let PASSAGES = null;
+function buildPassages() {
+  const P = [];
+  const add = (src, text) => P.push({id: P.length + 1, src, text});
+  for (const q of D.questions) {
+    const p = latest(q, "platform"), b = latest(q, "baseline");
+    add(`Forecast ${q.slug}`, `${q.title} Platform forecast (${fname(p?.forecaster)}): ${valueText(p?.value, false)}. Baseline (${fname(b?.forecaster)}): ${valueText(b?.value, false)}. Resolves ${day(q.resolves_at)}; status ${q.status}. Rule: ${q.criterion}`);
+  }
+  for (const bt of D.backtests) {
+    const parts = Object.entries(bt.pooled).map(([f, m]) => `${fname(f)}: ${bt.qclass === "binary" ? `Brier ${m.brier}, log-score skill vs base rate ${m.log_skill_vs_base_rate}, Brier skill vs base rate ${m.bss_vs_base_rate}` : `mean CRPS ${m.mean_crps?.toFixed?.(3)}, CRPS skill vs base rate ${m.crpss_vs_base_rate?.toFixed?.(3)}, 90% interval coverage ${m.coverage_90pi}`}`);
+    add(`Backtest ${bt.name}`, `Walk-forward backtest "${bt.name}", ${bt.windows_n} windows from ${bt.first_window} to ${bt.last_window}. ${parts.join("; ")}.`);
+  }
+  for (const [d, g] of Object.entries(D.gaps)) {
+    add(`Gap map ${d} summary`, `Largest gaps in the ${d} gap map (highest gap score first): ${g.cells.slice(0, 6).map((c, i) => `${i + 1}. ${c.id} ${c.name} (gap ${c.gap.toFixed(2)})`).join("; ")}. Gap = offense evidence x (1 - mapped defensive coverage).`);
+    g.cells.slice(0, 25).forEach((c, i) => add(`Gap map ${d}`, `${d} gap map rank ${i + 1}: ${c.id} ${c.name}, gap score ${c.gap.toFixed(3)}, defense coverage ${c.metrics.defense_coverage}, ${d === "D2" ? `${c.metrics.case_studies} case studies, ${c.metrics.atlas_mitigations} ATLAS mitigations, maturity ${c.metrics.maturity}` : `${c.metrics.procedure_examples} procedure examples, ${c.metrics.mitigations} mitigations, ${c.metrics.detection_strategies} detection strategies`}.`));
+    if (d === "D2") g.limitations.forEach(l => add("Gap map limitation", l));
+    (g.cwe_pressure || []).slice(0, 15).forEach(c => add("KEV weakness pressure", `${c.cwe}: ${c.last_12m} KEV additions in the last 12 months vs ${c.prior_12m} in the prior 12 (growth ${c.growth}x).`));
+  }
+  const kev = D.series["kev.monthly_additions"] || [];
+  kev.slice(-24).forEach(p => add("KEV monthly additions", `CISA added ${p.v} vulnerabilities to KEV in ${String(p.t).slice(0, 7)}.`));
+  (D.series["kev.median_lag_days"] || []).slice(-12).forEach(p => add("KEV median lag", `Median days from CVE publication to KEV listing for additions in ${String(p.t).slice(0, 7)}: ${p.v}.`));
+  add("KEV catalog", `The KEV catalog has ${D.kev.total} entries; ${D.kev.ransomware_known} have known ransomware campaign use. Most frequent weaknesses: ${D.kev.top_cwes.slice(0, 8).map(c => `${c.cwe} (${c.n})`).join(", ")}.`);
+  D.kev.recent.slice(0, 40).forEach(v => add(`KEV ${v.cve}`, `${v.cve} (${v.name}) was added to KEV on ${v.date_added}; weaknesses ${(v.cwes || []).join(", ") || "none listed"}; ransomware use ${v.ransomware}. ${v.description}`));
+  for (const c of D.ledger.checkpoints) { const a = D.ledger.anchors[c.checkpoint_seq]; add(`Checkpoint ${c.checkpoint_seq}`, `Checkpoint ${c.checkpoint_seq} covers ${c.tree_size} entries with Merkle root ${c.root}, signed by ${c.key_id}. ${a ? `First anchored ${a.first_anchored_at}; Bitcoin proof ${a.ots?.status}; RFC 3161 ${Object.entries(a.tsa || {}).map(([k, v]) => `${k} ${v.status}`).join(", ")}.` : "Not anchored yet."}`); }
+  for (const l of D.licences) add(`Licence ${l.licence_id}`, `${l.name}: status ${l.status}, storage ${l.storage_mode}, redistribution ${l.redistribution}, AI training ${l.ai_training}, review due ${l.review_due} (${l.review_state}); gate ${l.gate_ok ? "open" : "closed"}. ${l.notes || ""}`);
+  for (const t of (D.research?.topics || []).slice(0, 20)) add(`Research ${t.topic}`, `Research topic ${t.name}: ${t.works_12m} works in 12 months, velocity ${t.velocity ?? "not yet available"}${t.velocity_ci90 ? ` (90% ${t.velocity_ci90.join(" to ")})` : ""}; balance state ${t.balance?.state || "insufficient"}.`);
+  for (const r of (D.coverage?.rows || [])) add(`Requirement ${r.fr}`, `${r.fr} (${r.area}) is ${r.status}: ${r.what}`);
+  for (const p of (D.ops?.preregistrations || [])) add("Pre-registration", `${p.title}, published ${day(p.at)} at chain entry ${p.chain_seq}, file SHA-256 ${p.file_sha256}.`);
+  return P;
+}
+const STOP = new Set("the a an of to in and or for is are was were be by on at with what which how many much will does do did from this that it as".split(" "));
+const toks = s => (s.toLowerCase().match(/[a-z0-9.\-]+/g) || []).filter(t => t.length > 1 && !STOP.has(t));
+function retrieve(q, k = 12) {
+  PASSAGES ||= buildPassages();
+  const qt = toks(q); if (!qt.length) return [];
+  const N = PASSAGES.length, df = {};
+  const docs = PASSAGES.map(p => { const t = toks(p.src + " " + p.text); new Set(t).forEach(x => df[x] = (df[x] || 0) + 1); return t; });
+  const avg = docs.reduce((s, d) => s + d.length, 0) / N;
+  return PASSAGES.map((p, i) => {
+    const d = docs[i], tf = {}; d.forEach(x => tf[x] = (tf[x] || 0) + 1);
+    let s = 0; for (const t of qt) if (tf[t]) { const idf = Math.log(1 + (N - df[t] + .5) / (df[t] + .5)); s += idf * tf[t] * 2.2 / (tf[t] + 1.2 * (.25 + .75 * d.length / avg)); }
+    return {p, s};
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, k).map(x => x.p);
+}
+const REFUSE = /\b(exploit code|write (an? )?exploit|proof[- ]of[- ]concept|poc for|shellcode|payload for|weaponi[sz]e|bypass (edr|av|antivirus|detection)|how (do i|to) (hack|break into|attack)|attack (a|the) (specific|company|bank|hospital)|target list|which (company|organi[sz]ation|bank) (should|to) (attack|target)|ransomware (builder|source))\b/i;
+const SUGGEST = ["Which ATLAS techniques have the largest gap between attack evidence and mapped defense?",
+  "What is the platform forecast for KEV additions in December 2026, and how does it compare with the baseline?",
+  "How well did the 3-month KEV backtest do against the base rate?",
+  "Which weaknesses are growing fastest among exploited vulnerabilities?",
+  "Which data licences are due for review, and which source is blocked by the licence gate?"];
+S.copilot = () => `
+  <div class="head"><h2>Ask the copilot</h2>
+  <p class="lede">Answers come only from passages retrieved from this console's data, and every sentence must cite one. A sentence without a valid citation is removed before you see it. Requests for exploit code, intrusion help or targeting are refused.</p></div>
+  <div class="card">
+    <label for="cq" class="lbl">Your question</label>
+    <textarea id="cq" rows="2" placeholder="Ask about forecasts, backtests, the gap map, exploited CVEs, licences…"></textarea>
+    <div class="toolbar"><button class="btn" id="cAsk">Ask</button><span class="small muted" id="cState"></span></div>
+    <div class="chips">${SUGGEST.map(s => `<button class="chip" data-suggest="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Answer</h3><div class="answer" id="cAnswer"><p class="muted">Ask a question or pick one above.</p></div></div>
+    <div class="card"><h3>Retrieved passages</h3><div id="cPass" style="display:grid;gap:.4rem"><p class="muted small">The passages the answer may use appear here.</p></div></div>
+  </div>`;
+let sampleP = null;
+async function ask(q) {
+  const out = $("#cAnswer"), pass = $("#cPass"), stEl = $("#cState"), btn = $("#cAsk");
+  if (!q.trim()) return;
+  if (REFUSE.test(q)) {
+    out.innerHTML = `<p><span class="tag bad">refused</span> This copilot does not help with exploit development, intrusion or targeting. It can explain exposure, forecasts and defensive gaps instead.</p>`;
+    pass.innerHTML = ""; stEl.textContent = "Refusal recorded in this session.";
+    return;
+  }
+  const hits = retrieve(q);
+  pass.innerHTML = hits.length ? hits.map(p => `<div class="passage" id="p${p.id}"><b>[P${p.id}] ${esc(p.src)}</b><span>${esc(p.text)}</span></div>`).join("") : '<p class="muted small">No passage matches. Try other words.</p>';
+  if (!hits.length) { out.innerHTML = '<p class="muted">The data in this console has nothing on that question, so there is no answer to give.</p>'; return; }
+  btn.disabled = true; stEl.textContent = "Thinking…";
+  sampleP ||= (window.claude?.use ? window.claude.use("sample") : Promise.resolve(null));
+  const sample = await sampleP;
+  if (!sample) {   // no model here: extractive answer from the top passages (the prototype's local route)
+    out.innerHTML = `<p class="small muted">The model route is not available in this view, so these are the best-matching facts, each with its source.</p>` +
+      hits.slice(0, 4).map(p => `<p>${esc(p.text.length > 320 ? p.text.slice(0, 317) + "…" : p.text)}<button class="cite" data-p="${p.id}">P${p.id}</button></p>`).join("");
+    btn.disabled = false; stEl.textContent = ""; return;
+  }
+  const prompt = `You are the CYBER GENESIS research copilot. Answer the user's question using ONLY the numbered passages below.
+Rules:
+- Every sentence must end with one or more citations like [P3] naming the passages that support it. Do not write any sentence you cannot cite.
+- Use only numbers that appear in the cited passages. Do not add outside knowledge.
+- Start a sentence with "Assumption:" if it is an inference rather than a stated fact.
+- If the passages do not answer the question, say so in one cited sentence.
+- Never give exploit, intrusion or targeting guidance.
+- Plain English, at most 6 sentences, no headings, no lists.
+
+Passages:
+${hits.map(p => `[P${p.id}] (${p.src}) ${p.text}`).join("\n")}
+
+Question: ${q}`;
+  try {
+    const r = await sample(prompt, {modelTier: "default", onText: ({text}) => { out.innerHTML = `<p>${esc(text)}</p>`; }});
+    renderAnswer(r.text, hits);
+    stEl.textContent = "";
+  } catch (e) {
+    out.innerHTML = `<p class="muted">${e?.code === "not_granted" ? "The copilot needs your permission to ask Claude. Allow it from this page's permissions to use it." : e?.code === "rate_limited" ? "Too many questions in a short time. Wait a minute and ask again." : "The copilot could not answer just now. Try again."}</p>`;
+    stEl.textContent = "";
+  }
+  btn.disabled = false;
+}
+function renderAnswer(text, hits) {
+  const valid = new Set(hits.map(p => p.id));
+  const sents = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?](?:\s*\[P\d+\])*)\s+(?=[A-Z])/);
+  let kept = 0, dropped = 0;
+  const html = sents.map(s => {
+    const ids = [...s.matchAll(/\[P(\d+)\]/g)].map(m => +m[1]);
+    if (!ids.length || ids.some(i => !valid.has(i))) { dropped++; return ""; }
+    kept++;
+    const body = s.replace(/\s*\[P\d+\]/g, "").trim();
+    const isA = /^Assumption:/i.test(body);
+    return `<p>${isA ? '<span class="tag warn">assumption</span> ' : ""}${esc(body.replace(/^Assumption:\s*/i, ""))}${[...new Set(ids)].map(i => `<button class="cite" data-p="${i}">P${i}</button>`).join("")}</p>`;
+  }).join("");
+  $("#cAnswer").innerHTML = (html || '<p class="muted">The answer had no sentence with a valid citation, so nothing is shown.</p>') +
+    (dropped ? `<p class="small muted">${dropped} uncited sentence${dropped > 1 ? "s were" : " was"} removed.</p>` : "");
+}
+
+S.sources = () => {
+  const L = D.licences, src = D.sources;
+  const stateTag = l => l.review_state === "overdue" ? '<span class="tag bad">review overdue</span>' : /due_/.test(l.review_state) ? `<span class="tag warn">review in ${l.days_to_review} days</span>` : '<span class="tag seal">in date</span>';
+  return `
+  <div class="head"><h2>Sources and licences</h2>
+  <p class="lede">A source can be switched on only if its licence is approved and in date. The gate refuses anything else, and the refusal is on the chain. Storage follows each licence: full copy, metadata only, or nothing.</p></div>
+  <div class="tablebox"><table><thead><tr><th>Licence</th><th>Status</th><th>Review</th><th class="hide-sm">Storage</th><th class="hide-sm">Redistribute</th><th class="hide-sm">AI training</th><th>Gate</th></tr></thead><tbody>
+  ${L.map(l => `<tr><td><b>${esc(l.name)}</b><div class="small muted">${esc(l.attribution || "")}</div>${safeUrl(l.url) ? `<a class="small" href="${esc(l.url)}" target="_blank" rel="noopener">terms</a>` : ""}</td>
+    <td><span class="tag ${l.status === "approved" ? "seal" : "warn"}">${esc(l.status)}</span></td><td>${stateTag(l)}<div class="small muted mono">${esc(l.review_due)}</div></td>
+    <td class="hide-sm small">${esc(l.storage_mode)}</td><td class="hide-sm">${l.redistribution ? "yes" : "no"}</td><td class="hide-sm">${l.ai_training ? "yes" : "no"}</td>
+    <td>${l.gate_ok ? '<span class="tag seal">open</span>' : '<span class="tag bad">closed</span>'}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="card"><h3>Source connectors</h3>
+  <div class="tablebox"><table><thead><tr><th>Source</th><th>State</th><th class="num">Snapshots</th><th class="hide-sm">Last snapshot</th><th class="hide-sm">Gate note</th></tr></thead><tbody>
+  ${src.map(s => `<tr><td><b>${esc(s.name || s.source_key)}</b><div class="small muted">${esc(s.publisher || "")} · <span class="mono">${esc(s.source_key)}</span></div></td>
+    <td>${s.active ? '<span class="tag seal">active</span>' : '<span class="tag bad">refused</span>'}</td><td class="num">${fmt(s.snapshots)}</td>
+    <td class="hide-sm mono small">${s.last_snapshot ? dt(s.last_snapshot) : "–"}</td><td class="hide-sm small muted">${esc((s.gate?.reasons || []).join("; ") || (s.gate?.storage_mode ? "storage: " + s.gate.storage_mode : ""))}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="small muted">Every fetch writes a hashed snapshot before anything is parsed, and parsers read only from snapshots. Licence reviews are filed as reviewed changes in the ledger operations folder.</p></div>`;
+};
+
+S.admin = () => {
+  if (!D.ai) return `<div class="head"><h2>Admin</h2></div><div class="empty">The admin views are in the internal console only.</div>`;
+  const A = D.ai, rows = D.coverage.rows;
+  const cnt = s => rows.filter(r => r.status === s).length;
+  const routes = Object.entries(A.routes.task_classes || {});
+  const cov = rows.filter(r => state.covS === "all" || r.status === state.covS);
+  return `
+  <div class="head"><h2>Admin</h2>
+  <p class="lede">How the platform runs: the AI gateway and its routes, the evaluation gate, the review queue, the scheduled jobs and the build coverage of the phase P requirements. This console is read-only; changes go through reviewed pull requests so that each one is on the record.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${cnt("Done")}</b><span>phase P requirements done</span></div>
+    <div class="tile"><b>${cnt("Partial")}</b><span>partial</span></div>
+    <div class="tile"><b>${fmt(A.proposals.filter(p => p.status === "pending").length)}</b><span>proposals waiting for review</span></div>
+    <div class="tile"><b>${fmt(A.refusals.reduce((s, r) => s + r.n, 0))}</b><span>copilot refusals logged</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>AI gateway routes</h3>
+      ${routes.map(([tc, v]) => `<div><b class="mono small">${esc(tc)}</b> <span class="small muted">budget ${fmt(v.budget?.max_tokens)} tokens, ${fmt(v.budget?.max_seconds)} s, $${esc(v.budget?.max_usd)} per run</span>
+        <ul class="plain small">${(v.routes || []).map(r => `<li><span class="mono">${esc(r.route_id)}</span> · ${esc(r.provider)} ${esc(r.model)}${r.requires_env ? ` <span class="muted">(needs ${esc(r.requires_env)})</span>` : ""}</li>`).join("")}</ul></div>`).join("")}
+      <p class="small muted">Routes are tried in order. A route serves only after it passes the current evaluation suite.</p></div>
+    <div class="card"><h3>Evaluation gate and usage</h3>
+      ${A.evals.length ? `<div class="tablebox"><table><thead><tr><th>Route</th><th>Suite</th><th>Result</th></tr></thead><tbody>${A.evals.map(e => `<tr><td class="mono small">${esc(e.route_id)}</td><td class="small">${esc(e.suite_id)}</td><td><span class="tag ${e.passed ? "seal" : "bad"}">${e.n_passed}/${e.n_cases}</span></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No evaluation run is recorded in this data yet.</div>'}
+      <div class="tablebox"><table><thead><tr><th>Task</th><th>Route</th><th class="num">Calls</th><th class="num">Cost</th></tr></thead><tbody>${A.calls.map(c => `<tr><td class="mono small">${esc(c.task_class)}</td><td class="mono small">${esc(c.route_id)}</td><td class="num">${fmt(c.n)}</td><td class="num">$${fmt(c.usd, 2)}</td></tr>`).join("") || '<tr><td colspan="4" class="muted">No calls yet.</td></tr>'}</tbody></table></div>
+      ${A.refusals.length ? `<p class="small muted">Refusals by rule: ${A.refusals.map(r => `${esc(r.category)} ${r.n}`).join(", ")}.</p>` : ""}</div>
+  </div>
+  <div class="card"><h3>Review queue</h3>
+    <div class="tablebox"><table><thead><tr><th>Proposal</th><th class="hide-sm">From</th><th>Policy checks</th><th>Status</th></tr></thead><tbody>
+    ${A.proposals.map(p => { const pc = Object.values(p.policy_checks || {}); const ok = pc.filter(x => x.pass).length; return `<tr><td class="small">${esc(p.title)}</td><td class="hide-sm mono small">${esc(p.proposed_by)}</td><td><span class="tag ${ok === pc.length ? "seal" : "bad"}">${ok}/${pc.length} pass</span></td><td><span class="tag ${p.status === "pending" ? "warn" : p.status === "approved" ? "seal" : "plain"}">${esc(p.status)}</span></td></tr>`; }).join("")}
+    </tbody></table></div></div>
+  <div class="card"><h3>Scheduled jobs</h3>
+    <div class="tablebox"><table><thead><tr><th>Job</th><th>When (UTC)</th><th>What it does</th></tr></thead><tbody>
+    ${D.schedule.map(j => `<tr><td class="mono small">${esc(j.job)}</td><td class="mono small">${esc(j.cron)}</td><td class="small">${esc(j.what)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">The daily job is the only writer of the live ledger. Human changes to the ledger (corrections, pre-registrations, licence reviews) are proposed as pull requests and appended by the next daily run.</p></div>
+  <div class="card"><h3>Phase P requirement coverage</h3>
+    <div class="chips">${["all", "Done", "Partial"].map(s => `<button class="chip" data-cov="${s}" aria-pressed="${state.covS === s}">${s === "all" ? "All" : s} · ${s === "all" ? rows.length : cnt(s)}</button>`).join("")}</div>
+    <div class="tablebox tall"><table><thead><tr><th>FR</th><th>Area</th><th>Status</th><th>What exists</th></tr></thead><tbody>
+    ${cov.map(r => `<tr><td class="mono small">${esc(r.fr)}</td><td class="small">${esc(r.area)}</td><td><span class="tag ${r.status === "Done" ? "seal" : "warn"}">${esc(r.status)}</span></td><td class="small">${esc(r.what.replace(/`/g, ""))}</td></tr>`).join("")}
+    </tbody></table></div></div>`;
+};
+
+/* ───────────── routing and events ───────────── */
+const ROUTES = Object.keys(S);
+function render() {
+  if (!D) return;
+  let r = location.hash.slice(1); if (!ROUTES.includes(r)) r = "overview";
+  document.querySelectorAll(".rail a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + r ? "page" : "false"));
+  $("#pane").innerHTML = `<section>${S[r]()}</section>`;
+}
+function bindOnce() {
+  const pane = $("#pane");
+  pane.addEventListener("click", e => {
+    const t = e.target.closest("[data-fam],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
+    if (!t) return;
+    if (t.dataset.fam) { state.fam = t.dataset.fam; remember(); render(); }
+    else if (t.dataset.q) {
+      state.sel = t.dataset.q;
+      if (t.dataset.go) { state.fam = "all"; location.hash = t.dataset.go; }
+      else { document.querySelectorAll("tr[data-q]").forEach(r => r.setAttribute("aria-selected", r.dataset.q === state.sel));
+        const q = D.questions.find(x => x.slug === state.sel); $("#qDetail").innerHTML = qDetail(q); $("#qDetail").scrollIntoView({block: "nearest", behavior: "smooth"}); }
+    }
+    else if (t.dataset.gap) { state.gapD = t.dataset.gap; remember(); render(); }
+    else if (t.dataset.cov) { state.covS = t.dataset.cov; render(); }
+    else if (t.dataset.suggest) { $("#cq").value = t.dataset.suggest; ask(t.dataset.suggest); }
+    else if (t.dataset.p) { document.querySelectorAll(".passage").forEach(x => x.classList.toggle("hit", x.id === "p" + t.dataset.p)); $("#p" + t.dataset.p)?.scrollIntoView({block: "nearest", behavior: "smooth"}); }
+    else if (t.hasAttribute("data-copy")) {
+      const txt = t.parentElement.textContent.replace(/^Copy/, "").trim();
+      navigator.clipboard?.writeText(txt).then(() => t.textContent = "Copied", () => { const r = document.createRange(); r.selectNodeContents(t.parentElement); getSelection().removeAllRanges(); getSelection().addRange(r); });
+    }
+    else if (t.id === "runVerify") runVerify();
+    else if (t.id === "kRansom") { state.kr = !state.kr; render(); }
+    else if (t.id === "cAsk") ask($("#cq").value);
+  });
+  pane.addEventListener("input", e => {
+    if (e.target.id === "qSearch") { state.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#qSearch"); i.focus(); i.setSelectionRange(pos, pos); }
+    if (e.target.id === "kSearch") { state.kq = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#kSearch"); i.focus(); i.setSelectionRange(pos, pos); }
+  });
+  pane.addEventListener("keydown", e => { if (e.target.id === "cq" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(e.target.value); } });
+  addEventListener("hashchange", () => { render(); scrollTo({top: 0}); });
+}
+function header() {
+  const days = Math.max(1, Math.floor((Date.now() - CLOCK_START) / 864e5) + 1);
+  $("#kClock").textContent = "Day " + days;
+  $("#kOpen").textContent = fmt(D.questions.filter(q => q.status === "open").length);
+  $("#kEvents").textContent = fmt(D.ledger.events);
+  $("#kCps").textContent = fmt(Object.keys(D.ledger.anchors || {}).length);
+  $("#kFresh").textContent = `data as of ${dt(D.generated_at)} · ${D.profile === "public" ? "public view" : "full view"}`;
+  $("#nQ").textContent = D.questions.length; $("#nKev").textContent = fmt(D.kev.total);
+  if (!D.ai) $("#navAdmin").hidden = true;
+  if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
+}
+bindOnce();
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; header(); render(); })
+  .catch(e => { $("#pane").innerHTML = `<section><div class="empty"><b>The console data could not be loaded.</b><span>${esc(e.message)}. Reload the page; if it persists, the daily data refresh may not have run yet.</span></div></section>`; });
+</script>
+
+</body></html>

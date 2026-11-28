@@ -15,6 +15,7 @@ The repository is updated automatically after each daily ledger run (about 06:15
 | `ledger-ops/` | Pre-registered scoring rules and the corrections log. Their SHA-256 hashes are on the chain. |
 | `tools/verify_ledger.py` | Standalone verifier. It needs only `cryptography`. |
 | `tools/anchor_checkpoints.py` | Creates, upgrades and checks the external anchors. |
+| `docs/` | The public web console: forecasts, scores, checkpoints and an in-browser verifier. Open `docs/index.html`, or the GitHub Pages site of this repository when it is enabled. |
 
 ## Verify it yourself
 
