@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ilanelkayam-create.github.io/cyber-genesis-ledger/stix/extension-definition--91044810-566b-5b60-a8be-d97dfc0e8463.json",
+  "title": "Cyber Genesis forecast (STIX 2.1 extension, version 1)",
+  "description": "new-sdo x-cg-forecast and the property-extension on note. Immutable once published; a breaking change gets a new extension id (FR-API-05).",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {"const": "x-cg-forecast"},
+        "spec_version": {"const": "2.1"},
+        "id": {"type": "string", "pattern": "^x-cg-forecast--[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+        "name": {"type": "string"},
+        "question": {"type": "string"},
+        "criterion": {"type": "string"},
+        "series": {"type": "string"},
+        "version": {"type": "integer", "minimum": 1},
+        "value_kind": {"enum": ["probability", "count_pmf", "beta", "normal", "quantiles"]},
+        "value": {"type": "object"},
+        "ledger_record_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "ai_involvement": {"type": "string"}
+      },
+      "required": ["type", "spec_version", "id", "created", "modified", "name", "question", "criterion", "series",
+                   "version", "value_kind", "value", "ledger_record_hash", "extensions"]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "extension_type": {"const": "property-extension"},
+        "ledger_entry": {"type": "string"},
+        "ledger_record_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      },
+      "required": ["extension_type", "ledger_entry", "ledger_record_hash"]
+    }
+  ]
+}
