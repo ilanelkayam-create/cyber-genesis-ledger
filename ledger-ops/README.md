@@ -25,3 +25,16 @@ Expert panel files. `members.yaml` holds pseudonymous member ids, consent hashes
 member forecast in the series `panel.<member_id>`. Then it issues the revealed `panel` (median, at least 3 members)
 and `hybrid` (mean of panel and platform) series. See `src/cg/forecast/panel.py` and the pre-registration of
 28 Nov 2026.
+
+## reports/<quarter>/
+
+Inputs to the quarterly calibration report (FR-FOR-14). The daily job freezes the quarter's results on D+5 and
+publishes the signed report once the validator passes. Until then the daily job output (`calibration_report.blocked`)
+lists what is missing, including the questions that still need a post-mortem.
+
+- `postmortems.yaml`: a list of `{slug, what_happened, why_we_missed, changes, author_role}`. `what_happened` and
+  `why_we_missed` need at least 300 characters each; `changes` lists actions, or "none, with reasons".
+- `commentary.yaml`: `{text, approved_by: research_director}`, at most 5,000 characters.
+
+The numbers in the report are generated and cannot be edited. A resolution correction in the quarter makes the next
+run publish a new version; the old one stays available as superseded.
