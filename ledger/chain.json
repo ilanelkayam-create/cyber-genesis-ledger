@@ -1,0 +1,41 @@
+{
+  "chain_key": "public",
+  "created_at": "2026-11-27T22:19:48.000061Z",
+  "genesis_hash": "176b6ab4ce8666476a819bd8828ce74043f4a1f1189382acbe45b9fdf360755c",
+  "keys": [
+    {
+      "alg": "Ed25519",
+      "key_id": "svc.ledger-job.checkpoint.2026q4",
+      "public_key": "0dc3f7395c2c19dfc15decd2cb7b469af2df536d64d58caf0b7a0b68d2e26f59",
+      "purpose": [
+        "checkpoint_sign"
+      ]
+    },
+    {
+      "alg": "Ed25519",
+      "key_id": "svc.ledger-job.event.2026q4",
+      "public_key": "a2aa8a01be7c0d3f35d34d2ad72bfc9ef58dffdc6ac99b8aee6bc52219833005",
+      "purpose": [
+        "event_sign",
+        "seal"
+      ]
+    },
+    {
+      "alg": "Ed25519",
+      "key_id": "svc.prototype.checkpoint.2026q4",
+      "public_key": "8b7e2d591d95511a899e9be92eea562a829ba1ba698ef1305e1a60020ee802a8",
+      "purpose": [
+        "checkpoint_sign"
+      ]
+    },
+    {
+      "alg": "Ed25519",
+      "key_id": "svc.prototype.event.2026q4",
+      "public_key": "52295ddcf99bdde0d387741d5f8339b5cc122cae23d2670be8d6a67d6d5ffd47",
+      "purpose": [
+        "event_sign",
+        "seal"
+      ]
+    }
+  ]
+}

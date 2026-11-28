@@ -1,0 +1,10 @@
+{
+  "checkpoint_seq": 1,
+  "consistency_proof": [],
+  "key_id": "svc.prototype.checkpoint.2026q4",
+  "prev_tree_size": 0,
+  "root": "sha256:358e55382ba4c433811c5cef864ad78d6b8e1fed1d9d8bb6e517a01e7ca30a52",
+  "signature": "73cd7665e5f2ee47a438aae918fcaa4fefe792ddb94ef13fdd57d86acfd830d89b68250863e5a374cdb48d4539a9a3fc68888fd38a9902eb66ac9545ee32570b",
+  "signed_note": "cybergenesis.example/log/public\ntree_size 15465\nroot sha256:358e55382ba4c433811c5cef864ad78d6b8e1fed1d9d8bb6e517a01e7ca30a52\nprev_size 0\ncheckpoint_seq 1\ntime 2026-11-27T22:37:37.016077Z\nkeys sha256:23a6a43c21a0e2c7d2fc53bc0757960b227a7674dd9bbe803677ba626d6b4257\n",
+  "tree_size": 15465
+}

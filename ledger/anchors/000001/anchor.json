@@ -1,0 +1,35 @@
+{
+  "archive": {
+    "at": "2026-11-28T16:11:23Z",
+    "http": 404,
+    "status": "waiting"
+  },
+  "checkpoint_seq": 1,
+  "first_anchored_at": "2026-11-28T15:38:49Z",
+  "note_sha256": "57629431632763ea380702b39a0691da30ce24c9de22b08bcb415192fe6fdfef",
+  "ots": {
+    "checked_at": "2026-11-28T16:11:26Z",
+    "ots_sha256": "753c2f6e861519f0559bdbef5ee8285f2a27ca170d09a3e5745c3e5662d77dda",
+    "status": "pending",
+    "submitted_at": "2026-11-28T15:38:51Z"
+  },
+  "root": "sha256:358e55382ba4c433811c5cef864ad78d6b8e1fed1d9d8bb6e517a01e7ca30a52",
+  "stamped_object": "note.txt = signed_note of checkpoints/000001.json",
+  "tree_size": 15465,
+  "tsa": {
+    "digicert": {
+      "gen_time": "Nov 28 15:38:51 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "7a20814d14fb97c782b8232db5810b20d0a2646ca7c1415b5085eb91e8fde7ea",
+      "url": "http://timestamp.digicert.com",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
+    },
+    "freetsa": {
+      "gen_time": "Nov 28 15:38:51 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "737ed1abf0d66f06114cbe0fcd816c83f93c5d2367751afb389e695ac685e9ce",
+      "url": "https://freetsa.org/tsr",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
+    }
+  }
+}

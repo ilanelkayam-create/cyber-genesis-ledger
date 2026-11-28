@@ -1,0 +1,28 @@
+name: verify
+# Anyone can re-run this: it checks the whole ledger with the standalone verifier, on GitHub's machines,
+# using only the files in this repository.
+on:
+  push:
+  schedule:
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Verify chain, signatures, commitments, checkpoints and external anchors
+        run: python tools/verify_ledger.py ledger | tee /tmp/verify.json
+      - name: Summary
+        if: always()
+        run: |
+          echo '### Ledger verification' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          head -c 6000 /tmp/verify.json >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
