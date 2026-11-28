@@ -17,3 +17,11 @@ summary: One sentence shown on the corrections page.
 detail: What was wrong, what changed, and what did not.
 resolution: {value: 7, ambiguous: false}   # only for kind: resolution_fix (re-scores the question)
 ```
+
+## panel/
+
+Expert panel files. `members.yaml` holds pseudonymous member ids, consent hashes and conflict sources.
+`questions.yaml` is the panel subset. `forecasts/*.yaml` are the members' submissions. The daily job commits each
+member forecast in the series `panel.<member_id>`. Then it issues the revealed `panel` (median, at least 3 members)
+and `hybrid` (mean of panel and platform) series. See `src/cg/forecast/panel.py` and the pre-registration of
+28 Nov 2026.

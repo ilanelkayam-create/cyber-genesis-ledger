@@ -1,0 +1,5 @@
+# Expert panel registry (docs/moat/expert-panel.md). Pseudonymous ids only: this folder is mirrored publicly.
+# Names, affiliations and consent records are kept outside the repository; consent_ref is the hash of the signed
+# consent record. status: active | withdrawn. conflict_sources: source_keys whose data the member's employer
+# supplies; the member is not asked to forecast questions resolved from them.
+members: []

@@ -1,0 +1,7 @@
+# Panel question subset (20 to 30 live questions that resolve by the evaluation points). Exact slugs or
+# shell-style patterns. Changes go by pull request, before the questions open to the panel.
+questions:
+  - d1-kev-additions-20??-w??-ge-*      # weekly KEV threshold (binary)
+  - d1-kev-additions-20??-q?-ge-*       # quarterly KEV threshold (binary)
+  - d1-kev-share-ransomware-*           # monthly ransomware share (numeric)
+  - d1-epss-ge-0p1-20*                  # weekly EPSS >= 0.1 count (numeric)
