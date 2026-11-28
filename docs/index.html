@@ -153,6 +153,41 @@ footer{padding-block:1.5rem 3rem;color:var(--muted);font-size:.8rem;border-top:1
   .hide-sm{display:none}
   .kpis{gap:.6rem 1.1rem}
 }
+/* menu icons, global search, vertical bar charts, research cards */
+.rail a .lbl2{display:flex;gap:.55rem;align-items:center;min-width:0}
+.rail a svg.ico{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.rail a[aria-current="page"] svg.ico{opacity:1}
+.gsearch{position:relative;flex:1 1 260px;max-width:420px;min-width:0}
+.gsearch input{width:100%;background:#1c3340;border:1px solid var(--band-line);color:var(--band-ink);border-radius:8px;padding:.55rem .8rem;font:inherit;font-size:.9rem}
+.gsearch input::placeholder{color:var(--band-muted)}
+.gres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(70vh,520px);overflow-y:auto;padding:.35rem}
+.gres .gr{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:.6rem;align-items:baseline;padding:.45rem .55rem;border-radius:7px;cursor:pointer;text-decoration:none;color:inherit}
+.gres .gr:hover,.gres .gr.on{background:var(--accent-soft)}
+.gres .gr .k{font:500 .66rem/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.gres .gr b{font-weight:500;font-size:.88rem;overflow-wrap:anywhere}
+.gres .gr span.s{display:block;font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.gres .none{padding:.7rem;color:var(--muted);font-size:.86rem}
+a.ext{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a.ext:hover{border-bottom-color:var(--accent)}
+a.ext::after{content:"↗";font-size:.72em;margin-left:.15em;opacity:.7}
+.vchart rect.b{fill:var(--accent)}
+.vchart rect.b2{fill:var(--base)}
+.vchart rect.hit{fill:transparent}
+.vchart g.m:hover rect.b,.vchart g.m:hover rect.b2{filter:brightness(1.15)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.rcard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:.95rem 1rem;display:grid;gap:.55rem;align-content:start;min-width:0}
+.rcard h3{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.rcard h3 .n{font:400 .7rem/1 var(--f-mono);color:var(--muted)}
+.linkrow{display:flex;flex-wrap:wrap;gap:.35rem .8rem;font-size:.8rem}
+.spark{display:flex;align-items:flex-end;gap:2px;height:34px}
+.spark i{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:1px}
+ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
+.catalog{display:grid;gap:1rem}
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.src:last-child{border-bottom:0}
+.src .meta{font-size:.8rem;color:var(--muted)}
+.tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+@media (max-width:640px){.gsearch{flex-basis:100%;max-width:none}.gres .gr{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:no-preference){tr.click,.rail a,.chip{transition:background .12s}}
 </style>
 
@@ -165,6 +200,7 @@ footer{padding-block:1.5rem 3rem;color:var(--muted);font-size:.8rem;border-top:1
       <div class="kpi"><b id="kEvents">–</b><span>signed events</span></div>
       <div class="kpi"><b id="kCps">–</b><span>anchored checkpoints</span></div>
     </div>
+    <div class="gsearch" role="search"><input type="search" id="gq" placeholder="Search questions, CVEs, weaknesses, techniques, sources…  ( / )" aria-label="Search the whole console" autocomplete="off" aria-controls="gres"><div class="gres" id="gres" hidden role="listbox"></div></div>
     <div class="fresh"><span class="dot" aria-hidden="true"></span><span id="kFresh">loading data…</span></div>
   </div>
 </header>
@@ -172,25 +208,29 @@ footer{padding-block:1.5rem 3rem;color:var(--muted);font-size:.8rem;border-top:1
 <div class="shell">
   <nav class="rail" aria-label="Sections" id="rail">
     <div class="grp">Ledger</div>
-    <a href="#overview">Overview</a>
-    <a href="#forecasts">Forecasts <small id="nQ"></small></a>
-    <a href="#scores">Scores and backtests</a>
-    <a href="#verify">Verify the record</a>
+    <a href="#overview" data-ico="home">Overview</a>
+    <a href="#forecasts" data-ico="target">Forecasts <small id="nQ"></small></a>
+    <a href="#scores" data-ico="score">Scores and backtests</a>
+    <a href="#verify" data-ico="shield">Verify the record</a>
+    <div class="grp">Analysis</div>
+    <a href="#analytics" data-ico="chart">Analytics</a>
+    <a href="#kev" data-ico="bug">Exploited CVEs <small id="nKev"></small></a>
+    <a href="#signals" data-ico="pulse">Signals</a>
+    <a href="#atlas" data-ico="grid" id="navAtlas">Gap map</a>
     <div class="grp">Research</div>
-    <a href="#atlas">Gap map</a>
-    <a href="#signals">Signals</a>
-    <a href="#kev">Exploited CVEs <small id="nKev"></small></a>
-    <a href="#copilot">Ask the copilot</a>
+    <a href="#experts" data-ico="people" id="navExperts">Research experts <small id="nExp"></small></a>
+    <a href="#library" data-ico="book">Source library <small id="nLib"></small></a>
+    <a href="#copilot" data-ico="chat">Ask the copilot</a>
     <div class="grp">Platform</div>
-    <a href="#sources">Sources and licences</a>
-    <a href="#admin" id="navAdmin">Admin</a>
+    <a href="#sources" data-ico="key">Sources and licences</a>
+    <a href="#admin" data-ico="gear" id="navAdmin">Admin</a>
   </nav>
   <main class="pane" id="pane">
     <section><div class="empty">Loading the latest ledger data…</div></section>
   </main>
 </div>
 <footer>Forecasts are probabilistic statements, not assertions of fact. No public forecast names a vendor, product, threat actor or person.
-Sources: CISA KEV; FIRST EPSS; MITRE ATT&amp;CK® and ATLAS™ © The MITRE Corporation; CVE records © MITRE under the CVE Program Terms of Use; arXiv metadata.
+Sources: CISA KEV; FIRST EPSS; NVD; DBLP (CC0); MITRE ATT&amp;CK® and ATLAS™ © The MITRE Corporation; CVE records © MITRE under the CVE Program Terms of Use; arXiv metadata.
 Platform content CC BY 4.0 [A]. <span id="fCommit"></span></footer>
 
 <script>
@@ -208,7 +248,7 @@ const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
 const CLOCK_START = Date.UTC(2026, 10, 28, 15, 38);
 const PUBLIC_REPO = "https://github.com/ilanelkayam-create/cyber-genesis-ledger";
 let D = null;            // the data document
-const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all"};
+const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all", lg: "all", lq: "", eq: "", ea: "all"};
 try { const s = JSON.parse(localStorage.getItem("cg-console") || "{}"); Object.assign(state, {fam: s.fam || "all", gapD: s.gapD || "D2"}); } catch (e) {}
 function remember() { try { localStorage.setItem("cg-console", JSON.stringify({fam: state.fam, gapD: state.gapD})); } catch (e) {} }
 
@@ -621,7 +661,7 @@ S.atlas = () => {
     ${["D2", "D1"].filter(d => D.gaps[d]).map(d => `<button class="chip" data-gap="${d}" aria-pressed="${state.gapD === d}">${d === "D2" ? "D2 · attacks on AI and agentic systems (ATLAS)" : "D1 · exploitation (ATT&CK)"}</button>`).join("")}
   </div>
   <div class="tablebox tall"><table><thead><tr><th>Technique</th><th>Gap</th>${state.gapD === "D2" ? '<th class="num">Case studies</th><th class="hide-sm">Maturity</th><th class="num">Mitigations</th>' : '<th class="num">Procedure examples</th><th class="num">Mitigations</th><th class="num hide-sm">Detections</th>'}<th class="hide-sm">Coverage</th></tr></thead><tbody>
-  ${g.cells.map(c => { const m = c.metrics; return `<tr><td><span class="mono small">${esc(c.id)}</span> ${esc(c.name)}</td>
+  ${g.cells.map(c => { const m = c.metrics; return `<tr><td><span class="small">${techLink(c.id)}</span> ${esc(c.name)}</td>
     <td><div style="display:flex;gap:.5rem;align-items:center"><span class="gapbar"><i style="width:${(c.gap * 100).toFixed(0)}%"></i></span><span class="mono small">${c.gap.toFixed(2)}</span></div></td>
     ${state.gapD === "D2" ? `<td class="num">${fmt(m.case_studies)}</td><td class="hide-sm">${esc(m.maturity || "–")}</td><td class="num">${fmt(m.atlas_mitigations)}</td>`
       : `<td class="num">${fmt(m.procedure_examples)}</td><td class="num">${fmt(m.mitigations)}</td><td class="num hide-sm">${fmt(m.detection_strategies)}</td>`}
@@ -632,7 +672,7 @@ S.atlas = () => {
       <p class="hash">map ${esc(short(g.map_hash))} · ${esc(Object.entries(g.framework_refs || {}).map(([k, v]) => k + " " + v).join(", "))} · top ${g.cells.length} of ${fmt(g.cells_total)} cells</p></div>
     ${state.gapD === "D1" && g.cwe_pressure?.length ? `<div class="card"><h3>Exploitation pressure by weakness</h3><p class="small muted">KEV additions per CWE, last 12 months against the 12 before.</p>
       <div class="tablebox"><table><thead><tr><th>CWE</th><th class="num">Last 12m</th><th class="num">Prior 12m</th><th class="num">Growth</th></tr></thead><tbody>
-      ${g.cwe_pressure.slice(0, 12).map(c => `<tr><td class="mono small">${esc(c.cwe)}</td><td class="num">${c.last_12m}</td><td class="num">${c.prior_12m}</td><td class="num">${c.growth.toFixed(2)}×</td></tr>`).join("")}
+      ${g.cwe_pressure.slice(0, 12).map(c => `<tr><td class="small">${cweLink(c.cwe)} <span class="muted">${esc(cweName(c.cwe))}</span></td><td class="num">${c.last_12m}</td><td class="num">${c.prior_12m}</td><td class="num">${c.growth.toFixed(2)}×</td></tr>`).join("")}
       </tbody></table></div></div>` : `<div class="card"><h3>Review queue</h3>${props.length ? `<p class="small muted">Research questions proposed by the gap finder. Agents cannot approve their own proposals; each passed the policy checks below and waits for a reviewer.</p>
       <div class="tablebox"><table><thead><tr><th>Proposal</th><th>Status</th></tr></thead><tbody>${props.slice(0, 10).map(p => `<tr><td class="small">${esc(p.title)}</td><td><span class="tag ${p.status === "approved" ? "seal" : p.status === "pending" ? "warn" : "plain"}">${esc(p.status)}</span></td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">The review queue is shown in the internal console.</div>'}</div>`}
   </div>`;
@@ -686,12 +726,12 @@ S.kev = () => {
   </div>
   <div class="grid g2">
     <div class="card"><h3>Additions, last 24 months</h3>${lineChart([{pts: months, color: "var(--accent)", area: true}], {h: 170})}</div>
-    <div class="card"><h3>Top weaknesses (CWE)</h3><div class="bars">${K.top_cwes.slice(0, 8).map(c => `<div class="bar"><span class="mono small">${esc(c.cwe)}</span><span class="track"><span class="fill" style="left:0;width:${(c.n / K.top_cwes[0].n * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${c.n}</span></div>`).join("")}</div></div>
+    <div class="card"><h3>Top weaknesses (CWE)</h3><div class="bars">${K.top_cwes.slice(0, 8).map(c => `<div class="bar" title="${esc(cweName(c.cwe))}"><span class="small">${cweLink(c.cwe)} <span class="muted">${esc(cweName(c.cwe))}</span></span><span class="track"><span class="fill" style="left:0;width:${(c.n / K.top_cwes[0].n * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${c.n}</span></div>`).join("")}</div></div>
   </div>
   <div class="toolbar"><input type="search" id="kSearch" placeholder="Search CVE, vendor, product or CWE" value="${esc(state.kq)}" aria-label="Search the catalog">
     <button class="chip" id="kRansom" aria-pressed="${state.kr}">Known ransomware use</button><span class="small muted">${fmt(items.length)} of the ${fmt(K.recent.length)} most recent</span></div>
   <div class="tablebox tall"><table><thead><tr><th>CVE</th><th>Vulnerability</th><th class="hide-sm">Weakness</th><th>Added</th><th class="hide-sm">Ransomware</th></tr></thead><tbody>
-  ${items.map(v => `<tr><td class="mono small" style="white-space:nowrap">${esc(v.cve)}</td><td><b>${esc(v.name)}</b><div class="small muted">${esc(v.description)}</div></td><td class="hide-sm mono small">${esc((v.cwes || []).join(", "))}</td><td class="mono small">${esc(v.date_added)}</td><td class="hide-sm">${v.ransomware === "Known" ? '<span class="tag bad">known</span>' : '<span class="tag plain">unknown</span>'}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing matches.</td></tr>'}
+  ${items.map(v => `<tr><td class="small" style="white-space:nowrap">${cveLink(v.cve)}</td><td><b>${esc(v.name)}</b><div class="small muted">${esc(v.vendor)} · ${esc(v.product)}${v.due_date ? ` · fix due ${esc(v.due_date)}` : ""}</div><div class="small muted">${esc(v.description)}</div></td><td class="hide-sm small">${(v.cwes || []).map(c => `<div>${cweLink(c)}${cweName(c) ? `<div class="muted">${esc(cweName(c))}</div>` : ""}</div>`).join("")}</td><td class="mono small">${esc(v.date_added)}</td><td class="hide-sm">${v.ransomware === "Known" ? '<span class="tag bad">known</span>' : '<span class="tag plain">unknown</span>'}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing matches.</td></tr>'}
   </tbody></table></div>`;
 };
 
@@ -722,6 +762,10 @@ function buildPassages() {
   for (const c of D.ledger.checkpoints) { const a = D.ledger.anchors[c.checkpoint_seq]; add(`Checkpoint ${c.checkpoint_seq}`, `Checkpoint ${c.checkpoint_seq} covers ${c.tree_size} entries with Merkle root ${c.root}, signed by ${c.key_id}. ${a ? `First anchored ${a.first_anchored_at}; Bitcoin proof ${a.ots?.status}; RFC 3161 ${Object.entries(a.tsa || {}).map(([k, v]) => `${k} ${v.status}`).join(", ")}.` : "Not anchored yet."}`); }
   for (const l of D.licences) add(`Licence ${l.licence_id}`, `${l.name}: status ${l.status}, storage ${l.storage_mode}, redistribution ${l.redistribution}, AI training ${l.ai_training}, review due ${l.review_due} (${l.review_state}); gate ${l.gate_ok ? "open" : "closed"}. ${l.notes || ""}`);
   for (const t of (D.research?.topics || []).slice(0, 20)) add(`Research ${t.topic}`, `Research topic ${t.name}: ${t.works_12m} works in 12 months, velocity ${t.velocity ?? "not yet available"}${t.velocity_ci90 ? ` (90% ${t.velocity_ci90.join(" to ")})` : ""}; balance state ${t.balance?.state || "insufficient"}.`);
+  if (D.cri) {
+    for (const r of D.cri.researchers) add(`Researcher ${r.name}`, `${r.name} (registry #${r.id}) focuses on ${r.focus}${(r.tags || []).length ? ` (${r.tags.join(", ")})` : ""}.${(r.herculite || []).length ? ` Informs the Herculite areas ${r.herculite.join(", ")}.` : ""} ${r.dblp?.total != null ? `DBLP lists ${r.dblp.total} publications; latest: ${(r.dblp.latest || []).slice(0, 3).map(p => `"${p.title}" (${p.venue || ""} ${p.year || ""})`).join("; ")}.` : `DBLP profile status: ${r.dblp?.status || "not fetched"}.`}`);
+    for (const a of D.cri.articles.slice(0, 40)) add(`Article ${day(a.date)}`, `"${a.title}" published ${day(a.date)} in ${(D.cri.feeds.find(f => f.key === a.source) || {}).name || a.source}${a.researchers.length ? ` by ${a.researchers.map(i => D.cri.researchers.find(r => r.id === i)?.name).filter(Boolean).join(", ")}` : ""}. Link: ${a.url}`);
+  }
   for (const r of (D.coverage?.rows || [])) add(`Requirement ${r.fr}`, `${r.fr} (${r.area}) is ${r.status}: ${r.what}`);
   for (const p of (D.ops?.preregistrations || [])) add("Pre-registration", `${p.title}, published ${day(p.at)} at chain entry ${p.chain_seq}, file SHA-256 ${p.file_sha256}.`);
   return P;
@@ -880,6 +924,339 @@ S.admin = () => {
     </tbody></table></div></div>`;
 };
 
+/* ───────────── links out: every identifier opens its authoritative page ───────────── */
+const ext = (url, text, cls = "") => safeUrl(url) ? `<a class="ext ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : text;
+const cveUrl = id => /^CVE-\d{4}-\d{4,}$/.test(id || "") ? `https://nvd.nist.gov/vuln/detail/${id}` : null;
+const cweUrl = id => { const m = /^CWE-(\d+)$/.exec(id || ""); return m ? `https://cwe.mitre.org/data/definitions/${m[1]}.html` : null; };
+const techUrl = id => { if (/^AML\.T\d{4}(\.\d{3})?$/.test(id || "")) return `https://atlas.mitre.org/techniques/${id}`;
+  const m = /^T(\d{4})(?:\.(\d{3}))?$/.exec(id || ""); return m ? `https://attack.mitre.org/techniques/T${m[1]}${m[2] ? "/" + m[2] : ""}/` : null; };
+const cveLink = id => cveUrl(id) ? ext(cveUrl(id), esc(id), "mono") : esc(id);
+const cweLink = id => cweUrl(id) ? ext(cweUrl(id), esc(id), "mono") : esc(id);
+const techLink = id => techUrl(id) ? ext(techUrl(id), esc(id), "mono") : esc(id);
+const CWE_NAMES = {"CWE-20": "Improper input validation", "CWE-22": "Path traversal", "CWE-77": "Command injection", "CWE-78": "OS command injection",
+  "CWE-79": "Cross-site scripting", "CWE-89": "SQL injection", "CWE-94": "Code injection", "CWE-119": "Memory buffer bounds", "CWE-120": "Classic buffer overflow",
+  "CWE-121": "Stack-based buffer overflow", "CWE-122": "Heap-based buffer overflow", "CWE-125": "Out-of-bounds read", "CWE-134": "Format string",
+  "CWE-200": "Information exposure", "CWE-269": "Improper privilege management", "CWE-276": "Incorrect default permissions", "CWE-284": "Improper access control",
+  "CWE-287": "Improper authentication", "CWE-288": "Authentication bypass by alternate path", "CWE-290": "Authentication bypass by spoofing",
+  "CWE-306": "Missing authentication for critical function", "CWE-312": "Cleartext storage of sensitive data", "CWE-345": "Insufficient verification of data authenticity",
+  "CWE-352": "Cross-site request forgery", "CWE-362": "Race condition", "CWE-400": "Uncontrolled resource consumption", "CWE-416": "Use after free",
+  "CWE-427": "Uncontrolled search path element", "CWE-434": "Unrestricted file upload", "CWE-476": "NULL pointer dereference", "CWE-502": "Deserialization of untrusted data",
+  "CWE-611": "XML external entity reference", "CWE-668": "Exposure of resource to wrong sphere", "CWE-693": "Protection mechanism failure",
+  "CWE-704": "Incorrect type conversion", "CWE-732": "Incorrect permission assignment", "CWE-787": "Out-of-bounds write", "CWE-798": "Hard-coded credentials",
+  "CWE-843": "Type confusion", "CWE-862": "Missing authorization", "CWE-863": "Incorrect authorization", "CWE-917": "Expression language injection",
+  "CWE-918": "Server-side request forgery", "CWE-1188": "Insecure default initialization", "CWE-1321": "Prototype pollution", "CWE-36": "Absolute path traversal",
+  "CWE-74": "Injection", "CWE-190": "Integer overflow", "CWE-203": "Observable discrepancy", "CWE-264": "Permissions, privileges and access controls", "CWE-401": "Missing release of memory",
+  "CWE-697": "Incorrect comparison", "CWE-770": "Allocation without limits", "CWE-913": "Improper control of dynamically managed code"};
+const cweName = id => CWE_NAMES[id] || "";
+
+/* ───────────── menu icons (inline SVG, 24-unit grid, stroke only) ───────────── */
+const ICO = {
+  home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
+  target: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2",
+  score: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5l4.5-5",
+  chart: "M3 3v18h18M7 15l4-4l3 3l5-6",
+  bug: "M8 8a4 4 0 0 1 8 0v7a4 4 0 0 1-8 0zM4 12h4M16 12h4M5 6l3 2M19 6l-3 2M5 19l3-2M19 19l-3-2",
+  pulse: "M2 12h4l3-8l4 16l3-8h6",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  people: "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.5-5-4-5.7",
+  book: "M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v14h-7",
+  chat: "M4 5h16v11H9l-5 4z",
+  key: "M15 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10.5 13.5L3 21M6 18l2 2M8 16l2 2",
+  gear: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
+};
+function icons() {
+  document.querySelectorAll(".rail a[data-ico]").forEach(a => {
+    const small = a.querySelector("small"), label = [...a.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim();
+    a.innerHTML = `<span class="lbl2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICO[a.dataset.ico]}"/></svg><span>${esc(label)}</span></span>`;
+    if (small) a.appendChild(small);
+  });
+}
+
+/* ───────────── vertical bar chart (one hue; optional second stacked series in neutral) ───────────── */
+function barChart(items, {h = 200, w = 640, fmtY = v => fmt(v), stack = null, labelEvery = 0, tip = null} = {}) {
+  if (!items.length) return '<div class="empty">No data yet.</div>';
+  const tot = items.map(it => it.v + (stack ? (it[stack] || 0) : 0));
+  const hi = Math.max(1, ...tot), L = 46, R = 8, T = 10, B = 26, iw = w - L - R, ih = h - T - B;
+  const bw = iw / items.length, gap = Math.min(4, bw * .25), y = v => T + ih - v / hi * ih;
+  const every = labelEvery || Math.max(1, Math.ceil(items.length / 10));
+  let g = [0, hi / 2, hi].map(t => `<line x1="${L}" x2="${w - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${esc(fmtY(t))}</text>`).join("");
+  items.forEach((it, i) => {
+    const x = L + i * bw + gap / 2, bwi = Math.max(1, bw - gap), a = it.v, b = stack ? (it[stack] || 0) : 0;
+    const r = Math.min(3, bwi / 2), title = tip ? tip(it) : `${it.label}: ${fmtY(a)}`;
+    g += `<g class="m"><title>${esc(title)}</title><rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${ih}"/>`;
+    if (stack) {   // neutral series at the bottom, highlighted series stacked on top with a 2px surface gap
+      if (a) g += `<rect class="b2" x="${x}" y="${y(a)}" width="${bwi}" height="${T + ih - y(a)}" rx="${b ? 0 : r}"/>`;
+      if (b) g += `<rect class="b" x="${x}" y="${y(a + b)}" width="${bwi}" height="${Math.max(0, y(a) - y(a + b) - (a ? 2 : 0))}" rx="${r}"/>`;
+    } else g += `<rect class="b" x="${x}" y="${y(a)}" width="${bwi}" height="${T + ih - y(a)}" rx="${r}"/>`;
+    g += `</g>`;
+    if (i % every === 0 || i === items.length - 1 && items.length < 14) g += `<text x="${L + i * bw + bw / 2}" y="${h - 8}" font-size="10" text-anchor="middle" fill="var(--muted)">${esc(it.short ?? it.label)}</text>`;
+  });
+  return `<svg class="vchart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Bar chart">${g}</svg>`;
+}
+function hbars(rows, {fmtV = v => fmt(v), label = r => esc(r.name), max = null} = {}) {
+  if (!rows.length) return '<div class="empty">No data yet.</div>';
+  const m = max ?? Math.max(...rows.map(r => r.n));
+  return `<div class="bars">${rows.map(r => `<div class="bar" title="${esc(r.name)}: ${esc(fmtV(r.n))}"><span class="small" style="overflow-wrap:anywhere">${label(r)}</span><span class="track"><span class="fill" style="left:0;width:${(r.n / m * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${esc(fmtV(r.n))}</span></div>`).join("")}</div>`;
+}
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const ym = t => { const d = new Date(t + "-01T00:00:00Z"); return d.toLocaleString("en-US", {month: "short", timeZone: "UTC"}) + " " + String(t).slice(2, 4); };
+
+/* ───────────── analytics: the aggregated picture in charts and tables ───────────── */
+S.analytics = () => {
+  const K = D.kev, qs = D.questions;
+  const years = Object.keys(K.by_year || {});
+  const ry = years.map(y => ({label: y, v: K.by_year[y] - (K.ransomware_by_year?.[y] || 0), r: K.ransomware_by_year?.[y] || 0}));
+  const cy = Object.entries(K.cve_year || {}).filter(([y]) => +y >= 2010).map(([y, v]) => ({label: y, short: "’" + y.slice(2), v}));
+  const win = (K.remediation_window || []).map(b => ({label: b.bucket, v: b.n}));
+  const wd = (K.weekday || []).map((v, i) => ({label: WEEKDAYS[i], v}));
+  const months = Object.entries(K.by_month || {}).slice(-36).map(([t, v]) => ({label: t, short: ym(t), v}));
+  const fams = {};
+  for (const q of qs) { const f = family(q); const r = fams[f] ||= {fam: f, n: 0, open: 0, resolved: 0, revealed: 0, committed: 0, next: null};
+    r.n++; if (q.status === "open") r.open++; if (q.resolution) r.resolved++;
+    const p = latest(q, "platform"); if (p) p.disclosure === "revealed" ? r.revealed++ : r.committed++;
+    if (q.status === "open" && (!r.next || q.resolves_at < r.next)) r.next = q.resolves_at; }
+  const cal = {}; for (const q of qs) { const m = String(q.resolves_at).slice(0, 7); cal[m] = (cal[m] || 0) + 1; }
+  const calItems = Object.entries(cal).sort().map(([t, v]) => ({label: t, short: ym(t), v}));
+  const evt = Object.entries(D.ledger.events_by_type || {}).slice(0, 12).map(([name, n]) => ({name, n}));
+  const sb = D.scoreboard.filter(s => s.mode === "backtest" && ["crps", "brier"].includes(s.rule));
+  const recentShare = (() => { const ys = years.slice(-1)[0]; return ys && K.by_year[ys] ? (K.ransomware_by_year?.[ys] || 0) / K.by_year[ys] : null; })();
+  const winTot = win.reduce((s, b) => s + b.v, 0), win21 = win.slice(0, 3).reduce((s, b) => s + b.v, 0);
+  const cwTot = K.top_cwes.reduce((s, c) => s + c.n, 0);
+  return `
+  <div class="head"><h2>Analytics</h2>
+  <p class="lede">The aggregated picture behind the forecasts: how exploitation evidence is distributed over time, weaknesses, vendors and remediation deadlines, and how the forecast portfolio is spread across families and resolution dates. Hover a bar for its value; every identifier links to its authoritative page.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(K.total)}</b><span>exploited vulnerabilities in the KEV catalog</span></div>
+    <div class="tile"><b>${fmt(K.vendors_distinct)}</b><span>distinct vendors or projects affected</span></div>
+    <div class="tile"><b>${fmt(K.cwes_distinct)}</b><span>distinct weaknesses (CWE) cited</span></div>
+    <div class="tile"><b>${winTot ? pct(win21 / winTot, 0) : "–"}</b><span>of remediation deadlines are 21 days or less</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>KEV additions per year, by ransomware use</h3>${barChart(ry, {stack: "r", tip: it => `${it.label}: ${fmt(it.v + it.r)} added, ${fmt(it.r)} with known ransomware use (${pct(it.r / Math.max(1, it.v + it.r), 0)})`})}
+      ${legend([["var(--accent)", "known ransomware campaign use"], ["var(--base)", "other additions"]])}
+      <p class="small muted">2021 includes the catalog's launch backlog. ${recentShare != null ? `In ${years.slice(-1)[0]} so far, ${pct(recentShare, 0)} of additions have known ransomware use.` : ""}</p></div>
+    <div class="card"><h3>KEV additions per month, last 36 months</h3>${barChart(months, {labelEvery: 6, tip: it => `${it.label}: ${fmt(it.v)} added`})}
+      <p class="small muted">The D1 questions forecast this series and its weekly and quarterly cuts.</p></div>
+    <div class="card"><h3>Age of exploited CVEs: publication year of the CVE</h3>${barChart(cy, {labelEvery: 2, tip: it => `CVE year ${it.label}: ${fmt(it.v)} in KEV`})}
+      <p class="small muted">Old vulnerabilities keep being exploited: a large share of the catalog is CVEs published years before their listing.</p></div>
+    <div class="card"><h3>Remediation window (due date minus date added)</h3>${barChart(win, {labelEvery: 1, tip: it => `${it.label}: ${fmt(it.v)} entries`})}
+      <p class="small muted">US federal agencies must fix KEV entries by the due date (BOD 22-01). Windows above 180 days are mostly the 2021 launch backlog.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Most affected vendors and projects</h3>${hbars((K.top_vendors || []).slice(0, 12))}
+      <p class="small muted">Counts reflect how widely a vendor's products are deployed and examined, not how secure they are.</p></div>
+    <div class="card"><h3>Weaknesses behind exploited vulnerabilities</h3>
+      <div class="tablebox tall" style="max-height:420px"><table><thead><tr><th>CWE</th><th>Weakness</th><th class="num">Entries</th><th class="num">Share</th></tr></thead><tbody>
+      ${K.top_cwes.slice(0, 20).map(c => `<tr><td>${cweLink(c.cwe)}</td><td class="small">${esc(cweName(c.cwe) || "–")}</td><td class="num">${fmt(c.n)}</td><td class="num mono small">${pct(c.n / Math.max(1, cwTot), 1)}</td></tr>`).join("")}
+      </tbody></table></div><p class="small muted">Share of all CWE citations among the top ${K.top_cwes.length} weaknesses. An entry can cite more than one CWE.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Most affected products</h3>
+      <div class="tablebox tall" style="max-height:380px"><table><thead><tr><th>Vendor · product</th><th class="num">Entries</th></tr></thead><tbody>
+      ${(K.top_products || []).map(p => `<tr><td class="small">${esc(p.name)}</td><td class="num">${fmt(p.n)}</td></tr>`).join("")}
+      </tbody></table></div></div>
+    <div class="card"><h3>Day of the week entries were added</h3>${barChart(wd, {labelEvery: 1, h: 180})}
+      <p class="small muted">CISA publishes on working days; the weekly D1 questions use Monday-to-Sunday weeks in UTC.</p></div>
+  </div>
+  <div class="head" style="margin-top:.6rem"><h2 style="font-size:1.2rem">Forecast portfolio</h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>Questions by family</h3>
+      <div class="tablebox"><table><thead><tr><th>Family</th><th class="num">Questions</th><th class="num">Open</th><th class="num">Resolved</th><th class="num hide-sm">Revealed</th><th class="num hide-sm">Committed</th><th class="hide-sm">Next resolves</th></tr></thead><tbody>
+      ${Object.values(fams).map(r => `<tr class="click" data-famgo="${esc(r.fam)}"><td>${esc(FAMILIES[r.fam] || r.fam)}</td><td class="num">${r.n}</td><td class="num">${r.open}</td><td class="num">${r.resolved}</td><td class="num hide-sm">${r.revealed}</td><td class="num hide-sm">${r.committed}</td><td class="hide-sm mono small">${day(r.next)}</td></tr>`).join("")}
+      </tbody></table></div><p class="small muted">Committed forecasts show only their hash until the reveal date. Select a row to open that family.</p></div>
+    <div class="card"><h3>Resolution calendar</h3>${barChart(calItems, {labelEvery: Math.max(1, Math.ceil(calItems.length / 8)), tip: it => `${it.label}: ${it.v} questions resolve`})}
+      <p class="small muted">Questions resolving per month. First evaluation point E1: 23 Jan 2027.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Backtest scoreboard (lower is better)</h3>
+      <div class="tablebox"><table><thead><tr><th>Class</th><th>Forecaster</th><th>Rule</th><th class="num">Scored</th><th class="num">Mean</th></tr></thead><tbody>
+      ${sb.map(r => `<tr><td class="small">${esc(r.qclass)}</td><td class="small">${esc(fname(r.forecaster))}</td><td class="mono small">${esc(r.rule)}</td><td class="num">${fmt(r.n)}</td><td class="num mono">${fmt(r.mean, 3)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No scored backtest yet.</td></tr>'}
+      </tbody></table></div><p class="small muted">Details and skill against baselines are on <a href="#scores">Scores and backtests</a>.</p></div>
+    <div class="card"><h3>What the public chain records</h3>${hbars(evt, {label: r => `<span class="mono">${esc(r.name)}</span>`})}
+      <p class="small muted">${fmt(D.ledger.events)} signed events by type. Every event is in a signed, anchored Merkle checkpoint.</p></div>
+  </div>
+  <p class="small muted">Download the data behind this page: <a href="data.json" download>data.json</a>${D.profile === "public" ? "" : " (full view)"} · <a href="proofs.json" download>proofs.json</a>.</p>`;
+};
+
+/* ───────────── source library: every source the platform uses or plans, with links ───────────── */
+const CATALOG = [
+  {g: "Vulnerability and threat data", name: "CISA Known Exploited Vulnerabilities", key: "cisa-kev", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", what: "Vulnerabilities with confirmed exploitation in the wild. Settles the D1 questions.", how: "JSON catalog, daily", terms: "US Government work"},
+  {g: "Vulnerability and threat data", name: "NVD CVE API 2.0", key: "nvd-api-2", url: "https://nvd.nist.gov/developers/vulnerabilities", what: "CVE details, CVSS scores, affected configurations (CPE).", how: "REST API", terms: "NVD terms of use"},
+  {g: "Vulnerability and threat data", name: "CVE List V5", key: "cvelist-v5", url: "https://github.com/CVEProject/cvelistV5", what: "Official CVE records from the CVE Program.", how: "Git repository", terms: "CVE Program terms of use"},
+  {g: "Vulnerability and threat data", name: "FIRST EPSS", key: "first-epss", url: "https://www.first.org/epss/", what: "Daily probability that a CVE is exploited in the next 30 days. Settles the EPSS questions.", how: "CSV, daily", terms: "FIRST EPSS usage terms"},
+  {g: "Vulnerability and threat data", name: "MITRE ATT&CK Enterprise", key: "mitre-attack", url: "https://attack.mitre.org/", what: "Adversary techniques, procedure examples, mitigations and detections. Basis of the D1 gap map.", how: "STIX 2.1", terms: "ATT&CK terms of use"},
+  {g: "Vulnerability and threat data", name: "MITRE ATLAS", key: "mitre-atlas", url: "https://atlas.mitre.org/", what: "Attacks on AI and agentic systems, case studies and mitigations. Basis of the D2 questions and gap map.", how: "YAML release", terms: "ATLAS terms of use"},
+  {g: "Vulnerability and threat data", name: "MITRE D3FEND", key: "mitre-d3fend", url: "https://d3fend.mitre.org/", what: "Defensive technique ontology mapped to ATT&CK.", how: "Ontology export", terms: "Licence under review"},
+  {g: "Vulnerability and threat data", name: "MITRE CWE", url: "https://cwe.mitre.org/", what: "Weakness taxonomy. Every CWE in this console links to its definition.", how: "Reference links", terms: "CWE terms of use", ref: true},
+  {g: "Research literature", name: "arXiv (cs.CR)", key: "arxiv-oai", url: "https://arxiv.org/list/cs.CR/recent", what: "Preprints in cryptography and security. Drives the research-velocity signals.", how: "OAI-PMH metadata", terms: "Metadata CC0"},
+  {g: "Research literature", name: "DBLP computer science bibliography", feed: "dblp", url: "https://dblp.org/", what: "Publication records of the tracked research experts.", how: "Author API, weekly", terms: "Metadata CC0"},
+  {g: "Research literature", name: "OpenAlex", url: "https://openalex.org/", what: "Authors, works and citations across all fields.", how: "REST API", terms: "CC0", planned: true},
+  {g: "Research literature", name: "Semantic Scholar", url: "https://www.semanticscholar.org/product/api", what: "Papers, authors, abstracts and citation graph.", how: "REST API", terms: "API licence agreement", planned: true},
+  {g: "Research literature", name: "Crossref", url: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/", what: "DOI metadata for published papers.", how: "REST API", terms: "Metadata open", planned: true},
+  {g: "Research literature", name: "Unpaywall", url: "https://unpaywall.org/products/api", what: "Open-access versions of papers.", how: "REST API", terms: "Data CC0", planned: true},
+  {g: "Research literature", name: "IACR Cryptology ePrint Archive", url: "https://eprint.iacr.org/", what: "Cryptography preprints.", how: "Feed and archive", terms: "Per-paper licences", planned: true},
+  {g: "Research literature", name: "USENIX", url: "https://www.usenix.org/", what: "USENIX Security and related proceedings, open access.", how: "Archive", terms: "Per-paper licences", planned: true},
+  {g: "Practitioner research", name: "Google Project Zero", feed: "project_zero", url: "https://projectzero.google/", what: "Vulnerability research write-ups, with the researcher's byline.", how: "Atom feed", terms: "Linked, not copied"},
+  {g: "Practitioner research", name: "PortSwigger Research", feed: "portswigger", url: "https://portswigger.net/research", what: "Web security research.", how: "RSS feed", terms: "Linked, not copied"},
+  {g: "Practitioner research", name: "Schneier on Security", feed: "schneier", url: "https://www.schneier.com/", what: "Security engineering and policy commentary.", how: "Atom feed", terms: "Linked, not copied", person: true},
+  {g: "Practitioner research", name: "A Few Thoughts on Cryptographic Engineering", feed: "cryptography_engineering", url: "https://blog.cryptographyengineering.com/", what: "Applied cryptography commentary.", how: "RSS feed", terms: "Linked, not copied", person: true},
+  {g: "Practitioner research", name: "Orange Tsai's blog", feed: "orange_tsai", url: "https://blog.orange.tw/", what: "Enterprise and web attack-surface research.", how: "Feed", terms: "Linked, not copied", person: true},
+  {g: "Practitioner research", name: "Black Hat", url: "https://www.blackhat.com/", what: "Briefings archive: talks, papers and slides.", how: "Archive", terms: "Per-talk", planned: true},
+  {g: "Practitioner research", name: "OffensiveCon", url: "https://www.offensivecon.org/", what: "Offensive security research talks.", how: "Archive", terms: "Per-talk", planned: true},
+  {g: "Product activity", name: "GitHub", market: "github", url: "https://github.com/", what: "New non-fork repositories per security topic (product activity signals).", how: "Search API", terms: "GitHub terms of service"},
+  {g: "Product activity", name: "Hugging Face Hub", market: "huggingface", url: "https://huggingface.co/", what: "New models per AI-security topic.", how: "Hub API", terms: "Hub terms of service"},
+];
+function catalogState(c) {
+  if (c.key) { const s = D.sources.find(x => x.source_key === c.key); if (!s) return ["planned", "plain"];
+    return s.active ? ["connected", "seal", `${fmt(s.snapshots)} snapshots${s.last_snapshot ? ", last " + day(s.last_snapshot) : ""}`] : ["licence gate closed", "bad"]; }
+  if (c.feed) { if (!D.cri) return ["expert feed (internal)", "plain"];
+    if (c.feed === "dblp") { const n = D.cri.researchers.filter(r => r.dblp?.total != null).length; return D.cri.generated_at ? ["expert feed", "seal", `${n} of ${D.cri.researchers.length} profiles matched`] : ["expert feed, first run pending", "warn"]; }
+    const f = D.cri.feeds.find(x => x.key === c.feed); if (!f) return ["planned", "plain"];
+    return {ok: ["expert feed", "seal", `${f.items} recent items`], stale: ["expert feed, last fetch failed", "warn", `${f.items} items kept`], error: ["expert feed, unreachable", "bad"], not_fetched: ["expert feed, first run pending", "warn"]}[f.status] || ["expert feed", "plain"]; }
+  if (c.market) return D.market?.run_id ? ["signal run", "seal", `computed ${day(D.market.computed_at)}`] : ["signal run pending", "warn"];
+  if (c.ref) return ["reference links", "plain"];
+  return ["planned", "plain"];
+}
+const libItems = () => CATALOG.filter(c => !(c.person && D.profile === "public"));
+S.library = () => {
+  const items = libItems(), groups = [...new Set(items.map(c => c.g))], q = (state.lq || "").toLowerCase();
+  const shown = items.filter(c => (state.lg === "all" || c.g === state.lg) && (!q || [c.name, c.what, c.how, c.terms, c.g].join(" ").toLowerCase().includes(q)));
+  const st = items.map(catalogState), conn = st.filter(s => s[1] === "seal").length, planned = st.filter(s => s[0] === "planned").length;
+  return `
+  <div class="head"><h2>Source library</h2>
+  <p class="lede">Every source the platform reads or plans to read: what it contributes, how it is collected, the terms it is used under, and whether it is connected today. Connected forecast sources pass the licence gate first; expert feeds store titles and links only and send you to the original.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${items.length}</b><span>sources in the library</span></div>
+    <div class="tile"><b>${conn}</b><span>connected and current</span></div>
+    <div class="tile"><b>${planned}</b><span>planned (CRI roadmap)</span></div>
+    <div class="tile"><b>${fmt(D.sources.reduce((s, x) => s + (x.snapshots || 0), 0))}</b><span>hashed snapshots taken</span></div>
+  </div>
+  <div class="toolbar"><div class="chips" role="group" aria-label="Group">${["all", ...groups].map(g => `<button class="chip" data-lg="${esc(g)}" aria-pressed="${state.lg === g}">${esc(g === "all" ? "All" : g)}</button>`).join("")}</div>
+    <input type="search" id="lSearch" placeholder="Search sources" value="${esc(state.lq || "")}" aria-label="Search sources"></div>
+  <div class="catalog">${groups.filter(g => shown.some(c => c.g === g)).map(g => `<div class="card" style="padding:0;gap:0"><h3 style="padding:.8rem .9rem .3rem">${esc(g)}</h3>
+    ${shown.filter(c => c.g === g).map(c => { const [t, cls, note] = catalogState(c); return `<div class="src"><div><b>${ext(c.url, esc(c.name))}</b><div class="small">${esc(c.what)}</div><div class="meta">${esc(c.how)} · ${esc(c.terms)}${note ? " · " + esc(note) : ""}</div></div><div><span class="tag ${cls}">${esc(t)}</span></div></div>`; }).join("")}</div>`).join("") || '<div class="empty">Nothing matches.</div>'}</div>
+  <p class="small muted">Licence status and review dates for the connected sources are on <a href="#sources">Sources and licences</a>.</p>`;
+};
+
+/* ───────────── research experts (internal: names persons, never in the public view) ───────────── */
+S.experts = () => {
+  const C = D.cri;
+  if (!C) return `<div class="head"><h2>Research experts</h2></div><div class="empty">The research-expert registry names individual researchers, so it is part of the internal console only. The public view never names a person.</div>`;
+  const q = (state.eq || "").toLowerCase(), area = state.ea;
+  const rs = C.researchers.filter(r => (area === "all" || (r.herculite || []).includes(area) || r.focus === area) && (!q || [r.name, r.focus, ...(r.tags || []), ...(r.herculite || [])].join(" ").toLowerCase().includes(q)));
+  const ids = new Set(rs.map(r => r.id)), byId = Object.fromEntries(C.researchers.map(r => [r.id, r]));
+  const yrs = {}; for (const r of rs) for (const [y, n] of Object.entries(r.dblp?.by_year || {})) yrs[y] = (yrs[y] || 0) + n;
+  const now = new Date().getUTCFullYear(), yItems = []; for (let y = now - 14; y <= now; y++) yItems.push({label: String(y), short: "’" + String(y).slice(2), v: yrs[y] || 0});
+  const arts = C.articles.filter(a => !a.researchers.length ? (area === "all" && !q) : a.researchers.some(i => ids.has(i))).slice(0, 40);
+  const recentPapers = rs.flatMap(r => (r.dblp?.latest || []).map(p => ({...p, who: r.name}))).sort((a, b) => (b.year || 0) - (a.year || 0) || String(b.mdate).localeCompare(String(a.mdate))).slice(0, 25);
+  const matched = C.researchers.filter(r => r.dblp?.total != null).length;
+  const areas = [...new Set([...(C.herculite_areas || [])])];
+  const idTag = r => r.verified ? '<span class="tag seal">identity verified</span>' : r.dblp?.status === "matched" || r.dblp?.status === "pinned" ? '<span class="tag">DBLP profile matched</span>' : r.dblp?.status === "ambiguous" ? '<span class="tag warn">name is ambiguous</span>' : '<span class="tag plain">identity unverified</span>';
+  const linkRow = l => [["dblp", "DBLP profile"], ["homepage", "Homepage"], ["orcid", "ORCID"], ["google_scholar", "Google Scholar"], ["semantic_scholar", "Semantic Scholar"], ["arxiv", "arXiv"], ["openalex", "OpenAlex"], ["dblp_search", l.dblp ? "" : "DBLP search"]].filter(([k, t]) => t && l[k]).map(([k, t]) => ext(l[k], t)).join("");
+  return `
+  <div class="head"><h2>Research experts</h2>
+  <p class="lede">The 25 researchers the Cyber Research Intelligence registry tracks: focus, publication record from DBLP, their latest papers and write-ups, and links to every profile and source. Titles and links only; each item opens at the publisher. Identity is matched by a unique DBLP profile, never by name alone.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${C.researchers.length}</b><span>researchers tracked</span></div>
+    <div class="tile"><b>${C.generated_at ? matched : "–"}</b><span>DBLP profiles matched uniquely</span></div>
+    <div class="tile"><b>${fmt(C.researchers.reduce((s, r) => s + (r.dblp?.total || 0), 0))}</b><span>publications on record</span></div>
+    <div class="tile"><b>${fmt(C.articles.length)}</b><span>recent articles in the feeds</span></div>
+  </div>
+  ${C.generated_at ? "" : `<div class="note">The expert feed has not run yet: the registry and its search links are shown, and publication counts and articles appear after the next daily data refresh.</div>`}
+  <div class="toolbar"><select id="eArea" aria-label="Filter by Herculite area or focus"><option value="all">All areas</option>${areas.map(a => `<option ${area === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+    <input type="search" id="eSearch" placeholder="Search researchers, focus or topic" value="${esc(state.eq || "")}" aria-label="Search researchers"><span class="small muted">${rs.length} of ${C.researchers.length}</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Publications per year${rs.length < C.researchers.length ? " (filtered)" : ""}</h3>${C.generated_at ? barChart(yItems, {labelEvery: 2, tip: it => `${it.label}: ${fmt(it.v)} publications`}) : '<div class="empty">Appears after the first feed run.</div>'}
+      <p class="small muted">DBLP records (papers, preprints, proceedings) for the matched profiles. Ambiguous names are left out rather than guessed.</p></div>
+    <div class="card"><h3>Latest articles and write-ups</h3>
+      ${arts.length ? `<div class="tablebox tall" style="max-height:330px"><table><thead><tr><th>Date</th><th>Article</th><th class="hide-sm">By</th></tr></thead><tbody>
+      ${arts.map(a => `<tr><td class="mono small">${day(a.date)}</td><td class="small">${ext(a.url, esc(a.title))}<div class="muted">${esc((C.feeds.find(f => f.key === a.source) || {}).name || a.source)}</div></td><td class="hide-sm small">${esc(a.researchers.map(i => byId[i]?.name).filter(Boolean).join(", ") || "–")}</td></tr>`).join("")}
+      </tbody></table></div>` : '<div class="empty">No feed items yet.</div>'}</div>
+  </div>
+  <div class="rcards">${rs.map(r => { const d = r.dblp || {}, ys = Object.entries(d.by_year || {}).filter(([y]) => +y >= now - 11), mx = Math.max(1, ...ys.map(([, n]) => n));
+    const mine = C.articles.filter(a => a.researchers.includes(r.id)).slice(0, 2);
+    return `<article class="rcard"><h3><span>${esc(r.name)}</span><span class="n">#${esc(r.id)}</span></h3>
+      <div class="chips"><span class="tag">${esc(r.focus)}</span>${idTag(r)}</div>
+      ${(r.herculite || []).length ? `<div class="small muted">Herculite: ${esc(r.herculite.join(", "))}</div>` : ""}
+      ${d.total != null ? `<div class="small"><b>${fmt(d.total)}</b> publications on DBLP${(d.venues || []).length ? ` · most in ${esc(d.venues.slice(0, 3).map(v => v.venue).join(", "))}` : ""}</div>
+        <div class="spark" title="Publications per year, last 12 years">${Array.from({length: 12}, (_, i) => { const y = now - 11 + i, n = (d.by_year || {})[y] || 0; return `<i style="height:${(n / mx * 100).toFixed(0)}%" title="${y}: ${n}"></i>`; }).join("")}</div>
+        <ol class="papers">${(d.latest || []).slice(0, 3).map(p => `<li>${ext(p.url, esc(p.title))} <span class="muted">${esc(p.venue || "")} ${p.year || ""}</span></li>`).join("")}</ol>` : `<div class="small muted">${d.status === "ambiguous" ? "Several DBLP authors share this name; pin the right profile in the registry to show the record." : d.status === "not_found" ? "No DBLP author with this exact name." : d.status === "error" ? "DBLP could not be reached on the last run." : "Publication record appears after the first feed run."}</div>`}
+      ${mine.length ? `<div class="small"><span class="lbl">Latest write-ups</span><ul class="plain">${mine.map(a => `<li>${ext(a.url, esc(a.title))} <span class="muted">${day(a.date)}</span></li>`).join("")}</ul></div>` : ""}
+      <div class="linkrow">${linkRow(r.links || {})}</div></article>`; }).join("") || '<div class="empty">Nothing matches.</div>'}</div>
+  ${recentPapers.length ? `<div class="card"><h3>Most recent papers across the registry</h3><div class="tablebox tall" style="max-height:420px"><table><thead><tr><th>Year</th><th>Paper</th><th class="hide-sm">Venue</th><th>Researcher</th></tr></thead><tbody>
+    ${recentPapers.map(p => `<tr><td class="mono small">${p.year || "–"}</td><td class="small">${ext(p.url, esc(p.title))}</td><td class="hide-sm small muted">${esc(p.venue || "")}</td><td class="small">${esc(p.who)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+  <div class="grid g2">
+    <div class="card"><h3>Herculite browser: who informs which area</h3><div class="tablebox"><table><thead><tr><th>Area</th><th>Researchers</th></tr></thead><tbody>
+      ${areas.map(a => `<tr class="click" data-ea="${esc(a)}"><td class="small">${esc(a)}</td><td class="small">${esc(C.researchers.filter(r => (r.herculite || []).includes(a)).map(r => r.name).join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>
+      <p class="small muted">From the CRI specification, section 13.1. Select a row to filter.</p></div>
+    <div class="card"><h3>Feeds and identity checks</h3><div class="tablebox"><table><thead><tr><th>Feed</th><th>State</th><th class="num">Items</th></tr></thead><tbody>
+      ${C.feeds.map(f => `<tr><td class="small">${ext(f.home, esc(f.name))}</td><td><span class="tag ${f.status === "ok" ? "seal" : f.status === "stale" || f.status === "not_fetched" ? "warn" : "bad"}">${esc(f.status.replace("_", " "))}</span></td><td class="num">${f.items}</td></tr>`).join("")}</tbody></table></div>
+      ${(C.candidates || []).map(c => `<p class="small muted"><b>${esc(c.name)}</b>: ${esc(c.note)}</p>`).join("")}
+      <p class="small muted">${C.generated_at ? `Last run ${dt(C.generated_at)}${C.errors?.length ? `, ${C.errors.length} source errors (previous data kept)` : ""}.` : "Not run yet."} The registry is manifests/cri/researchers.yaml; add researchers or pin a DBLP, ORCID or OpenAlex ID there through a pull request.</p></div>
+  </div>`;
+};
+
+/* ───────────── global search over everything the console holds ───────────── */
+let INDEX = null;
+function buildIndex() {
+  const I = [], add = (k, label, sub, act) => I.push({k, label, sub, act, hay: (label + " " + sub).toLowerCase()});
+  for (const q of D.questions) add("Question", q.title, `${q.slug} · resolves ${day(q.resolves_at)}`, {go: "forecasts", q: q.slug});
+  for (const v of D.kev.recent) add("CVE", `${v.cve} · ${v.name}`, `${v.vendor} ${v.product} · added ${v.date_added} · ${(v.cwes || []).join(" ")}`, {go: "kev", kq: v.cve, url: cveUrl(v.cve)});
+  for (const c of D.kev.top_cwes) add("Weakness", `${c.cwe} ${cweName(c.cwe)}`, `${c.n} KEV entries`, {go: "kev", kq: c.cwe, url: cweUrl(c.cwe)});
+  for (const v of D.kev.top_vendors || []) add("Vendor", v.name, `${v.n} KEV entries`, {go: "kev", kq: v.name});
+  for (const [id, name] of Object.entries(D.techniques || {})) add("Technique", `${id} ${name}`, id.startsWith("AML") ? "MITRE ATLAS" : "MITRE ATT&CK", {go: "atlas", url: techUrl(id)});
+  for (const c of libItems()) add("Source", c.name, `${c.g} · ${c.what}`, {go: "library", lq: c.name});
+  for (const l of D.licences) add("Licence", l.name, `${l.status} · review ${l.review_due}`, {go: "sources"});
+  if (D.cri) {
+    for (const r of D.cri.researchers) add("Researcher", r.name, `${r.focus} · ${(r.tags || []).join(" ")} · ${(r.herculite || []).join(", ")}`, {go: "experts", eq: r.name});
+    for (const a of D.cri.articles) add("Article", a.title, `${day(a.date)} · ${(D.cri.feeds.find(f => f.key === a.source) || {}).name || a.source}`, {url: safeUrl(a.url)});
+    for (const r of D.cri.researchers) for (const p of r.dblp?.latest || []) add("Paper", p.title, `${r.name} · ${p.venue || ""} ${p.year || ""}`, {url: safeUrl(p.url)});
+  }
+  for (const [k, label] of [["overview", "Overview"], ["analytics", "Analytics"], ["scores", "Scores and backtests"], ["verify", "Verify the record"], ["signals", "Signals"], ["copilot", "Ask the copilot"], ["library", "Source library"]])
+    add("Page", label, "", {go: k});
+  return I;
+}
+let gSel = 0, gHits = [];
+function gsearch(text) {
+  const box = $("#gres"), q = text.trim().toLowerCase();
+  if (!q) { box.hidden = true; return; }
+  INDEX ||= buildIndex();
+  const terms = q.split(/\s+/);
+  gHits = INDEX.filter(e => terms.every(t => e.hay.includes(t))).sort((a, b) => (b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q))).slice(0, 30);
+  gSel = 0;
+  box.innerHTML = gHits.length ? gHits.map((e, i) => `<div class="gr${i === 0 ? " on" : ""}" role="option" data-gi="${i}"><span class="k">${esc(e.k)}${e.act.url && !e.act.go ? " ↗" : ""}</span><span><b>${esc(e.label)}</b><span class="s">${esc(e.sub)}</span></span></div>`).join("")
+    : `<div class="none">Nothing matches “${esc(text)}”.</div>`;
+  box.hidden = false;
+}
+function gopen(i, newTab = false) {
+  const e = gHits[i]; if (!e) return;
+  const a = e.act;
+  $("#gres").hidden = true; $("#gq").blur();
+  if (a.url && (!a.go || newTab)) { open(a.url, "_blank", "noopener"); return; }
+  if (a.q) { state.sel = a.q; state.fam = "all"; state.q = ""; }
+  if (a.kq != null) { state.kq = a.kq; state.kr = false; }
+  if (a.eq != null) { state.eq = a.eq; state.ea = "all"; }
+  if (a.lq != null) { state.lq = a.lq; state.lg = "all"; }
+  if (location.hash === "#" + a.go) render(); else location.hash = a.go;
+  if (a.q) setTimeout(() => $("#qDetail")?.scrollIntoView({block: "start", behavior: "smooth"}), 60);
+}
+function bindSearch() {
+  const inp = $("#gq"), box = $("#gres");
+  inp.addEventListener("input", () => gsearch(inp.value));
+  inp.addEventListener("focus", () => inp.value && gsearch(inp.value));
+  inp.addEventListener("keydown", e => {
+    const rows = box.querySelectorAll(".gr");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!rows.length) return; gSel = (gSel + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length;
+      rows.forEach((r, i) => r.classList.toggle("on", i === gSel)); rows[gSel].scrollIntoView({block: "nearest"}); }
+    else if (e.key === "Enter") { e.preventDefault(); gopen(gSel, e.metaKey || e.ctrlKey); }
+    else if (e.key === "Escape") { box.hidden = true; inp.blur(); }
+  });
+  box.addEventListener("mousedown", e => { const r = e.target.closest("[data-gi]"); if (r) { e.preventDefault(); gopen(+r.dataset.gi, e.metaKey || e.ctrlKey); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".gsearch")) box.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); inp.focus(); inp.select(); } });
+}
+
 /* ───────────── routing and events ───────────── */
 const ROUTES = Object.keys(S);
 function render() {
@@ -891,9 +1268,12 @@ function render() {
 function bindOnce() {
   const pane = $("#pane");
   pane.addEventListener("click", e => {
-    const t = e.target.closest("[data-fam],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
+    const t = e.target.closest("[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
     if (!t) return;
     if (t.dataset.fam) { state.fam = t.dataset.fam; remember(); render(); }
+    else if (t.dataset.famgo) { state.fam = t.dataset.famgo; state.sel = null; remember(); location.hash = "forecasts"; }
+    else if (t.dataset.lg) { state.lg = t.dataset.lg; render(); }
+    else if (t.dataset.ea) { state.ea = t.dataset.ea; state.eq = ""; render(); scrollTo({top: 0, behavior: "smooth"}); }
     else if (t.dataset.q) {
       state.sel = t.dataset.q;
       if (t.dataset.go) { state.fam = "all"; location.hash = t.dataset.go; }
@@ -914,8 +1294,10 @@ function bindOnce() {
   });
   pane.addEventListener("input", e => {
     if (e.target.id === "qSearch") { state.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#qSearch"); i.focus(); i.setSelectionRange(pos, pos); }
+    for (const [id, k] of [["lSearch", "lq"], ["eSearch", "eq"]]) if (e.target.id === id) { state[k] = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
     if (e.target.id === "kSearch") { state.kq = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#kSearch"); i.focus(); i.setSelectionRange(pos, pos); }
   });
+  pane.addEventListener("change", e => { if (e.target.id === "eArea") { state.ea = e.target.value; render(); } });
   pane.addEventListener("keydown", e => { if (e.target.id === "cq" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(e.target.value); } });
   addEventListener("hashchange", () => { render(); scrollTo({top: 0}); });
 }
@@ -928,9 +1310,12 @@ function header() {
   $("#kFresh").textContent = `data as of ${dt(D.generated_at)} · ${D.profile === "public" ? "public view" : "full view"}`;
   $("#nQ").textContent = D.questions.length; $("#nKev").textContent = fmt(D.kev.total);
   if (!D.ai) $("#navAdmin").hidden = true;
+  if (!D.cri) $("#navExperts").hidden = true; else $("#nExp").textContent = D.cri.researchers.length;
+  if (!Object.keys(D.gaps || {}).length) $("#navAtlas").hidden = true;
+  $("#nLib").textContent = libItems().length;
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
 }
-bindOnce();
+icons(); bindOnce(); bindSearch();
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; header(); render(); })
   .catch(e => { $("#pane").innerHTML = `<section><div class="empty"><b>The console data could not be loaded.</b><span>${esc(e.message)}. Reload the page; if it persists, the daily data refresh may not have run yet.</span></div></section>`; });
 </script>
