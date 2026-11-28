@@ -223,6 +223,7 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <a href="#copilot" data-ico="chat">Ask the copilot</a>
     <div class="grp">Platform</div>
     <a href="#sources" data-ico="key">Sources and licences</a>
+    <a href="#tenants" data-ico="people" id="navTenants">Tenants <small id="nTen"></small></a>
     <a href="#admin" data-ico="gear" id="navAdmin">Admin</a>
   </nav>
   <main class="pane" id="pane">
@@ -569,6 +570,7 @@ python tools/verify_ledger.py ledger</pre>
       </tbody></table></div>
       <p class="small muted">The prototype keys signed the first entries; the daily job's keys sign everything since 28 Nov 2026. Earlier signatures keep verifying with the keys already published.</p></div>
   </div>
+  ${commitmentsCard()}
   <div class="grid g2">
     <div class="card"><h3>Pre-registered rules</h3>
       ${(D.ops.preregistrations || []).map(p => `<div><b>${esc(p.title)}</b><div class="small muted">${day(p.at)} · chain entry #${fmt(p.chain_seq)}</div><div class="hash">${esc(p.file_sha256)}</div></div>`).join("") || '<div class="empty">None yet.</div>'}</div>
@@ -1257,6 +1259,55 @@ function bindSearch() {
   document.addEventListener("keydown", e => { if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); inp.focus(); inp.select(); } });
 }
 
+
+/* ───────────── private commitments (public-safe: scope hashes and counts only) and tenants (internal) ───────────── */
+function commitmentsCard() {
+  if (!Array.isArray(D.commitments)) return "";
+  const C = D.commitments;
+  return `<div class="card"><h3>Private forecast commitments</h3>
+    <p class="small muted">Design partners can keep forecasts private while the chain records a hash commitment for each batch, so a private track record can be proven later without showing the content. Each scope appears only as a hash tag; no tenant, question or value is published.</p>
+    ${C.length ? `<div class="tablebox"><table><thead><tr><th>Scope</th><th>State</th><th class="num">Batches</th><th class="num">Commitments</th><th class="hide-sm">First</th><th>Last</th><th class="num hide-sm">Chain entry</th></tr></thead><tbody>
+    ${C.map(c => `<tr><td class="hash">${esc(short(c.scope_tag))}</td><td><span class="tag ${c.state === "open" ? "seal" : "plain"}">${esc(c.state)}</span></td><td class="num">${fmt(c.batches)}</td><td class="num">${fmt(c.commitments)}</td><td class="hide-sm mono small">${day(c.first_at)}</td><td class="mono small">${day(c.last_at)}</td><td class="num hide-sm mono small">${fmt(c.last_chain_seq)}</td></tr>`).join("")}
+    </tbody></table></div>` : '<div class="empty">No private commitment scope yet. Scopes appear here once the first design partner is onboarded.</div>'}
+    <pre class="cmd"><button type="button" data-copy>Copy</button>python tools/verify_commitments.py ledger</pre></div>`;
+}
+S.tenants = () => {
+  const T = D.tenancy;
+  if (!T) return `<div class="head"><h2>Tenants</h2></div><div class="empty">Tenant administration is in the internal console only.</div>`;
+  const ts = T.tenants || [], cnt = st => ts.filter(t => t.state === st).length;
+  const okTag = v => v === true || v === "pass" ? '<span class="tag seal">✓</span>' : v === "fail" || v === false ? '<span class="tag bad">✗</span>' : '<span class="tag warn">…</span>';
+  const stTag = st => `<span class="tag ${st === "active" ? "seal" : st === "pending" ? "warn" : st === "suspended" || st === "closed" ? "bad" : "plain"}">${esc(st)}</span>`;
+  const byTenant = id => (ts.find(t => t.tenant_id === id) || {}).slug || String(id).slice(0, 8);
+  return `
+  <div class="head"><h2>Tenants</h2>
+  <p class="lede">Design partners in phase D: their tier, onboarding gate and KYC checks, usage against quotas, integrations, support access and private commitment scopes. No tenant content (questions or forecast values) is shown here.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${ts.length}</b><span>tenants</span></div>
+    <div class="tile"><b>${cnt("active")}</b><span>active</span></div>
+    <div class="tile"><b>${cnt("pending")}</b><span>waiting at the onboarding gate</span></div>
+    <div class="tile"><b>${fmt((T.support_grants || []).filter(g => !g.revoked_at && (!g.expires_at || g.expires_at > new Date().toISOString())).length)}</b><span>open support grants</span></div>
+  </div>
+  ${ts.length ? `<div class="tablebox"><table><thead><tr><th>Tenant</th><th>State</th><th>Tier</th><th class="hide-sm">Region</th><th>Gate</th><th class="hide-sm">KYC</th><th class="num hide-sm">Users</th><th class="num">Private forecasts</th><th class="hide-sm">Pilot until</th></tr></thead><tbody>
+    ${ts.map(t => { const g = t.gate || {}, k = t.kyc || {}; return `<tr><td><b>${esc(t.name || t.slug)}</b><div class="small muted">${esc(t.segment || "")}${t.country ? " · " + esc(t.country) : ""}</div></td><td>${stTag(t.state)}</td><td class="small">${esc(t.tier)}</td><td class="hide-sm mono small">${esc(t.region)}</td>
+      <td class="small" title="signed order, security contact, KYC level, screening, DPA if EU">${["signed_order", "security_contact", "kyc_level", "screening_clear", "dpa_if_eu"].map(x => okTag(g[x])).join(" ")}</td>
+      <td class="hide-sm small" title="${esc(Object.keys(k).join(", "))}">${Object.values(k).map(okTag).join(" ")} <span class="muted">L${esc(t.kyc_level)}</span></td>
+      <td class="num hide-sm">${fmt(t.users)}</td><td class="num">${fmt(t.private_forecasts)}</td><td class="hide-sm mono small">${day(t.pilot_until)}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    <div class="card"><h3>Usage against quotas</h3><div class="tablebox"><table><thead><tr><th>Tenant</th><th>Quota</th><th class="hide-sm">Kind</th><th>Used</th></tr></thead><tbody>
+    ${ts.flatMap(t => (t.usage || []).map(u => `<tr><td class="small">${esc(t.slug)}</td><td class="mono small">${esc(u.quota)}</td><td class="hide-sm small">${esc(u.kind)}</td><td><div style="display:flex;gap:.5rem;align-items:center"><span class="gapbar"><i style="width:${u.limit ? Math.min(100, u.used / u.limit * 100).toFixed(0) : 0}%;background:${u.limit && u.used / u.limit > .9 ? "var(--bad)" : "var(--accent)"}"></i></span><span class="mono small">${fmt(u.used)} / ${u.limit == null ? "∞" : fmt(u.limit)}</span></div></td></tr>`)).join("") || '<tr><td colspan="4" class="muted">No usage yet.</td></tr>'}
+    </tbody></table></div></div>` : '<div class="empty">No design partner has been onboarded yet. Tenants appear here from their first signed order.</div>'}
+  <div class="grid g2">
+    <div class="card"><h3>Tiers</h3>${(T.tiers || []).length ? `<div class="tablebox"><table><thead><tr><th>Tier</th><th>Features</th><th class="hide-sm">Quotas</th></tr></thead><tbody>
+      ${T.tiers.map(t => `<tr><td><b>${esc(t.title || t.id)}</b><div class="small muted mono">${esc(t.id)} v${esc(t.version)}${t.anonymous ? " · anonymous" : ""} · KYC ≥ L${esc(t.kyc_min_level)}</div></td><td class="small">${esc((t.features || []).join(", "))}</td><td class="hide-sm small">${esc(Object.entries(t.quotas || {}).map(([k, q]) => `${k} ${q.limit ?? "∞"}${q.kind === "rate" ? "/period" : ""}`).join(", "))}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No tiers defined.</div>'}</div>
+    <div class="card"><h3>Integrations</h3>${(T.integrations || []).length ? `<div class="tablebox"><table><thead><tr><th>Tenant</th><th>Kind</th><th>State</th><th class="hide-sm">Last sync</th></tr></thead><tbody>
+      ${T.integrations.map(i => `<tr><td class="small">${esc(byTenant(i.tenant_id))}</td><td class="mono small">${esc(i.kind)}</td><td><span class="tag ${i.state === "active" ? "seal" : "warn"}">${esc(i.state)}</span></td><td class="hide-sm mono small">${i.last_sync ? dt(i.last_sync) : "–"}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No connectors, feeds or alert channels yet.</div>'}</div>
+    <div class="card"><h3>Support access grants</h3>${(T.support_grants || []).length ? `<div class="tablebox"><table><thead><tr><th>Tenant</th><th>Staff</th><th>Scope</th><th>Window</th></tr></thead><tbody>
+      ${T.support_grants.map(g => `<tr><td class="small">${esc(byTenant(g.tenant_id))}</td><td class="mono small">${esc(g.staff_pseudonym)}</td><td class="small">${esc(g.scope)}<div class="muted">${esc((g.artefact_classes || []).join(", "))}</div></td><td class="mono small">${day(g.starts_at)} → ${day(g.expires_at)}${g.revoked_at ? ' <span class="tag plain">revoked</span>' : ""}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No support grant. Staff can see tenant data only through a time-boxed grant the tenant approves.</div>'}</div>
+    <div class="card"><h3>Commitment scopes</h3>${(T.commit_scopes || []).length ? `<div class="tablebox"><table><thead><tr><th>Tenant</th><th>Scope tag</th><th>State</th><th class="num">Total</th></tr></thead><tbody>
+      ${T.commit_scopes.map(c => `<tr><td class="small">${esc(byTenant(c.tenant_id))}</td><td class="hash">${esc(short(c.scope_tag))}</td><td><span class="tag ${c.state === "open" ? "seal" : "plain"}">${esc(c.state)}</span></td><td class="num">${fmt(c.total)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No commitment scope yet.</div>'}
+      <p class="small muted">The public ledger shows only the scope tag and counts; see <a href="#verify">Verify the record</a>.</p></div>
+  </div>`;
+};
 /* ───────────── routing and events ───────────── */
 const ROUTES = Object.keys(S);
 function render() {
@@ -1312,6 +1363,7 @@ function header() {
   if (!D.ai) $("#navAdmin").hidden = true;
   if (!D.cri) $("#navExperts").hidden = true; else $("#nExp").textContent = D.cri.researchers.length;
   if (!Object.keys(D.gaps || {}).length) $("#navAtlas").hidden = true;
+  if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
 }
