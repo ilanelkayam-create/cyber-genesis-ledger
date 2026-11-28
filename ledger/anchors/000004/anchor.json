@@ -1,6 +1,6 @@
 {
   "archive": {
-    "at": "2026-11-28T16:11:24Z",
+    "at": "2026-11-28T16:31:56Z",
     "http": 404,
     "status": "waiting"
   },
@@ -8,7 +8,7 @@
   "first_anchored_at": "2026-11-28T15:57:49Z",
   "note_sha256": "93e02215a28fe15c899323c19108505b772146545950d0a79afaaaa14f79366f",
   "ots": {
-    "checked_at": "2026-11-28T16:11:31Z",
+    "checked_at": "2026-11-28T16:32:05Z",
     "ots_sha256": "46a8c5172c66454adac1fa10791171d80e622de56e6788730304dc30c9754828",
     "status": "pending",
     "submitted_at": "2026-11-28T15:57:51Z"
