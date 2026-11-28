@@ -14,6 +14,7 @@ The repository is updated automatically after each daily ledger run (about 06:15
 | `ledger/anchors/<seq>/` | External time-stamps for each checkpoint's signed note: OpenTimestamps (Bitcoin) and RFC 3161 tokens from FreeTSA and DigiCert. |
 | `ledger-ops/` | Pre-registered scoring rules and the corrections log. Their SHA-256 hashes are on the chain. |
 | `tools/verify_ledger.py` | Standalone verifier. It needs only `cryptography`. |
+| `tools/verify_commitments.py` | Checks a private-forecast proof package from a Cyber Genesis customer against the `fc.commitment.batch` events in this ledger: nothing changed, nothing left out, nothing committed late. |
 | `tools/anchor_checkpoints.py` | Creates, upgrades and checks the external anchors. |
 | `docs/` | The public web console: forecasts, scores, checkpoints and an in-browser verifier. Open `docs/index.html`, or the GitHub Pages site of this repository when it is enabled. |
 
@@ -53,3 +54,13 @@ A hash chain shows that a record was not changed, but not when it was made. The 
 ## Sources and notices
 
 Questions resolve against public, machine-readable sources: the CISA Known Exploited Vulnerabilities catalog, FIRST EPSS, and MITRE ATT&CK® and ATLAS™ (© The MITRE Corporation, used under their terms). Forecasts are probabilistic statements about aggregate quantities. They are not assertions of fact and they do not name any vendor, product, threat actor or person.
+
+## Private forecasts of customers
+
+Customers can commit to private forecasts here without revealing them: an `fc.commitment.batch` event carries only an
+unlinkable scope tag, sequence numbers and SHA-256 hashes. If a customer gives you a proof package, check it with
+
+```bash
+python tools/verify_ledger.py ledger
+python tools/verify_commitments.py proof.json ledger
+```
