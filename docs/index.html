@@ -1076,7 +1076,7 @@ S.analytics = () => {
     <div class="card"><h3>What the public chain records</h3>${hbars(evt, {label: r => `<span class="mono">${esc(r.name)}</span>`})}
       <p class="small muted">${fmt(D.ledger.events)} signed events by type. Every event is in a signed, anchored Merkle checkpoint.</p></div>
   </div>
-  <p class="small muted">Download the data behind this page: <a href="data.json" download>data.json</a>${D.profile === "public" ? "" : " (full view)"} · <a href="proofs.json" download>proofs.json</a>.</p>`;
+  ${window.claude ? "" : `<p class="small muted">Download the data behind this page: <a href="data.json" download>data.json</a>${D.profile === "public" ? "" : " (full view)"} · <a href="proofs.json" download>proofs.json</a>.</p>`}`;
 };
 
 /* ───────────── source library: every source the platform uses or plans, with links ───────────── */
@@ -1091,7 +1091,7 @@ const CATALOG = [
   {g: "Vulnerability and threat data", name: "MITRE CWE", url: "https://cwe.mitre.org/", what: "Weakness taxonomy. Every CWE in this console links to its definition.", how: "Reference links", terms: "CWE terms of use", ref: true},
   {g: "Research literature", name: "arXiv (cs.CR)", key: "arxiv-oai", url: "https://arxiv.org/list/cs.CR/recent", what: "Preprints in cryptography and security. Drives the research-velocity signals.", how: "OAI-PMH metadata", terms: "Metadata CC0"},
   {g: "Research literature", name: "DBLP computer science bibliography", feed: "dblp", url: "https://dblp.org/", what: "Publication records of the tracked research experts.", how: "Author API, weekly", terms: "Metadata CC0"},
-  {g: "Research literature", name: "OpenAlex", url: "https://openalex.org/", what: "Authors, works and citations across all fields.", how: "REST API", terms: "CC0", planned: true},
+  {g: "Research literature", name: "OpenAlex", feed: "openalex", url: "https://openalex.org/", what: "Authors, works and citations across all fields. Fallback for expert profiles when DBLP cannot be reached.", how: "REST API", terms: "CC0"},
   {g: "Research literature", name: "Semantic Scholar", url: "https://www.semanticscholar.org/product/api", what: "Papers, authors, abstracts and citation graph.", how: "REST API", terms: "API licence agreement", planned: true},
   {g: "Research literature", name: "Crossref", url: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/", what: "DOI metadata for published papers.", how: "REST API", terms: "Metadata open", planned: true},
   {g: "Research literature", name: "Unpaywall", url: "https://unpaywall.org/products/api", what: "Open-access versions of papers.", how: "REST API", terms: "Data CC0", planned: true},
@@ -1101,7 +1101,7 @@ const CATALOG = [
   {g: "Practitioner research", name: "PortSwigger Research", feed: "portswigger", url: "https://portswigger.net/research", what: "Web security research.", how: "RSS feed", terms: "Linked, not copied"},
   {g: "Practitioner research", name: "Schneier on Security", feed: "schneier", url: "https://www.schneier.com/", what: "Security engineering and policy commentary.", how: "Atom feed", terms: "Linked, not copied", person: true},
   {g: "Practitioner research", name: "A Few Thoughts on Cryptographic Engineering", feed: "cryptography_engineering", url: "https://blog.cryptographyengineering.com/", what: "Applied cryptography commentary.", how: "RSS feed", terms: "Linked, not copied", person: true},
-  {g: "Practitioner research", name: "Orange Tsai's blog", feed: "orange_tsai", url: "https://blog.orange.tw/", what: "Enterprise and web attack-surface research.", how: "Feed", terms: "Linked, not copied", person: true},
+  {g: "Practitioner research", name: "Orange Tsai's blog", url: "https://blog.orange.tw/", what: "Enterprise and web attack-surface research.", how: "Homepage link (no machine-readable feed reachable)", terms: "Linked, not copied", person: true, ref: true},
   {g: "Practitioner research", name: "Black Hat", url: "https://www.blackhat.com/", what: "Briefings archive: talks, papers and slides.", how: "Archive", terms: "Per-talk", planned: true},
   {g: "Practitioner research", name: "OffensiveCon", url: "https://www.offensivecon.org/", what: "Offensive security research talks.", how: "Archive", terms: "Per-talk", planned: true},
   {g: "Product activity", name: "GitHub", market: "github", url: "https://github.com/", what: "New non-fork repositories per security topic (product activity signals).", how: "Search API", terms: "GitHub terms of service"},
@@ -1111,7 +1111,7 @@ function catalogState(c) {
   if (c.key) { const s = D.sources.find(x => x.source_key === c.key); if (!s) return ["planned", "plain"];
     return s.active ? ["connected", "seal", `${fmt(s.snapshots)} snapshots${s.last_snapshot ? ", last " + day(s.last_snapshot) : ""}`] : ["licence gate closed", "bad"]; }
   if (c.feed) { if (!D.cri) return ["expert feed (internal)", "plain"];
-    if (c.feed === "dblp") { const n = D.cri.researchers.filter(r => r.dblp?.total != null).length; return D.cri.generated_at ? ["expert feed", "seal", `${n} of ${D.cri.researchers.length} profiles matched`] : ["expert feed, first run pending", "warn"]; }
+    if (c.feed === "dblp" || c.feed === "openalex") { const n = D.cri.researchers.filter(r => r.dblp?.total != null && (r.dblp.source || "dblp") === c.feed).length; return D.cri.generated_at ? ["expert feed", "seal", `${n} of ${D.cri.researchers.length} profiles matched`] : ["expert feed, first run pending", "warn"]; }
     const f = D.cri.feeds.find(x => x.key === c.feed); if (!f) return ["planned", "plain"];
     return {ok: ["expert feed", "seal", `${f.items} recent items`], stale: ["expert feed, last fetch failed", "warn", `${f.items} items kept`], error: ["expert feed, unreachable", "bad"], not_fetched: ["expert feed, first run pending", "warn"]}[f.status] || ["expert feed", "plain"]; }
   if (c.market) return D.market?.run_id ? ["signal run", "seal", `computed ${day(D.market.computed_at)}`] : ["signal run pending", "warn"];
@@ -1152,14 +1152,14 @@ S.experts = () => {
   const recentPapers = rs.flatMap(r => (r.dblp?.latest || []).map(p => ({...p, who: r.name}))).sort((a, b) => (b.year || 0) - (a.year || 0) || String(b.mdate).localeCompare(String(a.mdate))).slice(0, 25);
   const matched = C.researchers.filter(r => r.dblp?.total != null).length;
   const areas = [...new Set([...(C.herculite_areas || [])])];
-  const idTag = r => r.verified ? '<span class="tag seal">identity verified</span>' : r.dblp?.status === "matched" || r.dblp?.status === "pinned" ? '<span class="tag">DBLP profile matched</span>' : r.dblp?.status === "ambiguous" ? '<span class="tag warn">name is ambiguous</span>' : '<span class="tag plain">identity unverified</span>';
+  const idTag = r => r.verified ? '<span class="tag seal">identity verified</span>' : r.dblp?.status === "matched" || r.dblp?.status === "pinned" ? `<span class="tag">${r.dblp.source === "openalex" ? "OpenAlex" : "DBLP"} profile matched</span>` : r.dblp?.status === "ambiguous" ? '<span class="tag warn">name is ambiguous</span>' : '<span class="tag plain">identity unverified</span>';
   const linkRow = l => [["dblp", "DBLP profile"], ["homepage", "Homepage"], ["orcid", "ORCID"], ["google_scholar", "Google Scholar"], ["semantic_scholar", "Semantic Scholar"], ["arxiv", "arXiv"], ["openalex", "OpenAlex"], ["dblp_search", l.dblp ? "" : "DBLP search"]].filter(([k, t]) => t && l[k]).map(([k, t]) => ext(l[k], t)).join("");
   return `
   <div class="head"><h2>Research experts</h2>
-  <p class="lede">The 25 researchers the Cyber Research Intelligence registry tracks: focus, publication record from DBLP, their latest papers and write-ups, and links to every profile and source. Titles and links only; each item opens at the publisher. Identity is matched by a unique DBLP profile, never by name alone.</p></div>
+  <p class="lede">The 25 researchers the Cyber Research Intelligence registry tracks: focus, publication record from DBLP (or OpenAlex), their latest papers and write-ups, and links to every profile and source. Titles and links only; each item opens at the publisher. Identity is matched by a unique profile (one exact match), never by name alone.</p></div>
   <div class="tiles">
     <div class="tile"><b>${C.researchers.length}</b><span>researchers tracked</span></div>
-    <div class="tile"><b>${C.generated_at ? matched : "–"}</b><span>DBLP profiles matched uniquely</span></div>
+    <div class="tile"><b>${C.generated_at ? matched : "–"}</b><span>publication profiles matched uniquely</span></div>
     <div class="tile"><b>${fmt(C.researchers.reduce((s, r) => s + (r.dblp?.total || 0), 0))}</b><span>publications on record</span></div>
     <div class="tile"><b>${fmt(C.articles.length)}</b><span>recent articles in the feeds</span></div>
   </div>
@@ -1167,8 +1167,8 @@ S.experts = () => {
   <div class="toolbar"><select id="eArea" aria-label="Filter by Herculite area or focus"><option value="all">All areas</option>${areas.map(a => `<option ${area === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
     <input type="search" id="eSearch" placeholder="Search researchers, focus or topic" value="${esc(state.eq || "")}" aria-label="Search researchers"><span class="small muted">${rs.length} of ${C.researchers.length}</span></div>
   <div class="grid g2">
-    <div class="card"><h3>Publications per year${rs.length < C.researchers.length ? " (filtered)" : ""}</h3>${C.generated_at ? barChart(yItems, {labelEvery: 2, tip: it => `${it.label}: ${fmt(it.v)} publications`}) : '<div class="empty">Appears after the first feed run.</div>'}
-      <p class="small muted">DBLP records (papers, preprints, proceedings) for the matched profiles. Ambiguous names are left out rather than guessed.</p></div>
+    <div class="card"><h3>Publications per year${rs.length < C.researchers.length ? " (filtered)" : ""}</h3>${yItems.some(it => it.v) ? barChart(yItems, {labelEvery: 2, tip: it => `${it.label}: ${fmt(it.v)} publications`}) : `<div class="empty">${C.generated_at ? "No publication profile has been matched yet. The next refresh tries DBLP and then OpenAlex." : "Appears after the first feed run."}</div>`}
+      <p class="small muted">Publication records for the matched profiles: DBLP first, OpenAlex when DBLP is unreachable. Ambiguous names are left out rather than guessed.</p></div>
     <div class="card"><h3>Latest articles and write-ups</h3>
       ${arts.length ? `<div class="tablebox tall" style="max-height:330px"><table><thead><tr><th>Date</th><th>Article</th><th class="hide-sm">By</th></tr></thead><tbody>
       ${arts.map(a => `<tr><td class="mono small">${day(a.date)}</td><td class="small">${ext(a.url, esc(a.title))}<div class="muted">${esc((C.feeds.find(f => f.key === a.source) || {}).name || a.source)}</div></td><td class="hide-sm small">${esc(a.researchers.map(i => byId[i]?.name).filter(Boolean).join(", ") || "–")}</td></tr>`).join("")}
@@ -1179,9 +1179,9 @@ S.experts = () => {
     return `<article class="rcard"><h3><span>${esc(r.name)}</span><span class="n">#${esc(r.id)}</span></h3>
       <div class="chips"><span class="tag">${esc(r.focus)}</span>${idTag(r)}</div>
       ${(r.herculite || []).length ? `<div class="small muted">Herculite: ${esc(r.herculite.join(", "))}</div>` : ""}
-      ${d.total != null ? `<div class="small"><b>${fmt(d.total)}</b> publications on DBLP${(d.venues || []).length ? ` · most in ${esc(d.venues.slice(0, 3).map(v => v.venue).join(", "))}` : ""}</div>
+      ${d.total != null ? `<div class="small"><b>${fmt(d.total)}</b> publications on ${d.source === "openalex" ? "OpenAlex" : "DBLP"}${d.cited_by != null ? `, cited ${fmt(d.cited_by)} times` : ""}${(d.venues || []).length ? ` · most in ${esc(d.venues.slice(0, 3).map(v => v.venue).join(", "))}` : ""}</div>
         <div class="spark" title="Publications per year, last 12 years">${Array.from({length: 12}, (_, i) => { const y = now - 11 + i, n = (d.by_year || {})[y] || 0; return `<i style="height:${(n / mx * 100).toFixed(0)}%" title="${y}: ${n}"></i>`; }).join("")}</div>
-        <ol class="papers">${(d.latest || []).slice(0, 3).map(p => `<li>${ext(p.url, esc(p.title))} <span class="muted">${esc(p.venue || "")} ${p.year || ""}</span></li>`).join("")}</ol>` : `<div class="small muted">${d.status === "ambiguous" ? "Several DBLP authors share this name; pin the right profile in the registry to show the record." : d.status === "not_found" ? "No DBLP author with this exact name." : d.status === "error" ? "DBLP could not be reached on the last run." : "Publication record appears after the first feed run."}</div>`}
+        <ol class="papers">${(d.latest || []).slice(0, 3).map(p => `<li>${ext(p.url, esc(p.title))} <span class="muted">${esc(p.venue || "")} ${p.year || ""}</span></li>`).join("")}</ol>` : `<div class="small muted">${d.status === "ambiguous" ? "Several DBLP authors share this name; pin the right profile in the registry to show the record." : d.status === "not_found" ? "No DBLP author with this exact name." : d.status === "error" ? "Neither DBLP nor OpenAlex could be reached on the last run." : "Publication record appears after the first feed run."}</div>`}
       ${mine.length ? `<div class="small"><span class="lbl">Latest write-ups</span><ul class="plain">${mine.map(a => `<li>${ext(a.url, esc(a.title))} <span class="muted">${day(a.date)}</span></li>`).join("")}</ul></div>` : ""}
       <div class="linkrow">${linkRow(r.links || {})}</div></article>`; }).join("") || '<div class="empty">Nothing matches.</div>'}</div>
   ${recentPapers.length ? `<div class="card"><h3>Most recent papers across the registry</h3><div class="tablebox tall" style="max-height:420px"><table><thead><tr><th>Year</th><th>Paper</th><th class="hide-sm">Venue</th><th>Researcher</th></tr></thead><tbody>
