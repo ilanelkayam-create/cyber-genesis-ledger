@@ -789,8 +789,8 @@ function catName(dim, v) {
   return v;
 }
 const BD_ROWS = {industry: "Industry", country: "Country", us_state: "US state", region: "World region", focus: "Focus market"};
-const BD_COLS = {attack: "Attack type", technique: "Technique"};
-const BD_DIMS = {industry: "Industry", country: "Country", us_state: "US state", region: "World region", focus: "Focus market", attack: "Attack type", technique: "Technique"};
+const BD_COLS = {attack: "Attack type", technique: "Technique", ai: "AI involvement"};
+const BD_DIMS = {industry: "Industry", country: "Country", us_state: "US state", region: "World region", focus: "Focus market", attack: "Attack type", technique: "Technique", ai: "AI involvement"};
 const pp = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + " pts";
 const zTag = (z, flag) => z == null ? '<span class="muted">–</span>' : `<span class="tag ${flag ? (z > 0 ? "bad" : "seal") : "plain"}" title="two-proportion z-score">z ${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(z).toFixed(1)}</span>`;
 function heatBg(diff) {   // diverging: more than elsewhere = warm, less = cool, near zero = neutral surface
@@ -804,6 +804,53 @@ function diffBar(diff, max = 60) {
   return `<span class="track" style="display:block;height:10px;background:var(--sunk);border-radius:3px;position:relative;min-width:90px"><span style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--muted)"></span><span style="position:absolute;top:0;bottom:0;${diff > 0 ? `left:50%` : `right:50%`};width:${w}%;border-radius:3px;background:${diff > 0 ? "var(--bad)" : "var(--accent)"}"></span></span>`;
 }
 const attackLink = id => /^TA\d{4}$/.test(id || "") ? ext(`https://attack.mitre.org/tactics/${id}/`, esc(id), "mono") : techLink(id);
+const AI_HELP = {"AI-enabled attack": "The attacker used AI: autonomous agents, a cloned or synthetic voice, attack code written with a chatbot.",
+  "Attack on AI system or data": "An AI application, model or AI company's data was hit: chatbot manipulation, exposed AI service databases, stolen model assets.",
+  "AI-introduced weakness": "AI caused the exposure: insecure AI-written ('vibe-coded') software, or staff pasting data into an unsanctioned AI tool."};
+const QUANTUM_THREATS = [
+  ["Harvest now, decrypt later", "Encrypted traffic or data stolen today to be decrypted once a large quantum computer exists. The theft looks like any exfiltration, so no record can show the quantum motive."],
+  ["Quantum cryptanalysis of RSA and elliptic-curve keys", "Breaking today's public-key cryptography with Shor's algorithm. No publicly known quantum computer can do this yet."],
+  ["Weak or failed post-quantum migration", "Downgrades, hybrid-mode mistakes and crypto that cannot be swapped out during the move to the NIST post-quantum standards."]];
+function aiQuantumCard(B) {
+  const A = B.ai, Q = B.quantum, T = B.atlas, aiDim = B.dimensions.ai, mk = (D.market?.topics || []);
+  if (!A) return "";
+  const topic = k => mk.find(t => t.topic === k);
+  const sig = k => { const t = topic(k), g = t?.github; return g?.new_12m != null ? `${fmt(g.new_12m)} new repositories in 12 months${g.velocity != null ? `, velocity ${g.velocity.toFixed(2)}×` : ""}` : "not collected yet"; };
+  const yk = Object.keys(A.by_year || {}).map(Number), y0 = Math.min(...yk, B.method.last_year - 7);
+  const yrs = []; for (let y = y0; y <= B.method.last_year; y++) yrs.push({label: String(y), short: "’" + String(y).slice(2), v: A.by_year[y] || 0});
+  const atlasOk = T && !T.error && T.studies;
+  return `
+  <div class="card"><h3>AI and quantum in attacks</h3>
+    <p class="small muted">Three views, because the sources record them differently: AI involvement tagged in the incident records above, attacks on AI systems from MITRE ATLAS case studies, and quantum threats, which have no observed incidents yet.</p>
+    <div class="tiles" style="margin:.6rem 0">
+      <div class="tile"><b>${fmt(A.tagged)}</b><span>AI-involved incidents in the statistics (${fmt(A.tagged_all_records)} in all records, with the non-random samples)</span></div>
+      <div class="tile"><b>${fmt(Object.entries(A.by_year || {}).filter(([y]) => +y >= B.method.recent_years[0]).reduce((s, [, v]) => s + v, 0))}</b><span>of them in ${esc(B.method.recent_years[0])}–${esc(B.method.last_year)}</span></div>
+      <div class="tile"><b>${atlasOk ? fmt(T.incidents) : "–"}</b><span>real-world attacks on AI systems in ATLAS${atlasOk ? ` (plus ${fmt(T.studies - T.incidents)} exercises)` : ""}</span></div>
+      <div class="tile"><b>${fmt(Q?.attack_incidents)}</b><span>quantum-enabled incidents observed in ${fmt(Q?.records_checked)} records</span></div>
+    </div>
+    <div class="grid g2">
+      <div><h3 style="font-size:.95rem">AI involvement in incident records</h3>
+        <div class="tablebox"><table><thead><tr><th>Kind</th><th class="num">Incidents</th><th class="num">Share of all</th><th class="num">${esc(B.method.recent_years[0])}–${esc(B.method.last_year)}</th></tr></thead><tbody>
+        ${aiDim.categories.map(c => `<tr class="click" data-bd="ai" data-bk="${esc(c.name)}"><td><b>${esc(c.name)}</b><div class="small muted">${esc(AI_HELP[c.name] || "")}</div></td><td class="num">${fmt(c.n)}</td><td class="num">${pct(c.share, 2)}</td><td class="num">${fmt(c.recent_n)} <span class="small muted">(${pct(c.recent_share, 2)})</span></td></tr>`).join("") || '<tr><td colspan="4" class="muted">No AI-involved incident in this window.</td></tr>'}
+        </tbody></table></div>
+        <p class="small muted" style="margin-top:.4rem">${esc(A.method)}</p>
+        <h3 style="font-size:.95rem;margin-top:.8rem">AI-involved incidents per incident year</h3>${barChart(yrs, {h: 130, tip: it => `${it.label}: ${fmt(it.v)} AI-involved incidents`})}</div>
+      <div><h3 style="font-size:.95rem">Attacks on AI systems: MITRE ATLAS case studies</h3>
+        ${atlasOk ? `<div class="tablebox"><table><thead><tr><th>Tactic</th><th class="num">Real attacks</th><th class="num">Exercises</th></tr></thead><tbody>
+        ${T.by_tactic.map(t => `<tr><td>${ext(`https://atlas.mitre.org/tactics/${t.id}`, esc(t.name))}</td><td class="num">${fmt(t.incident)}</td><td class="num muted">${fmt(t.exercise)}</td></tr>`).join("")}
+        </tbody></table></div>
+        <h3 style="font-size:.95rem;margin-top:.8rem">Most used techniques</h3>
+        ${hbars(T.top_techniques.slice(0, 8).map(t => ({name: t.name, n: t.n, id: t.id})), {label: r => `${techLink(r.id)} ${esc(r.name)}`})}
+        <p class="small muted" style="margin-top:.4rem">${esc(T.note)} Latest real attacks: ${T.list.filter(s => s.type === "incident").slice(0, 4).map(s => ext(`https://atlas.mitre.org/studies/${s.id}`, esc(`${s.name} (${s.year})`))).join("; ")}.</p>`
+        : '<div class="empty">The ATLAS case studies load with the next weekly refresh.</div>'}</div>
+    </div>
+    <h3 style="font-size:.95rem;margin-top:1rem">Quantum threats: tracked as forecasts, not as incidents</h3>
+    <div class="tablebox"><table><thead><tr><th>Threat</th><th class="num">Observed incidents</th><th class="hide-sm">Why</th></tr></thead><tbody>
+    ${QUANTUM_THREATS.map(([n, w]) => `<tr><td><b>${esc(n)}</b></td><td class="num">0</td><td class="hide-sm small">${esc(w)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted" style="margin-top:.4rem">${esc(Q?.method || "")} ${fmt(Q?.keyword_hits_not_attacks)} records mention "Quantum" only as a company name. The quantum risk is therefore read from leading signals rather than incident counts: post-quantum migration activity (${esc(sig("sec.post-quantum"))}), the ${ext("https://csrc.nist.gov/projects/post-quantum-cryptography", "NIST post-quantum standards")}, and the platform's PQC readiness module. For AI, the same activity signals show prompt injection (${esc(sig("ai.prompt-injection"))}) and jailbreaks (${esc(sig("ai.jailbreak"))}).</p>
+  </div>`;
+}
 S.breakdowns = () => {
   const B = D.breakdowns;
   if (!B || !B.dimensions) return `<div class="head"><h2>Statistics by place, sector and attack</h2></div><div class="empty"><b>No breakdown statistics yet.</b><span>The weekly refresh builds them from the VERIS Community Database.</span></div>`;
@@ -838,6 +885,8 @@ S.breakdowns = () => {
     ${flags.map(f => `<tr><td><span class="muted small">${esc(BD_ROWS[f.row_dim])}</span><br><b>${esc(catName(f.row_dim, f.row))}</b></td><td>${esc(f.col)}</td><td class="num">${pct(f.share)}</td><td class="num hide-sm">${pct(f.rest_share)}</td><td style="min-width:120px">${diffBar(f.diff_pp)}<span class="small">${pp(f.diff_pp)}</span></td><td class="num hide-sm">${fmt(f.row_n)}</td><td class="num">${zTag(f.z, true)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">No deviation passes the bar for this choice.</td></tr>'}
     </tbody></table></div></div>
 
+  ${aiQuantumCard(B)}
+
   <div class="card"><h3>Attack mix by group, ${esc(period)}</h3>
     <div class="chips" style="margin:.4rem 0">${chipRow(BD_ROWS, "br", "br")}<span class="small muted" style="margin-left:.6rem">against</span>${chipRow(BD_COLS, "bc", "bc")}</div>
     <p class="small muted">Each cell: the share of the group's incidents involving that attack. Colour: difference from all other incidents (warm = more, cool = less, up to ±40 points). Outlined cells pass the deviation test. Groups need ${M.min_row}+ incidents. Hover a cell for the numbers.</p>
@@ -852,7 +901,7 @@ S.breakdowns = () => {
   <div class="grid g2">
     <div class="card"><h3>Distribution</h3>
       <div class="chips" style="margin:.4rem 0">${chipRow(BD_DIMS, "bd", "bd")}</div>
-      <p class="small muted">${fmt(dim.known)} incidents with a known ${esc(dim.label.toLowerCase())}; ${fmt(dim.unknown)} unknown.${dim.other_categories ? ` ${fmt(dim.other_categories)} smaller categories (${fmt(dim.other_n)} incidents) not shown.` : ""}${dim.multi ? " One incident can involve several, so shares add up to more than 100%." : ""}</p>
+      <p class="small muted">${dim.all_denominator ? `Shares of all ${fmt(dim.known)} incidents; ${fmt(dim.tagged)} are tagged.` : `${fmt(dim.known)} incidents with a known ${esc(dim.label.toLowerCase())}; ${fmt(dim.unknown)} unknown.`}${dim.other_categories ? ` ${fmt(dim.other_categories)} smaller categories (${fmt(dim.other_n)} incidents) not shown.` : ""}${dim.multi ? " One incident can involve several, so shares add up to more than 100%." : ""}</p>
       ${hbars(cats.slice(0, 15).map(c => ({name: catName(state.bd, c.name), n: c.share})), {fmtV: v => pct(v)})}</div>
     <div class="card"><h3>${esc(catName(state.bd, sel?.name || ""))}: share by incident year</h3>
       ${sel ? lineChart([{pts: sharePts, color: "var(--accent)", area: true}], {h: 190, fmtY: v => pct(v, 0)}) : ""}
@@ -1549,7 +1598,7 @@ function bindOnce() {
   pane.addEventListener("click", e => {
     const t = e.target.closest("[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
     if (!t) return;
-    if (t.dataset.bk) { state.bk = t.dataset.bk; render(); }
+    if (t.dataset.bk) { if (t.dataset.bd) state.bd = t.dataset.bd; state.bk = t.dataset.bk; render(); }
     else if (t.dataset.bp || t.dataset.br || t.dataset.bc || t.dataset.bf) { for (const k of ["bp", "br", "bc", "bf"]) if (t.dataset[k]) state[k] = t.dataset[k]; render(); }
     else if (t.dataset.bd) { state.bd = t.dataset.bd; state.bk = null; render(); }
     else if (t.dataset.hs) { state.hs = t.dataset.hs; render(); }
