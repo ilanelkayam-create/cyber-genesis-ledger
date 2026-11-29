@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/standards/stix/x-cg-forecast/schemas/extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548.json",
+  "title": "cg-ledger-ref",
+  "type": "object",
+  "description": "Property extension for note objects: a reference into the public forecast ledger.",
+  "required": [
+    "extension_type",
+    "ledger_entry",
+    "ledger_record_hash"
+  ],
+  "properties": {
+    "extension_type": {
+      "const": "property-extension"
+    },
+    "ledger_entry": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "ledger_record_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

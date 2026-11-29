@@ -1,0 +1,18 @@
+{
+  "type": "extension-definition",
+  "spec_version": "2.1",
+  "id": "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548",
+  "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+  "created": "2026-11-28T00:00:00.000Z",
+  "modified": "2026-11-28T00:00:00.000Z",
+  "name": "cg-ledger-ref",
+  "description": "Adds a public ledger reference (entry number and record hash) to a note, so a consumer that keeps only notes can verify the note against the public forecast ledger.",
+  "schema": "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/standards/stix/x-cg-forecast/schemas/",
+  "version": "1.0.0",
+  "extension_types": [
+    "property-extension"
+  ],
+  "object_marking_refs": [
+    "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+  ]
+}

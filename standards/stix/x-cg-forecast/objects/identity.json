@@ -1,0 +1,13 @@
+{
+  "type": "identity",
+  "spec_version": "2.1",
+  "id": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+  "created": "2026-11-28T00:00:00.000Z",
+  "modified": "2026-11-28T00:00:00.000Z",
+  "name": "Neo Ideas Holdings (Cyber Genesis)",
+  "identity_class": "organization",
+  "sectors": [
+    "technology"
+  ],
+  "contact_information": "https://github.com/ilanelkayam-create/cyber-genesis-ledger"
+}

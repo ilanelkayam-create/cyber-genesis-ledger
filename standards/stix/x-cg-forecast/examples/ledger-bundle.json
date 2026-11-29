@@ -1,0 +1,626 @@
+{
+  "type": "bundle",
+  "id": "bundle--c6cdd3b1-e312-5d13-949c-7bd35eef7830",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "name": "Neo Ideas Holdings (Cyber Genesis)",
+      "identity_class": "organization",
+      "sectors": [
+        "technology"
+      ],
+      "contact_information": "https://github.com/ilanelkayam-create/cyber-genesis-ledger"
+    },
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487",
+      "created": "2022-10-01T00:00:00.000Z",
+      "name": "TLP:CLEAR",
+      "extensions": {
+        "extension-definition--60a3c5c5-0d10-413e-aab3-9e08dde9e88d": {
+          "extension_type": "property-extension",
+          "tlp_2_0": "clear"
+        }
+      }
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "name": "x-cg-forecast",
+      "description": "A probabilistic forecast about a cyber-security quantity or event, committed before the event in a public append-only ledger and scored after it resolves. Consumers that do not support this type receive an equivalent note.",
+      "schema": "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/standards/stix/x-cg-forecast/schemas/",
+      "version": "1.0.0",
+      "extension_types": [
+        "new-sdo"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-28T00:00:00.000Z",
+      "modified": "2026-11-28T00:00:00.000Z",
+      "name": "cg-ledger-ref",
+      "description": "Adds a public ledger reference (entry number and record hash) to a note, so a consumer that keeps only notes can verify the note against the public forecast ledger.",
+      "schema": "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/standards/stix/x-cg-forecast/schemas/",
+      "version": "1.0.0",
+      "extension_types": [
+        "property-extension"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ]
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--e6c697a0-60e8-556f-86ee-dcd3fcd62a47",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.939Z",
+      "modified": "2026-11-27T22:34:53.939Z",
+      "issued_at": "2026-11-27T22:34:53.939Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in December 2026?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2026-12",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2026-12-01 and before 2027-01-01, counted in the first catalog snapshot taken after 2027-01-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2026-12-01T00:00:00.000Z",
+      "resolve_after": "2027-01-03T00:00:00.000Z",
+      "series_kind": "platform",
+      "status": "open",
+      "ledger_record_hash": "sha256:c0227625f61313e1fd0ffac5d5b6bd18a209d103ad851d9b46659403d92489e8",
+      "ledger_entry": "15430",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:c0227625f61313e1fd0ffac5d5b6bd18a209d103ad851d9b46659403d92489e8"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 20
+        },
+        {
+          "q": 0.25,
+          "value": 24
+        },
+        {
+          "q": 0.5,
+          "value": 29
+        },
+        {
+          "q": 0.75,
+          "value": 34
+        },
+        {
+          "q": 0.9,
+          "value": 39
+        },
+        {
+          "q": 0.95,
+          "value": 42
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--09719cc1-8011-5634-a5c6-c53ac34ca021",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.939Z",
+      "modified": "2026-11-27T22:34:53.939Z",
+      "abstract": "Forecast (platform): How many vulnerabilities will CISA add to the KEV catalog in December 2026?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:53.939Z: median 29, 90% interval 18 to 42 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2026-12-01 and before 2027-01-01, counted in the first catalog snapshot taken after 2027-01-01. Ledger record sha256:c0227625f61313e1fd0ffac5d5b6bd18a209d103ad851d9b46659403d92489e8 (entry 15430), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--e6c697a0-60e8-556f-86ee-dcd3fcd62a47"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15430",
+          "ledger_record_hash": "sha256:c0227625f61313e1fd0ffac5d5b6bd18a209d103ad851d9b46659403d92489e8"
+        }
+      }
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--3a85d051-2c47-5d50-8e76-3290b4def97b",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.945Z",
+      "modified": "2026-11-27T22:34:53.945Z",
+      "issued_at": "2026-11-27T22:34:53.945Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in December 2026?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2026-12",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2026-12-01 and before 2027-01-01, counted in the first catalog snapshot taken after 2027-01-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2026-12-01T00:00:00.000Z",
+      "resolve_after": "2027-01-03T00:00:00.000Z",
+      "series_kind": "baseline",
+      "status": "open",
+      "ledger_record_hash": "sha256:f66b206b2f1372b2893c3d709f60bc4d36ddda12ece4516e337cf814a455c0c3",
+      "ledger_entry": "15431",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:f66b206b2f1372b2893c3d709f60bc4d36ddda12ece4516e337cf814a455c0c3"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 20
+        },
+        {
+          "q": 0.25,
+          "value": 23
+        },
+        {
+          "q": 0.5,
+          "value": 26
+        },
+        {
+          "q": 0.75,
+          "value": 29
+        },
+        {
+          "q": 0.9,
+          "value": 33
+        },
+        {
+          "q": 0.95,
+          "value": 35
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--49435dd6-ef2a-5951-9f45-a03eeb71e0b0",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.945Z",
+      "modified": "2026-11-27T22:34:53.945Z",
+      "abstract": "Forecast (baseline): How many vulnerabilities will CISA add to the KEV catalog in December 2026?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:53.945Z: median 26, 90% interval 18 to 35 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2026-12-01 and before 2027-01-01, counted in the first catalog snapshot taken after 2027-01-01. Ledger record sha256:f66b206b2f1372b2893c3d709f60bc4d36ddda12ece4516e337cf814a455c0c3 (entry 15431), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--3a85d051-2c47-5d50-8e76-3290b4def97b"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15431",
+          "ledger_record_hash": "sha256:f66b206b2f1372b2893c3d709f60bc4d36ddda12ece4516e337cf814a455c0c3"
+        }
+      }
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--3ae66419-6df4-535c-8ebc-aeb44235e639",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.994Z",
+      "modified": "2026-11-27T22:34:53.994Z",
+      "issued_at": "2026-11-27T22:34:53.994Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in January 2027?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2027-01",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-01-01 and before 2027-02-01, counted in the first catalog snapshot taken after 2027-02-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2027-01-01T00:00:00.000Z",
+      "resolve_after": "2027-02-03T00:00:00.000Z",
+      "series_kind": "platform",
+      "status": "open",
+      "ledger_record_hash": "sha256:95d418fdc177ed05c359cc1771c261eb1cd4d24e811d4a97299612ea4b489d50",
+      "ledger_entry": "15433",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:95d418fdc177ed05c359cc1771c261eb1cd4d24e811d4a97299612ea4b489d50"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 20
+        },
+        {
+          "q": 0.25,
+          "value": 24
+        },
+        {
+          "q": 0.5,
+          "value": 29
+        },
+        {
+          "q": 0.75,
+          "value": 34
+        },
+        {
+          "q": 0.9,
+          "value": 40
+        },
+        {
+          "q": 0.95,
+          "value": 43
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--74926d83-466a-5501-8828-fb8f2218e8ad",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.994Z",
+      "modified": "2026-11-27T22:34:53.994Z",
+      "abstract": "Forecast (platform): How many vulnerabilities will CISA add to the KEV catalog in January 2027?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:53.994Z: median 29, 90% interval 18 to 43 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-01-01 and before 2027-02-01, counted in the first catalog snapshot taken after 2027-02-01. Ledger record sha256:95d418fdc177ed05c359cc1771c261eb1cd4d24e811d4a97299612ea4b489d50 (entry 15433), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--3ae66419-6df4-535c-8ebc-aeb44235e639"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15433",
+          "ledger_record_hash": "sha256:95d418fdc177ed05c359cc1771c261eb1cd4d24e811d4a97299612ea4b489d50"
+        }
+      }
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--efaf0ee6-8df2-5251-bcdf-be143fceb35e",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.998Z",
+      "modified": "2026-11-27T22:34:53.998Z",
+      "issued_at": "2026-11-27T22:34:53.998Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in January 2027?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2027-01",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-01-01 and before 2027-02-01, counted in the first catalog snapshot taken after 2027-02-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2027-01-01T00:00:00.000Z",
+      "resolve_after": "2027-02-03T00:00:00.000Z",
+      "series_kind": "baseline",
+      "status": "open",
+      "ledger_record_hash": "sha256:f576d8adb1604eb58ddb2218eb2100a3e0b26d799514723085332475ce8a5297",
+      "ledger_entry": "15434",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:f576d8adb1604eb58ddb2218eb2100a3e0b26d799514723085332475ce8a5297"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 20
+        },
+        {
+          "q": 0.25,
+          "value": 23
+        },
+        {
+          "q": 0.5,
+          "value": 26
+        },
+        {
+          "q": 0.75,
+          "value": 29
+        },
+        {
+          "q": 0.9,
+          "value": 33
+        },
+        {
+          "q": 0.95,
+          "value": 35
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--2ce78772-7690-5479-80e7-92de99d61f84",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:53.998Z",
+      "modified": "2026-11-27T22:34:53.998Z",
+      "abstract": "Forecast (baseline): How many vulnerabilities will CISA add to the KEV catalog in January 2027?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:53.998Z: median 26, 90% interval 18 to 35 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-01-01 and before 2027-02-01, counted in the first catalog snapshot taken after 2027-02-01. Ledger record sha256:f576d8adb1604eb58ddb2218eb2100a3e0b26d799514723085332475ce8a5297 (entry 15434), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--efaf0ee6-8df2-5251-bcdf-be143fceb35e"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15434",
+          "ledger_record_hash": "sha256:f576d8adb1604eb58ddb2218eb2100a3e0b26d799514723085332475ce8a5297"
+        }
+      }
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--f3e52318-6f7a-578c-a574-43370bb3b36b",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:54.054Z",
+      "modified": "2026-11-27T22:34:54.054Z",
+      "issued_at": "2026-11-27T22:34:54.054Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in February 2027?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2027-02",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-02-01 and before 2027-03-01, counted in the first catalog snapshot taken after 2027-03-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2027-02-01T00:00:00.000Z",
+      "resolve_after": "2027-03-03T00:00:00.000Z",
+      "series_kind": "platform",
+      "status": "open",
+      "ledger_record_hash": "sha256:0777c5c3a79f825e50256806c3dfd21ce41b5aebc35378552248f6b1565507c2",
+      "ledger_entry": "15436",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:0777c5c3a79f825e50256806c3dfd21ce41b5aebc35378552248f6b1565507c2"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 21
+        },
+        {
+          "q": 0.25,
+          "value": 25
+        },
+        {
+          "q": 0.5,
+          "value": 30
+        },
+        {
+          "q": 0.75,
+          "value": 35
+        },
+        {
+          "q": 0.9,
+          "value": 40
+        },
+        {
+          "q": 0.95,
+          "value": 43
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--f81e487a-c76e-55aa-9a01-678ad1fec717",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:54.054Z",
+      "modified": "2026-11-27T22:34:54.054Z",
+      "abstract": "Forecast (platform): How many vulnerabilities will CISA add to the KEV catalog in February 2027?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:54.054Z: median 30, 90% interval 18 to 43 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-02-01 and before 2027-03-01, counted in the first catalog snapshot taken after 2027-03-01. Ledger record sha256:0777c5c3a79f825e50256806c3dfd21ce41b5aebc35378552248f6b1565507c2 (entry 15436), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--f3e52318-6f7a-578c-a574-43370bb3b36b"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15436",
+          "ledger_record_hash": "sha256:0777c5c3a79f825e50256806c3dfd21ce41b5aebc35378552248f6b1565507c2"
+        }
+      }
+    },
+    {
+      "type": "x-cg-forecast",
+      "spec_version": "2.1",
+      "id": "x-cg-forecast--dcdb79e4-a46b-5f73-aa36-05e31fb8e901",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:54.060Z",
+      "modified": "2026-11-27T22:34:54.060Z",
+      "issued_at": "2026-11-27T22:34:54.060Z",
+      "forecast_version": 1,
+      "question_text": "How many vulnerabilities will CISA add to the KEV catalog in February 2027?",
+      "question_type": "quantity",
+      "question_slug": "d1-kev-additions-2027-02",
+      "resolution_criterion": "Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-02-01 and before 2027-03-01, counted in the first catalog snapshot taken after 2027-03-01.",
+      "resolution_source": "cisa-kev",
+      "close_time": "2027-02-01T00:00:00.000Z",
+      "resolve_after": "2027-03-03T00:00:00.000Z",
+      "series_kind": "baseline",
+      "status": "open",
+      "ledger_record_hash": "sha256:dea8bbd64379b8fb0302196c0e2434bf40fc142053f03b876137a5117a70a2af",
+      "ledger_entry": "15437",
+      "external_references": [
+        {
+          "source_name": "cyber-genesis-ledger",
+          "url": "https://github.com/ilanelkayam-create/cyber-genesis-ledger",
+          "external_id": "sha256:dea8bbd64379b8fb0302196c0e2434bf40fc142053f03b876137a5117a70a2af"
+        }
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "quantiles": [
+        {
+          "q": 0.05,
+          "value": 18
+        },
+        {
+          "q": 0.1,
+          "value": 20
+        },
+        {
+          "q": 0.25,
+          "value": 23
+        },
+        {
+          "q": 0.5,
+          "value": 26
+        },
+        {
+          "q": 0.75,
+          "value": 29
+        },
+        {
+          "q": 0.9,
+          "value": 33
+        },
+        {
+          "q": 0.95,
+          "value": 35
+        }
+      ],
+      "unit": "count"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--7d9e9ec6-09b2-56c2-8412-160689fb8e6d",
+      "created_by_ref": "identity--55a91c25-b1cc-523d-ac7e-54afe38e2595",
+      "created": "2026-11-27T22:34:54.060Z",
+      "modified": "2026-11-27T22:34:54.060Z",
+      "abstract": "Forecast (baseline): How many vulnerabilities will CISA add to the KEV catalog in February 2027?",
+      "content": "Cyber Genesis forecast issued 2026-11-27T22:34:54.060Z: median 26, 90% interval 18 to 35 (count). Resolution: Number of entries in the CISA Known Exploited Vulnerabilities catalog whose dateAdded is on or after 2027-02-01 and before 2027-03-01, counted in the first catalog snapshot taken after 2027-03-01. Ledger record sha256:dea8bbd64379b8fb0302196c0e2434bf40fc142053f03b876137a5117a70a2af (entry 15437), verifiable at https://github.com/ilanelkayam-create/cyber-genesis-ledger.",
+      "authors": [
+        "Cyber Genesis"
+      ],
+      "object_refs": [
+        "x-cg-forecast--dcdb79e4-a46b-5f73-aa36-05e31fb8e901"
+      ],
+      "object_marking_refs": [
+        "marking-definition--94868c89-83c2-464b-929b-a1a8aa3c8487"
+      ],
+      "extensions": {
+        "extension-definition--a643ad18-f267-5577-8ae4-d44ffa170548": {
+          "extension_type": "property-extension",
+          "ledger_entry": "15437",
+          "ledger_record_hash": "sha256:dea8bbd64379b8fb0302196c0e2434bf40fc142053f03b876137a5117a70a2af"
+        }
+      }
+    }
+  ]
+}

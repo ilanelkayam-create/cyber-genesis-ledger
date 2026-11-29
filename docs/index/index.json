@@ -1,0 +1,542 @@
+{
+  "title": "Cyber Predictions Accountability Index",
+  "edition": 1,
+  "as_of": "2026-11-28",
+  "method": "ledger-ops/preregistrations/2026-11-28-accountability-index-method.md",
+  "publishers": 20,
+  "documents": 42,
+  "overall": {
+    "n": 175,
+    "grades": {
+      "R2": 67,
+      "R0": 57,
+      "R1": 51
+    },
+    "outcomes": {
+      "open": 19,
+      "not_assessed": 57,
+      "undetermined": 61,
+      "partly_correct": 12,
+      "incorrect": 8,
+      "correct": 18
+    },
+    "probability_stated": 18,
+    "resolvable_rate": {
+      "value": 0.6742857142857143,
+      "ci95": [
+        0.6017563551779261,
+        0.7393278675832404
+      ]
+    },
+    "specific_rate": {
+      "value": 0.38285714285714284,
+      "ci95": [
+        0.31408869785534965,
+        0.4566579720920628
+      ]
+    },
+    "unverifiable_rate": {
+      "value": 0.6161616161616161,
+      "n": 99
+    },
+    "hit_rate": {
+      "value": 0.631578947368421,
+      "ci95": [
+        0.4728395943392636,
+        0.7661578084131104
+      ],
+      "n": 38
+    },
+    "assertion_brier": {
+      "value": 0.28210526315789475,
+      "n": 38
+    }
+  },
+  "by_publisher_type": {
+    "big_tech": {
+      "n": 21,
+      "grades": {
+        "R1": 11,
+        "R0": 10
+      },
+      "outcomes": {
+        "partly_correct": 3,
+        "undetermined": 2,
+        "open": 3,
+        "not_assessed": 10,
+        "correct": 3
+      },
+      "probability_stated": 0,
+      "resolvable_rate": {
+        "value": 0.5238095238095238,
+        "ci95": [
+          0.32369534446905174,
+          0.7165599402458462
+        ]
+      },
+      "specific_rate": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.15463902098714374
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.25,
+        "n": 8
+      },
+      "hit_rate": {
+        "value": 0.75,
+        "ci95": [
+          0.3648225582565274,
+          0.9400102959152858
+        ],
+        "n": 6
+      },
+      "assertion_brier": {
+        "value": 0.125,
+        "n": 6
+      }
+    },
+    "security_vendor": {
+      "n": 69,
+      "grades": {
+        "R1": 36,
+        "R0": 32,
+        "R2": 1
+      },
+      "outcomes": {
+        "undetermined": 22,
+        "correct": 9,
+        "not_assessed": 32,
+        "incorrect": 2,
+        "partly_correct": 4
+      },
+      "probability_stated": 1,
+      "resolvable_rate": {
+        "value": 0.5362318840579711,
+        "ci95": [
+          0.41978406747961083,
+          0.6488581601307409
+        ]
+      },
+      "specific_rate": {
+        "value": 0.014492753623188406,
+        "ci95": [
+          0.0025629246162567967,
+          0.07763122540502937
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.5945945945945946,
+        "n": 37
+      },
+      "hit_rate": {
+        "value": 0.7333333333333333,
+        "ci95": [
+          0.48049565748447975,
+          0.8910254675038264
+        ],
+        "n": 15
+      },
+      "assertion_brier": {
+        "value": 0.19349999999999998,
+        "n": 15
+      }
+    },
+    "analyst_firm": {
+      "n": 57,
+      "grades": {
+        "R2": 54,
+        "R1": 1,
+        "R0": 2
+      },
+      "outcomes": {
+        "open": 10,
+        "undetermined": 36,
+        "incorrect": 4,
+        "partly_correct": 3,
+        "correct": 2,
+        "not_assessed": 2
+      },
+      "probability_stated": 0,
+      "resolvable_rate": {
+        "value": 0.9649122807017544,
+        "ci95": [
+          0.8807921853689187,
+          0.9903243357422042
+        ]
+      },
+      "specific_rate": {
+        "value": 0.9473684210526315,
+        "ci95": [
+          0.8563044950528215,
+          0.9819397045069381
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.8,
+        "n": 45
+      },
+      "hit_rate": {
+        "value": 0.3888888888888889,
+        "ci95": [
+          0.15343055636792574,
+          0.6908238995714173
+        ],
+        "n": 9
+      },
+      "assertion_brier": {
+        "value": 0.5277777777777778,
+        "n": 9
+      }
+    },
+    "research_org": {
+      "n": 9,
+      "grades": {
+        "R2": 9
+      },
+      "outcomes": {
+        "incorrect": 2,
+        "open": 5,
+        "correct": 2
+      },
+      "probability_stated": 5,
+      "resolvable_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.700854948272956,
+          1.0
+        ]
+      },
+      "specific_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.700854948272956,
+          1.0
+        ]
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 4
+      }
+    },
+    "insurer": {
+      "n": 3,
+      "grades": {
+        "R2": 3
+      },
+      "outcomes": {
+        "partly_correct": 1,
+        "correct": 1,
+        "undetermined": 1
+      },
+      "probability_stated": 0,
+      "suppressed": "n < 5"
+    },
+    "public_body": {
+      "n": 16,
+      "grades": {
+        "R0": 13,
+        "R1": 3
+      },
+      "outcomes": {
+        "not_assessed": 13,
+        "open": 1,
+        "correct": 1,
+        "partly_correct": 1
+      },
+      "probability_stated": 12,
+      "resolvable_rate": {
+        "value": 0.1875,
+        "ci95": [
+          0.06591599019788683,
+          0.4300888116754912
+        ]
+      },
+      "specific_rate": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.1936076829974049
+        ]
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 2
+      }
+    }
+  },
+  "by_published_year": {
+    "2020": {
+      "n": 8,
+      "grades": {
+        "R2": 7,
+        "R0": 1
+      },
+      "outcomes": {
+        "partly_correct": 1,
+        "not_assessed": 1,
+        "undetermined": 6
+      },
+      "probability_stated": 0,
+      "resolvable_rate": {
+        "value": 0.875,
+        "ci95": [
+          0.5291118149439162,
+          0.9775825088000281
+        ]
+      },
+      "specific_rate": {
+        "value": 0.875,
+        "ci95": [
+          0.5291118149439162,
+          0.9775825088000281
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.8571428571428571,
+        "n": 7
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 1
+      }
+    },
+    "2021": {
+      "n": 14,
+      "grades": {
+        "R2": 14
+      },
+      "outcomes": {
+        "undetermined": 11,
+        "incorrect": 3
+      },
+      "probability_stated": 0,
+      "resolvable_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.7846891945970195,
+          0.9999999999999999
+        ]
+      },
+      "specific_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.7846891945970195,
+          0.9999999999999999
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.7857142857142857,
+        "n": 14
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 3
+      }
+    },
+    "2022": {
+      "n": 54,
+      "grades": {
+        "R1": 26,
+        "R0": 21,
+        "R2": 7
+      },
+      "outcomes": {
+        "undetermined": 21,
+        "partly_correct": 4,
+        "not_assessed": 21,
+        "correct": 6,
+        "open": 1,
+        "incorrect": 1
+      },
+      "probability_stated": 0,
+      "resolvable_rate": {
+        "value": 0.6111111111111112,
+        "ci95": [
+          0.47788298434345605,
+          0.7295806625300914
+        ]
+      },
+      "specific_rate": {
+        "value": 0.12962962962962962,
+        "ci95": [
+          0.06423720712333773,
+          0.2442173032981712
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.65625,
+        "n": 32
+      },
+      "hit_rate": {
+        "value": 0.7272727272727273,
+        "ci95": [
+          0.4343546966810743,
+          0.9025394078669138
+        ],
+        "n": 11
+      },
+      "assertion_brier": {
+        "value": 0.18181818181818182,
+        "n": 11
+      }
+    },
+    "2023": {
+      "n": 47,
+      "grades": {
+        "R2": 22,
+        "R0": 13,
+        "R1": 12
+      },
+      "outcomes": {
+        "open": 8,
+        "not_assessed": 13,
+        "partly_correct": 3,
+        "correct": 5,
+        "undetermined": 17,
+        "incorrect": 1
+      },
+      "probability_stated": 1,
+      "resolvable_rate": {
+        "value": 0.723404255319149,
+        "ci95": [
+          0.5824143625833024,
+          0.8306343669787376
+        ]
+      },
+      "specific_rate": {
+        "value": 0.46808510638297873,
+        "ci95": [
+          0.3333168698001677,
+          0.6076761688338266
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.6538461538461539,
+        "n": 26
+      },
+      "hit_rate": {
+        "value": 0.7222222222222222,
+        "ci95": [
+          0.4019093438760834,
+          0.9095817442452301
+        ],
+        "n": 9
+      },
+      "assertion_brier": {
+        "value": 0.19444444444444445,
+        "n": 9
+      }
+    },
+    "2024": {
+      "n": 35,
+      "grades": {
+        "R2": 7,
+        "R0": 19,
+        "R1": 9
+      },
+      "outcomes": {
+        "incorrect": 2,
+        "partly_correct": 4,
+        "not_assessed": 19,
+        "correct": 5,
+        "undetermined": 5
+      },
+      "probability_stated": 9,
+      "resolvable_rate": {
+        "value": 0.45714285714285713,
+        "ci95": [
+          0.30466019182957504,
+          0.6181027504901676
+        ]
+      },
+      "specific_rate": {
+        "value": 0.2,
+        "ci95": [
+          0.10042446419270429,
+          0.3589161320454949
+        ]
+      },
+      "unverifiable_rate": {
+        "value": 0.3125,
+        "n": 16
+      },
+      "hit_rate": {
+        "value": 0.6363636363636364,
+        "ci95": [
+          0.35380117262012434,
+          0.8483352901086686
+        ],
+        "n": 11
+      },
+      "assertion_brier": {
+        "value": 0.25522727272727275,
+        "n": 11
+      }
+    },
+    "2025": {
+      "n": 12,
+      "grades": {
+        "R0": 3,
+        "R2": 5,
+        "R1": 4
+      },
+      "outcomes": {
+        "not_assessed": 3,
+        "open": 5,
+        "incorrect": 1,
+        "correct": 2,
+        "undetermined": 1
+      },
+      "probability_stated": 6,
+      "resolvable_rate": {
+        "value": 0.75,
+        "ci95": [
+          0.4676946629183366,
+          0.9110583323051143
+        ]
+      },
+      "specific_rate": {
+        "value": 0.4166666666666667,
+        "ci95": [
+          0.1932603124346072,
+          0.6804886891575758
+        ]
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 3
+      }
+    },
+    "2026": {
+      "n": 5,
+      "grades": {
+        "R2": 5
+      },
+      "outcomes": {
+        "open": 5
+      },
+      "probability_stated": 2,
+      "resolvable_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.5655175313406071,
+          1.0
+        ]
+      },
+      "specific_rate": {
+        "value": 1.0,
+        "ci95": [
+          0.5655175313406071,
+          1.0
+        ]
+      },
+      "hit_rate": {
+        "suppressed": "n < 5",
+        "n": 0
+      }
+    }
+  }
+}

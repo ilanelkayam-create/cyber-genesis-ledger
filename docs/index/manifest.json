@@ -1,0 +1,12 @@
+{
+  "edition": 1,
+  "as_of": "2026-11-28",
+  "named_dataset_sha256": "sha256:8eded12fcdce219a9459e99d784b8bee467a67b2c54e944775313dc7d0852364",
+  "method_sha256": "sha256:b7247ada40651e177cb1a6dc6a310cd26c0e05a80b7458038c2f737407a5aafd",
+  "files": {
+    "index.json": "sha256:a858367fbcda838c6f895ab0f9631237c1caa0e1567d7e5b27bd79402057783a",
+    "records.jsonl": "sha256:62d5bc482519efdd471a538c12415137a496b2bc749f938710b12e02ff671c3e",
+    "index.html": "sha256:50851ea7e937ab82a993af59b9004b46de8f04d1ee76e9064dd50d4a54b450e9"
+  },
+  "named_dataset_status": "committed; to be revealed after legal review and 14-day publisher notice"
+}

@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/standards/stix/x-cg-forecast/schemas/extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2.json",
+  "title": "x-cg-forecast",
+  "type": "object",
+  "description": "STIX 2.1 new SDO for a ledger-committed, scored cyber forecast. Common STIX properties follow the STIX 2.1 core schema.",
+  "required": [
+    "type",
+    "spec_version",
+    "id",
+    "created",
+    "modified",
+    "created_by_ref",
+    "extensions",
+    "issued_at",
+    "forecast_version",
+    "question_text",
+    "question_type",
+    "resolution_criterion",
+    "resolution_source",
+    "close_time",
+    "resolve_after",
+    "series_kind",
+    "status",
+    "ledger_record_hash"
+  ],
+  "properties": {
+    "type": {
+      "const": "x-cg-forecast"
+    },
+    "spec_version": {
+      "const": "2.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^x-cg-forecast--[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "modified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "created_by_ref": {
+      "type": "string",
+      "pattern": "^identity--"
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "external_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      }
+    },
+    "object_marking_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^marking-definition--"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "required": [
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2"
+      ],
+      "properties": {
+        "extension-definition--83a3b643-92f6-5403-b778-2deb6dc4c5d2": {
+          "type": "object",
+          "required": [
+            "extension_type"
+          ],
+          "properties": {
+            "extension_type": {
+              "const": "new-sdo"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "issued_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "forecast_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_slug": {
+      "type": "string"
+    },
+    "question_type": {
+      "enum": [
+        "binary",
+        "categorical",
+        "quantity",
+        "distribution"
+      ]
+    },
+    "resolution_criterion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "close_time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "resolve_after": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "series_kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "class_probabilities": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "p"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "quantiles": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "q",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "cdf_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "closed",
+        "resolved",
+        "annulled"
+      ]
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "ledger_record_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ledger_entry": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "about_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "binary"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "probability"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "categorical"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "class_probabilities"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "quantity"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "quantiles",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "question_type": {
+            "const": "distribution"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cdf_url",
+          "unit"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "outcome"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}
