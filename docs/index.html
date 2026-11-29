@@ -426,7 +426,7 @@ S.overview = () => {
       <dt>Signed</dt><dd>${esc(dt((last.signed_note.match(/time (\S+)/) || [])[1]))}</dd>
       <dt>Merkle root</dt><dd class="hash">${esc(last.root)}</dd>
       <dt>External stamps</dt><dd>${anchorTags(D.ledger.anchors[last.checkpoint_seq])}</dd></dl>` : '<div class="empty">No checkpoint yet.</div>'}
-      <div class="toolbar"><a class="btn" href="#verify">Verify it in this browser</a><a class="btn ghost" href="${PUBLIC_REPO}" target="_blank" rel="noopener">Public ledger repository</a></div>
+      <div class="toolbar"><a class="btn" href="#verify">Verify it in this browser</a>${D.profile === "public" ? '<a class="btn ghost" href="track-record/">Full track record</a>' : ""}<a class="btn ghost" href="${PUBLIC_REPO}" target="_blank" rel="noopener">Public ledger repository</a></div>
     </div>
   </div>
   <div class="grid g2">

@@ -16,7 +16,9 @@ The repository is updated automatically after each daily ledger run (about 06:15
 | `tools/verify_ledger.py` | Standalone verifier. It needs only `cryptography`. |
 | `tools/verify_commitments.py` | Checks a private-forecast proof package from a Cyber Genesis customer against the `fc.commitment.batch` events in this ledger: nothing changed, nothing left out, nothing committed late. |
 | `tools/anchor_checkpoints.py` | Creates, upgrades and checks the external anchors. |
+| `tools/build_track_record.py` | Rebuilds the track record page from `ledger/` alone (standard library only), so you can check that every number on it comes from the chain. |
 | `docs/index/` | The Cyber Predictions Accountability Index: published cyber predictions by other organisations, graded for whether they can be checked and scored against public evidence. Method in `ledger-ops/preregistrations/2026-11-28-accountability-index-method.md`. |
+| `docs/track-record/` | The track record: days running, questions, forecasts locked before close, checkpoints with their anchors, scores against the pre-registered baselines once questions resolve, and the Index totals. `track-record.json` holds the same numbers. |
 | `docs/` | The public web console: forecasts, scores, checkpoints and an in-browser verifier. Open `docs/index.html`, or the GitHub Pages site of this repository when it is enabled. |
 
 ## Verify it yourself
