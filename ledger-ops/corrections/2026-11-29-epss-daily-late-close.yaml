@@ -1,0 +1,11 @@
+ref: d1-epss-daily-ge-0p1-2026-11-30
+kind: other
+summary: The forecasts for this question were issued about seven hours after it closed, so under the pre-registered rules they will not be scored.
+detail: >-
+  The question opened in the daily run of 29 Nov 2026 (06:05 UTC) with a close time of 29 Nov 2026 00:00 UTC, because
+  the 1-day-ahead EPSS daily-file question closes at midnight before the run starts. Its platform and baseline
+  forecasts were issued at 07:09 UTC, after close. The pre-registration of 28 Nov 2026 (section 1) counts only forecasts
+  issued before close, so neither series is scored; the question still resolves and both forecasts stay on the chain.
+  From now on the daily job does not open a question whose close time has already passed, and the scorer enforces the
+  issued-before-close rule for live questions. No other question, forecast, scoring rule or evaluation point changes:
+  every other EPSS daily question is opened at least one day before it closes.
