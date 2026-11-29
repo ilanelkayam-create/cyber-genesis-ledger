@@ -216,6 +216,7 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <a href="#analytics" data-ico="chart">Analytics</a>
     <a href="#kev" data-ico="bug">Exploited CVEs <small id="nKev"></small></a>
     <a href="#signals" data-ico="pulse">Signals</a>
+    <a href="#history" data-ico="chart" id="navHistory">History</a>
     <a href="#atlas" data-ico="grid" id="navAtlas">Gap map</a>
     <a href="#frontier" data-ico="pulse">Frontier AI watch</a>
     <div class="grp">Research</div>
@@ -705,7 +706,7 @@ S.signals = () => {
       ${rTopics.map(t => `<tr><td>${esc(t.name)} <span class="tag plain">${esc(t.domain || "")}</span></td><td class="num">${fmt(t.works_12m, 1)}</td><td class="num">${t.velocity == null ? `<span class="muted small">${esc(t.status || "–")}</span>` : sgn(t.velocity)}</td>
         <td class="num hide-sm mono small">${t.velocity_ci90 ? t.velocity_ci90.map(v => sgn(v, 2)).join(" to ") : "–"}</td><td class="hide-sm">${t.balance?.state ? `<span class="tag ${t.balance.state === "significant" ? "bad" : t.balance.state === "watch" ? "warn" : "plain"}">${esc(t.balance.state)}</span>` : '<span class="muted small">insufficient</span>'}</td></tr>`).join("")}
       </tbody></table></div>`
-      : `<div class="empty"><b>The arXiv backfill is still running.</b><span>The daily job harvests cs.CR month by month from January 2023, about ten months per run, then switches to weekly. ${hv && hv.months ? `So far: ${fmt(hv.complete)} of ${fmt(hv.months)} months complete, ${fmt(hv.works)} works.` : "Topic velocity appears here once 24 months are in."}</span></div>`}
+      : `<div class="empty"><b>The arXiv backfill is still running.</b><span>The daily job harvests cs.CR month by month from January 2020, then switches to weekly. ${hv && hv.months ? `So far: ${fmt(hv.complete)} of ${fmt(hv.months)} months complete, ${fmt(hv.works)} works.` : "Topic velocity appears here once 24 months are in."}</span></div>`}
   </div>
   <div class="card"><h3>Product activity (GitHub and Hugging Face)</h3>
     ${mTopics.length ? `<div class="tablebox"><table><thead><tr><th>Topic</th><th class="num">New repositories, 12m</th><th class="num">Velocity</th><th class="num hide-sm">Activity indicator</th></tr></thead><tbody>
@@ -715,6 +716,68 @@ S.signals = () => {
   </div>`;
 };
 
+/* ───────────── history: the same measure in every year the sources reach ───────────── */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function hval(s, v) {
+  if (v == null) return "–";
+  return s.unit === "share" ? pct(v, 1) : fmt(v, s.unit === "days" || (s.summary === "mean" && v < 100) ? 1 : 0);
+}
+function hchg(c, invert = false) {
+  if (c == null || !isFinite(c)) return '<span class="muted">–</span>';
+  const up = c > 0, good = invert ? !up : up, t = (up ? "+" : c < 0 ? "−" : "") + Math.abs(c * 100).toFixed(1) + "%";
+  return `<span class="tag ${Math.abs(c) < 0.05 ? "plain" : good ? "seal" : "warn"}">${t}</span>`;
+}
+S.history = () => {
+  const H = D.history || {series: []}, list = H.series || [];
+  if (!list.length) return `<div class="head"><h2>History</h2></div><div class="empty"><b>No historic series yet.</b><span>The daily job fills them from KEV, EPSS, arXiv and GitHub.</span></div>`;
+  const s = list.find(x => x.key === state.hs) || list[0];
+  const years = Object.keys(s.by_year).sort(), lastY = years[years.length - 1];
+  const pts = Object.fromEntries(s.points.map(p => [p.t.slice(0, 7), p.v]));
+  const palette = y => y === lastY ? "var(--accent)" : y === String(+lastY - 1) ? "var(--warn)" : "var(--base)";
+  // a year with only a few months (a source's first load, such as KEV's initial catalog in Nov 2021) would set the
+  // scale for every other year, so the overlay starts at the first year with six months or more
+  const lines = years.filter(y => y === lastY || s.by_year[y].months >= 6).map(y => ({y, color: palette(y), width: y === lastY ? 2.6 : y === String(+lastY - 1) ? 2 : 1.2,
+    dash: y !== lastY && y !== String(+lastY - 1), pts: MONTHS.map((m, i) => ({t: m, v: pts[`${y}-${String(i + 1).padStart(2, "0")}`] ?? null}))}));
+  lines.sort((a, b) => (a.y === lastY) - (b.y === lastY) || (a.y === String(+lastY - 1)) - (b.y === String(+lastY - 1)));
+  const lm = s.last_month, se = lm.same_month_earlier_years || {}, ytd = s.ytd, t12 = s.trailing_12m;
+  const through = MONTHS[ytd.through_month - 1];
+  const ytdItems = Object.entries(ytd.by_year).sort().map(([y, v]) => ({label: y, short: y, v}));
+  const fy = v => hval(s, v);
+  const lmName = MONTHS[+lm.t.slice(5, 7) - 1] + " " + lm.t.slice(0, 4);
+  const row = x => `<tr class="click" data-hs="${esc(x.key)}" aria-selected="${x.key === s.key}"><td>${esc(x.label)} <span class="tag plain hide-sm">${esc(x.source)}</span></td>
+    <td class="num">${hval(x, x.last_month.v)}</td><td class="num">${hchg(x.last_month.change_vs_last_year)}</td>
+    <td class="num hide-sm">${hchg(x.last_month.change_vs_earlier_mean)}</td><td class="num">${hchg(x.ytd.change_vs_last_year)}</td>
+    <td class="num hide-sm">${hchg(x.trailing_12m.change)}</td><td class="mono small hide-sm">${esc(x.first.slice(0, 7))}</td></tr>`;
+  return `
+  <div class="head"><h2>History</h2>
+  <p class="lede">Each measure in every year the sources reach, so this year can be read against the years before it: the same month a year earlier, the average of that month in all earlier years, the year to date, and the last 12 months against the 12 before.</p></div>
+  <div class="tablebox"><table><thead><tr><th>Measure</th><th class="num">Last month</th><th class="num">vs a year earlier</th><th class="num hide-sm">vs earlier-year average</th><th class="num">Year to date vs last year</th><th class="num hide-sm">12 months vs prior 12</th><th class="hide-sm">Data from</th></tr></thead>
+  <tbody>${list.map(row).join("")}</tbody></table></div>
+  <p class="small muted">Green means higher, amber lower, by 5% or more. Higher is not always worse or better: read the measure. Select a row to chart it.</p>
+  <div class="head"><h3>${esc(s.label)}</h3><p class="small muted">${esc(s.source)} · ${esc(s.unit)} per month · ${s.summary === "sum" ? "years are summed" : "years are averaged"} · ${fmt(s.months)} months from ${esc(s.first.slice(0, 7))} to ${esc(s.last.slice(0, 7))}</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fy(lm.v)}</b><span>${esc(lmName)}</span></div>
+    <div class="tile"><b>${hchg(lm.change_vs_last_year)}</b><span>vs ${esc(MONTHS[+lm.t.slice(5, 7) - 1])} ${+lm.t.slice(0, 4) - 1} (${fy(lm.same_month_last_year)})</span></div>
+    <div class="tile"><b>${hchg(lm.change_vs_earlier_mean)}</b><span>vs the ${se.n || 0}-year average for ${esc(MONTHS[+lm.t.slice(5, 7) - 1])} (${fy(se.mean)}, range ${fy(se.min)} to ${fy(se.max)})</span></div>
+    <div class="tile"><b>${hchg(ytd.change_vs_last_year)}</b><span>Jan to ${esc(through)} ${esc(lastY)} vs the same months of ${+lastY - 1}</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Month by month, one line per year</h3>
+      ${lineChart(lines, {h: 230, fmtY: fy})}
+      ${legend(lines.slice().reverse().map(l => [l.color, l.y + (s.by_year[l.y].months < 12 ? ` (${s.by_year[l.y].months} months)` : "")]))}</div>
+    <div class="card"><h3>January to ${esc(through)}, each year</h3>
+      ${barChart(ytdItems, {h: 230, fmtY: fy, tip: it => `Jan–${through} ${it.label}: ${fy(it.v)}`})}
+      <p class="small muted">${s.summary === "sum" ? "Total" : "Average"} of the same months in each year, so a partial year compares fairly.${t12.value != null ? ` Last 12 months: ${fy(t12.value)} against ${fy(t12.previous_12m)} the 12 before (${hchg(t12.change)}).` : ""}</p></div>
+  </div>
+  <div class="card"><h3>Every year</h3><div class="tablebox"><table><thead><tr><th>Year</th><th class="num">${s.summary === "sum" ? "Total" : "Monthly average"}</th><th class="num">Months</th><th class="num">vs year before</th></tr></thead><tbody>
+    ${years.slice().reverse().map((y, i, a) => { const v = s.by_year[y], pv = s.by_year[String(+y - 1)];
+      const full = v.months === 12 && pv && pv.months === 12;
+      return `<tr><td class="mono">${esc(y)}</td><td class="num">${fy(v.value)}</td><td class="num">${v.months}</td><td class="num">${full || s.summary === "mean" ? hchg(pv ? v.value / pv.value - 1 : null) : '<span class="muted small">partial year</span>'}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    ${(s.model_changes || []).length ? `<p class="small muted">EPSS model changes (counts before and after are not strictly comparable): ${s.model_changes.map(c => `${esc(c.t.slice(0, 7))} → ${esc(c.model_version)}`).join(", ")}.</p>` : ""}
+  </div>
+  <ul class="plain small muted">${(H.notes || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
+};
 S.kev = () => {
   const K = D.kev, q = state.kq.toLowerCase();
   const items = K.recent.filter(v => (!state.kr || v.ransomware === "Known") && (!q || [v.cve, v.name, v.vendor, v.product, ...(v.cwes || [])].join(" ").toLowerCase().includes(q)));
@@ -1383,9 +1446,10 @@ function render() {
 function bindOnce() {
   const pane = $("#pane");
   pane.addEventListener("click", e => {
-    const t = e.target.closest("[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
+    const t = e.target.closest("[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
     if (!t) return;
-    if (t.dataset.ws) { state.ws = state.ws === t.dataset.ws ? null : t.dataset.ws; render(); }
+    if (t.dataset.hs) { state.hs = t.dataset.hs; render(); }
+    else if (t.dataset.ws) { state.ws = state.ws === t.dataset.ws ? null : t.dataset.ws; render(); }
     else if (t.dataset.fam) { state.fam = t.dataset.fam; remember(); render(); }
     else if (t.dataset.famgo) { state.fam = t.dataset.famgo; state.sel = null; remember(); location.hash = "forecasts"; }
     else if (t.dataset.lg) { state.lg = t.dataset.lg; render(); }
@@ -1428,6 +1492,7 @@ function header() {
   if (!D.ai) $("#navAdmin").hidden = true;
   if (!D.cri) $("#navExperts").hidden = true; else $("#nExp").textContent = D.cri.researchers.length;
   if (!Object.keys(D.gaps || {}).length) $("#navAtlas").hidden = true;
+  if (!(D.history?.series || []).length) $("#navHistory").hidden = true;
   if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
