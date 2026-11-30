@@ -1,0 +1,53 @@
+name: attack-watch
+# Near-real-time check for large AI-enabled or quantum-related attacks on a named industry or country.
+# Runs every 5 minutes, GitHub's shortest schedule (scheduled runs can start late or be dropped when GitHub is busy).
+# Each source is polled no more often than its own interval in tools/attack_watch.py, with conditional requests,
+# an organisational User-Agent, robots.txt and back-off. Only headlines, links and dates are kept, never article text.
+# Writes docs/watch/ (page, watch.json, alerts.xml) and opens an issue labelled attack-watch for each confirmed alert.
+# Commits only when the findings change, plus an hourly heartbeat, so the history stays readable.
+# Source: tools/attack_watch.py in the private platform repository, published here by the ledger mirror.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: attack-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the poll state (ETags, back-off, seen items)
+        uses: actions/cache/restore@v4
+        with:
+          path: .watch-state.json
+          key: attack-watch-state-${{ github.run_id }}
+          restore-keys: attack-watch-state-
+      - name: Check the sources
+        id: run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/attack_watch.py --state .watch-state.json --out docs/watch --repo "${{ github.repository }}" --issues | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the poll state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .watch-state.json
+          key: attack-watch-state-${{ github.run_id }}
+      - name: Commit
+        if: steps.run.outputs.commit != 'none'
+        run: |
+          git config user.name "cg-attack-watch"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/watch
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "attack-watch: ${{ steps.run.outputs.commit }} $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

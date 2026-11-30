@@ -221,6 +221,7 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <a href="#breakdowns" data-ico="grid" id="navBreak">By place, sector, attack</a>
     <a href="#atlas" data-ico="grid" id="navAtlas">Gap map</a>
     <a href="#frontier" data-ico="pulse">Frontier AI watch</a>
+    <a href="#watch" data-ico="bug" id="navWatch">AI and quantum attack watch <small id="nWatch"></small></a>
     <div class="grp">Research</div>
     <a href="#experts" data-ico="people" id="navExperts">Research experts <small id="nExp"></small></a>
     <a href="#whitespace" data-ico="target">Defense white space</a>
@@ -1639,6 +1640,32 @@ S.whitespace = () => {
     ${cats.map(c => `<tr><td class="small"><b>${esc(c.label)}</b><div class="mono muted">${esc(c.category_id)}</div></td><td class="small">${esc(c.definition)}</td><td class="hide-sm small">${esc(Array.isArray(c.units) ? c.units.join(", ") : typeof c.units === "object" ? Object.keys(c.units || {}).join(", ") : c.units || "")}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">The category scheme is not loaded yet.</div>'}
     <p class="small muted">Candidates are about product categories, never rankings of companies.</p></div>`;
 };
+S.watch = () => {
+  const LIVE = "https://ilanelkayam-create.github.io/cyber-genesis-ledger/watch/";
+  const head = `<div class="head"><h2>AI and quantum attack watch</h2>
+  <p class="lede">An automatic check every 5 minutes for large AI-enabled or quantum-related attacks on a named industry or country. Each finding links to its source with publisher, publication and retrieval time and licence. Keyword matches on public headlines and advisories, not verified analysis. <a href="${LIVE}" target="_blank" rel="noopener">Open the live page</a> (refreshes every minute).</p></div>`;
+  const W = D.watch;
+  if (!W) return head + `<div class="empty">No snapshot in this data yet. The watch runs in the public repository; this console copies its latest results at each data refresh. The live page has the current state.</div>`;
+  const fx = Object.fromEntries((W.findings || []).map(f => [f.id, f]));
+  const evs = W.events || [], c = W.counts || {};
+  const safe = u => /^https?:\/\//.test(u || "") ? u : "#";
+  return head + `
+  <div class="tiles">
+    <div class="tile"><b>${fmt(c.confirmed_alerts)}</b><span>confirmed alerts (30 days)</span></div>
+    <div class="tile"><b>${fmt(c.alerts)}</b><span>alerts incl. unconfirmed</span></div>
+    <div class="tile"><b>${fmt(c.watch)}</b><span>watch items</span></div>
+    <div class="tile"><b>${day(W.checked_at)}</b><span>snapshot ${esc(String(W.checked_at || "").slice(11, 16))} UTC</span></div>
+  </div>
+  <div class="note"><b>Alert</b>: ${esc(W.rules?.alert)}. <b>Confirmed</b>: ${esc(W.rules?.confirmed)}. Confirmed alerts open an issue in the public repository. Cadence: ${esc(W.cadence)}.</div>
+  <div class="card"><h3>Events</h3>${evs.length ? `<div class="tablebox tall" style="max-height:520px"><table><thead><tr><th>Level</th><th>Kind and target</th><th class="hide-sm">When</th><th>Sources</th></tr></thead><tbody>
+    ${evs.map(e => `<tr><td><span class="tag ${e.level === "alert" ? "bad" : "warn"}">${esc(e.level)}</span>${e.level === "alert" ? `<div class="small muted">${e.confirmed ? "confirmed" : "unconfirmed"}</div>` : ""}</td>
+      <td class="small"><b>${esc(e.title)}</b></td><td class="hide-sm mono small">${day(e.first)}${e.last && day(e.last) !== day(e.first) ? " – " + day(e.last) : ""}</td>
+      <td class="small">${e.findings.map(i => fx[i]).filter(Boolean).map(f => `<div><a href="${esc(safe(f.url))}" target="_blank" rel="noopener nofollow">${esc(f.title)}</a> <span class="muted">${esc(f.publisher)}${f.publisher !== f.source_name ? " via " + esc(f.source_name) : ""} · retrieved ${day(f.retrieved)} · ${esc(f.licence)}</span></div>`).join("")}</td></tr>`).join("")}
+    </tbody></table></div>` : '<div class="empty">No AI- or quantum-related attack on a named industry or country found in the last 30 days.</div>'}</div>
+  <div class="card"><h3>Sources checked</h3><div class="tablebox"><table><thead><tr><th>Source</th><th class="num">Every</th><th class="hide-sm">Licence</th><th>Last success</th><th class="hide-sm">Status</th></tr></thead><tbody>
+    ${(W.sources || []).map(s => `<tr><td class="small"><a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="tag plain">${esc(s.tier)}</span></td><td class="num mono small">${esc(s.every_min)} min</td><td class="hide-sm small">${s.licence_url ? `<a href="${esc(safe(s.licence_url))}" target="_blank" rel="noopener">${esc(s.licence)}</a>` : esc(s.licence)}; ${esc(s.storage)}</td><td class="mono small">${esc(String(s.last_ok || "–").slice(0, 16).replace("T", " "))}</td><td class="hide-sm small">${esc(s.last_status || "not polled yet")}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+};
 /* ───────────── routing and events ───────────── */
 const ROUTES = Object.keys(S);
 function render() {
@@ -1701,6 +1728,7 @@ function header() {
   if (!Object.keys(D.gaps || {}).length) $("#navAtlas").hidden = true;
   if (!(D.history?.series || []).length) $("#navHistory").hidden = true;
   if (!D.breakdowns?.dimensions) $("#navBreak").hidden = true;
+  if (D.watch?.counts) $("#nWatch").textContent = D.watch.counts.alerts || "";
   if (!D.tasks) $("#navSched").hidden = !D.ai; else $("#nSched").textContent = D.tasks.tasks.length;
   if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;

@@ -3,6 +3,8 @@ name: verify
 # using only the files in this repository.
 on:
   push:
+    paths-ignore:
+      - "docs/watch/**"   # attack-watch commits do not touch the ledger
   schedule:
     - cron: "40 7 * * *"
   workflow_dispatch:
