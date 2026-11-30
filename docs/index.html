@@ -189,6 +189,8 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
 .src .meta{font-size:.8rem;color:var(--muted)}
 .tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 @media (max-width:640px){.gsearch{flex-basis:100%;max-width:none}.gres .gr{grid-template-columns:minmax(0,1fr)}}
+details summary{cursor:pointer;color:var(--accent)}
+@media print{.band,.rail,footer,.toolbar,.chips.tabs{display:none!important}.shell{display:block}.pane{padding:0}.tablebox.tall{max-height:none;overflow:visible}body{background:#fff}}
 @media (prefers-reduced-motion:no-preference){tr.click,.rail a,.chip{transition:background .12s}}
 </style>
 
@@ -233,6 +235,12 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <a href="#tenants" data-ico="people" id="navTenants">Tenants <small id="nTen"></small></a>
     <a href="#scheduler" data-ico="clock" id="navSched">Scheduler <small id="nSched"></small></a>
     <a href="#admin" data-ico="gear" id="navAdmin">Admin</a>
+    <div class="grp">System</div>
+    <a href="#reports" data-ico="report">Reports <small id="nRep"></small></a>
+    <a href="#logs" data-ico="log" id="navLogs">Logs <small id="nLog"></small></a>
+    <a href="#users" data-ico="user" id="navUsers">Users <small id="nUsr"></small></a>
+    <a href="#groups" data-ico="group" id="navGroups">Groups <small id="nGrp"></small></a>
+    <a href="#customers" data-ico="building" id="navCust">Customers <small id="nCust"></small></a>
   </nav>
   <main class="pane" id="pane">
     <section><div class="empty">Loading the latest ledger data…</div></section>
@@ -1202,6 +1210,11 @@ const ICO = {
   chat: "M4 5h16v11H9l-5 4z",
   key: "M15 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10.5 13.5L3 21M6 18l2 2M8 16l2 2",
   clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3.5 2",
+  report: "M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8M9 9h3",
+  log: "M4 5h16M4 10h16M4 15h10M4 20h7M17 15l2 2l3-4",
+  user: "M12 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 3.5-7 8-7s8 3 8 7",
+  group: "M8 10a3 3 0 1 0 0-6a3 3 0 1 0 0 6M16 10a3 3 0 1 0 0-6a3 3 0 1 0 0 6M2 20c0-3 2.5-5 6-5s6 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3c3.5 0 6 2 6 5",
+  building: "M4 21V5l8-3v19M12 8l8 3v10M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2",
   gear: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
 };
 function icons() {
@@ -1447,6 +1460,8 @@ function buildIndex() {
   for (const v of D.kev.top_vendors || []) add("Vendor", v.name, `${v.n} KEV entries`, {go: "kev", kq: v.name});
   for (const [id, name] of Object.entries(D.techniques || {})) add("Technique", `${id} ${name}`, id.startsWith("AML") ? "MITRE ATLAS" : "MITRE ATT&CK", {go: "atlas", url: techUrl(id)});
   for (const c of libItems()) add("Source", c.name, `${c.g} · ${c.what}`, {go: "library", lq: c.name});
+  sysReportsInit();
+  for (const r of REPORTS) if (repAvail(r) === "ready") add("Report", `${r.id} ${r.title}`, `${RCATS[r.cat]} · ${r.desc}`, {go: "reports/" + r.id});
   for (const l of D.licences) add("Licence", l.name, `${l.status} · review ${l.review_due}`, {go: "sources"});
   if (D.cri) {
     for (const r of D.cri.researchers) add("Researcher", r.name, `${r.focus} · ${(r.tags || []).join(" ")} · ${(r.herculite || []).join(", ")}`, {go: "experts", eq: r.name});
@@ -1774,18 +1789,637 @@ function watchLive() {
 }
 setInterval(() => { if (location.hash === "#watch") watchLive(); }, 60000);
 /* ───────────── routing and events ───────────── */
+/* ───────────── System: reports, logs, users, groups, customers ─────────────
+   Reports are computed in the browser from this page's data (nothing is typed in by hand), so a report always
+   matches the data refresh shown in the band. Logs, users, groups and customers come from the internal `system`
+   section of app-data (src/cg/sysview.py) and are never part of the public view. */
+const SYS = () => D.system || null;
+const internalOnly = (title, lede = "") => `<div class="head"><h2>${title}</h2>${lede ? `<p class="lede">${lede}</p>` : ""}</div><div class="empty">${D.profile === "public" ? "This page is in the internal console only." : "This page fills in after the next console data refresh (the app-data job adds the system section)."}</div>`;
+const pctS = v => v == null ? null : v;                     // shares stay 0..1; the table formats them
+const topEntries = (o, n = 999) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).slice(0, n);
+const sumV = o => Object.values(o || {}).reduce((s, v) => s + (+v || 0), 0);
+const lastN = (o, n) => Object.entries(o || {}).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-n);
+const daysTo = s => s ? Math.round((Date.parse(s) - Date.now()) / 864e5) : null;
+const allForecasts = () => D.questions.flatMap(q => (q.forecasts || []).map(f => ({...f, q})));
+
+/* ── report framework ── */
+const RCATS = {
+  ledger: "Forecast ledger and accountability", kev: "Exploited vulnerabilities", trends: "Signals and long-run trends",
+  threat: "Threat landscape (incidents)", ai: "AI and quantum security", research: "Research and market intelligence",
+  sources: "Sources, licences and compliance", ops: "Platform operations", gov: "Governance, customers and access"};
+const REPORTS = [];
+function R(cat, title, o) { REPORTS.push({id: "R-" + String(REPORTS.length + 1).padStart(3, "0"), cat, title, cadence: "Daily", ...o}); }
+const repAvail = r => r.full && D.profile === "public" ? "internal" : (r.need && !r.need() ? "nodata" : "ready");
+const bars = (pairs, n = 24) => ({kind: "bar", items: pairs.slice(0, n).map(([label, v]) => ({label: String(label), short: String(label).length > 10 ? String(label).slice(0, 9) + "…" : String(label), v: +v || 0}))});
+
+/* A. forecast ledger and accountability */
+R("ledger", "Ledger status summary", {desc: "Size of the signed record, checkpoints and their external stamps, and the question book.", src: "ledger, questions", fr: "FR-FOR-07",
+  run: () => { const cps = D.ledger.checkpoints; const st = Object.entries(D.ledger.anchors || {});
+    return {tiles: [[fmt(D.ledger.events), "signed events"], [fmt(cps.length), "checkpoints"], [fmt(D.questions.filter(q => q.status === "open").length), "open questions"], [fmt(D.questions.filter(q => q.resolution).length), "resolved questions"]],
+      cols: [["Checkpoint", "num"], ["Entries", "num"], ["Signed by", "mono"], ["Merkle root", "mono"], ["Archive", "text"], ["Bitcoin (OTS)", "text"]],
+      rows: [...cps].reverse().map(c => { const a = D.ledger.anchors?.[c.checkpoint_seq] || {}; return [c.checkpoint_seq, c.tree_size, c.key_id, short(c.root), a.archive?.status || "–", a.ots?.status || "–"]; }),
+      notes: [`${st.length} of ${cps.length} checkpoints carry at least one external stamp.`]}; }});
+R("ledger", "Question register", {desc: "Every live forecast question with its family, class, window and status.", src: "questions", fr: "FR-FOR-01",
+  run: () => ({cols: [["Question", "text"], ["Slug", "mono"], ["Family", "text"], ["Class", "text"], ["Opens", "date"], ["Closes", "date"], ["Resolves", "date"], ["Status", "tag"]],
+    rows: D.questions.map(q => [q.title, q.slug, FAMILIES[family(q)], q.qclass, q.opens_at, q.closes_at, q.resolves_at, q.status])})});
+R("ledger", "Questions by family and status", {desc: "How the question book splits across forecast families and lifecycle states.", src: "questions", fr: "FR-FOR-01",
+  run: () => { const fams = {}; for (const q of D.questions) { const f = FAMILIES[family(q)]; fams[f] ||= {}; fams[f][q.status] = (fams[f][q.status] || 0) + 1; }
+    const sts = [...new Set(D.questions.map(q => q.status))];
+    return {chart: bars(Object.entries(fams).map(([f, o]) => [f, sumV(o)])), cols: [["Family", "text"], ...sts.map(s => [s, "num"]), ["Total", "num"]],
+      rows: Object.entries(fams).map(([f, o]) => [f, ...sts.map(s => o[s] || 0), sumV(o)])}; }});
+R("ledger", "Questions closing in the next 14 days", {desc: "Open questions whose forecasting window closes soon, oldest deadline first.", src: "questions", fr: "FR-FOR-01",
+  run: () => { const r = D.questions.filter(q => q.status === "open" && daysTo(q.closes_at) != null && daysTo(q.closes_at) >= 0 && daysTo(q.closes_at) <= 14).sort((a, b) => a.closes_at < b.closes_at ? -1 : 1);
+    return {tiles: [[fmt(r.length), "questions closing within 14 days"]], cols: [["Question", "text"], ["Closes", "date"], ["Days left", "num"], ["Resolves", "date"]], rows: r.map(q => [q.title, q.closes_at, daysTo(q.closes_at), q.resolves_at])}; }});
+R("ledger", "Resolutions and outcomes", {desc: "Resolved questions (live and backtest replay) with outcome, method, resolver and the hash of the source snapshot.", src: "questions, replay", fr: "FR-FOR-09",
+  run: () => { const r = [...D.questions, ...D.replay].filter(q => q.resolution);
+    return {tiles: [[fmt(r.length), "resolved"], [fmt(r.filter(q => q.resolution.method === "auto").length), "resolved automatically"], [fmt(r.filter(q => q.resolution.ambiguous).length), "ambiguous"]],
+      cols: [["Question", "text"], ["Mode", "text"], ["Outcome", "text"], ["Method", "text"], ["Resolver", "mono"], ["Resolved", "date"], ["Snapshot", "mono"]],
+      rows: r.map(q => [q.title, D.replay.includes(q) ? "backtest" : "live", JSON.stringify(q.resolution.outcome?.value ?? q.resolution.outcome), q.resolution.method, q.resolution.resolver, q.resolution.resolved_at, short(q.resolution.snapshot_sha256)])}; }});
+R("ledger", "Forecast issuance log", {desc: "Every forecast record on the live book: series, forecaster, issue time, disclosure and chain position.", src: "questions", fr: "FR-FOR-06",
+  run: () => { const f = allForecasts().sort((a, b) => a.issued_at < b.issued_at ? 1 : -1);
+    return {tiles: [[fmt(f.length), "forecast records"]], cols: [["Issued", "dt"], ["Question", "mono"], ["Series", "text"], ["Forecaster", "text"], ["Version", "num"], ["Disclosure", "tag"], ["Chain entry", "num"]],
+      rows: f.map(x => [x.issued_at, x.q.slug, x.series, fname(x.forecaster), x.version, x.disclosure, x.ledger?.chain_seq])}; }});
+R("ledger", "Forecasts by forecaster", {desc: "How many forecasts each model, baseline or analyst has on the record.", src: "questions, forecasters", fr: "FR-FOR-23",
+  run: () => { const c = {}; for (const f of allForecasts()) c[f.forecaster] = (c[f.forecaster] || 0) + 1; const e = topEntries(c);
+    return {chart: bars(e.map(([k, v]) => [fname(k), v])), cols: [["Forecaster", "text"], ["Id", "mono"], ["Forecasts", "num"]], rows: e.map(([k, v]) => [fname(k), k, v])}; }});
+R("ledger", "Live scoreboard", {desc: "Mean scores per forecaster, question class and scoring rule (lower is better for Brier, log and CRPS).", src: "scoreboard", fr: "FR-FOR-11",
+  need: () => D.scoreboard.length, run: () => ({cols: [["Mode", "text"], ["Class", "text"], ["Forecaster", "text"], ["Rule", "text"], ["N", "num"], ["Mean score", "n3"]],
+    rows: D.scoreboard.map(s => [s.mode, s.qclass, fname(s.forecaster), s.rule, s.n, s.mean])})});
+R("ledger", "Skill against baselines", {desc: "Skill score 1 − platform/baseline for each class and rule where both are scored (positive means the platform beats the baseline).", src: "scoreboard", fr: "FR-FOR-12",
+  need: () => D.scoreboard.length, run: () => { const rows = [];
+    for (const s of D.scoreboard.filter(x => !x.forecaster.startsWith("baseline."))) for (const b of D.scoreboard.filter(x => x.forecaster.startsWith("baseline.") && x.mode === s.mode && x.qclass === s.qclass && x.rule === s.rule))
+      rows.push([s.mode, s.qclass, s.rule, fname(s.forecaster), fname(b.forecaster), s.mean, b.mean, b.mean ? 1 - s.mean / b.mean : null]);
+    return {cols: [["Mode", "text"], ["Class", "text"], ["Rule", "text"], ["Forecaster", "text"], ["Baseline", "text"], ["Score", "n3"], ["Baseline score", "n3"], ["Skill", "pct"]], rows}; }});
+R("ledger", "Backtest summary", {desc: "Each walk-forward backtest: question class, metric, windows and when it ran.", src: "backtests", fr: "FR-FOR-18",
+  need: () => D.backtests.length, run: () => ({cols: [["Backtest", "text"], ["Class", "text"], ["Metric", "text"], ["Windows", "num"], ["First window", "date"], ["Last window", "date"], ["Finished", "dt"], ["Report hash", "mono"]],
+    rows: D.backtests.map(b => [b.name, b.qclass, b.metric, b.windows_n, b.first_window, b.last_window, b.finished_at, short(b.report_hash)])})});
+R("ledger", "Backtest results by forecaster", {desc: "Pooled results of every forecaster in every backtest: Brier, log score, calibration error and sharpness.", src: "backtests", fr: "FR-FOR-13",
+  need: () => D.backtests.length, run: () => ({cols: [["Backtest", "text"], ["Forecaster", "text"], ["N", "num"], ["Brier", "n4"], ["Log", "n4"], ["ECE", "n4"], ["Sharpness", "n4"], ["CRPS", "n3"]],
+    rows: D.backtests.flatMap(b => Object.entries(b.pooled || {}).map(([k, p]) => [b.name, fname(k), p.n, p.brier, p.log, p.ece, p.sharpness, p.crps]))})});
+R("ledger", "Forecaster registry", {desc: "Every registered forecaster: kind, version and model knowledge cut-off.", src: "forecasters", fr: "FR-FOR-20",
+  run: () => ({cols: [["Forecaster", "mono"], ["Kind", "text"], ["Version", "text"], ["Knowledge cut-off", "date"], ["Description", "text"]], rows: D.forecasters.map(f => [f.forecaster_id, f.kind, f.version, f.knowledge_cutoff, f.description])})});
+R("ledger", "Corrections log", {desc: "Every published correction. A correction is a new chain entry; originals are never edited.", src: "ops", fr: "FR-PUB-11", cadence: "On event",
+  run: () => ({tiles: [[fmt((D.ops.corrections || []).length), "corrections"]], cols: [["Published", "dt"], ["Kind", "text"], ["Refers to", "mono"], ["Chain entry", "num"], ["Detail", "text"]],
+    rows: (D.ops.corrections || []).map(c => [c.at, c.kind, c.ref, c.chain_seq, c.summary || c.detail])})});
+R("ledger", "Pre-registered scoring rules", {desc: "Scoring rules published before the outcomes they apply to, with file hash and chain entry.", src: "ops", fr: "FR-FOR-11", cadence: "On event",
+  run: () => ({cols: [["Published", "dt"], ["Title", "text"], ["Chain entry", "num"], ["File SHA-256", "mono"]], rows: (D.ops.preregistrations || []).map(p => [p.at, p.title, p.chain_seq, short(p.file_sha256)])})});
+R("ledger", "Private forecast commitments", {desc: "Hash-committed private forecast scopes: batches, commitments and last chain entry.", src: "commitments", fr: "FR-FOR-16",
+  run: () => ({tiles: [[fmt((D.commitments || []).length), "scopes"]], cols: [["Scope", "mono"], ["State", "tag"], ["Batches", "num"], ["Commitments", "num"], ["First", "date"], ["Last", "date"]],
+    rows: (D.commitments || []).map(c => [short(c.scope_tag), c.state, c.batches, c.commitments, c.first_at, c.last_at])})});
+R("ledger", "Framework versions frozen at issue", {desc: "Which framework versions (EPSS, ATT&CK, ATLAS, KEV) each question froze when it was issued.", src: "questions", fr: "FR-FOR-19",
+  run: () => { const c = {}; for (const q of D.questions) for (const [k, v] of Object.entries(q.framework_versions || {})) { const key = k + " " + v; c[key] = (c[key] || 0) + 1; }
+    return {cols: [["Framework", "text"], ["Version", "mono"], ["Questions", "num"]], rows: topEntries(c).map(([k, n]) => [k.split(" ")[0], k.split(" ").slice(1).join(" "), n])}; }});
+R("ledger", "Issued-before-close check", {desc: "Integrity check: forecasts issued after their question closed. These are kept on the chain but not scored.", src: "questions", fr: "FR-FOR-06",
+  run: () => { const late = allForecasts().filter(f => f.q.closes_at && f.issued_at > f.q.closes_at);
+    return {tiles: [[fmt(late.length), "late forecasts"], [fmt(allForecasts().length), "forecasts checked"]], cols: [["Question", "mono"], ["Closes", "dt"], ["Issued", "dt"], ["Series", "text"], ["Chain entry", "num"]],
+      rows: late.map(f => [f.q.slug, f.q.closes_at, f.issued_at, f.series, f.ledger?.chain_seq]), notes: ["See the corrections log for how late forecasts are handled."]}; }});
+R("ledger", "Ledger activity by day", {desc: "Signed events appended to the chain per day.", src: "ledger", fr: "FR-KG-02",
+  run: () => { const e = Object.entries(D.ledger.events_by_day || {}); return {chart: bars(e, 60), cols: [["Day", "date"], ["Events", "num"]], rows: e}; }});
+R("ledger", "Ledger events by type", {desc: "All chain entries by event type since the genesis entry.", src: "ledger", fr: "FR-KG-02",
+  run: () => { const e = topEntries(D.ledger.events_by_type); return {chart: bars(e, 14), cols: [["Event type", "mono"], ["Events", "num"], ["Share", "pct"]], rows: e.map(([k, v]) => [k, v, v / D.ledger.events])}; }});
+R("ledger", "External anchoring status", {desc: "For each checkpoint: Internet Archive snapshot, Bitcoin timestamp and RFC 3161 tokens.", src: "ledger", fr: "FR-FOR-07",
+  run: () => ({cols: [["Checkpoint", "num"], ["First anchored", "dt"], ["Archive", "text"], ["Bitcoin (OTS)", "text"], ["RFC 3161", "text"]],
+    rows: Object.values(D.ledger.anchors || {}).map(a => [a.checkpoint_seq, a.first_anchored_at, a.archive?.status || "–", a.ots?.status || "–", Object.keys(a.tsa || {}).map(k => k + (a.tsa[k]?.status ? " " + a.tsa[k].status : "")).join(", ") || "–"])})});
+
+/* B. exploited vulnerabilities */
+const K = () => D.kev;
+R("kev", "KEV executive summary", {desc: "The CISA Known Exploited Vulnerabilities catalogue at a glance.", src: "kev",
+  run: () => ({tiles: [[fmt(K().total), "exploited CVEs"], [pct(K().ransomware_known / K().total), "known ransomware use"], [fmt(K().vendors_distinct), "vendors"], [fmt(K().cwes_distinct), "weakness classes"]],
+    cols: [["Measure", "text"], ["Value", "text"]], rows: [["Total entries", fmt(K().total)], ["Known ransomware use", fmt(K().ransomware_known)], ["AI-stack entries", fmt(K().ai_stack_total)], ["Distinct vendors", fmt(K().vendors_distinct)], ["Distinct CWEs", fmt(K().cwes_distinct)], ["Top vendor", `${K().top_vendors?.[0]?.name} (${K().top_vendors?.[0]?.n})`], ["Top weakness", `${K().top_cwes?.[0]?.cwe} (${K().top_cwes?.[0]?.n})`]]})});
+R("kev", "KEV additions by month", {desc: "New exploited vulnerabilities listed per month (last 36 months).", src: "kev",
+  run: () => { const e = lastN(K().by_month, 36); return {chart: bars(e, 36), cols: [["Month", "text"], ["Added", "num"]], rows: e}; }});
+R("kev", "KEV additions by year", {desc: "Entries per year with the share known to be used by ransomware.", src: "kev",
+  run: () => { const e = Object.entries(K().by_year); return {chart: bars(e), cols: [["Year", "text"], ["Added", "num"], ["Ransomware", "num"], ["Ransomware share", "pct"]], rows: e.map(([y, n]) => [y, n, K().ransomware_by_year?.[y] || 0, n ? (K().ransomware_by_year?.[y] || 0) / n : null])}; }});
+R("kev", "Top vendors in KEV", {desc: "Vendors with the most exploited vulnerabilities.", src: "kev",
+  run: () => { const e = (K().top_vendors || []).map(v => [v.name, v.n]); return {chart: bars(e, 20), cols: [["Vendor", "text"], ["Entries", "num"], ["Share", "pct"]], rows: e.map(([k, n]) => [k, n, n / K().total])}; }});
+R("kev", "Top products in KEV", {desc: "Products with the most exploited vulnerabilities.", src: "kev",
+  run: () => { const e = (K().top_products || []).map(v => [v.name || [v.vendor, v.product].filter(Boolean).join(" "), v.n]); return {chart: bars(e, 20), cols: [["Product", "text"], ["Entries", "num"]], rows: e}; }});
+R("kev", "Top weakness classes (CWE)", {desc: "The CWE classes behind the most exploited vulnerabilities.", src: "kev",
+  run: () => { const e = (K().top_cwes || []).map(c => [c.cwe, c.n]); return {chart: bars(e, 20), cols: [["CWE", "mono"], ["Name", "text"], ["Entries", "num"]], rows: e.map(([c, n]) => [c, cweName(c), n])}; }});
+R("kev", "CVE age at listing", {desc: "KEV entries by the year of the CVE identifier: how old the exploited flaws are.", src: "kev",
+  run: () => { const e = Object.entries(K().cve_year || {}); return {chart: bars(e, 40), cols: [["CVE year", "text"], ["Entries", "num"]], rows: e}; }});
+R("kev", "Remediation windows", {desc: "Days CISA gives agencies between listing and the due date.", src: "kev",
+  run: () => { const e = (K().remediation_window || []).map(b => [b.bucket, b.n]); return {chart: bars(e), cols: [["Window", "text"], ["Entries", "num"]], rows: e}; }});
+R("kev", "KEV additions by weekday", {desc: "Day of the week entries are added (UTC).", src: "kev",
+  run: () => { const W = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const e = (K().weekday || []).map((n, i) => [W[i], n]); return {chart: bars(e), cols: [["Weekday", "text"], ["Entries", "num"]], rows: e}; }});
+R("kev", "Recent KEV additions (30 days)", {desc: "Every entry added in the last 30 days, newest first.", src: "kev",
+  run: () => { const r = K().recent.filter(v => daysTo(v.date_added) >= -30); return {tiles: [[fmt(r.length), "added in 30 days"]], cols: [["Added", "date"], ["CVE", "mono"], ["Vendor", "text"], ["Product", "text"], ["Name", "text"], ["Due", "date"], ["Ransomware", "text"]], rows: r.map(v => [v.date_added, v.cve, v.vendor, v.product, v.name, v.due_date, v.ransomware])}; }});
+R("kev", "KEV due dates: next 14 days and last 30 days", {desc: "Entries whose federal remediation due date fell in the last 30 days or falls within the next 14.", src: "kev",
+  run: () => { const r = K().recent.filter(v => v.due_date && daysTo(v.due_date) <= 14 && daysTo(v.due_date) >= -30).sort((a, b) => a.due_date < b.due_date ? -1 : 1);
+    return {tiles: [[fmt(r.filter(v => daysTo(v.due_date) < 0).length), "due date passed in the last 30 days"], [fmt(r.filter(v => daysTo(v.due_date) >= 0).length), "due within 14 days"]], cols: [["Due", "date"], ["Days", "num"], ["CVE", "mono"], ["Vendor", "text"], ["Product", "text"]], rows: r.map(v => [v.due_date, daysTo(v.due_date), v.cve, v.vendor, v.product])}; }});
+R("kev", "Exploited vulnerabilities in the AI stack", {desc: "KEV entries in AI frameworks, model servers, vector stores and AI tooling.", src: "kev",
+  run: () => { const r = K().recent.filter(v => v.ai); return {tiles: [[fmt(K().ai_stack_total), "AI-stack entries in all of KEV"], [fmt(r.length), "among recent entries"]], cols: [["Added", "date"], ["CVE", "mono"], ["Vendor", "text"], ["Product", "text"], ["AI component", "text"]], rows: r.map(v => [v.date_added, v.cve, v.vendor, v.product, typeof v.ai === "object" ? JSON.stringify(v.ai) : v.ai])}; }});
+R("kev", "Recent ransomware-linked entries", {desc: "Recent KEV additions marked as known ransomware use.", src: "kev",
+  run: () => { const r = K().recent.filter(v => v.ransomware === "Known"); return {tiles: [[fmt(r.length), "recent entries with known ransomware use"]], cols: [["Added", "date"], ["CVE", "mono"], ["Vendor", "text"], ["Product", "text"], ["Name", "text"]], rows: r.map(v => [v.date_added, v.cve, v.vendor, v.product, v.name])}; }});
+R("kev", "Recent additions by vendor (90 days)", {desc: "Which vendors had exploited vulnerabilities listed in the last 90 days.", src: "kev",
+  run: () => { const c = {}; for (const v of K().recent.filter(v => daysTo(v.date_added) >= -90)) c[v.vendor] = (c[v.vendor] || 0) + 1; const e = topEntries(c); return {chart: bars(e, 20), cols: [["Vendor", "text"], ["Entries", "num"]], rows: e}; }});
+R("kev", "Recent additions by weakness (90 days)", {desc: "Weakness classes behind entries listed in the last 90 days.", src: "kev",
+  run: () => { const c = {}; for (const v of K().recent.filter(v => daysTo(v.date_added) >= -90)) for (const w of v.cwes || ["(none)"]) c[w] = (c[w] || 0) + 1; const e = topEntries(c); return {chart: bars(e, 20), cols: [["CWE", "mono"], ["Name", "text"], ["Entries", "num"]], rows: e.map(([w, n]) => [w, cweName(w), n])}; }});
+
+/* C. signals and long-run trends: one report per history series, plus the comparison */
+function sysReportsInit() {
+  if (REPORTS.some(r => r.cat === "trends")) return;
+  const at = REPORTS.findIndex(r => r.cat !== "ledger" && r.cat !== "kev");
+  const add = [];
+  for (const s of (D.history?.series || [])) add.push({cat: "trends", title: s.label, desc: `${s.label} (${s.unit}), monthly from ${day(s.first)} to ${day(s.last)}, with yearly totals. Source: ${s.source}.`, src: "history", cadence: "Monthly",
+    run: () => ({tiles: [[fmt(s.trailing_12m?.value ?? s.trailing_12m ?? null, s.summary === "sum" ? 0 : 2), "trailing 12 months"], [fmt(s.ytd?.value ?? s.ytd ?? null, s.summary === "sum" ? 0 : 2), "year to date"], [fmt(s.months), "months"]],
+      chart: {kind: "line", series: [{color: "var(--accent)", pts: s.points}]}, cols: [["Month", "date"], [s.unit, "n2"]], rows: s.points.map(p => [p.t, p.v])})});
+  add.push({cat: "trends", title: "Year-over-year comparison of all signals", desc: "Each long-run signal by calendar year, so this year can be read against the past.", src: "history", cadence: "Monthly",
+    run: () => { const yrs = [...new Set((D.history.series || []).flatMap(s => Object.keys(s.by_year || {})))].sort();
+      return {cols: [["Signal", "text"], ...yrs.map(y => [y, "n1"])], rows: (D.history.series || []).map(s => [s.label, ...yrs.map(y => { const v = s.by_year?.[y]; return v == null ? null : typeof v === "object" ? (v.value ?? v.sum ?? v.mean ?? null) : v; })]), notes: D.history.notes || []}; }});
+  REPORTS.splice(at, 0, ...add);
+  REPORTS.forEach((r, i) => r.id = "R-" + String(i + 1).padStart(3, "0"));
+}
+
+/* D. threat landscape (VCDB aggregates, CC BY-SA 4.0) */
+const BD = () => D.breakdowns;
+for (const [dim, label] of [["country", "country"], ["us_state", "US state"], ["region", "world region"], ["industry", "industry"], ["attack", "attack type"], ["technique", "technique"], ["focus", "attack focus"], ["ai", "AI involvement"]])
+  R("threat", `Incidents by ${label}`, {desc: `Share of incidents per ${label}, all years and the recent window against the baseline, with the change in percentage points and its z-score.`, src: "breakdowns (VCDB, CC BY-SA 4.0)", cadence: "Weekly",
+    need: () => BD()?.dimensions?.[dim], run: () => { const d = BD().dimensions[dim];
+      return {tiles: [[fmt(d.known), "incidents with a known " + label], [fmt(d.recent_n), "in the recent window"], [fmt(d.categories.filter(c => c.flag).length), "significant shifts"]],
+        chart: bars(d.categories.map(c => [c.name, c.n]), 20), cols: [[label, "text"], ["Incidents", "num"], ["Share", "pct"], ["Recent share", "pct"], ["Baseline share", "pct"], ["Change", "pp"], ["z", "n1"], ["Flag", "tag"]],
+        rows: d.categories.map(c => [c.name, c.n, c.share, c.recent_share, c.baseline_share, c.change_pp, c.z, c.flag ? "shift" : ""])}; }});
+R("threat", "Significant shifts across all dimensions", {desc: "Every category whose recent share moved by three or more standard errors from the baseline.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.shifts, run: () => ({tiles: [[fmt(BD().shifts.length), "flagged shifts"]], cols: [["Dimension", "text"], ["Category", "text"], ["Recent share", "pct"], ["Baseline share", "pct"], ["Change", "pp"], ["z", "n1"]],
+    rows: BD().shifts.map(s => [s.dim, s.name, s.recent_share, s.baseline_share, s.change_pp, s.z])})});
+R("threat", "Incidents by year", {desc: "Incidents in the database per year, after scope and sampling exclusions.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.method, run: () => { const e = Object.entries(BD().method.incidents_by_year || {}); return {chart: bars(e), cols: [["Year", "text"], ["Incidents", "num"]], rows: e, notes: [`Recent window: ${(BD().method.recent_years || []).join(", ")}; baseline ${BD().method.baseline_years?.[0]}–${BD().method.baseline_years?.slice(-1)[0]}.`]}; }});
+R("threat", "Industry by attack type (cross-tab)", {desc: "Incident counts for each industry and attack type, all years.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.periods?.all?.cross?.length, run: () => { const x = BD().periods.all.cross.find(c => c.row === "industry" && c.col === "attack") || BD().periods.all.cross[0];
+    const cell = (r, c) => (x.cells || []).find(z => z.row === r && z.col === c);
+    return {tiles: [[fmt(x.n), "incidents with both known"]], cols: [[x.row, "text"], ...x.cols.map(c => [c, "num"])], rows: x.rows.map(r => [r, ...x.cols.map(c => cell(r, c)?.n ?? 0)]),
+      notes: ["Cells where an industry differs from the rest by three or more standard errors: " + (x.cells || []).filter(z => z.flag).slice(0, 12).map(z => `${z.row} × ${z.col} (${sgn(z.diff_pp, 1)} pp)`).join("; ") + "."]}; }});
+R("threat", "Mass events left out of the statistics", {desc: "Single campaigns or published victim lists coded as many records, which would distort shares if counted.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.mass_events, run: () => ({tiles: [[fmt(BD().mass_events.length), "mass events"], [fmt(BD().method.mass_event_records), "records excluded"]], cols: [["Event", "text"], ["Records", "num"], ["Years", "text"], ["Industry", "text"], ["Country", "text"], ["Attack", "text"]],
+    rows: BD().mass_events.map(m => [m.label, m.records, (m.years || []).join(", "), (m.industry || []).join(", "), (m.country || []).join(", "), (m.attack || []).join(", ")])})});
+/* E. AI and quantum security */
+R("ai", "AI-tagged incidents", {desc: "Incidents where AI was the means, the target or the cause of the weakness, by category and year.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.ai, run: () => ({tiles: [[fmt(BD().ai.tagged), "AI-tagged incidents"], [fmt(BD().ai.tagged_all_records), "incl. excluded records"]], chart: bars(Object.entries(BD().ai.by_year || {})),
+    cols: [["Category", "text"], ["Incidents", "num"]], rows: Object.entries(BD().ai.by_category || {}), notes: [BD().ai.method]})});
+R("ai", "Quantum-attack check", {desc: "Whether any incident describes an attack that used a quantum computer or quantum cryptanalysis.", src: "breakdowns", cadence: "Weekly",
+  need: () => BD()?.quantum, run: () => ({tiles: [[fmt(BD().quantum.attack_incidents), "quantum attack incidents"], [fmt(BD().quantum.records_checked), "records checked"], [fmt(BD().quantum.keyword_hits_not_attacks), "keyword hits that are not attacks"]], cols: [["Measure", "text"], ["Value", "num"]], rows: [["Attack incidents", BD().quantum.attack_incidents], ["Keyword hits, not attacks", BD().quantum.keyword_hits_not_attacks], ["Records checked", BD().quantum.records_checked]], notes: [BD().quantum.method]})});
+R("ai", "Attacks on AI systems (MITRE ATLAS case studies)", {desc: "Published case studies of attacks on machine-learning systems, incidents and exercises per year.", src: "breakdowns.atlas", cadence: "Weekly",
+  need: () => BD()?.atlas?.by_year, run: () => { const e = Object.entries(BD().atlas.by_year); return {tiles: [[fmt(BD().atlas.studies), "case studies"], [fmt(BD().atlas.incidents), "real incidents"]], chart: bars(e.map(([y, o]) => [y, (o.incident || 0) + (o.exercise || 0)])), cols: [["Year", "text"], ["Incidents", "num"], ["Exercises", "num"]], rows: e.map(([y, o]) => [y, o.incident || 0, o.exercise || 0])}; }});
+R("ai", "AI early-warning alerts", {desc: "Today's alerts from the AI early-warning module: AI-stack KEV entries, AI advisories, EPSS jumps.", src: "early_warning",
+  need: () => (D.early_warning?.alerts || []).length, run: () => { const a = D.early_warning.alerts; return {tiles: [[fmt(a.length), "alerts"], [fmt(a.filter(x => x.level === "high").length), "high"]], cols: [["Level", "tag"], ["Kind", "text"], ["Alert", "text"], ["CVE", "mono"], ["Source", "link"]], rows: a.map(x => [x.level, x.kind, x.title, x.cve, x.url])}; }});
+R("ai", "AI and quantum attack watch: events", {desc: "Grouped reports of large AI-enabled or quantum-related attacks on an industry or country, with confirmation status.", src: "watch", cadence: "Every 5 minutes",
+  need: () => (D.watch?.events || []).length, run: () => ({tiles: [[fmt(D.watch.counts?.alerts), "alerts"], [fmt(D.watch.counts?.confirmed_alerts), "confirmed"], [fmt(D.watch.counts?.watch), "on watch"]],
+    cols: [["Level", "tag"], ["Event", "text"], ["First seen", "dt"], ["Confirmed", "text"], ["Publishers", "text"]], rows: D.watch.events.map(e => [e.level, e.title, e.first, e.confirmed ? "yes" : "no", (e.publishers || []).join(", ")])})});
+R("ai", "Attack watch: source health", {desc: "Each watched source: tier, polling interval, last success and error count.", src: "watch", cadence: "Every 5 minutes",
+  need: () => (D.watch?.sources || []).length, run: () => ({cols: [["Source", "text"], ["Tier", "text"], ["Every (min)", "num"], ["Last OK", "dt"], ["Last status", "text"], ["Errors", "num"]], rows: D.watch.sources.map(s => [s.name, s.tier, s.every_min, s.last_ok, s.last_status, s.errors])})});
+R("ai", "Coverage of watch alerts", {desc: "Whether the platform's statistics cover each alert's sector, country and technique, and the gaps found.", src: "watch_coverage", cadence: "Daily",
+  need: () => D.watch_coverage?.alerts, run: () => ({tiles: [[fmt(D.watch_coverage.alerts.length), "alerts checked"], [fmt(D.watch_coverage.alerts.filter(a => !a.covered).length), "not fully covered"], [fmt((D.watch_coverage.gaps || []).length), "open gaps"]],
+    cols: [["Alert", "text"], ["Check", "text"], ["Value", "text"], ["Covered", "tag"], ["Detail", "text"]], rows: D.watch_coverage.alerts.flatMap(a => a.checks.map(c => [a.title, c.type, c.value, c.covered ? "yes" : "no", c.detail]))})});
+R("ai", "Frontier AI scenario weights", {desc: "Scenario band weights for AI capability growth, their history and the next review date.", src: "frontier", cadence: "Quarterly",
+  need: () => D.frontier?.weights, run: () => { const w = D.frontier.weights; return {tiles: Object.entries(w.weights || {}).map(([k, v]) => [pct(v, 0), k]), cols: [["Version", "num"], ["Status", "tag"], ["From", "date"], ["To", "date"], ["Weights", "text"], ["Rationale", "text"]],
+    rows: (D.frontier.weights_history || []).map(h => [h.version, h.status, h.effective_from, h.effective_to, Object.entries(h.weights || {}).map(([k, v]) => `${k} ${pct(v, 0)}`).join(", "), h.rationale]), notes: [`Next review due ${day(w.next_review_due)}.`]}; }});
+R("ai", "AI-security forecast questions", {desc: "Questions about AI-infrastructure exploitation, prompt-injection advisories and attacks on AI systems.", src: "questions",
+  run: () => { const r = D.questions.filter(q => ["ai-kev", "ai-adv", "atlas"].includes(family(q))); return {tiles: [[fmt(r.length), "AI-security questions"]], cols: [["Question", "text"], ["Family", "text"], ["Status", "tag"], ["Resolves", "date"]], rows: r.map(q => [q.title, FAMILIES[family(q)], q.status, q.resolves_at])}; }});
+R("ai", "Copilot refusals by category", {desc: "Requests the copilot refused (exploit development, targeting, intrusion), by category.", src: "ai", fr: "FR-AIG-07", full: true,
+  need: () => D.ai?.refusals, run: () => ({chart: bars(D.ai.refusals.map(r => [r.category, r.n])), cols: [["Category", "text"], ["Refusals", "num"]], rows: D.ai.refusals.map(r => [r.category, r.n])})});
+R("ai", "AI gateway calls and cost", {desc: "Model calls through the AI gateway by task class and route, with tokens and cost.", src: "ai", fr: "FR-AIG-01", full: true,
+  need: () => D.ai?.calls, run: () => ({tiles: [[fmt(sumV(Object.fromEntries(D.ai.calls.map((c, i) => [i, c.n])))), "calls"], ["$" + fmt(D.ai.calls.reduce((s, c) => s + (+c.usd || 0), 0), 2), "cost"]],
+    cols: [["Task class", "text"], ["Route", "mono"], ["Status", "tag"], ["Calls", "num"], ["Tokens in", "num"], ["Tokens out", "num"], ["USD", "n2"]], rows: D.ai.calls.map(c => [c.task_class, c.route_id, c.status, c.n, c.tin, c.tout, c.usd])})});
+R("ai", "Agent proposals and policy checks", {desc: "Proposals raised by engines, their policy checks and human decisions.", src: "ai", fr: "FR-AIG-12", full: true,
+  need: () => D.ai?.proposals, run: () => ({tiles: [[fmt(D.ai.proposals.length), "proposals"], [fmt(D.ai.proposals.filter(p => p.status === "pending").length), "pending"]],
+    cols: [["Created", "dt"], ["Kind", "text"], ["Title", "text"], ["Proposed by", "mono"], ["Status", "tag"], ["Checks passed", "text"]], rows: D.ai.proposals.map(p => { const c = Object.values(p.policy_checks || {}); return [p.created_at, p.kind, p.title, p.proposed_by, p.status, `${c.filter(x => x.pass).length}/${c.length}`]; })})});
+
+/* F. research and market intelligence */
+const RT = () => D.research?.topics || [];
+R("research", "Research topic shares (12 months)", {desc: "Share of arXiv cs.CR works per tracked topic over the last 12 months.", src: "research", cadence: "Weekly", fr: "FR-SIG-02",
+  need: () => RT().length, run: () => { const t = [...RT()].sort((a, b) => b.share_12m - a.share_12m); return {chart: bars(t.map(x => [x.name, +(x.share_12m * 100).toFixed(2)]), 21), cols: [["Topic", "text"], ["Domain", "text"], ["Works (12 m)", "n1"], ["Share", "pct"]], rows: t.map(x => [x.name, x.domain, x.works_12m, x.share_12m])}; }});
+R("research", "Research momentum leaders", {desc: "Topics whose publication rate is accelerating fastest (momentum z-score and velocity).", src: "research", cadence: "Weekly", fr: "FR-SIG-02",
+  need: () => RT().length, run: () => { const t = [...RT()].sort((a, b) => b.momentum_z - a.momentum_z); return {cols: [["Topic", "text"], ["Momentum z", "n2"], ["Velocity", "n3"], ["Acceleration", "n3"], ["Works (12 m)", "n1"]], rows: t.map(x => [x.name, x.momentum_z, x.velocity, x.acceleration, x.works_12m])}; }});
+R("research", "Defensive against offensive research balance", {desc: "Per topic, how defensive and offensive work compare in volume and growth, and whether defence lags.", src: "research", cadence: "Weekly", fr: "FR-GAP-03",
+  need: () => RT().length, run: () => ({cols: [["Topic", "text"], ["State", "tag"], ["Defensive (24 m)", "n1"], ["Offensive (24 m)", "n1"], ["Velocity balance", "n3"], ["Defence lag (months)", "num"]], rows: RT().map(x => [x.name, x.balance?.state, x.balance?.v24_defensive, x.balance?.v24_offensive, x.balance?.velocity_balance, x.balance?.defence_lag_months])})});
+R("research", "Research harvest coverage", {desc: "Which months of the arXiv corpus are fully harvested, and the corpus definition.", src: "research", cadence: "Weekly",
+  need: () => D.research?.harvest, run: () => { const h = D.research.harvest; return {tiles: [[fmt(h.works), "works"], [`${h.complete}/${h.months}`, "months complete"], [day(h.first) + " → " + day(h.last), "range"]], cols: [["Item", "text"], ["Value", "text"]], rows: [["Corpus", D.research.corpus?.definition], ["Query", D.research.corpus?.query], ["Classifier", D.research.classifier], ["Missing months", (D.research.missing_months || []).join(", ") || "none"]], notes: D.research.limitations || []}; }});
+R("research", "Product activity by topic (GitHub and Hugging Face)", {desc: "New repositories and models per topic over 12 months, and their growth.", src: "market", cadence: "Weekly", fr: "FR-MKT-03",
+  need: () => (D.market?.topics || []).length, run: () => { const t = [...D.market.topics].sort((a, b) => (b.github?.new_12m || 0) - (a.github?.new_12m || 0)); return {chart: bars(t.map(x => [x.name, x.github?.new_12m || 0]), 20), cols: [["Topic", "text"], ["GitHub new (12 m)", "num"], ["GitHub velocity", "n2"], ["HF new (12 m)", "num"], ["HF velocity", "n2"]], rows: t.map(x => [x.name, x.github?.new_12m, x.github?.velocity, x.huggingface?.new_12m, x.huggingface?.velocity])}; }});
+R("research", "Research against product activity", {desc: "Topics where research and product building diverge: rank of research share against rank of new repositories.", src: "research, market", cadence: "Weekly", fr: "FR-GAP-05",
+  need: () => RT().length && (D.market?.topics || []).length, run: () => { const rr = [...RT()].sort((a, b) => b.share_12m - a.share_12m).map(t => t.topic), mr = [...D.market.topics].sort((a, b) => (b.github?.new_12m || 0) - (a.github?.new_12m || 0)).map(t => t.topic);
+    const rows = RT().filter(t => mr.includes(t.topic)).map(t => [t.name, rr.indexOf(t.topic) + 1, mr.indexOf(t.topic) + 1, rr.indexOf(t.topic) - mr.indexOf(t.topic)]).sort((a, b) => Math.abs(b[3]) - Math.abs(a[3]));
+    return {cols: [["Topic", "text"], ["Research rank", "num"], ["Product rank", "num"], ["Gap (ranks)", "num"]], rows, notes: ["A positive gap means more product building than research attention."]}; }});
+for (const dm of ["D1", "D2"]) R("research", `Gap map ${dm}: largest gaps`, {desc: `The ${dm === "D2" ? "AI-system" : "vulnerability and exploitation"} techniques with the largest gap between offensive evidence and defensive coverage.`, src: "gaps", cadence: "Weekly", fr: "FR-GAP-04", full: true,
+  need: () => D.gaps?.[dm]?.cells?.length, run: () => { const c = [...D.gaps[dm].cells].sort((a, b) => b.gap - a.gap); return {tiles: [[fmt(D.gaps[dm].cells_total ?? c.length), "techniques"], [fmt(c.filter(x => x.gap >= .5).length), "gap ≥ 0.5"]], cols: [["Technique", "mono"], ["Name", "text"], ["Gap", "n2"], ["Offense evidence", "n2"], ["Defense coverage", "n2"], ["Case studies", "num"], ["Maturity", "text"]], rows: c.map(x => [x.id, x.name, x.gap, x.metrics?.offense_evidence, x.metrics?.defense_coverage, x.metrics?.case_studies, x.metrics?.maturity])}; }});
+R("research", "Defense white-space categories", {desc: "Product categories tracked for defensive white space, and published candidates.", src: "whitespace", cadence: "Monthly", fr: "FR-MKT-05",
+  need: () => D.whitespace?.categories, run: () => ({tiles: [[fmt(D.whitespace.categories.length), "categories"], [fmt((D.whitespace.published || []).length), "published candidates"]], cols: [["Category", "text"], ["Units", "num"], ["Definition", "text"]], rows: D.whitespace.categories.map(c => [c.label, (c.units || []).length, c.definition]), notes: [D.whitespace.notice]})});
+R("research", "Tracked researcher registry", {desc: "The researchers the CRI registry tracks: focus, identity status and publication record.", src: "cri", cadence: "Daily", fr: "FR-CRI-01", full: true,
+  need: () => D.cri?.researchers, run: () => ({tiles: [[fmt(D.cri.researchers.length), "researchers"], [fmt(D.cri.researchers.filter(r => r.dblp?.total != null).length), "profiles matched"]], cols: [["#", "mono"], ["Name", "text"], ["Focus", "text"], ["Profile", "text"], ["Publications", "num"], ["Citations", "num"]],
+    rows: D.cri.researchers.map(r => [r.id, r.name, r.focus, r.dblp?.status || "–", r.dblp?.total, r.dblp?.cited_by])})});
+R("research", "Publications by tracked researchers per year", {desc: "Publication counts per year across all matched researcher profiles.", src: "cri", cadence: "Daily", fr: "FR-CRI-14", full: true,
+  need: () => D.cri?.researchers, run: () => { const c = {}; for (const r of D.cri.researchers) for (const [y, n] of Object.entries(r.dblp?.by_year || {})) c[y] = (c[y] || 0) + n; const e = Object.entries(c).sort(); return {chart: bars(e, 30), cols: [["Year", "text"], ["Publications", "num"]], rows: e}; }});
+R("research", "Latest research write-ups", {desc: "New posts from the research feeds the CRI follows, newest first.", src: "cri", cadence: "Daily", fr: "FR-CRI-13", full: true,
+  need: () => (D.cri?.articles || []).length, run: () => ({cols: [["Date", "date"], ["Title", "text"], ["Feed", "text"], ["Link", "link"]], rows: D.cri.articles.map(a => [a.date, a.title, (D.cri.feeds.find(f => f.key === a.source) || {}).name || a.source, safeUrl(a.url)])})});
+
+/* G. sources, licences and compliance */
+R("sources", "Source inventory and health", {desc: "Every registered source: active state, storage mode, snapshots and the age of the last one.", src: "sources", fr: "FR-ING-08",
+  run: () => ({tiles: [[fmt(D.sources.length), "sources"], [fmt(D.sources.filter(s => s.active).length), "active"], [fmt(D.sources.reduce((s, x) => s + (x.snapshots || 0), 0)), "snapshots"]],
+    cols: [["Source", "text"], ["Publisher", "text"], ["Active", "tag"], ["Storage", "text"], ["Snapshots", "num"], ["Last snapshot", "dt"], ["Age (h)", "n1"]],
+    rows: D.sources.map(s => [s.name, s.publisher, s.active ? "active" : "inactive", s.gate?.storage_mode || s.storage_mode, s.snapshots, s.last_snapshot, s.last_snapshot ? (Date.now() - Date.parse(s.last_snapshot)) / 36e5 : null])})});
+R("sources", "Licence register", {desc: "Every source licence with its status, rights and review date.", src: "licences", fr: "FR-ADM-04",
+  run: () => ({cols: [["Licence", "text"], ["Status", "tag"], ["Storage", "text"], ["Redistribute", "text"], ["Commercial display", "text"], ["AI training", "text"], ["Review due", "date"]],
+    rows: D.licences.map(l => [l.name, l.status, l.storage_mode, l.redistribution ? "yes" : "no", l.commercial_display ? "yes" : "no", l.ai_training ? "yes" : "no", l.review_due])})});
+R("sources", "Licence reviews due (90 days)", {desc: "Licences whose periodic review is overdue or falls within 90 days.", src: "licences", fr: "FR-ADM-04", cadence: "Weekly",
+  run: () => { const r = D.licences.filter(l => l.review_due && daysTo(l.review_due) <= 90).sort((a, b) => a.review_due < b.review_due ? -1 : 1); return {tiles: [[fmt(r.filter(l => daysTo(l.review_due) < 0).length), "overdue"], [fmt(r.length), "due within 90 days"]], cols: [["Licence", "text"], ["Review due", "date"], ["Days", "num"], ["Status", "tag"]], rows: r.map(l => [l.name, l.review_due, daysTo(l.review_due), l.status])}; }});
+R("sources", "Licence rights matrix", {desc: "Count of licences granting each right: redistribution, commercial display, AI training.", src: "licences", fr: "FR-AIG-16",
+  run: () => { const k = [["redistribution", "Redistribution"], ["commercial_display", "Commercial display"], ["ai_training", "AI training"]]; return {chart: bars(k.map(([f, l]) => [l, D.licences.filter(x => x[f]).length])), cols: [["Right", "text"], ["Granted", "num"], ["Not granted", "num"]], rows: k.map(([f, l]) => [l, D.licences.filter(x => x[f]).length, D.licences.filter(x => !x[f]).length])}; }});
+R("sources", "Connector activation gate", {desc: "Whether each source passed the licence gate on its last check, and why not.", src: "sources", fr: "FR-ING-03",
+  run: () => ({tiles: [[fmt(D.ledger.events_by_type?.["src.manifest.activation_refused"] || 0), "activations refused on the chain"]], cols: [["Source", "text"], ["Allowed", "tag"], ["Checked", "date"], ["Licence", "mono"], ["Reasons", "text"]], rows: D.sources.map(s => [s.name, s.gate?.allowed ? "allowed" : "refused", s.gate?.checked_on, s.gate?.licence_id, (s.gate?.reasons || []).join("; ")])})});
+/* H. platform operations */
+R("ops", "Scheduled task health", {desc: "Each automated task: last run, its result and the success rate over the recorded runs.", src: "tasks", full: true, fr: "FR-ADM-08",
+  need: () => D.tasks?.tasks, run: () => ({tiles: [[fmt(D.tasks.tasks.length), "tasks"], [fmt(D.tasks.tasks.filter(t => { const r = (t.runs || [])[0]; return r && r.status === "completed" && !["success", "merged", "skipped", "open", "closed"].includes(r.conclusion); }).length), "last run failed"]],
+    cols: [["Task", "text"], ["Kind", "text"], ["Schedule", "mono"], ["Last run", "dt"], ["Result", "tag"], ["Success rate", "pct"], ["Runs", "num"]],
+    rows: D.tasks.tasks.map(t => { const rs = (t.runs || []).filter(r => r.status === "completed"); const ok = rs.filter(r => ["success", "merged"].includes(r.conclusion)).length; return [t.name, t.kind, t.cron || ("after " + t.after), t.runs?.[0]?.at, t.runs?.[0] ? (t.runs[0].conclusion || t.runs[0].status) : "–", rs.length ? ok / rs.length : null, (t.runs || []).length]; })})});
+R("ops", "Task run history", {desc: "Every recorded run of every task, newest first, with a link to its log.", src: "tasks", full: true,
+  need: () => D.tasks?.tasks, run: () => ({cols: [["When", "dt"], ["Task", "text"], ["Trigger", "text"], ["Result", "tag"], ["Log", "link"]], rows: D.tasks.tasks.flatMap(t => (t.runs || []).map(r => [r.at, t.name, r.event, r.conclusion || r.status, r.url])).sort((a, b) => a[0] < b[0] ? 1 : -1)})});
+R("ops", "Requirement coverage", {desc: "Status of every functional requirement in the phase P plan, by area.", src: "coverage", full: true,
+  need: () => D.coverage?.rows, run: () => { const c = {}; for (const r of D.coverage.rows) c[r.status] = (c[r.status] || 0) + 1; return {tiles: Object.entries(c).map(([k, v]) => [fmt(v), k]), cols: [["Area", "text"], ["FR", "mono"], ["Status", "tag"], ["What", "text"]], rows: D.coverage.rows.map(r => [r.area, r.fr, r.status, r.what])}; }});
+R("ops", "AI model routes and budgets", {desc: "For each AI task class: routes, providers, release status and the token, time and cost budget.", src: "ai.routes", full: true, fr: "FR-AIG-02",
+  need: () => D.ai?.routes?.task_classes, run: () => ({cols: [["Task class", "mono"], ["Route", "mono"], ["Provider", "text"], ["Model", "mono"], ["Release", "text"], ["Max tokens", "num"], ["Max USD", "n2"]],
+    rows: Object.entries(D.ai.routes.task_classes).flatMap(([k, tc]) => (tc.routes || []).map(r => [k, r.route_id, r.provider, r.model, r.release, tc.budget?.max_tokens, tc.budget?.max_usd]))})});
+R("ops", "Data freshness", {desc: "When each dataset behind the console was last computed, and how old it is.", src: "all",
+  run: () => { const it = [["Console data", D.generated_at], ["Research signals", D.research?.computed_at], ["Market signals", D.market?.computed_at], ["Incident breakdowns", D.breakdowns?.computed_at], ["Attack watch", D.watch?.checked_at], ["Expert feed", D.cri?.generated_at], ["Scheduler status", D.tasks?.collected_at], ["History", D.history?.as_of]].filter(x => x[1]);
+    return {cols: [["Dataset", "text"], ["Computed", "dt"], ["Age (h)", "n1"]], rows: it.map(([k, t]) => [k, t, (Date.now() - Date.parse(t)) / 36e5])}; }});
+/* I. governance, customers and access (internal) */
+R("gov", "Customer register", {desc: "Every customer (tenant): segment, country, region, state, tier, order and onboarding facts.", src: "system.customers", full: true, fr: "FR-ADM-01",
+  need: () => SYS()?.customers, run: () => ({tiles: [[fmt(SYS().customers.length), "customers"], [fmt(SYS().customers.filter(c => c.state === "active").length), "active"]], cols: [["Customer", "text"], ["Segment", "text"], ["Country", "text"], ["Region", "text"], ["State", "tag"], ["Tier", "mono"], ["Order", "mono"], ["DPA", "text"], ["Pilot until", "date"]],
+    rows: SYS().customers.map(c => [c.name, c.segment, c.country, c.region, c.state, c.tier_id, c.order_ref, c.dpa_signed ? "signed" : "no", c.pilot_until]), notes: SYS().customers.length ? [] : ["No customer has been onboarded yet."]})});
+R("gov", "Tier and add-on catalogue", {desc: "The tiers and add-ons on offer, with features and quotas.", src: "tenancy.tiers", full: true, fr: "FR-TEN-02",
+  need: () => D.tenancy?.tiers, run: () => ({cols: [["Tier", "text"], ["Id", "mono"], ["Type", "text"], ["Features", "num"], ["KYC level", "num"], ["Quotas", "text"]], rows: D.tenancy.tiers.map(t => [t.title, t.id, t.subtype, (t.features || []).length, t.kyc_min_level, Object.entries(t.quotas || {}).map(([k, q]) => `${k} ${q.limit ?? "∞"}`).join(", ")])})});
+R("gov", "User access review", {desc: "Every platform staff member and tenant user with roles, state and last activity, for the periodic access review.", src: "system.directory", full: true, fr: "FR-ADM-03",
+  need: () => SYS()?.directory, run: () => { const d = SYS().directory; return {tiles: [[fmt(d.staff.length), "staff"], [fmt(d.users.length), "tenant users"], [fmt(d.users.filter(u => u.api_keys > 0).length), "users with live API keys"]],
+    cols: [["Who", "text"], ["Kind", "text"], ["Tenant", "mono"], ["Roles", "text"], ["State", "tag"], ["Created", "date"], ["Last login", "dt"]],
+    rows: [...d.staff.map(s => [s.display_name, "staff", "–", (s.roles || []).join(", "), s.disabled_at ? "disabled" : "active", s.created_at, null]), ...d.users.map(u => [u.display_name, "tenant user", u.tenant, (u.roles || []).join(", "), u.state, u.created_at, u.last_login_at])], notes: d.staff.length + d.users.length ? [] : ["No staff or tenant user accounts exist yet; the platform runs on service identities (see the next report)."]}; }});
+R("gov", "Role and permission matrix", {desc: "Which tenant role grants which permission; high-risk permissions marked.", src: "system.groups", full: true, fr: "FR-TEN-03",
+  need: () => SYS()?.groups, run: () => { const G = SYS().groups; return {cols: [["Permission", "mono"], ["High risk", "text"], ...G.tenant_roles.map(r => [r.id, "text"])], rows: G.permissions.map(p => [p, G.high_risk.includes(p) ? "yes" : "", ...G.tenant_roles.map(r => r.permissions.includes(p) ? "✓" : "")])}; }});
+R("gov", "Service identities and signing keys", {desc: "Every identity that wrote to the chain and every key that signed: entries, first and last activity.", src: "system.log", full: true, fr: "FR-KG-02",
+  need: () => SYS()?.log?.actors, run: () => ({cols: [["Identity", "mono"], ["Type", "text"], ["Role", "text"], ["Entries", "num"], ["First", "dt"], ["Last", "dt"]], rows: SYS().log.actors.map(a => [a.id, a.type, a.role, a.n, a.first, a.last]),
+    notes: Object.entries(SYS().log.keys || {}).map(([k, n]) => `Key ${k} signed ${fmt(n)} entries.`)})});
+R("gov", "Audit log integrity", {desc: "Recomputes the event hash and chain link of every entry in the detailed log window, in this browser.", src: "system.log", full: true, fr: "FR-ADM-05",
+  need: () => SYS()?.log?.recent?.length, run: () => { const v = verifyWindow(); return {tiles: [[fmt(v.n), "entries checked"], [fmt(v.badHash.length), "hash mismatches"], [fmt(v.badLink.length), "broken links"], [v.ok ? "intact" : "FAILED", "result"]],
+    cols: [["Check", "text"], ["Result", "text"]], rows: [["Event hashes recomputed (cg-event-v1, RFC 8785)", v.badHash.length ? "mismatch at " + v.badHash.slice(0, 5).join(", ") : "all match"], ["Entry hashes recomputed (cg-chain-v1)", v.badEntry.length ? "mismatch at " + v.badEntry.slice(0, 5).join(", ") : "all match"], ["Each entry links to the previous one", v.badLink.length ? "broken at " + v.badLink.slice(0, 5).join(", ") : "unbroken"], ["Window", `entries #${fmt(v.first)} to #${fmt(v.last)} of ${fmt(SYS().log.total)}`]],
+    notes: ["Signatures are checked on the Logs page (Ed25519 in the browser)."]}; }});
+
+/* the platform's specified reports (detailed spec) and where each one stands */
+const SPEC_REPORTS = [
+  ["FR-FOR-14", "Quarterly calibration report", "Quarterly", "Public", "built", "src/cg/forecast/report.py", ["Live scoreboard", "Skill against baselines", "Backtest results by forecaster"]],
+  ["FR-FOR-17", "Tenant calibration report", "Quarterly", "Customer", "built", "src/cg/tenancy/report.py", []],
+  ["FR-FOR-13", "Calibration, reliability and sharpness", "Quarterly", "Public", "console", "console", ["Backtest results by forecaster"]],
+  ["FR-FOR-22", "Third-party predictive claims scorecard", "Quarterly", "Public", "built", "accountability/", []],
+  ["FR-PUB-01", "Public track record", "Daily", "Public", "built", "track-record page on the public site", ["Ledger status summary"]],
+  ["FR-PUB-11", "Public corrections log", "On event", "Public", "console", "console", ["Corrections log"]],
+  ["FR-GAP-08", "Gap map export (signed JSON and PDF)", "On request", "Customer", "built", "src/cg/atlas/export.py", ["Gap map D1: largest gaps", "Gap map D2: largest gaps"]],
+  ["FR-MKT-05", "White-space report", "On request", "Customer", "built", "src/cg/atlas/reports.py", ["Defense white-space categories"]],
+  ["FR-MKT-06", "Investment-thesis report", "On request", "Customer (VC)", "built", "src/cg/atlas/reports.py", []],
+  ["FR-CRI-03", "Research coverage report", "On request", "Internal", "built", "src/cg/cri_coverage.py", ["Research harvest coverage"]],
+  ["FR-CRI-14", "CRI reports and digests", "Weekly", "Customer", "console", "console", ["Latest research write-ups", "Publications by tracked researchers per year"]],
+  ["FR-DEF-09", "Resilience metrics", "Monthly", "Customer", "specified", "detailed spec only", []],
+  ["FR-ADM-05", "Audit viewer and export", "On request", "Internal", "built", "src/cg/gov/audit.py and this console's Logs page", ["Audit log integrity"]],
+  ["FR-ADM-07", "Cost dashboards per tenant, engine and forecast", "Daily", "Internal", "built", "src/cg/gov/costs.py (cg costs)", ["AI gateway calls and cost"]],
+  ["FR-ADM-08", "Incident reports and customer notices", "On event", "Customer", "built", "src/cg/gov/incidents.py", ["Scheduled task health"]],
+  ["FR-ADM-03", "Access review", "Quarterly", "Internal", "console", "console", ["User access review", "Role and permission matrix"]],
+  ["FR-ADM-04", "Licence register and review alerts", "Weekly", "Internal", "console", "console", ["Licence register", "Licence reviews due (90 days)"]],
+  ["FR-AIG-11", "Autonomy shadow report", "On change", "Internal", "built", "src/cg/ai/autonomy.py", []],
+  ["FR-MOD-06", "Module shadow-run backtest report", "On change", "Internal", "built", "src/cg/gov/shadow.py", []],
+  ["FR-TEN-07", "Residency report", "On request", "Customer", "built", "src/cg/tenancy/residency.py", []],
+  ["FR-TEN-13", "Customer data export", "On request", "Customer", "built", "src/cg/tenancy/offboarding.py", []],
+  ["FR-TEN-14", "Deletion certificate", "On offboarding", "Customer", "built", "src/cg/tenancy/offboarding.py", []],
+  ["FR-API-06", "OSCAL export of mappings, results and POA&M", "On request", "Customer", "specified", "detailed spec only", []],
+  ["FR-API-10", "Bulk export (JSON Lines, Parquet)", "On request", "Customer", "specified", "detailed spec only", []],
+  ["FR-SIG-02", "Research velocity signals", "Weekly", "Public", "console", "console", ["Research topic shares (12 months)", "Research momentum leaders"]],
+  ["FR-SIG-10", "Conflicting statistics side by side", "Monthly", "Public", "specified", "detailed spec only", []],
+];
+const SPEC_ST = {console: ["In this console", "seal"], built: ["Built in the platform", ""], specified: ["Specified, not built yet", "plain"]};
+
+/* report rendering */
+function repCell(v, t) {
+  if (v == null || v === "" || (typeof v === "number" && !isFinite(v))) return '<span class="muted">–</span>';
+  switch (t) {
+    case "num": return fmt(v); case "n1": return fmt(v, 1); case "n2": return fmt(v, 2); case "n3": return fmt(v, 3); case "n4": return fmt(v, 4);
+    case "pct": return pct(v); case "pp": return sgn(v, 1) + " pp"; case "date": return day(v); case "dt": return dt(v);
+    case "mono": return `<span class="mono small">${esc(v)}</span>`;
+    case "link": return safeUrl(v) ? `<a class="ext" href="${esc(v)}" target="_blank" rel="noopener">open</a>` : esc(v);
+    case "tag": { const s = String(v).toLowerCase(); const c = /^(active|ok|success|merged|revealed|approved|allowed|yes|done|intact|complete|open)$/.test(s) ? "seal" : /^(pending|watch|warn|medium|partial|in_progress|shift|queued)/.test(s) ? "warn" : /^(fail|failure|refused|high|critical|alert|no|rejected|suspended|closed|cancelled|disabled)/.test(s) ? "bad" : "plain"; return `<span class="tag ${c}">${esc(v)}</span>`; }
+    default: return esc(v);
+  }
+}
+const csvCell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+function saveFile(name, text, type) {
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {}
+}
+const repCache = {};
+function repRun(r) { if (!repCache[r.id]) { try { repCache[r.id] = r.run(); } catch (e) { repCache[r.id] = {error: e.message}; } } return repCache[r.id]; }
+function repView(r) {
+  const out = repRun(r), i = REPORTS.indexOf(r), prev = REPORTS[i - 1], next = REPORTS[i + 1];
+  const rows = out.rows || [], shown = rows.slice(0, 500);
+  const chart = out.chart?.kind === "bar" ? barChart(out.chart.items, {tip: it => `${it.label}: ${fmt(it.v)}`}) : out.chart?.kind === "line" ? lineChart(out.chart.series) : "";
+  return `
+  <div class="head"><div class="toolbar small"><a href="#reports">← All reports</a><span class="muted">·</span><span class="muted">${esc(RCATS[r.cat])}</span></div>
+    <h2><span class="mono muted" style="font-size:.8em">${r.id}</span> ${esc(r.title)}</h2><p class="lede">${esc(r.desc)}</p></div>
+  <div class="card"><dl class="kv"><dt>Generated</dt><dd>${dt(new Date().toISOString())} in this browser, from the data refresh of ${dt(D.generated_at)}</dd><dt>Data</dt><dd class="mono small">${esc(r.src)}</dd><dt>Cadence</dt><dd>${esc(r.cadence)}</dd>${r.fr ? `<dt>Requirement</dt><dd class="mono small">${esc(r.fr)}</dd>` : ""}<dt>View</dt><dd>${r.full ? "Internal only" : "Public-safe"}</dd></dl>
+    <div class="toolbar"><button class="btn ghost" data-rx="csv">Download CSV</button><button class="btn ghost" data-rx="json">Download JSON</button><button class="btn ghost" data-rx="print">Print or save as PDF</button></div></div>
+  ${out.error ? `<div class="empty"><b>This report could not be computed from the current data.</b><span>${esc(out.error)}</span></div>` : `
+  ${(out.tiles || []).length ? `<div class="tiles">${out.tiles.map(([v, l]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
+  ${chart ? `<div class="card">${chart}</div>` : ""}
+  ${(out.cols || []).length ? (rows.length ? `<div class="tablebox tall"><table><thead><tr>${out.cols.map(([l, t]) => `<th class="${/^(num|n\d|pct|pp)$/.test(t) ? "num" : ""}">${esc(l)}</th>`).join("")}</tr></thead><tbody>
+    ${shown.map(row => `<tr>${row.map((v, j) => `<td class="${/^(num|n\d|pct|pp)$/.test(out.cols[j]?.[1]) ? "num" : ""}">${repCell(v, out.cols[j]?.[1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="small muted">${fmt(rows.length)} rows${rows.length > shown.length ? `; the first ${shown.length} are shown, the downloads hold all of them` : ""}.</p>` : '<div class="empty">No rows in the current data.</div>') : ""}
+  ${(out.notes || []).filter(Boolean).length ? `<div class="note">${out.notes.filter(Boolean).map(esc).join("<br>")}</div>` : ""}`}
+  <div class="toolbar">${prev ? `<a class="btn ghost" href="#reports/${prev.id}">← ${esc(prev.title)}</a>` : ""}${next ? `<a class="btn ghost" href="#reports/${next.id}">${esc(next.title)} →</a>` : ""}</div>`;
+}
+function repExport(kind) {
+  const r = REPORTS.find(x => x.id === state.sub); if (!r) return;
+  if (kind === "print") { try { print(); } catch (e) {} return; }
+  const out = repRun(r), base = `${r.id}-${r.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
+  if (kind === "csv") saveFile(base + ".csv", [(out.cols || []).map(c => csvCell(c[0])).join(","), ...(out.rows || []).map(row => row.map(csvCell).join(","))].join("\n"), "text/csv");
+  else saveFile(base + ".json", JSON.stringify({report: r.id, title: r.title, generated_at: new Date().toISOString(), data_as_of: D.generated_at, source: r.src, tiles: out.tiles, columns: (out.cols || []).map(c => c[0]), rows: out.rows, notes: out.notes}, null, 1), "application/json");
+}
+const repPool = () => D.profile === "public" ? REPORTS.filter(r => !r.full) : REPORTS;
+S.reports = () => {
+  sysReportsInit();
+  if (state.sub) { const r = REPORTS.find(x => x.id === state.sub); if (r && repAvail(r) === "ready") return repView(r); }
+  const q = (state.rq || "").toLowerCase(), cat = state.rc || "all", tab = state.rtab || "major";
+  const pool = repPool(), st = r => repAvail(r), ready = pool.filter(r => st(r) === "ready").length;
+  const list = pool.filter(r => (cat === "all" || r.cat === cat) && (!q || (r.id + " " + r.title + " " + r.desc + " " + r.src + " " + (r.fr || "")).toLowerCase().includes(q)));
+  const stTag = r => ({ready: '<span class="tag seal">ready</span>', nodata: '<span class="tag plain">no data yet</span>', internal: '<span class="tag plain">internal only</span>'})[st(r)];
+  return `
+  <div class="head"><h2>Reports</h2>
+  <p class="lede">${pool.length} major reports computed in this browser from the platform's own data (the same refresh as the rest of the console), and the catalogue of every report the platform specification calls for with where each one stands. Open a report to see it, then download it as CSV or JSON or print it to PDF.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${pool.length}</b><span>major reports</span></div>
+    <div class="tile"><b>${ready}</b><span>ready with current data</span></div>
+    <div class="tile"><b>${Object.keys(RCATS).length}</b><span>categories</span></div>
+    <div class="tile"><b>${SPEC_REPORTS.length}</b><span>specified platform reports</span></div>
+  </div>
+  <div class="tabs chips"><button class="chip" data-rtab="major" aria-pressed="${tab === "major"}">Major reports (${pool.length})</button><button class="chip" data-rtab="spec" aria-pressed="${tab === "spec"}">Platform report catalogue (${SPEC_REPORTS.length})</button></div>
+  ${tab === "spec" ? `<div class="tablebox"><table><thead><tr><th>Requirement</th><th>Report</th><th class="hide-sm">Cadence</th><th class="hide-sm">Audience</th><th>Status</th><th class="hide-sm">Produced by</th><th>Open here</th></tr></thead><tbody>
+    ${SPEC_REPORTS.map(([fr, t, c, a, s, by, links]) => `<tr><td class="mono small">${fr}</td><td><b class="small">${esc(t)}</b></td><td class="hide-sm small">${esc(c)}</td><td class="hide-sm small">${esc(a)}</td><td><span class="tag ${SPEC_ST[s][1]}">${SPEC_ST[s][0]}</span></td><td class="hide-sm small mono">${esc(by)}</td>
+      <td class="small">${links.map(l => REPORTS.find(r => r.title === l)).filter(r => r && repAvail(r) === "ready").map(r => `<a href="#reports/${r.id}">${r.id}</a>`).join(" ") || '<span class="muted">–</span>'}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">"Built in the platform" means the module produces the report; it needs customer data or a review cycle before an edition exists. "In this console" means the report is generated here.</p>` : `
+  <div class="toolbar"><input type="search" id="rSearch" placeholder="Search reports by title, data or requirement…" value="${esc(state.rq || "")}" aria-label="Search reports"></div>
+  <div class="chips"><button class="chip" data-rc="all" aria-pressed="${cat === "all"}">All</button>${Object.entries(RCATS).filter(([k]) => pool.some(r => r.cat === k)).map(([k, l]) => `<button class="chip" data-rc="${k}" aria-pressed="${cat === k}">${esc(l)} <span class="muted">${pool.filter(r => r.cat === k).length}</span></button>`).join("")}</div>
+  ${Object.entries(RCATS).filter(([k]) => list.some(r => r.cat === k)).map(([k, l]) => `<div class="card"><h3>${esc(l)}</h3><div class="tablebox"><table><thead><tr><th>Id</th><th>Report</th><th class="hide-sm">Cadence</th><th class="hide-sm">Data</th><th>Status</th></tr></thead><tbody>
+    ${list.filter(r => r.cat === k).map(r => `<tr class="${st(r) === "ready" ? "click" : ""}" ${st(r) === "ready" ? `data-rep="${r.id}"` : ""}><td class="mono small">${r.id}</td><td><b class="small">${esc(r.title)}</b><div class="small muted">${esc(r.desc)}</div></td><td class="hide-sm small">${esc(r.cadence)}</td><td class="hide-sm mono small">${esc(r.src)}</td><td>${stTag(r)}</td></tr>`).join("")}
+    </tbody></table></div></div>`).join("") || `<div class="empty">No report matches “${esc(state.rq)}”.</div>`}`}`;
+};
+
+/* ── logs: one stream from the chain, the scheduler, anchoring, ledger operations, the watch and licences ── */
+const SEV = ["debug", "info", "notice", "warning", "error", "critical"];
+const sevTag = s => `<span class="tag ${s === "critical" || s === "error" ? "bad" : s === "warning" ? "warn" : s === "notice" ? "" : "plain"}">${s}</span>`;
+function chainSev(t) {
+  if (/kill|incident\.opened|breach|tamper/.test(t)) return "critical";
+  if (/refused|denied|failed|violation|rejected|revoked/.test(t)) return "warning";
+  if (/correction|signer|licence|preregistration|holds?\.|support\.grant|weights_changed/.test(t)) return "notice";
+  if (/^kg\.|^src\.snapshot/.test(t)) return "debug";
+  return "info";
+}
+let LOG = null, LOGV = null;
+function buildLog() {
+  const L = [], add = (t, sev, src, type, actor, msg, extra = {}) => t && L.push({t: typeof t === "string" ? t : new Date(t).toISOString(), sev, src, type, actor, msg, ...extra});
+  const Y = SYS()?.log;
+  for (const e of Y?.recent || []) { const v = e.envelope; const d = Object.entries(e.digest || {}).map(([k, x]) => `${k}=${x}`).join(" · ");
+    add(v.occurred_at, chainSev(v.event_type), "chain", v.event_type, v.actor?.id, d || (e.shredded ? "payload crypto-shredded" : "—"), {seq: e.seq, e}); }
+  for (const c of D.ledger.checkpoints) { const m = /time (\S+)/.exec(c.signed_note || ""); add(m?.[1], "notice", "checkpoint", "checkpoint.signed", c.key_id, `Checkpoint #${c.checkpoint_seq} signed over ${fmt(c.tree_size)} entries, root ${short(c.root)}`); }
+  for (const a of Object.values(D.ledger.anchors || {})) { add(a.first_anchored_at, "info", "anchor", "anchor.stamped", "anchor-ledger", `Checkpoint #${a.checkpoint_seq} anchored: archive ${a.archive?.status || "–"}, Bitcoin ${a.ots?.status || "–"}`);
+    if (a.ots?.status && a.ots.status !== "complete") add(a.first_anchored_at, "notice", "anchor", "anchor.pending", "anchor-ledger", `Checkpoint #${a.checkpoint_seq}: Bitcoin proof still pending`); }
+  for (const t of D.tasks?.tasks || []) for (const r of t.runs || []) { const c = r.status !== "completed" ? r.status : r.conclusion;
+    add(r.at, c === "failure" || c === "timed_out" ? "error" : c === "cancelled" ? "warning" : "info", "scheduler", "task." + (c || "unknown"), t.id, `${t.name}: ${(c || "").replace("_", " ")} (${r.event})`, {url: r.url}); }
+  for (const c of D.ops.corrections || []) add(c.at, "notice", "ops", "pub.correction", "ledger-ops", c.summary || c.detail, {seq: c.chain_seq});
+  for (const p of D.ops.preregistrations || []) add(p.at, "notice", "ops", "pub.preregistration", "ledger-ops", p.title, {seq: p.chain_seq});
+  for (const e of D.watch?.events || []) add(e.last || e.first, e.level === "alert" ? (e.confirmed ? "critical" : "warning") : "notice", "watch", "watch." + e.level, (e.publishers || []).join(", "), e.title + (e.confirmed ? " (confirmed)" : ""));
+  for (const a of D.early_warning?.alerts || []) add(D.early_warning.as_of || D.early_warning.computed_at || D.generated_at, a.level === "high" ? "critical" : a.level === "medium" ? "warning" : "notice", "early-warning", "aiwarn." + (a.kind || "alert"), "engine.aiwarn", a.title, {url: a.url});
+  for (const l of D.licences) { const d = daysTo(l.review_due); if (d != null && d <= 30) add(new Date().toISOString(), d < 0 ? "error" : "warning", "licence", "licence.review_due", "licence-register", `${l.name}: review ${d < 0 ? "overdue by " + -d : "due in " + d} days (${l.review_due})`); }
+  for (const s of D.watch?.sources || []) if (s.errors) add(s.last_attempt, "warning", "watch", "watch.source_error", s.key, `${s.name}: ${s.errors} errors, last status ${s.last_status}`);
+  L.sort((a, b) => a.t < b.t ? 1 : a.t > b.t ? -1 : (b.seq || 0) - (a.seq || 0));
+  L.forEach((l, i) => l.id = l.seq && l.src === "chain" ? "s" + l.seq : "x" + i);
+  return L;
+}
+function verifyWindow() {
+  if (LOGV?.sync) return LOGV.sync;
+  const Y = SYS().log, ck = enc.encode(Y.chain_key), pre = enc.encode("cg-chain-v1\0"), evp = enc.encode("cg-event-v1\0");
+  const v = {n: 0, badHash: [], badEntry: [], badLink: [], first: Y.recent[0]?.seq, last: Y.recent.at(-1)?.seq, rows: {}};
+  let prev = null;
+  for (const e of Y.recent) {
+    const eh = hex(sha256(cat(evp, enc.encode(jcs(e.envelope)))));
+    const seq = new Uint8Array(8); new DataView(seq.buffer).setBigUint64(0, BigInt(e.seq));
+    const en = hex(sha256(cat(pre, ck, seq, unhex(e.prev_hash), unhex(e.event_hash))));
+    const okH = eh === e.event_hash, okE = en === e.entry_hash, okL = prev == null || prev === e.prev_hash;
+    if (!okH) v.badHash.push(e.seq); if (!okE) v.badEntry.push(e.seq); if (!okL) v.badLink.push(e.seq);
+    v.rows[e.seq] = {h: okH, e: okE, l: okL}; prev = e.entry_hash; v.n++;
+  }
+  v.ok = !v.badHash.length && !v.badEntry.length && !v.badLink.length;
+  LOGV = {sync: v, sig: null};
+  return v;
+}
+async function verifySigs() {
+  if (!LOGV) verifyWindow();
+  if (LOGV.sig) return;
+  LOGV.sig = {state: "run", bad: [], n: 0};
+  try {
+    const keys = {};
+    for (const k of D.ledger.chain.keys) keys[k.key_id] = await crypto.subtle.importKey("raw", unhex(k.public_key), {name: "Ed25519"}, false, ["verify"]);
+    for (const e of SYS().log.recent) {
+      const kid = e.envelope.signer?.key_id, ok = keys[kid] && e.signature ? await crypto.subtle.verify({name: "Ed25519"}, keys[kid], unhex(e.signature), unhex(e.event_hash)) : false;
+      if (!ok) LOGV.sig.bad.push(e.seq); LOGV.sync.rows[e.seq].s = ok; LOGV.sig.n++;
+    }
+    LOGV.sig.state = LOGV.sig.bad.length ? "fail" : "ok";
+  } catch (err) { LOGV.sig.state = "unsupported"; LOGV.sig.err = err.message; }
+  if (location.hash.startsWith("#logs")) render();
+}
+const LOGPAGE = 100;
+function logFilter() {
+  LOG ||= buildLog();
+  const q = (state.gq2 || "").trim().toLowerCase(), min = SEV.indexOf(state.gsev || "debug"), src = state.gsrc || "all", ty = state.gty || "all";
+  const span = {"1h": 36e5, "24h": 864e5, "7d": 6048e5, "30d": 2592e6}[state.gspan || "all"];
+  const since = span ? new Date(Date.now() - span).toISOString() : "";
+  const toks = q.split(/\s+/).filter(Boolean).map(t => { const m = /^(\w+):(.+)$/.exec(t); return m ? {f: m[1], v: m[2]} : {v: t}; });
+  return LOG.filter(l => SEV.indexOf(l.sev) >= min && (src === "all" || l.src === src) && (ty === "all" || l.type === ty) && (!since || l.t >= since)
+    && toks.every(k => k.f === "seq" ? String(l.seq) === k.v : k.f === "actor" ? String(l.actor || "").toLowerCase().includes(k.v) : k.f === "type" ? l.type.toLowerCase().includes(k.v) : k.f === "sev" ? l.sev === k.v : k.f === "src" ? l.src === k.v
+      : (l.t + " " + l.type + " " + (l.actor || "") + " " + l.msg + " " + (l.seq || "") + " " + (l.e ? l.e.entry_hash + " " + l.e.envelope.event_id : "")).toLowerCase().includes(k.v)));
+}
+function logDetail(l) {
+  if (!l.e) return `<div class="small">${esc(l.msg)}${l.url ? ` · <a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener">open</a>` : ""}</div>`;
+  const e = l.e, r = LOGV?.sync?.rows?.[e.seq] || {}, mark = (ok, t) => ok == null ? `<span class="tag plain">${t} …</span>` : `<span class="tag ${ok ? "seal" : "bad"}">${ok ? "✓" : "✕"} ${t}</span>`;
+  return `<div class="chips">${mark(r.h, "event hash")}${mark(r.e, "entry hash")}${mark(r.l, "link to #" + (e.seq - 1))}${mark(r.s, "Ed25519 signature")}</div>
+    <dl class="kv"><dt>Chain entry</dt><dd>#${fmt(e.seq)} on chain <span class="mono">${esc(e.envelope.chain_key)}</span></dd><dt>Event id</dt><dd class="mono small">${esc(e.envelope.event_id)}</dd>
+    <dt>Entry hash</dt><dd class="hash">${esc(e.entry_hash)}</dd><dt>Previous hash</dt><dd class="hash">${esc(e.prev_hash)}</dd><dt>Event hash</dt><dd class="hash">${esc(e.event_hash)}</dd>
+    <dt>Payload hash</dt><dd class="hash">${esc(e.envelope.payload_hash)}</dd><dt>Signed by</dt><dd class="mono small">${esc(e.envelope.signer?.key_id)} (${esc(e.envelope.signer?.identity)})</dd></dl>
+    <pre class="cmd" style="white-space:pre-wrap"><button type="button" data-copy>Copy</button>${esc(JSON.stringify({envelope: e.envelope, payload_digest: e.digest}, null, 2))}</pre>`;
+}
+S.logs = () => {
+  const Y = SYS()?.log;
+  if (!Y || Y.error) return internalOnly("Logs", "Every action on the platform in one stream: signed chain events, checkpoints and anchors, scheduled task runs, ledger operations, attack-watch and early-warning alerts, licence reviews.");
+  const v = verifyWindow(); if (!LOGV.sig) setTimeout(verifySigs, 50);
+  const rows = logFilter(), shown = rows.slice(0, (state.gpage || 1) * LOGPAGE);
+  const cnt = s => LOG.filter(l => l.sev === s).length, srcs = [...new Set(LOG.map(l => l.src))], types = [...new Set(LOG.map(l => l.type))].sort();
+  const sig = LOGV.sig || {state: "run"};
+  const hk = Object.keys(Y.by_hour || {}).sort(), hrs = [];
+  if (hk.length) for (let t = Date.parse(hk[0] + ":00:00Z"), end = Math.max(Date.parse(hk.at(-1) + ":00:00Z"), Date.parse(D.generated_at || 0)); t <= end; t += 36e5) {
+    const h = new Date(t).toISOString().slice(0, 13); hrs.push({label: h.slice(5, 10) + " " + h.slice(11) + ":00", short: h.slice(11) === "00" ? h.slice(5, 10) : "", v: Y.by_hour[h] || 0, n: Y.by_hour[h] || 0});
+  }
+  const srt = hrs.map(x => x.v).sort((a, b) => b - a), cap = srt[0] > 5 * (srt[1] || 1) ? Math.ceil((srt[1] || 1) * 1.25) : null, big = cap ? hrs.find(x => x.v === srt[0]) : null;
+  if (cap) hrs.forEach(x => x.v = Math.min(x.v, cap));
+  return `
+  <div class="head"><h2>Logs</h2>
+  <p class="lede">Every action on the platform in one stream: signed chain events, checkpoints and their external stamps, scheduled task runs, ledger operations, attack-watch and early-warning alerts and licence reviews. The last ${fmt(Y.recent.length)} chain events carry their full signed envelope, so each one is re-verified in this browser; the totals cover all ${fmt(Y.total)} entries.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(Y.total)}</b><span>chain entries since ${day(Y.first_at)}</span></div>
+    <div class="tile"><b>${fmt(LOG.length)}</b><span>log lines in this view</span></div>
+    <div class="tile"><b style="color:${cnt("error") + cnt("critical") ? "var(--bad)" : "inherit"}">${fmt(cnt("error") + cnt("critical"))}</b><span>errors and critical</span></div>
+    <div class="tile"><b style="color:${cnt("warning") ? "var(--warn)" : "inherit"}">${fmt(cnt("warning"))}</b><span>warnings</span></div>
+  </div>
+  <div class="card"><h3>Integrity of the detailed window</h3>
+    <ol class="steps">
+      <li><span class="st ${v.badHash.length ? "fail" : "ok"}">${v.badHash.length ? "✕" : "✓"}</span><span>Recompute ${fmt(v.n)} event hashes from their envelopes (RFC 8785 + SHA-256)</span><span class="small muted">${v.badHash.length ? "mismatch at #" + v.badHash.slice(0, 3).join(", #") : "all match"}</span></li>
+      <li><span class="st ${v.badEntry.length ? "fail" : "ok"}">${v.badEntry.length ? "✕" : "✓"}</span><span>Recompute each chain entry hash</span><span class="small muted">${v.badEntry.length ? "mismatch at #" + v.badEntry.slice(0, 3).join(", #") : "all match"}</span></li>
+      <li><span class="st ${v.badLink.length ? "fail" : "ok"}">${v.badLink.length ? "✕" : "✓"}</span><span>Each entry points to the one before it</span><span class="small muted">#${fmt(v.first)} → #${fmt(v.last)} ${v.badLink.length ? "broken at #" + v.badLink.slice(0, 3).join(", #") : "unbroken"}</span></li>
+      <li><span class="st ${{ok: "ok", fail: "fail", run: "run", unsupported: "wait"}[sig.state]}">${{ok: "✓", fail: "✕", run: "…", unsupported: "○"}[sig.state]}</span><span>Check every Ed25519 signature with the published keys</span><span class="small muted">${sig.state === "ok" ? fmt(sig.n) + " valid" : sig.state === "fail" ? sig.bad.length + " invalid, first #" + sig.bad[0] : sig.state === "unsupported" ? "this browser has no Ed25519 (" + esc(sig.err || "") + ")" : "checking…"}</span></li>
+      <li><span class="st ${v.last === D.ledger.events ? "ok" : "wait"}">${v.last === D.ledger.events ? "✓" : "○"}</span><span>The window ends at the chain head</span><span class="small muted">head #${fmt(D.ledger.events)}</span></li>
+    </ol>
+    <p class="small muted">The whole chain, every checkpoint root and every external stamp are re-checked on <a href="#verify">Verify the record</a>.</p></div>
+  <div class="card"><h3>Activity timeline (chain entries per hour, last 14 days)</h3>${barChart(hrs, {h: 150, tip: it => `${it.label} UTC: ${fmt(it.n)} entries`, labelEvery: 1})}
+    ${big ? `<p class="small muted">The bar at ${esc(big.label)} UTC is cut at ${fmt(cap)} so the rest stays readable; it holds ${fmt(big.n)} entries${big === hrs[0] && hk[0].startsWith(Y.first_at || "-") ? " (the initial import)" : ""}.</p>` : ""}</div>
+  <div class="card"><h3>Search and filter</h3>
+    <div class="toolbar"><input type="search" id="gLogq" placeholder="Search text, or type:fc. actor:ledger-ops seq:17977 sev:warning src:scheduler" value="${esc(state.gq2 || "")}" aria-label="Search the log">
+      <select id="gLogty" aria-label="Event type"><option value="all">All event types</option>${types.map(t => `<option ${state.gty === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
+      <select id="gLogspan" aria-label="Time range">${[["all", "All time"], ["1h", "Last hour"], ["24h", "Last 24 hours"], ["7d", "Last 7 days"], ["30d", "Last 30 days"]].map(([k, l]) => `<option value="${k}" ${(state.gspan || "all") === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    <div class="chips"><span class="small muted">Minimum level</span>${SEV.map(s => `<button class="chip" data-gsev="${s}" aria-pressed="${(state.gsev || "debug") === s}">${s} <span class="muted">${cnt(s)}</span></button>`).join("")}</div>
+    <div class="chips"><span class="small muted">Source</span><button class="chip" data-gsrc="all" aria-pressed="${(state.gsrc || "all") === "all"}">all</button>${srcs.map(s => `<button class="chip" data-gsrc="${s}" aria-pressed="${state.gsrc === s}">${s} <span class="muted">${LOG.filter(l => l.src === s).length}</span></button>`).join("")}</div>
+    <div class="toolbar"><span class="small muted">${fmt(rows.length)} matching lines</span><button class="btn ghost" data-lx="csv">Export CSV</button><button class="btn ghost" data-lx="json">Export JSON</button>${state.gq2 || state.gsev || state.gsrc || state.gty || state.gspan ? '<button class="btn ghost" data-lx="reset">Clear filters</button>' : ""}</div></div>
+  <div class="tablebox tall"><table><thead><tr><th>Time (UTC)</th><th>Level</th><th class="hide-sm">Source</th><th>Event</th><th class="hide-sm">Actor</th><th>Detail</th><th class="num hide-sm">Entry</th></tr></thead><tbody>
+    ${shown.map(l => { const id = l.id, open = state.lopen === id, r = l.e && LOGV?.sync?.rows?.[l.seq];
+      return `<tr class="click" data-glog="${id}" aria-selected="${open}"><td class="mono small">${esc(l.t.slice(0, 19).replace("T", " "))}</td><td>${sevTag(l.sev)}</td><td class="hide-sm small">${esc(l.src)}</td><td class="mono small">${esc(l.type)}</td><td class="hide-sm mono small">${esc(l.actor || "–")}</td><td class="small" style="max-width:34rem;overflow-wrap:anywhere">${esc(String(l.msg).slice(0, 220))}</td><td class="num hide-sm mono small">${l.seq ? `#${fmt(l.seq)}${r ? (r.h && r.e && r.l && r.s !== false ? ' <span style="color:var(--seal)">✓</span>' : ' <span style="color:var(--bad)">✕</span>') : ""}` : ""}</td></tr>
+      ${open ? `<tr><td colspan="7"><div class="detail">${logDetail(l)}</div></td></tr>` : ""}`; }).join("") || '<tr><td colspan="7" class="muted">No log line matches these filters.</td></tr>'}
+  </tbody></table></div>
+  ${rows.length > shown.length ? `<div class="toolbar"><button class="btn ghost" data-lx="more">Show ${Math.min(LOGPAGE, rows.length - shown.length)} more (${fmt(rows.length - shown.length)} left)</button></div>` : ""}
+  <div class="grid g2">
+    <div class="card"><h3>All chain entries by type</h3>${barsList(topEntries(Y.by_type, 12), Y.total)}</div>
+    <div class="card"><h3>By actor and signing key</h3>
+      <div class="tablebox"><table><thead><tr><th>Actor</th><th>Type</th><th class="num">Entries</th><th class="hide-sm">Last</th></tr></thead><tbody>${Y.actors.map(a => `<tr><td class="mono small">${esc(a.id)}</td><td class="small">${esc(a.type)} · ${esc(a.role)}</td><td class="num">${fmt(a.n)}</td><td class="hide-sm mono small">${dt(a.last)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="tablebox"><table><thead><tr><th>Signing key</th><th class="num">Entries</th></tr></thead><tbody>${topEntries(Y.keys).map(([k, n]) => `<tr><td class="mono small">${esc(k)}</td><td class="num">${fmt(n)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="small muted">Labels: ${topEntries(Y.labels).map(([k, n]) => `${esc(k)} ${fmt(n)}`).join(", ")}.</p></div>
+  </div>`;
+};
+function barsList(entries, total) {
+  const mx = Math.max(1, ...entries.map(e => e[1]));
+  return `<div class="bars">${entries.map(([k, n]) => `<div class="bar"><span class="mono small" style="overflow-wrap:anywhere">${esc(k)}</span><span class="track"><span class="fill" style="width:${(n / mx * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${total ? pct(n / total, 1) : fmt(n)}</span></div>`).join("")}</div>`;
+}
+function logExport(kind) {
+  if (kind === "reset") { Object.assign(state, {gq2: "", gsev: null, gsrc: null, gty: null, gspan: null, gpage: 1}); render(); return; }
+  if (kind === "more") { state.gpage = (state.gpage || 1) + 1; render(); return; }
+  const rows = logFilter().map(l => ({time: l.t, level: l.sev, source: l.src, event: l.type, actor: l.actor || "", detail: l.msg, chain_seq: l.seq || "", entry_hash: l.e?.entry_hash || "", url: l.url || ""}));
+  if (kind === "csv") saveFile("cyber-genesis-log.csv", [Object.keys(rows[0] || {time: 1}).join(","), ...rows.map(r => Object.values(r).map(csvCell).join(","))].join("\n"), "text/csv");
+  else saveFile("cyber-genesis-log.json", JSON.stringify({exported_at: new Date().toISOString(), data_as_of: D.generated_at, lines: rows}, null, 1), "application/json");
+}
+
+/* ── users, groups, customers (internal) ── */
+S.users = () => {
+  const Y = SYS(); if (!Y?.directory) return internalOnly("Users", "Platform staff, customer users and the service identities that act on the platform.");
+  const d = Y.directory, q = (state.uq || "").toLowerCase(), m = (...xs) => !q || xs.join(" ").toLowerCase().includes(q);
+  const keyPurpose = Object.fromEntries((D.ledger.chain.keys || []).map(k => [k.key_id, (k.purpose || []).join(", ")]));
+  const autos = (D.tasks?.tasks || []).filter(t => m(t.name, t.kind, t.id));
+  return `
+  <div class="head"><h2>Users</h2>
+  <p class="lede">Everyone and everything that can act on the platform: platform staff, users of customer tenants (email addresses masked), the service identities that write the signed record, and the automations that run on a schedule. Secrets and token hashes never leave the database.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(d.staff.length)}</b><span>platform staff</span></div>
+    <div class="tile"><b>${fmt(d.users.length)}</b><span>customer users</span></div>
+    <div class="tile"><b>${fmt(Y.log?.actors?.length || 0)}</b><span>identities on the chain</span></div>
+    <div class="tile"><b>${fmt(d.api_keys.filter(k => !k.revoked_at && k.expires_at > new Date().toISOString()).length)}</b><span>live API keys</span></div>
+  </div>
+  <div class="toolbar"><input type="search" id="uSearch" placeholder="Filter users, roles, tenants, identities…" value="${esc(state.uq || "")}" aria-label="Filter users"></div>
+  <div class="card"><h3>Platform staff</h3>${d.staff.length ? `<div class="tablebox"><table><thead><tr><th>Staff</th><th>Roles</th><th>Step-up</th><th class="hide-sm">Created</th><th>State</th></tr></thead><tbody>
+    ${d.staff.filter(s => m(s.staff_id, s.display_name, (s.roles || []).join(" "))).map(s => `<tr><td><b class="small">${esc(s.display_name)}</b><div class="mono small muted">${esc(s.staff_id)}</div></td><td class="small">${(s.roles || []).map(r => `<a class="tag" href="#groups">${esc(r)}</a>`).join(" ")}</td><td>${s.stepup_enrolled ? '<span class="tag seal">enrolled</span>' : '<span class="tag warn">not enrolled</span>'}</td><td class="hide-sm mono small">${day(s.created_at)}</td><td>${s.disabled_at ? '<span class="tag bad">disabled</span>' : '<span class="tag seal">active</span>'}</td></tr>`).join("")}</tbody></table></div>`
+    : '<div class="empty">No staff account has been created yet. Staff are added with <span class="mono">cg staff add</span> and need step-up enrolment before they can approve anything.</div>'}</div>
+  <div class="card"><h3>Customer users</h3>${d.users.length ? `<div class="tablebox tall"><table><thead><tr><th>User</th><th>Tenant</th><th>Roles</th><th>State</th><th class="hide-sm">Sign-in</th><th class="hide-sm">Last login</th><th class="num hide-sm">Keys</th><th class="num hide-sm">Sessions</th></tr></thead><tbody>
+    ${d.users.filter(u => m(u.display_name, u.email, u.tenant, (u.roles || []).join(" "))).map(u => `<tr><td><b class="small">${esc(u.display_name)}</b><div class="mono small muted">${esc(u.email)}</div></td><td class="mono small">${esc(u.tenant)}</td><td class="small">${(u.roles || []).map(r => `<span class="tag">${esc(r)}</span>`).join(" ")}</td><td>${repCell(u.state, "tag")}</td><td class="hide-sm small">${u.sso ? "SSO" : "invite"}</td><td class="hide-sm mono small">${u.last_login_at ? dt(u.last_login_at) : "never"}</td><td class="num hide-sm">${fmt(u.api_keys)}</td><td class="num hide-sm">${fmt(u.sessions)}</td></tr>`).join("")}</tbody></table></div>`
+    : '<div class="empty">No customer user yet. Users arrive with the first design partner, by invitation or through their single sign-on.</div>'}</div>
+  <div class="card"><h3>Service identities on the signed record</h3>
+    <div class="tablebox"><table><thead><tr><th>Identity</th><th>Type and role</th><th class="num">Entries</th><th class="hide-sm">First</th><th>Last</th><th class="hide-sm">Main actions</th></tr></thead><tbody>
+    ${(Y.log?.actors || []).filter(a => m(a.id, a.type, a.role, Object.keys(a.types || {}).join(" "))).map(a => `<tr><td class="mono small">${esc(a.id)}</td><td class="small">${esc(a.type)} · ${esc(a.role)}</td><td class="num">${fmt(a.n)}</td><td class="hide-sm mono small">${dt(a.first)}</td><td class="mono small">${dt(a.last)}</td><td class="hide-sm small">${Object.entries(a.types || {}).slice(0, 4).map(([k, n]) => `<a class="mono" href="#logs" data-glogq="actor:${esc(a.id)} type:${esc(k)}">${esc(k)}</a> ${fmt(n)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tablebox"><table><thead><tr><th>Signing key</th><th>Purpose</th><th class="num">Entries signed</th></tr></thead><tbody>${Object.entries(Y.log?.keys || {}).map(([k, n]) => `<tr><td class="mono small">${esc(k)}</td><td class="small">${esc(keyPurpose[k] || "")}</td><td class="num">${fmt(n)}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card"><h3>Automations</h3>${autos.length ? `<div class="tablebox"><table><thead><tr><th>Automation</th><th>Kind</th><th class="hide-sm">Writes</th><th>Last run</th></tr></thead><tbody>
+    ${autos.map(t => `<tr><td><b class="small">${esc(t.name)}</b><div class="mono small muted">${esc(t.id)}</div></td><td class="small">${esc(t.kind)}</td><td class="hide-sm small">${esc(t.writes || "–")}</td><td class="small">${t.runs?.[0] ? `${dt(t.runs[0].at)} ${runTag(t.runs[0])}` : '<span class="muted">no run recorded</span>'}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No automation matches.</div>'}
+    <p class="small muted">Run history and schedules are on the <a href="#scheduler">Scheduler</a> page.</p></div>
+  ${d.idp_connections.length ? `<div class="card"><h3>Single sign-on connections</h3><div class="tablebox"><table><thead><tr><th>Tenant</th><th>Issuer</th><th>Domains</th><th>Default roles</th><th>State</th></tr></thead><tbody>${d.idp_connections.map(c => `<tr><td class="mono small">${esc(c.tenant_id)}</td><td class="small">${esc(c.issuer)}</td><td class="small">${esc((c.allowed_domains || []).join(", "))}</td><td class="small">${esc((c.default_roles || []).join(", "))}</td><td>${repCell(c.state, "tag")}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+  ${d.oncall.length ? `<div class="card"><h3>On call now and next</h3><ul class="plain small">${d.oncall.map(s => `<li><b>${esc(s.roster_id)}</b> ${esc(s.level)}: <span class="mono">${esc(s.staff_id)}</span> ${dt(s.starts_at)} → ${dt(s.ends_at)}</li>`).join("")}</ul></div>` : ""}`;
+};
+S.groups = () => {
+  const Y = SYS(); if (!Y?.groups) return internalOnly("Groups", "Roles that group permissions, for customer users and for platform staff.");
+  const G = Y.groups, sel = state.grole;
+  const role = G.tenant_roles.find(r => r.id === sel);
+  return `
+  <div class="head"><h2>Groups</h2>
+  <p class="lede">Access is granted by role groups. Customer users get one or more tenant roles, each a fixed set of permissions (FR-TEN-03), checked together with the tenant's tier. Platform staff hold staff roles that individual modules check before an approval or a sensitive view. Members are listed from the live directory.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${G.tenant_roles.length}</b><span>tenant role groups</span></div>
+    <div class="tile"><b>${G.staff_roles.length}</b><span>staff role groups</span></div>
+    <div class="tile"><b>${G.permissions.length}</b><span>permissions</span></div>
+    <div class="tile"><b>${G.high_risk.length}</b><span>high-risk permissions (separation of duties)</span></div>
+  </div>
+  <div class="card"><h3>Tenant role groups</h3>
+    <div class="tablebox"><table><thead><tr><th>Role</th><th class="num">Permissions</th><th>High-risk</th><th class="num">Members</th></tr></thead><tbody>
+    ${G.tenant_roles.map(r => `<tr class="click" data-grole="${esc(r.id)}" aria-selected="${sel === r.id}"><td class="mono small"><b>${esc(r.id)}</b></td><td class="num">${r.permissions.length} / ${G.permissions.length}</td><td class="small">${r.high_risk.map(p => `<span class="tag warn">${esc(p)}</span>`).join(" ") || '<span class="muted">none</span>'}</td><td class="num">${fmt(r.members.length)}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${role ? `<div class="detail"><h3 class="mono">${esc(role.id)}</h3><div class="chips">${role.permissions.map(p => `<span class="tag ${G.high_risk.includes(p) ? "warn" : ""}">${esc(p)}</span>`).join("")}</div>
+      <p class="small muted">Members: ${role.members.length ? role.members.map(esc).join(", ") : "none yet"}.</p></div>` : '<p class="small muted">Select a role to see its permissions and members.</p>'}</div>
+  <div class="card"><h3>Permission matrix</h3>
+    <div class="tablebox tall"><table><thead><tr><th>Permission</th>${G.tenant_roles.map(r => `<th class="num">${esc(r.id.replace("tenant_", ""))}</th>`).join("")}</tr></thead><tbody>
+    ${G.permissions.map(p => `<tr><td class="mono small">${esc(p)}${G.high_risk.includes(p) ? ' <span class="tag warn">high risk</span>' : ""}</td>${G.tenant_roles.map(r => `<td class="num">${r.permissions.includes(p) ? '<span style="color:var(--seal)">✓</span>' : '<span class="muted">·</span>'}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <p class="small muted">A permission tied to a feature also needs that feature in the tenant's tier. High-risk actions need a second person or a fresh step-up.</p></div>
+  <div class="card"><h3>Staff role groups</h3>
+    <div class="tablebox"><table><thead><tr><th>Role</th><th>What it is for</th><th class="num">Members</th><th class="hide-sm">Checked in</th></tr></thead><tbody>
+    ${G.staff_roles.map(r => `<tr><td class="mono small"><b>${esc(r.id)}</b></td><td class="small">${esc(r.about)}</td><td class="num">${r.members.length ? esc(r.members.join(", ")) : "0"}</td><td class="hide-sm small"><details><summary>${r.modules.length} modules</summary><div class="mono small">${r.modules.map(esc).join("<br>")}</div></details></td></tr>`).join("")}
+    </tbody></table></div></div>`;
+};
+S.customers = () => {
+  const Y = SYS(); if (!Y?.customers) return internalOnly("Customers", "Customer organisations: contract, tier, onboarding and usage.");
+  const C = Y.customers, T = D.tenancy?.tenants || [], seg = {}, reg = {}, tier = {};
+  for (const c of C) { seg[c.segment] = (seg[c.segment] || 0) + 1; reg[c.region] = (reg[c.region] || 0) + 1; tier[c.tier_id || "none"] = (tier[c.tier_id || "none"] || 0) + 1; }
+  const pilot = C.filter(c => c.pilot_until && daysTo(c.pilot_until) >= 0);
+  return `
+  <div class="head"><h2>Customers</h2>
+  <p class="lede">Customer organisations (tenants) with the facts behind each contract: segment, country and data region, tier, signed order, DPA, pilot end, verified domains and users. Onboarding gates, quotas and integrations are on <a href="#tenants">Tenants</a>.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${fmt(C.length)}</b><span>customers</span></div>
+    <div class="tile"><b>${fmt(C.filter(c => c.state === "active").length)}</b><span>active</span></div>
+    <div class="tile"><b>${fmt(pilot.length)}</b><span>in a pilot</span></div>
+    <div class="tile"><b>${fmt(C.reduce((s, c) => s + (c.users || 0), 0))}</b><span>users</span></div>
+  </div>
+  ${C.length ? `<div class="tablebox"><table><thead><tr><th>Customer</th><th>State</th><th>Tier</th><th class="hide-sm">Region</th><th class="hide-sm">Order</th><th class="hide-sm">DPA</th><th>Pilot until</th><th class="num">Users</th><th class="hide-sm">Since</th></tr></thead><tbody>
+    ${C.map(c => `<tr><td><b class="small">${esc(c.name)}</b><div class="small muted">${esc(c.segment)} · ${esc(c.country)}${(c.domains || []).length ? " · " + esc(c.domains.join(", ")) : ""}</div></td><td>${repCell(c.state, "tag")}</td><td class="mono small">${esc(c.tier_id || "–")}</td><td class="hide-sm mono small">${esc(c.region)}</td><td class="hide-sm mono small">${esc(c.order_ref || "–")}</td><td class="hide-sm">${c.dpa_signed ? '<span class="tag seal">signed</span>' : c.region === "eu" ? '<span class="tag bad">missing</span>' : '<span class="tag plain">n/a</span>'}</td><td class="mono small">${day(c.pilot_until)}</td><td class="num">${fmt(c.users)}</td><td class="hide-sm mono small">${day(c.activated_at || c.created_at)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="grid g3"><div class="card"><h3>By segment</h3>${barsList(topEntries(seg), C.length)}</div><div class="card"><h3>By data region</h3>${barsList(topEntries(reg), C.length)}</div><div class="card"><h3>By tier</h3>${barsList(topEntries(tier), C.length)}</div></div>`
+  : `<div class="empty"><b>No customer yet.</b><span>The first market is cyber-security companies and venture investors outside Israel. A customer appears here from its first signed order (contracting entity Neo Ideas Holdings), with tier, region, DPA and pilot dates.</span></div>`}
+  <div class="card"><h3>What a customer can buy</h3>${(D.tenancy?.tiers || []).length ? `<div class="tablebox"><table><thead><tr><th>Tier or add-on</th><th class="num">Features</th><th class="hide-sm">Main quotas</th><th class="num">Customers</th></tr></thead><tbody>
+    ${D.tenancy.tiers.map(t => `<tr><td><b class="small">${esc(t.title)}</b><div class="mono small muted">${esc(t.id)} · ${esc(t.subtype)}</div></td><td class="num">${(t.features || []).length}</td><td class="hide-sm small">${esc(Object.entries(t.quotas || {}).slice(0, 4).map(([k, q]) => `${k} ${q.limit ?? "∞"}`).join(", "))}</td><td class="num">${fmt(tier[t.id] || 0)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No tiers defined.</div>'}</div>`;
+};
+
 const ROUTES = Object.keys(S);
 function render() {
   if (!D) return;
-  let r = location.hash.slice(1); if (!ROUTES.includes(r)) r = "overview";
+  const h = decodeURIComponent(location.hash.slice(1)); let r = h.split("/")[0]; state.sub = h.split("/")[1] || null; if (!ROUTES.includes(r)) r = "overview";
   document.querySelectorAll(".rail a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + r ? "page" : "false"));
   $("#pane").innerHTML = `<section>${S[r]()}</section>`;
 }
 function bindOnce() {
   const pane = $("#pane");
   pane.addEventListener("click", e => {
-    const t = e.target.closest("[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#kAI,#cAsk");
+    const t = e.target.closest("[data-rtab],[data-rc],[data-rep],[data-rx],[data-gsev],[data-gsrc],[data-glog],[data-lx],[data-grole],[data-glogq],[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#kAI,#cAsk");
     if (!t) return;
+    if (t.dataset.rtab) { state.rtab = t.dataset.rtab; render(); return; }
+    if (t.dataset.rc) { state.rc = t.dataset.rc; render(); return; }
+    if (t.dataset.rep) { location.hash = "reports/" + t.dataset.rep; return; }
+    if (t.dataset.rx) { repExport(t.dataset.rx); return; }
+    if (t.dataset.gsev) { state.gsev = t.dataset.gsev; state.gpage = 1; render(); return; }
+    if (t.dataset.gsrc) { state.gsrc = t.dataset.gsrc; state.gpage = 1; render(); return; }
+    if (t.dataset.glog) { if (e.target.closest("a,button")) return; state.lopen = state.lopen === t.dataset.glog ? null : t.dataset.glog; render(); return; }
+    if (t.dataset.lx) { logExport(t.dataset.lx); return; }
+    if (t.dataset.grole) { state.grole = state.grole === t.dataset.grole ? null : t.dataset.grole; render(); return; }
+    if (t.dataset.glogq) { e.preventDefault(); Object.assign(state, {gq2: t.dataset.glogq, gsev: null, gsrc: null, gty: null, gspan: null, gpage: 1}); location.hash = "logs"; return; }
     if (t.dataset.bk) { if (t.dataset.bd) state.bd = t.dataset.bd; state.bk = t.dataset.bk; render(); }
     else if (t.dataset.bp || t.dataset.br || t.dataset.bc || t.dataset.bf) { for (const k of ["bp", "br", "bc", "bf"]) if (t.dataset[k]) state[k] = t.dataset[k]; render(); }
     else if (t.dataset.bd) { state.bd = t.dataset.bd; state.bk = null; render(); }
@@ -1816,10 +2450,13 @@ function bindOnce() {
   });
   pane.addEventListener("input", e => {
     if (e.target.id === "qSearch") { state.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#qSearch"); i.focus(); i.setSelectionRange(pos, pos); }
+    for (const [id, k] of [["rSearch", "rq"], ["gLogq", "gq2"], ["uSearch", "uq"]]) if (e.target.id === id) { state[k] = e.target.value; state.gpage = 1; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
     for (const [id, k] of [["lSearch", "lq"], ["eSearch", "eq"]]) if (e.target.id === id) { state[k] = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
     if (e.target.id === "kSearch") { state.kq = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#kSearch"); i.focus(); i.setSelectionRange(pos, pos); }
   });
-  pane.addEventListener("change", e => { if (e.target.id === "eArea") { state.ea = e.target.value; render(); } });
+  pane.addEventListener("change", e => { if (e.target.id === "eArea") { state.ea = e.target.value; render(); }
+    if (e.target.id === "gLogty") { state.gty = e.target.value; state.gpage = 1; render(); }
+    if (e.target.id === "gLogspan") { state.gspan = e.target.value; state.gpage = 1; render(); } });
   pane.addEventListener("keydown", e => { if (e.target.id === "cq" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(e.target.value); } });
   addEventListener("hashchange", () => { render(); scrollTo({top: 0}); });
 }
@@ -1845,6 +2482,11 @@ function header() {
   if (!D.tasks) $("#navSched").hidden = !D.ai; else $("#nSched").textContent = D.tasks.tasks.length;
   if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;
+  sysReportsInit(); $("#nRep").textContent = repPool().length;
+  const SY = D.system;
+  for (const id of ["navLogs", "navUsers", "navGroups", "navCust"]) $("#" + id).hidden = !SY;
+  if (SY) { $("#nLog").textContent = fmt(SY.log?.total); $("#nUsr").textContent = (SY.directory?.staff?.length || 0) + (SY.directory?.users?.length || 0) + (SY.log?.actors?.length || 0);
+    $("#nGrp").textContent = (SY.groups?.tenant_roles?.length || 0) + (SY.groups?.staff_roles?.length || 0); $("#nCust").textContent = (SY.customers || []).length; }
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
 }
 icons(); bindOnce(); bindSearch();
