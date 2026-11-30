@@ -36,6 +36,7 @@ from email.utils import parsedate_to_datetime
 UA = "CyberGenesis-AttackWatch/1.0 (+https://github.com/ilanelkayam-create/cyber-genesis-ledger)"
 MAX_BYTES = 5_000_000
 KEEP_DAYS = 30
+RULES_VERSION = 2   # 2: headline must report an attack that happened (30 Nov 2026, after the first live run)
 MAX_FINDINGS = 600
 CLUSTER_HOURS = 72
 OFFICIAL = "official"
@@ -63,7 +64,7 @@ SOURCES = [
      "url": "https://incidentdatabase.ai/rss.xml", "every_min": 60, "licence": "CC BY-SA 4.0",
      "licence_url": "https://incidentdatabase.ai/terms-of-use/", "storage": "metadata"},
     {"key": "mitre-atlas", "name": "MITRE ATLAS case studies", "kind": "atlas", "tier": "database",
-     "url": "https://api.github.com/repos/mitre-atlas/atlas-data/contents/data/case-studies", "every_min": 60,
+     "url": "https://raw.githubusercontent.com/mitre-atlas/atlas-data/main/dist/ATLAS.yaml", "every_min": 60,
      "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
      "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE", "storage": "metadata"},
     {"key": "gdelt", "name": "GDELT DOC 2.0 news search (global, multilingual)", "kind": "gdelt", "tier": "news",
@@ -82,15 +83,39 @@ SOURCES = [
      "storage": "metadata"},
     {"key": "securityweek", "name": "SecurityWeek", "kind": "rss", "tier": "news",
      "url": "https://www.securityweek.com/feed/", "every_min": 10, "licence": LIC_META, "storage": "metadata"},
+    # Backup news coverage for GDELT, which often answers 429 to GitHub's shared runner addresses (30 Nov 2026).
+    # Direct publisher feeds have no shared-IP quota; together they widen the corroboration base.
+    {"key": "darkreading", "name": "Dark Reading", "kind": "rss", "tier": "news",
+     "url": "https://www.darkreading.com/rss.xml", "every_min": 15, "licence": LIC_META, "storage": "metadata"},
+    {"key": "theregister", "name": "The Register (security)", "kind": "rss", "tier": "news",
+     "url": "https://www.theregister.com/security/headlines.atom", "every_min": 15, "licence": LIC_META,
+     "storage": "metadata"},
+    {"key": "cyberscoop", "name": "CyberScoop", "kind": "rss", "tier": "news",
+     "url": "https://cyberscoop.com/feed/", "every_min": 15, "licence": LIC_META, "storage": "metadata"},
+    {"key": "helpnetsecurity", "name": "Help Net Security", "kind": "rss", "tier": "news",
+     "url": "https://www.helpnetsecurity.com/feed/", "every_min": 15, "licence": LIC_META, "storage": "metadata"},
+    {"key": "infosecurity-magazine", "name": "Infosecurity Magazine", "kind": "rss", "tier": "news",
+     "url": "https://www.infosecurity-magazine.com/rss/news/", "every_min": 15, "licence": LIC_META,
+     "storage": "metadata"},
+    {"key": "securityaffairs", "name": "Security Affairs", "kind": "rss", "tier": "news",
+     "url": "https://securityaffairs.com/feed", "every_min": 15, "licence": LIC_META, "storage": "metadata"},
 ]
 SOURCE = {s["key"]: s for s in SOURCES}
 
 # ---------------------------------------------------------------- classification (in memory; text is never stored)
 I = re.IGNORECASE
-ATTACK = re.compile(r"\b(?:attack|attacks|attacked|attackers?|breach(?:es|ed)?|hack(?:s|ed|ers?|ing)?|ransomware|"
+ATTACK = re.compile(r"\b(?:(?:cyber-?)?attack|(?:cyber-?)?attacks|attacked|attackers?|breach(?:es|ed)?|hack(?:s|ed|ers?|ing)?|ransomware|"
                     r"exploit(?:s|ed|ation)?|campaigns?|intrusions?|compromis(?:e|ed|es)|espionage|malware|"
                     r"phishing|fraud|scam|extortion|stolen|leak(?:ed)?|threat actors?|APT\d*|zero-day|"
                     r"harvest[- ]now)\b", I)
+# The headline itself must report an attack, or the text must say it happened. Vulnerability advisories ("an attacker
+# could ...") and warnings about the future are not attacks.
+HAPPENED = re.compile(r"exploited in the wild|actively exploited|under active exploitation|known exploited|"
+                      r"\b(?:were|was|have been|has been) (?:breached|hacked|compromised|targeted|attacked)\b|"
+                      r"\bclaimed responsibility\b|\bconfirm(?:s|ed) (?:a |an |the )?(?:attack|breach|intrusion)", I)
+FUTURE = re.compile(r"\bwithin (?:the next )?\w+ (?:years?|months)\b|\b(?:could|may|might|would)\b|"
+                    r"\bwill (?:face|see|be|hit|target)\b|\bwarns? (?:of|that|about)\b|\bpredict\w*|\bforecasts?\b|"
+                    r"\bby 20\d\d\b|\bin (?:the )?(?:future|coming years)\b|\bpreparing for\b|\bthreat landscape\b", I)
 NOT_ATTACK = re.compile(r"\b(?:raises?|funding|series [a-e]|acquires?|acquisition|webinar|podcast|launches|"
                         r"partnership|sponsored (?:post|content|by)|deal of the day|review:|how to|best .* tools)\b", I)
 AI_ENABLED = "AI-enabled attack"
@@ -101,7 +126,8 @@ AI_PATTERNS = {
         r"\bAI[- ](?:powered|driven|generated|assisted|orchestrated|enabled|automated|crafted|written|built)\b|"
         r"\bagentic (?:AI )?(?:attack|malware|intrusion|campaign|hack)|\bAI agents? (?:used|to (?:hack|attack|breach))|"
         r"\bdeep ?fakes?\b|voice[- ]clon|clon(?:ed|ing) (?:the )?voice|\b(?:using|used|with|via|abus\w+) "
-        r"(?:ChatGPT|Claude|Gemini|Copilot|LLMs?|large language models?|generative AI|GenAI|AI tools?|AI models?)\b|"
+        r"(?:ChatGPT|Claude|Gemini|Copilot|LLMs?|large language models?|generative AI|GenAI|AI tools?|AI models?|"
+        r"artificial intelligence|AI agents?)\b|"
         r"\b(?:WormGPT|FraudGPT|GhostGPT|Xanthorox|PromptLock|LameHug)\b|\bAI malware\b|\bmalicious AI\b|"
         r"\bAI-(?:based|fuelled|fueled) (?:attack|phishing|fraud|scam)|\bvibe[- ]hack", I),
     AI_TARGETED: re.compile(
@@ -204,7 +230,9 @@ def _countries(text: str) -> tuple[list[str], list[str]]:
 def classify(title: str, body: str = "") -> dict | None:
     """Tags for one item. Returns None when it is not an AI- or quantum-related attack report."""
     text = f"{title}\n{body}"
-    if not ATTACK.search(text) or NOT_ATTACK.search(title):
+    if NOT_ATTACK.search(title) or FUTURE.search(title):
+        return None
+    if not ATTACK.search(title) and not HAPPENED.search(body):
         return None
     kinds, hits = [], []
     for kind, rx in AI_PATTERNS.items():
@@ -327,27 +355,26 @@ def items_for(src: dict, body: bytes, http: Http, st: dict, now: datetime) -> li
                         "url": f"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext="
                                f"{v.get('cveID')}"})
         return out
-    if kind == "atlas":
-        files = [f for f in json.loads(body) if f.get("name", "").endswith(".yaml")]
-        seen = st.setdefault("atlas_files", [])
+    if kind == "atlas":   # the published ATLAS.yaml; case studies are "- id: AML.CSnnnn" blocks
+        txt = body.decode("utf-8", "replace")
+        ids = list(re.finditer(r"^\s*-?\s*id:\s*(AML\.CS\d+)\s*$", txt, re.M))
+        seen = st.setdefault("atlas_ids", [])
         first = not seen
-        new = [f for f in files if f["name"] not in seen]
-        st["atlas_files"] = sorted({f["name"] for f in files})
+        st["atlas_ids"] = sorted({m[1] for m in ids} | set(seen))
         if first:      # baseline: the existing catalogue is history, not news
             return []
         out = []
-        for f in new[:10]:
-            code, raw, _ = http.get(f["download_url"])
-            if code != 200:
+        for i, m in enumerate(ids):
+            if m[1] in seen:
                 continue
-            txt = raw.decode("utf-8", "replace")
-            name = re.search(r"^name:\s*(.+)$", txt, re.M)
-            summ = re.search(r"^summary:\s*([\s\S]{0,3000}?)(?:^\w+:)", txt, re.M)
-            out.append({"id": f["name"], "title": f"ATLAS case study: {(name[1] if name else f['name']).strip()}",
-                        "url": f"https://atlas.mitre.org/studies/{f['name'].rsplit('.', 1)[0]}",
-                        "published": now.isoformat(timespec="seconds"),
+            block = txt[m.end():ids[i + 1].start() if i + 1 < len(ids) else m.end() + 6000]
+            name = re.search(r"^\s*name:\s*(.+)$", block, re.M)
+            summ = re.search(r"^\s*summary:\s*([\s\S]{0,3000})", block, re.M)
+            out.append({"id": m[1], "title": f"ATLAS case study (attack on AI system): "
+                                                f"{(name[1] if name else m[1]).strip().strip(chr(39) + chr(34))}",
+                        "url": f"https://atlas.mitre.org/studies/{m[1]}", "published": now.isoformat(timespec="seconds"),
                         "text": "attack on AI system " + (summ[1] if summ else "")})
-        return out
+        return out[:10]
     raise ValueError(f"unknown kind {kind}")
 
 
@@ -491,6 +518,19 @@ def raise_issues(evs: list[dict], fx: dict, state: dict, token: str, repo: str) 
 
 
 # ---------------------------------------------------------------- outputs
+def append_archive(out: str, new: list[dict]) -> int:
+    """Append-only monthly archive docs/watch/archive/YYYY-MM.jsonl (by retrieval month). It is the public record the
+    attack-watch follow-up forecast questions resolve from, so lines are never rewritten; each carries rules_version."""
+    if not new:
+        return 0
+    d = os.path.join(out, "archive")
+    os.makedirs(d, exist_ok=True)
+    for f in sorted(new, key=lambda x: x["retrieved"]):
+        with open(os.path.join(d, f["retrieved"][:7] + ".jsonl"), "a") as fh:
+            fh.write(json.dumps({**f, "rules_version": RULES_VERSION}, ensure_ascii=False, sort_keys=True) + "\n")
+    return len(new)
+
+
 def write_outputs(out: str, doc: dict) -> None:
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "watch.json"), "w") as fh:
@@ -525,6 +565,9 @@ def run(state_path: str, out: str, now: datetime, http: Http, repo: str | None, 
     prev_path = os.path.join(out, "watch.json")
     prev = json.load(open(prev_path)) if os.path.exists(prev_path) else {}
     findings = {f["id"]: f for f in prev.get("findings", [])}
+    if prev and prev.get("rules_version") != RULES_VERSION:   # re-check what the earlier rules let in
+        findings = {k: f for k, f in findings.items()
+                    if classify(f["title"], " ".join(f.get("matched", []) + f.get("scale", [])))}
     polled, new = [], []
     for src in SOURCES:
         if only and src["key"] not in only:
@@ -551,6 +594,7 @@ def run(state_path: str, out: str, now: datetime, http: Http, repo: str | None, 
         "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled "
                    "no more often than its own interval",
         "checked_at": now.isoformat(timespec="seconds"),
+        "rules_version": RULES_VERSION,
         "run": {"polled": polled, "new_findings": len(new), "issues": log},
         "rules": {"alert": "AI-or-quantum attack + scale phrase + named industry or country",
                   "watch": "AI-or-quantum attack + scale phrase or named target",
@@ -570,6 +614,7 @@ def run(state_path: str, out: str, now: datetime, http: Http, repo: str | None, 
     changed = volatile_free(doc) != volatile_free(prev) if prev else True
     stale = not prev or now - datetime.fromisoformat(prev.get("checked_at")) >= timedelta(minutes=55)
     write_outputs(out, doc)
+    append_archive(out, new)
     with open(state_path, "w") as fh:
         json.dump(state, fh)
     return {"changed": changed, "heartbeat": stale, "new": len(new), "polled": polled, "issues": log,

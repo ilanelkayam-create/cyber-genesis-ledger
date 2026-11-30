@@ -1646,8 +1646,10 @@ S.watch = () => {
   const LIVE = "https://ilanelkayam-create.github.io/cyber-genesis-ledger/watch/";
   const head = `<div class="head"><h2>AI and quantum attack watch</h2>
   <p class="lede">An automatic check every 5 minutes for large AI-enabled or quantum-related attacks on a named industry or country. Each finding links to its source with publisher, publication and retrieval time and licence. Keyword matches on public headlines and advisories, not verified analysis. <a href="${LIVE}" target="_blank" rel="noopener">Open the live page</a> (refreshes every minute).</p></div>`;
-  const W = D.watch;
-  if (!W) return head + `<div class="empty">No snapshot in this data yet. The watch runs in the public repository; this console copies its latest results at each data refresh. The live page has the current state.</div>`;
+  watchLive();
+  const W = WATCH.live || D.watch;
+  if (!W) return head + `<div class="empty">No data yet. The watch runs in the public repository; this page loads its latest results live and falls back to the copy made at each data refresh.</div>`;
+  const freshness = WATCH.live ? `<span class="tag seal">live</span> loaded ${esc(new Date(WATCH.at).toISOString().slice(11, 16))} UTC, reloads every minute` : `<span class="tag warn">snapshot</span> live data could not be loaded here; showing the copy from the last data refresh`;
   const fx = Object.fromEntries((W.findings || []).map(f => [f.id, f]));
   const evs = W.events || [], c = W.counts || {};
   const safe = u => /^https?:\/\//.test(u || "") ? u : "#";
@@ -1658,16 +1660,39 @@ S.watch = () => {
     <div class="tile"><b>${fmt(c.watch)}</b><span>watch items</span></div>
     <div class="tile"><b>${day(W.checked_at)}</b><span>snapshot ${esc(String(W.checked_at || "").slice(11, 16))} UTC</span></div>
   </div>
+  <p class="small muted">${freshness}</p>
   <div class="note"><b>Alert</b>: ${esc(W.rules?.alert)}. <b>Confirmed</b>: ${esc(W.rules?.confirmed)}. Confirmed alerts open an issue in the public repository. Cadence: ${esc(W.cadence)}.</div>
   <div class="card"><h3>Events</h3>${evs.length ? `<div class="tablebox tall" style="max-height:520px"><table><thead><tr><th>Level</th><th>Kind and target</th><th class="hide-sm">When</th><th>Sources</th></tr></thead><tbody>
     ${evs.map(e => `<tr><td><span class="tag ${e.level === "alert" ? "bad" : "warn"}">${esc(e.level)}</span>${e.level === "alert" ? `<div class="small muted">${e.confirmed ? "confirmed" : "unconfirmed"}</div>` : ""}</td>
       <td class="small"><b>${esc(e.title)}</b></td><td class="hide-sm mono small">${day(e.first)}${e.last && day(e.last) !== day(e.first) ? " – " + day(e.last) : ""}</td>
       <td class="small">${e.findings.map(i => fx[i]).filter(Boolean).map(f => `<div><a href="${esc(safe(f.url))}" target="_blank" rel="noopener nofollow">${esc(f.title)}</a> <span class="muted">${esc(f.publisher)}${f.publisher !== f.source_name ? " via " + esc(f.source_name) : ""} · retrieved ${day(f.retrieved)} · ${esc(f.licence)}</span></div>`).join("")}</td></tr>`).join("")}
     </tbody></table></div>` : '<div class="empty">No AI- or quantum-related attack on a named industry or country found in the last 30 days.</div>'}</div>
+  ${(() => { const C = D.watch_coverage; if (!C) return ""; const gaps = C.gaps || [];
+    return `<div class="card"><h3>Does the platform cover these alerts?</h3>
+    <p class="small muted">${esc(C.about)} A sector or country counts as covered with at least ${esc(C.min_incidents)} incidents in the breakdown statistics; a technique, when the topic scheme tracks it. Checked at the last data refresh.</p>
+    ${(C.alerts || []).length ? `<div class="tablebox"><table><thead><tr><th>Alert</th><th>Sector</th><th>Country</th><th>Technique</th></tr></thead><tbody>
+    ${C.alerts.map(a => { const col = t => a.checks.filter(c => c.type === t).map(c => `<div><span class="tag ${c.covered ? "seal" : "bad"}">${c.covered ? "covered" : "gap"}</span> ${esc(c.value)} <span class="muted">${esc(c.detail)}</span></div>`).join("") || '<span class="muted">–</span>';
+      return `<tr><td class="small"><b>${esc(a.title)}</b>${a.confirmed ? "" : ' <span class="muted">unconfirmed</span>'}</td><td class="small">${col("sector")}</td><td class="small">${col("country")}</td><td class="small">${col("technique")}</td></tr>`; }).join("")}
+    </tbody></table></div>` : '<div class="empty">No alert to check.</div>'}
+    ${gaps.length ? `<h3 style="margin-top:14px">What to add (${gaps.length})</h3><ul class="plain small">${gaps.map(g => `<li><span class="tag warn">${esc(g.type)}</span> <b>${esc(g.value)}</b>: ${esc(g.add)} <span class="muted">(${g.alerts.length} alert${g.alerts.length > 1 ? "s" : ""})</span></li>`).join("")}</ul><p class="small muted">The daily self-improvement run adds these in its pull request.</p>` : ""}</div>`; })()}
   <div class="card"><h3>Sources checked</h3><div class="tablebox"><table><thead><tr><th>Source</th><th class="num">Every</th><th class="hide-sm">Licence</th><th>Last success</th><th class="hide-sm">Status</th></tr></thead><tbody>
     ${(W.sources || []).map(s => `<tr><td class="small"><a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="tag plain">${esc(s.tier)}</span></td><td class="num mono small">${esc(s.every_min)} min</td><td class="hide-sm small">${s.licence_url ? `<a href="${esc(safe(s.licence_url))}" target="_blank" rel="noopener">${esc(s.licence)}</a>` : esc(s.licence)}; ${esc(s.storage)}</td><td class="mono small">${esc(String(s.last_ok || "–").slice(0, 16).replace("T", " "))}</td><td class="hide-sm small">${esc(s.last_status || "not polled yet")}</td></tr>`).join("")}
   </tbody></table></div></div>`;
 };
+/* attack watch: load the live state (same site on the public console, raw GitHub elsewhere), every minute while open */
+const WATCH = {live: null, at: 0, busy: false, failed: false};
+function watchLive() {
+  if (WATCH.busy || (WATCH.at && Date.now() - WATCH.at < 60000) || (WATCH.failed && Date.now() - WATCH.failedAt < 300000)) return;
+  WATCH.busy = true;
+  const urls = ["watch/watch.json", "https://raw.githubusercontent.com/ilanelkayam-create/cyber-genesis-ledger/main/docs/watch/watch.json"];
+  const tryAt = i => i >= urls.length ? Promise.reject(new Error("unreachable")) :
+    fetch(urls[i] + "?t=" + Date.now(), {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => { if (!j || !j.events) throw new Error("bad data"); return j; }).catch(() => tryAt(i + 1));
+  tryAt(0).then(j => { WATCH.live = j; WATCH.at = Date.now(); WATCH.failed = false; })
+    .catch(() => { WATCH.failed = true; WATCH.failedAt = Date.now(); })
+    .finally(() => { WATCH.busy = false; if (location.hash === "#watch" && WATCH.live) render(); });
+}
+setInterval(() => { if (location.hash === "#watch") watchLive(); }, 60000);
 /* ───────────── routing and events ───────────── */
 const ROUTES = Object.keys(S);
 function render() {
