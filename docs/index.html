@@ -193,6 +193,95 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
 .tabs{display:flex;gap:.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 @media (max-width:640px){.gsearch{flex-basis:100%;max-width:none}.gres .gr{grid-template-columns:minmax(0,1fr)}}
 details summary{cursor:pointer;color:var(--accent)}
+/* reports workspace and logs explorer */
+.pane > section.wide{max-width:1480px}
+.between{justify-content:space-between}
+.titlebar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.card.tight{padding:.8rem .9rem;gap:.6rem}.card.flat{background:transparent;border:0;padding:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{font:500 .78rem/1 var(--f-body);border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);padding:.48rem .66rem;cursor:pointer;white-space:nowrap}
+.seg button:last-child{border-right:0}.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seg button:hover:not([aria-pressed="true"]){background:var(--sunk)}
+.btn.sm{padding:.4rem .6rem;font-size:.78rem}
+.linkbtn{border:0;background:none;color:var(--accent);font:500 .78rem/1.4 var(--f-body);cursor:pointer;padding:.2rem 0}
+details.menu{position:relative}details.menu>summary{list-style:none;display:inline-block}details.menu>summary::-webkit-details-marker{display:none}
+.mpop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.18);padding:.4rem;display:grid;gap:.15rem;min-width:220px;max-height:min(70vh,520px);overflow:auto}
+.mpop.wide{min-width:min(460px,86vw)}
+.mpop button{display:grid;gap:.1rem;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:.85rem;padding:.45rem .55rem;border-radius:6px;cursor:pointer}
+.mpop button:hover{background:var(--accent-soft)}.mpop button span{font-size:.72rem;overflow-wrap:anywhere}
+.mpop label{display:flex;gap:.45rem;align-items:center;font-size:.85rem;padding:.3rem .5rem;cursor:pointer}
+.mpop .lbl{padding:.5rem .55rem .2rem}.mpop .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.mpop.syntax p{max-width:none;margin:.3rem .4rem;line-height:1.7}.mpop code,kbd{font-family:var(--f-mono);font-size:.76rem;background:var(--sunk);border-radius:4px;padding:.08rem .3rem}
+kbd{border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--surface);padding:.6rem 1rem;border-radius:8px;font-size:.86rem;z-index:80;transition:all .18s;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+.star{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1.05rem;line-height:1;padding:.1rem .2rem}.star[aria-pressed="true"]{color:#d69e1a}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;vertical-align:1px}
+.crumbs a{text-decoration:none}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.rcard.rep{cursor:pointer;border-top:3px solid var(--cc,var(--accent));transition:box-shadow .12s,transform .12s;gap:.45rem}
+.rcard.rep:hover,.rcard.rep:focus-visible{box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-1px)}
+.rcard.rep h3{font-size:.95rem;display:block}.rcard.rep.off{cursor:default;opacity:.65;border-top-color:var(--line)}
+.tiles.n{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.rcard .hv{font:600 1.25rem/1.1 var(--f-display)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rsec{display:grid;gap:.7rem}.rsec h3{display:flex;align-items:center;gap:.3rem}
+svg.spk{display:block;flex:none}
+.tile svg.spk{margin-top:.3rem}
+b.up{color:var(--seal)}b.dn{color:var(--bad)}
+.rwork{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:start}
+.rmain{display:grid;gap:1rem;min-width:0}.rside{display:grid;gap:1rem;position:sticky;top:1rem}
+.kv.one{grid-template-columns:110px minmax(0,1fr)}
+.insights li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.6rem;align-items:baseline}
+ul.fields li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .5rem}ul.fields li .muted{grid-column:1/-1;font-size:.72rem}ul.fields{list-style:none;padding:0}
+table.rt th.sortable{cursor:pointer;user-select:none}table.rt th.sortable:hover{color:var(--ink)}
+th .si{margin-left:.3rem;opacity:.45;font-size:.85em}th[aria-sort="ascending"] .si,th[aria-sort="descending"] .si{opacity:1;color:var(--accent)}
+table.rt tbody tr:hover{background:var(--sunk)}
+table.rt tfoot td{border-top:2px solid var(--line);background:var(--sunk);position:sticky;bottom:0}
+td.db{position:relative}td.db i{position:absolute;right:0;top:4px;bottom:4px;background:var(--accent-soft);border-radius:3px 0 0 3px;max-width:100%}td.db span{position:relative}
+.donut{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}.legend.col{flex-direction:column;gap:.3rem}
+.lq{position:sticky;top:0;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.qrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.qwrap{position:relative;flex:1 1 320px;min-width:0}.qicon{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+input.qin{width:100%;font:400 .88rem/1.4 var(--f-mono);padding:.6rem .8rem .6rem 2rem;border-radius:8px}
+.warnline{color:var(--warn)}
+.hwrap{display:grid;gap:.3rem}svg.lhist{display:block}svg.lhist g.hb{cursor:zoom-in}svg.lhist g.hb:hover rect:not(.hit){filter:brightness(1.2)}svg.lhist rect.hit{fill:transparent}
+.lstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border-radius:8px;overflow:hidden}
+.lstats div{background:var(--surface);padding:.45rem .6rem;display:grid}.lstats b{font:600 1.05rem/1.2 var(--f-display)}.lstats span{font-size:.72rem;color:var(--muted)}
+.lstats b.bad,span.bad{color:var(--bad)}.lstats b.warnc{color:var(--warn)}span.ok{color:var(--seal)}
+.lx{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1rem;align-items:start}
+.facets{position:sticky;top:12rem;max-height:calc(100vh - 13rem);overflow:auto;display:grid;gap:.35rem;padding-right:.2rem}
+details.fc{border-bottom:1px solid var(--line);padding:.35rem 0}details.fc summary{color:var(--ink);font:600 .8rem/1.6 var(--f-body);list-style-position:inside}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) 1.6rem;align-items:center}
+.fvb{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem;align-items:center;border:0;background:none;color:var(--ink);font:400 .78rem/1.3 var(--f-mono);padding:.28rem .4rem;border-radius:5px;cursor:pointer;text-align:left;overflow:hidden}
+.fvb .fvn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}.fvb .fvc{color:var(--muted);position:relative;z-index:1}.fvb .sdot{z-index:1}
+.fvb i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft);opacity:.6;border-radius:5px;z-index:0}
+.fvb:hover{background:var(--sunk)}.fv.on .fvb{outline:1.5px solid var(--accent);font-weight:600}.fv.off .fvb{text-decoration:line-through;opacity:.6}
+.fx{border:0;background:none;color:var(--muted);cursor:pointer;font-size:.9rem;border-radius:4px;padding:.15rem}.fx:hover,.fx[aria-pressed="true"]{color:var(--bad);background:var(--bad-soft)}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:2px;position:relative}
+.lmain{display:grid;gap:.7rem;min-width:0}
+.logt{max-height:none}.logt td.mono:not(.nowrap){white-space:normal;overflow-wrap:anywhere}.logt td.mono{max-width:15rem}.logt table td{padding:.38rem .6rem}.logt table.dense td{padding:.16rem .5rem;font-size:.8rem}
+tr.lrow td:first-child{box-shadow:inset 3px 0 0 var(--sc)}td.lmsg{overflow-wrap:anywhere;min-width:16rem}td.nowrap{white-space:nowrap}
+mark{background:#f6d86b;color:#1a1a1a;border-radius:2px;padding:0 .05em}
+.btn.mob{display:none}
+.sevbar{display:flex;height:8px;width:90px;border-radius:2px;overflow:hidden;background:var(--sunk)}
+.tpl i{font-style:normal;color:var(--accent);font-family:var(--f-mono);font-size:.9em}
+td.aact{white-space:nowrap;text-align:right}td.aact button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:4px;cursor:pointer;font-size:.75rem;padding:.1rem .35rem;margin-left:.2rem}td.aact button:hover{color:var(--accent);border-color:var(--accent)}
+.dback{position:fixed;inset:0;background:rgba(10,18,23,.28);z-index:60}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100vw);background:var(--surface);border-left:1px solid var(--line);z-index:61;display:grid;grid-template-rows:auto minmax(0,1fr);box-shadow:-18px 0 40px rgba(0,0,0,.18)}
+.dhead{padding:max(.9rem,env(safe-area-inset-top,0px)) 1rem .7rem;border-bottom:1px solid var(--line);display:grid;gap:.5rem}
+.dmsg{font:400 .86rem/1.5 var(--f-mono);overflow-wrap:anywhere;background:var(--sunk);border-radius:6px;padding:.5rem .6rem;max-height:7.5rem;overflow:auto}
+.dbody{overflow:auto;padding:.8rem 1rem 2rem;display:grid;gap:.8rem;align-content:start}
+table.attrs th{position:static;text-transform:none;letter-spacing:0;font:400 .76rem/1.4 var(--f-mono);color:var(--muted);width:9.5rem;white-space:normal;background:none}
+table.attrs td{font-size:.82rem;overflow-wrap:anywhere}.av{cursor:copy;font-family:var(--f-mono);font-size:.8rem}.av:hover{background:var(--accent-soft)}
+pre.json{position:relative;margin:0;background:var(--band);color:#d7e6ee;border-radius:8px;padding:.8rem;overflow:auto;font:400 .76rem/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.json button{position:absolute;top:.45rem;right:.45rem;font:500 .7rem/1 var(--f-body);background:#24404f;color:#d7e6ee;border:0;border-radius:5px;padding:.35rem .5rem;cursor:pointer}
+.jk{color:#8fd0f0}.js{color:#a8e0b5}.jn{color:#f2c27b}.jb{color:#e59ad3}
+table.ctx td{padding:.3rem .5rem}table.ctx tr.cur{background:var(--accent-soft);font-weight:600}
+@media (max-width:1100px){.rwork{grid-template-columns:minmax(0,1fr)}.rside{position:static}.lstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.lx{grid-template-columns:minmax(0,1fr)}.facets{display:none;position:static;max-height:none}.lx.fo .facets{display:grid}.btn.mob{display:inline-block}.lq{position:static}}
+@media (max-width:640px){.tiles.n{grid-template-columns:repeat(2,minmax(0,1fr))}.insights li{grid-template-columns:minmax(0,1fr)}.lstats{grid-template-columns:repeat(2,minmax(0,1fr))}.mpop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;min-width:0}.mpop.wide{min-width:0}.seg button{padding:.45rem .5rem}}
+@media print{.lq .qrow,.seg,details.menu,.star,.rside,.dback,.drawer,.facets{display:none!important}.rwork{display:block}table.rt tfoot td{position:static}}
 @media print{.band,.rail,footer,.toolbar,.chips.tabs{display:none!important}.shell{display:block}.pane{padding:0}.tablebox.tall{max-height:none;overflow:visible}body{background:#fff}}
 @media (prefers-reduced-motion:no-preference){tr.click,.rail a,.chip{transition:background .12s}}
 </style>
@@ -1536,7 +1625,7 @@ function bindSearch() {
   });
   box.addEventListener("mousedown", e => { const r = e.target.closest("[data-gi]"); if (r) { e.preventDefault(); gopen(+r.dataset.gi, e.metaKey || e.ctrlKey); } });
   document.addEventListener("click", e => { if (!e.target.closest(".gsearch")) box.hidden = true; });
-  document.addEventListener("keydown", e => { if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); inp.focus(); inp.select(); } });
+  document.addEventListener("keydown", e => { if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); const lg = $("#gLogq") || $("#rvq") || $("#rSearch"); if (lg) { lg.focus(); lg.select(); } else { inp.focus(); inp.select(); } } });
 }
 
 
@@ -2379,7 +2468,43 @@ const SPEC_REPORTS = [
 ];
 const SPEC_ST = {console: ["In this console", "seal"], built: ["Built in the platform", ""], specified: ["Specified, not built yet", "plain"]};
 
-/* report rendering */
+/* ───────────── shared helpers for reports and logs: storage, downloads, clipboard, toasts, URL state ───────────── */
+const store = {get(k, d) { try { const v = JSON.parse(localStorage.getItem("cg-" + k)); return v ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("cg-" + k, JSON.stringify(v)); } catch (e) {} }};
+let DLNS = null;
+try { window.claude?.use?.("downloads")?.then(n => { DLNS = n; }, () => {}); } catch (e) {}
+function toast(msg, bad) {
+  let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg; t.className = "toast on" + (bad ? " bad" : ""); clearTimeout(toast.h); toast.h = setTimeout(() => t.className = "toast", 2600);
+}
+function saveFile(name, text, type) {
+  if (DLNS) { DLNS.save({filename: name, data: new Blob([text], {type})}).then(() => toast("Saved " + name), e => { if (e?.code !== "declined") toast("The file could not be saved here (" + (e?.code || "error") + ")", true); }); return; }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Downloading " + name); } catch (e) { toast("Download failed", true); }
+}
+function copyText(txt, what = "Copied") {
+  const fb = () => { const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast(what); } catch (e) { toast("Copy failed", true); } ta.remove(); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast(what), fb); else fb();
+}
+const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+function setUrl(route, params) {            // keep the address bar in step with the view without re-rendering (shareable links)
+  const qs = Object.entries(params).filter(([, v]) => v != null && v !== "" && v !== false).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  const h = "#" + route + (qs ? "/" + qs : "");
+  if (location.hash !== h) { try { history.replaceState(null, "", h); } catch (e) {} }
+  return h;
+}
+const linkFor = h => { try { return location.href.split("#")[0] + h; } catch (e) { return h; } };
+const NUMT = /^(num|n\d|pct|pp)$/;
+const ago = ms => { const s = Math.round((Date.now() - ms) / 1000); return s < 60 ? s + "s ago" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 172800 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago"; };
+function sparkSvg(vals, {w = 120, h = 28, color = "var(--accent)", kind = "line"} = {}) {
+  const v = vals.map(x => +x || 0); if (v.length < 2) return "";
+  const mx = Math.max(...v), mn = Math.min(0, ...v), rg = mx - mn || 1;
+  if (kind === "bar") { const bw = w / v.length; return `<svg class="spk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${v.map((x, i) => `<rect x="${(i * bw + .5).toFixed(1)}" y="${(h - (x - mn) / rg * h).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${Math.max(x ? 1 : 0, (x - mn) / rg * h).toFixed(1)}" fill="${color}"/>`).join("")}</svg>`; }
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - (x - mn) / rg * (h - 4)).toFixed(1)}`);
+  return `<svg class="spk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polygon points="0,${h} ${pts.join(" ")} ${w},${h}" fill="${color}" opacity=".12"/><polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/* ───────────── reports: catalogue, report workspace (sortable, filterable, paged tables, chart builder, insights) ───────────── */
 function repCell(v, t) {
   if (v == null || v === "" || (typeof v === "number" && !isFinite(v))) return '<span class="muted">–</span>';
   switch (t) {
@@ -2391,53 +2516,216 @@ function repCell(v, t) {
     default: return esc(v);
   }
 }
+const repFmt = (v, t) => v == null || (typeof v === "number" && !isFinite(v)) ? "–" : t === "pct" ? pct(v) : t === "pp" ? sgn(v, 1) + " pp" : /^n\d$/.test(t) ? fmt(v, +t[1]) : typeof v === "number" ? fmt(v, Math.abs(v) < 10 && v % 1 ? 2 : 0) : String(v);
 const csvCell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
-function saveFile(name, text, type) {
-  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {}
-}
 const repCache = {};
-function repRun(r) { if (!repCache[r.id]) { try { repCache[r.id] = r.run(); } catch (e) { repCache[r.id] = {error: e.message}; } } return repCache[r.id]; }
+function repRun(r) {
+  if (!repCache[r.id]) { const t0 = performance.now(); try { repCache[r.id] = r.run() || {}; } catch (e) { repCache[r.id] = {error: e.message}; } repCache[r.id].ms = performance.now() - t0; }
+  return repCache[r.id];
+}
+const RCOL = {ledger: "#0b6b8a", kev: "#a63a2a", trends: "#6a4fb3", threat: "#b0561a", ai: "#1d7a52", research: "#2f6fbf", sources: "#7a6a12", ops: "#5b6b77", gov: "#8a3f7a"};
+const repFavs = () => store.get("rep-favs", []), repRecent = () => store.get("rep-recent", []);
+function repSeries(out) {                     // the report's own chart as plain [{label, v}] for KPIs, insights and sparklines
+  if (out.chart?.kind === "bar") return {kind: "bar", pts: out.chart.items.map(i => ({label: i.label, v: i.v}))};
+  if (out.chart?.kind === "line") { const s = out.chart.series?.[0]; return s ? {kind: "line", pts: s.pts.filter(p => p.v != null).map(p => ({label: String(p.t ?? p.label ?? ""), v: p.v}))} : null; }
+  return null;
+}
+function repHeadline(r) {
+  const out = repRun(r); if (out.error) return {v: "error", l: out.error};
+  if ((out.tiles || []).length) return {v: out.tiles[0][0], l: out.tiles[0][1]};
+  const s = repSeries(out); if (s?.kind === "line" && s.pts.length) return {v: fmt(s.pts.at(-1).v, Math.abs(s.pts.at(-1).v) < 10 ? 2 : 0), l: "latest, " + s.pts.at(-1).label.slice(0, 7)};
+  return {v: fmt((out.rows || []).length), l: "rows"};
+}
+function repInsights(out, cols, rows) {
+  const ins = [], s = repSeries(out);
+  if (s?.kind === "line" && s.pts.length > 2) {
+    const p = s.pts, last = p.at(-1), prev = p.at(-2), hi = p.reduce((a, b) => b.v > a.v ? b : a), lo = p.reduce((a, b) => b.v < a.v ? b : a);
+    const ch = prev.v ? (last.v - prev.v) / Math.abs(prev.v) : null;
+    ins.push(["Latest", `${repFmt(last.v)} in ${esc(last.label.slice(0, 10))}${ch != null ? `, <b class="${ch >= 0 ? "up" : "dn"}">${ch >= 0 ? "▲" : "▼"} ${pct(Math.abs(ch), 1)}</b> on the period before` : ""}.`]);
+    ins.push(["Range", `High ${repFmt(hi.v)} (${esc(hi.label.slice(0, 10))}), low ${repFmt(lo.v)} (${esc(lo.label.slice(0, 10))}) over ${fmt(p.length)} periods.`]);
+    if (p.length >= 24) { const a = p.slice(-12).reduce((x, y) => x + y.v, 0), b = p.slice(-24, -12).reduce((x, y) => x + y.v, 0); if (b) ins.push(["Last 12 vs previous 12", `<b class="${a >= b ? "up" : "dn"}">${a >= b ? "▲" : "▼"} ${pct(Math.abs(a - b) / Math.abs(b), 1)}</b> (${repFmt(a)} against ${repFmt(b)}).`]); }
+  }
+  if (s?.kind === "bar" && s.pts.length > 1) {
+    const tot = s.pts.reduce((a, b) => a + (b.v || 0), 0), srt = [...s.pts].sort((a, b) => b.v - a.v);
+    if (tot > 0) { ins.push(["Leader", `${esc(srt[0].label)} holds ${pct(srt[0].v / tot, 1)} of the total ${repFmt(tot)}.`]);
+      let acc = 0, k = 0; for (const x of srt) { acc += x.v; k++; if (acc / tot >= .8) break; }
+      ins.push(["Concentration", `${k} of ${s.pts.length} items make up 80% of the total.`]); }
+  }
+  const ni = cols.findIndex(c => c[1] === "num"), li = cols.findIndex(c => !NUMT.test(c[1]));
+  if (!s && ni >= 0 && li >= 0 && rows.length > 2) {
+    const vs = rows.map(r => +r[ni]).filter(isFinite), tot = vs.reduce((a, b) => a + b, 0), top = rows.reduce((a, b) => (+b[ni] || 0) > (+a[ni] || 0) ? b : a);
+    if (tot > 0) ins.push(["Largest", `${esc(String(top[li]).slice(0, 60))} with ${repFmt(+top[ni])} ${esc(cols[ni][0].toLowerCase())} (${pct(+top[ni] / tot, 1)} of ${repFmt(tot)}).`]);
+  }
+  const di = cols.findIndex(c => c[1] === "date" || c[1] === "dt");
+  if (di >= 0 && rows.length) { const ds = rows.map(r => r[di]).filter(Boolean).sort(); if (ds.length) ins.push(["Covers", `${day(ds[0])} to ${day(ds.at(-1))}.`]); }
+  return ins;
+}
+function repState(r) {
+  const P = state.subParams, fresh = state.rv?.id !== r.id || (P && state.subRaw !== repState.last);
+  if (fresh) {
+    const g = k => P?.get(k) || null;
+    state.rv = {id: r.id, sort: g("s"), q: g("q") || "", page: +g("p") || 1, size: +g("n") || 50, hide: (g("h") || "").split(",").filter(Boolean).map(Number),
+      chart: g("c") || "auto", x: g("x") != null ? +g("x") : null, y: g("y") != null ? +g("y") : null, agg: g("a") || "auto", bars: g("b") !== "0", range: g("r") || "all"};
+    const rec = [r.id, ...repRecent().filter(x => x !== r.id)].slice(0, 8); store.set("rep-recent", rec);
+  }
+  return state.rv;
+}
+function repData(out, v) {
+  const cols = out.cols || [], rows0 = out.rows || [];
+  let rows = rows0;
+  const di = cols.findIndex(c => c[1] === "date" || c[1] === "dt");
+  if (v.range !== "all" && di >= 0) { const lo = Date.now() - {"30d": 30, "90d": 90, "12m": 365, "3y": 1096}[v.range] * 864e5; rows = rows.filter(r => r[di] && Date.parse(r[di]) >= lo); }
+  if (v.q) { const terms = v.q.toLowerCase().split(/\s+/).filter(Boolean); rows = rows.filter(r => { const h = r.map(x => x == null ? "" : String(x)).join(" ").toLowerCase(); return terms.every(t => t.startsWith("-") && t.length > 1 ? !h.includes(t.slice(1)) : h.includes(t)); }); }
+  if (v.sort) { const i = parseInt(v.sort), dir = v.sort.endsWith("d") ? -1 : 1, num = NUMT.test(cols[i]?.[1]);
+    rows = [...rows].sort((a, b) => { const x = a[i], y = b[i]; if (x == null || x === "") return 1; if (y == null || y === "") return -1; return (num ? (+x) - (+y) : String(x).localeCompare(String(y), "en", {numeric: true})) * dir; }); }
+  return {cols, rows, di, total: rows0.length};
+}
+function repChart(out, d, v) {
+  const s = repSeries(out), cols = d.cols, choice = v.chart;
+  const xi = v.x ?? Math.max(0, cols.findIndex(c => !NUMT.test(c[1]))), yi = v.y ?? cols.findIndex(c => NUMT.test(c[1]));
+  const canBuild = cols.length > 1 && yi >= 0;
+  const opts = [...(s ? [["auto", "Report chart"]] : []), ...(s?.kind === "bar" ? [["hbar", "Ranked bars"], ["share", "Share"]] : []), ...(canBuild ? [["col", "Columns from table"], ["line", "Line from table"], ["rank", "Ranked from table"]] : []), ["none", "No chart"]];
+  let mode = opts.some(o => o[0] === choice) ? choice : s ? "auto" : "none";
+  const picker = `<div class="seg" role="group" aria-label="Chart type">${opts.map(([k, l]) => `<button data-rv="chart" data-v="${k}" aria-pressed="${mode === k}">${l}</button>`).join("")}</div>`;
+  const axis = canBuild && /^(col|line|rank)$/.test(mode) ? `<label class="small muted">X <select data-rvs="x">${cols.map((c, i) => `<option value="${i}" ${i === xi ? "selected" : ""}>${esc(c[0])}</option>`).join("")}</select></label>
+    <label class="small muted">Y <select data-rvs="y">${cols.map((c, i) => NUMT.test(c[1]) ? `<option value="${i}" ${i === yi ? "selected" : ""}>${esc(c[0])}</option>` : "").join("")}</select></label>` : "";
+  let body = "";
+  const barsHtml = items => { const mx = Math.max(1e-9, ...items.map(i => Math.abs(i.v))), tot = items.reduce((a, b) => a + Math.max(0, b.v), 0);
+    return `<div class="bars">${items.map(i => `<div class="bar" title="${esc(i.label)}: ${esc(repFmt(i.v))}"><span class="small" style="overflow-wrap:anywhere">${esc(i.label)}</span><span class="track"><span class="fill" style="width:${(Math.abs(i.v) / mx * 100).toFixed(1)}%;background:${i.v < 0 ? "var(--warn)" : "var(--accent)"}"></span></span><span class="val">${esc(repFmt(i.v))}${tot ? `<small class="muted"> ${pct(Math.max(0, i.v) / tot, 0)}</small>` : ""}</span></div>`).join("")}</div>`; };
+  if (mode === "auto" && s) body = out.chart.kind === "bar" ? barChart(out.chart.items, {tip: it => `${it.label}: ${fmt(it.v)}`}) : lineChart(out.chart.series);
+  else if (mode === "hbar" && s) body = barsHtml([...s.pts].sort((a, b) => b.v - a.v).slice(0, 25));
+  else if (mode === "share" && s) body = donut(s.pts);
+  else if (/^(col|line|rank)$/.test(mode)) {
+    let pts = d.rows.filter(r => r[yi] != null && isFinite(+r[yi])).map(r => ({label: String(r[xi] ?? "–"), v: +r[yi]}));
+    if (mode === "line") { if (["date", "dt"].includes(cols[xi]?.[1]) || /^\d{4}-\d{2}/.test(pts[0]?.label || "")) pts.sort((a, b) => a.label < b.label ? -1 : 1);
+      body = pts.length > 1 ? lineChart([{color: "var(--accent)", pts: pts.map(p => ({t: p.label, v: p.v}))}], {fmtY: v => repFmt(v, cols[yi][1])}) : '<div class="empty">Not enough points for a line.</div>'; }
+    else if (mode === "rank") body = barsHtml([...pts].sort((a, b) => b.v - a.v).slice(0, 30));
+    else if (pts.some(p => p.v < 0)) body = barsHtml(pts.slice(0, 40)) + '<p class="small muted">Shown as bars because the column has negative values.</p>';
+    else body = pts.length ? barChart(pts.slice(0, 60).map(p => ({label: p.label, short: p.label.length > 10 ? p.label.slice(0, 9) + "…" : p.label, v: p.v})), {tip: it => `${it.label}: ${repFmt(it.v, cols[yi][1])}`, fmtY: v => repFmt(v, cols[yi][1])}) : '<div class="empty">No numeric values to chart.</div>';
+    if (/^(col|line)$/.test(mode) && pts.length > 60) body += `<p class="small muted">The first 60 of ${fmt(pts.length)} rows, in table order. Sort or filter the table to change what is charted.</p>`;
+  }
+  if (mode === "none" && !s) body = `<p class="small muted">This report has no default chart. Pick “Columns”, “Line” or “Ranked” to chart any numeric column of the table.</p>`;
+  return mode === "none" && !s && !canBuild ? "" : `<div class="card"><div class="toolbar between"><h3>Chart</h3><div class="toolbar">${axis}${picker}</div></div>${body}</div>`;
+}
+function donut(pts) {
+  const p = pts.filter(x => x.v > 0).sort((a, b) => b.v - a.v), top = p.slice(0, 7), rest = p.slice(7).reduce((a, b) => a + b.v, 0);
+  if (rest) top.push({label: `Other (${p.length - 7})`, v: rest});
+  const tot = top.reduce((a, b) => a + b.v, 0); if (!tot) return '<div class="empty">No positive values to share out.</div>';
+  const C = ["var(--accent)", "#6a4fb3", "#b0561a", "var(--seal)", "#2f6fbf", "#8a3f7a", "#7a6a12", "var(--base)"];
+  let a0 = -Math.PI / 2, g = "";
+  top.forEach((x, i) => { const a1 = a0 + x.v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0, R = 70, r = 42, c = (a, rr) => `${(90 + rr * Math.cos(a)).toFixed(2)},${(90 + rr * Math.sin(a)).toFixed(2)}`;
+    g += `<path d="M${c(a0, R)} A${R},${R} 0 ${big} 1 ${c(a1 - 1e-6, R)} L${c(a1 - 1e-6, r)} A${r},${r} 0 ${big} 0 ${c(a0, r)} Z" fill="${C[i % C.length]}"><title>${esc(x.label)}: ${esc(repFmt(x.v))} (${pct(x.v / tot, 1)})</title></path>`; a0 = a1; });
+  return `<div class="donut"><svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Share chart">${g}<text x="90" y="88" text-anchor="middle" font-size="15" fill="var(--ink)">${esc(repFmt(tot))}</text><text x="90" y="105" text-anchor="middle" font-size="9" fill="var(--muted)">total</text></svg>
+    <div class="legend col">${top.map((x, i) => `<span><i style="background:${C[i % C.length]}"></i>${esc(x.label)} <b class="mono">${pct(x.v / tot, 1)}</b></span>`).join("")}</div></div>`;
+}
+function repAgg(vals, how, t) {
+  const v = vals.map(Number).filter(isFinite); if (!v.length) return null;
+  const k = how === "auto" ? (t === "num" ? "sum" : "avg") : how;
+  return {sum: v.reduce((a, b) => a + b, 0), avg: v.reduce((a, b) => a + b, 0) / v.length, median: median(v), min: Math.min(...v), max: Math.max(...v)}[k] ?? null;
+}
 function repView(r) {
-  const out = repRun(r), i = REPORTS.indexOf(r), prev = REPORTS[i - 1], next = REPORTS[i + 1];
-  const rows = out.rows || [], shown = rows.slice(0, 500);
-  const chart = out.chart?.kind === "bar" ? barChart(out.chart.items, {tip: it => `${it.label}: ${fmt(it.v)}`}) : out.chart?.kind === "line" ? lineChart(out.chart.series) : "";
-  return `
-  <div class="head"><div class="toolbar small"><a href="#reports">← All reports</a><span class="muted">·</span><span class="muted">${esc(RCATS[r.cat])}</span></div>
-    <h2><span class="mono muted" style="font-size:.8em">${r.id}</span> ${esc(r.title)}</h2><p class="lede">${esc(r.desc)}</p></div>
-  <div class="card"><dl class="kv"><dt>Generated</dt><dd>${dt(new Date().toISOString())} in this browser, from the data refresh of ${dt(D.generated_at)}</dd><dt>Data</dt><dd class="mono small">${esc(r.src)}</dd><dt>Cadence</dt><dd>${esc(r.cadence)}</dd>${r.fr ? `<dt>Requirement</dt><dd class="mono small">${esc(r.fr)}</dd>` : ""}<dt>View</dt><dd>${r.full ? "Internal only" : "Public-safe"}</dd></dl>
-    <div class="toolbar"><button class="btn ghost" data-rx="csv">Download CSV</button><button class="btn ghost" data-rx="json">Download JSON</button><button class="btn ghost" data-rx="print">Print or save as PDF</button></div></div>
-  ${out.error ? `<div class="empty"><b>This report could not be computed from the current data.</b><span>${esc(out.error)}</span></div>` : `
-  ${(out.tiles || []).length ? `<div class="tiles">${out.tiles.map(([v, l]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
-  ${chart ? `<div class="card">${chart}</div>` : ""}
-  ${(out.cols || []).length ? (rows.length ? `<div class="tablebox tall"><table><thead><tr>${out.cols.map(([l, t]) => `<th class="${/^(num|n\d|pct|pp)$/.test(t) ? "num" : ""}">${esc(l)}</th>`).join("")}</tr></thead><tbody>
-    ${shown.map(row => `<tr>${row.map((v, j) => `<td class="${/^(num|n\d|pct|pp)$/.test(out.cols[j]?.[1]) ? "num" : ""}">${repCell(v, out.cols[j]?.[1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="small muted">${fmt(rows.length)} rows${rows.length > shown.length ? `; the first ${shown.length} are shown, the downloads hold all of them` : ""}.</p>` : '<div class="empty">No rows in the current data.</div>') : ""}
-  ${(out.notes || []).filter(Boolean).length ? `<div class="note">${out.notes.filter(Boolean).map(esc).join("<br>")}</div>` : ""}`}
-  <div class="toolbar">${prev ? `<a class="btn ghost" href="#reports/${prev.id}">← ${esc(prev.title)}</a>` : ""}${next ? `<a class="btn ghost" href="#reports/${next.id}">${esc(next.title)} →</a>` : ""}</div>`;
+  state.wide = true;
+  const out = repRun(r), v = repState(r), i = REPORTS.indexOf(r), pool = repPool(), prev = pool[pool.indexOf(r) - 1], next = pool[pool.indexOf(r) + 1];
+  const fav = repFavs().includes(r.id);
+  const shareHash = setUrl("reports/" + r.id, {s: v.sort, q: v.q, p: v.page > 1 ? v.page : null, n: v.size !== 50 ? v.size : null, h: v.hide.join(","), c: v.chart !== "auto" ? v.chart : null, x: v.x, y: v.y, a: v.agg !== "auto" ? v.agg : null, b: v.bars ? null : "0", r: v.range !== "all" ? v.range : null});
+  repState.last = shareHash.split("/").slice(1).join("/");
+  const head = `<div class="head"><div class="toolbar small crumbs"><a href="#reports">Reports</a><span class="muted">/</span><a href="#reports" data-rc="${r.cat}">${esc(RCATS[r.cat])}</a><span class="muted">/</span><span class="mono">${r.id}</span></div>
+    <div class="titlebar"><h2><button class="star" data-rfav="${r.id}" aria-pressed="${fav}" title="${fav ? "Remove from" : "Add to"} favourites">${fav ? "★" : "☆"}</button> ${esc(r.title)}</h2>
+    <div class="toolbar"><button class="btn ghost" data-rx="link" title="Copy a link to this exact view">Copy link</button>
+      <details class="menu"><summary class="btn ghost">Export ▾</summary><div class="mpop"><button data-rx="csv">CSV (Excel)</button><button data-rx="json">JSON with metadata</button><button data-rx="tsv">Copy table for Sheets</button><button data-rx="md">Copy as Markdown</button><button data-rx="print">Print or save as PDF</button></div></details></div></div>
+    <p class="lede">${esc(r.desc)}</p>
+    <div class="chips small"><span class="tag plain">${esc(r.cadence)}</span><span class="tag ${r.full ? "warn" : "seal"}">${r.full ? "internal only" : "public-safe"}</span>${r.fr ? `<span class="tag plain">${esc(r.fr)}</span>` : ""}<span class="muted">Data as of ${dt(D.generated_at)} (${ago(Date.parse(D.generated_at))}) · computed in ${out.ms < 1 ? "under 1" : fmt(out.ms, 0)} ms in this browser</span></div></div>`;
+  if (out.error) return head + `<div class="empty"><b>This report could not be computed from the current data.</b><span>${esc(out.error)}</span></div>`;
+  const d = repData(out, v), cols = d.cols, numc = cols.map(c => NUMT.test(c[1])), vis = cols.map((_, j) => !v.hide.includes(j));
+  const pages = Math.max(1, Math.ceil(d.rows.length / v.size)), page = Math.min(v.page, pages), from = (page - 1) * v.size, shown = d.rows.slice(from, from + v.size);
+  const mx = cols.map((c, j) => numc[j] ? Math.max(1e-9, ...d.rows.map(rw => Math.abs(+rw[j] || 0))) : 0);
+  const ins = repInsights(out, cols, d.rows), s = repSeries(out);
+  const autoTiles = [];
+  if (!(out.tiles || []).length && s?.kind === "line" && s.pts.length > 1) { const p = s.pts, ch = p.at(-2).v ? (p.at(-1).v - p.at(-2).v) / Math.abs(p.at(-2).v) : null;
+    autoTiles.push([repFmt(p.at(-1).v), "latest (" + p.at(-1).label.slice(0, 7) + ")", ch], [repFmt(Math.max(...p.map(x => x.v))), "period high"], [repFmt(p.reduce((a, b) => a + b.v, 0) / p.length), "average per period"], [fmt(p.length), "periods"]); }
+  if (!(out.tiles || []).length && s?.kind === "bar" && s.pts.length) { const tot = s.pts.reduce((a, b) => a + b.v, 0);
+    autoTiles.push([repFmt(tot), "total"], [fmt(s.pts.length), "items"], [esc(String([...s.pts].sort((a, b) => b.v - a.v)[0].label).slice(0, 18)), "largest"], [fmt(d.total), "rows"]); }
+  const tiles = (out.tiles || []).length ? out.tiles.map(t => [t[0], t[1]]) : autoTiles;
+  const spark = s?.kind === "line" ? sparkSvg(s.pts.slice(-36).map(p => p.v), {w: 110, h: 26}) : "";
+  const hasDate = d.di >= 0;
+  const table = cols.length ? `<div class="card tight">
+    <div class="toolbar between"><div class="toolbar"><input type="search" id="rvq" placeholder="Filter rows (use -word to exclude)" value="${esc(v.q)}" aria-label="Filter rows">
+      ${hasDate ? `<select data-rvs="range" aria-label="Date range">${[["all", "All dates"], ["30d", "Last 30 days"], ["90d", "Last 90 days"], ["12m", "Last 12 months"], ["3y", "Last 3 years"]].map(([k, l]) => `<option value="${k}" ${v.range === k ? "selected" : ""}>${l}</option>`).join("")}</select>` : ""}</div>
+      <div class="toolbar"><details class="menu"><summary class="btn ghost">Columns (${vis.filter(Boolean).length}/${cols.length}) ▾</summary><div class="mpop">${cols.map((c, j) => `<label><input type="checkbox" data-rcol="${j}" ${vis[j] ? "checked" : ""}> ${esc(c[0])}</label>`).join("")}</div></details>
+      ${numc.some(Boolean) ? `<select data-rvs="agg" aria-label="Summary row">${[["auto", "Totals: auto"], ["sum", "Totals: sum"], ["avg", "Totals: average"], ["median", "Totals: median"], ["min", "Totals: min"], ["max", "Totals: max"], ["none", "No totals"]].map(([k, l]) => `<option value="${k}" ${v.agg === k ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <button class="btn ghost" data-rv="bars" data-v="${v.bars ? 0 : 1}" aria-pressed="${v.bars}">Data bars</button>` : ""}</div></div>
+    <div class="tablebox tall"><table class="rt"><thead><tr>${cols.map((c, j) => vis[j] ? `<th class="${numc[j] ? "num" : ""} sortable" data-rsort="${j}" aria-sort="${parseInt(v.sort) === j && v.sort ? (v.sort.endsWith("d") ? "descending" : "ascending") : "none"}" title="Sort by ${esc(c[0])}">${esc(c[0])}<span class="si">${parseInt(v.sort) === j && v.sort ? (v.sort.endsWith("d") ? "▼" : "▲") : "↕"}</span></th>` : "").join("")}</tr></thead>
+    <tbody>${shown.map(rw => `<tr>${rw.map((x, j) => !vis[j] ? "" : numc[j] && v.bars && x != null && isFinite(+x) ? `<td class="num db"><i style="width:${(Math.abs(+x) / mx[j] * 100).toFixed(1)}%"></i><span>${repCell(x, cols[j][1])}</span></td>` : `<td class="${numc[j] ? "num" : ""}">${repCell(x, cols[j]?.[1])}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${cols.length}" class="muted">No row matches.</td></tr>`}</tbody>
+    ${v.agg !== "none" && numc.some(Boolean) && d.rows.length > 1 ? `<tfoot><tr>${cols.map((c, j) => !vis[j] ? "" : numc[j] ? `<td class="num"><b>${esc(repFmt(repAgg(d.rows.map(rw => rw[j]), v.agg, c[1]), c[1]))}</b></td>` : `<td class="lbl">${j === cols.findIndex((_, k) => vis[k]) ? esc(v.agg === "auto" ? "Total / average" : v.agg) : ""}</td>`).join("")}</tr></tfoot>` : ""}</table></div>
+    <div class="toolbar between small"><span class="muted">${d.rows.length ? `${fmt(from + 1)}–${fmt(from + shown.length)} of ${fmt(d.rows.length)} rows` : "0 rows"}${d.rows.length !== d.total ? ` (filtered from ${fmt(d.total)})` : ""}</span>
+      <div class="toolbar"><select data-rvs="size" aria-label="Rows per page">${[25, 50, 100, 500].map(n => `<option value="${n}" ${v.size === n ? "selected" : ""}>${n} per page</option>`).join("")}</select>
+      <button class="btn ghost" data-rv="page" data-v="${page - 1}" ${page <= 1 ? "disabled" : ""}>‹ Prev</button><span class="mono">${page} / ${pages}</span><button class="btn ghost" data-rv="page" data-v="${page + 1}" ${page >= pages ? "disabled" : ""}>Next ›</button></div></div></div>` : "";
+  const related = pool.filter(x => x.cat === r.cat && x !== r && repAvail(x) === "ready").slice(0, 8);
+  return head + `
+  ${tiles.length ? `<div class="tiles n" style="--n:${Math.min(4, tiles.length)}">${tiles.slice(0, 4).map(([val, l, ch], k) => `<div class="tile"><b>${esc(val)}</b><span>${esc(l)}${ch != null ? ` <b class="${ch >= 0 ? "up" : "dn"}">${ch >= 0 ? "▲" : "▼"} ${pct(Math.abs(ch), 1)}</b>` : ""}</span>${k === 0 && spark ? spark : ""}</div>`).join("")}</div>` : ""}
+  <div class="rwork">
+    <div class="rmain">
+      ${ins.length ? `<div class="card insights"><h3>Highlights</h3><ul class="plain small">${ins.map(([k, t]) => `<li><span class="lbl">${esc(k)}</span><span>${t}</span></li>`).join("")}</ul><p class="small muted">Computed from the current rows; they follow the filters below where the table drives the chart.</p></div>` : ""}
+      ${repChart(out, d, v)}
+      ${table}
+      ${(out.notes || []).filter(Boolean).length ? `<div class="note">${out.notes.filter(Boolean).map(esc).join("<br>")}</div>` : ""}
+    </div>
+    <aside class="rside">
+      <div class="card"><h3>About this report</h3><dl class="kv one"><dt>Report</dt><dd class="mono small">${r.id}</dd><dt>Category</dt><dd><span class="cdot" style="background:${RCOL[r.cat]}"></span>${esc(RCATS[r.cat])}</dd><dt>Data sources</dt><dd class="mono small">${esc(r.src)}</dd><dt>Cadence</dt><dd>${esc(r.cadence)}, with each data refresh</dd>${r.fr ? `<dt>Requirement</dt><dd class="mono small">${esc(r.fr)}</dd>` : ""}<dt>Visibility</dt><dd>${r.full ? "Internal (full view only)" : "Public-safe"}</dd><dt>Size</dt><dd>${fmt(d.total)} rows × ${cols.length} columns</dd></dl></div>
+      ${cols.length ? `<div class="card"><h3>Fields</h3><ul class="plain small fields">${cols.map((c, j) => `<li><span>${esc(c[0])}</span><span class="tag plain">${({num: "count", n1: "number", n2: "number", n3: "number", n4: "number", pct: "share", pp: "points", date: "date", dt: "time", mono: "id", link: "link", tag: "status", text: "text"})[c[1]] || esc(c[1])}</span>${numc[j] && d.rows.length ? `<span class="muted mono">${esc(repFmt(repAgg(d.rows.map(rw => rw[j]), "min"), c[1]))}…${esc(repFmt(repAgg(d.rows.map(rw => rw[j]), "max"), c[1]))}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+      ${related.length ? `<div class="card"><h3>Related reports</h3><ul class="plain small">${related.map(x => `<li><a href="#reports/${x.id}">${esc(x.title)}</a> <span class="mono muted">${x.id}</span></li>`).join("")}</ul></div>` : ""}
+    </aside>
+  </div>
+  <div class="toolbar between">${prev ? `<a class="btn ghost" href="#reports/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn ghost" href="#reports/${next.id}">${esc(next.title)} →</a>` : ""}</div>`;
 }
 function repExport(kind) {
   const r = REPORTS.find(x => x.id === state.sub); if (!r) return;
-  if (kind === "print") { try { print(); } catch (e) {} return; }
-  const out = repRun(r), base = `${r.id}-${r.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
-  if (kind === "csv") saveFile(base + ".csv", [(out.cols || []).map(c => csvCell(c[0])).join(","), ...(out.rows || []).map(row => row.map(csvCell).join(","))].join("\n"), "text/csv");
-  else saveFile(base + ".json", JSON.stringify({report: r.id, title: r.title, generated_at: new Date().toISOString(), data_as_of: D.generated_at, source: r.src, tiles: out.tiles, columns: (out.cols || []).map(c => c[0]), rows: out.rows, notes: out.notes}, null, 1), "application/json");
+  if (kind === "print") { document.querySelectorAll("details.menu[open]").forEach(m => m.open = false); try { print(); } catch (e) {} return; }
+  if (kind === "link") { copyText(linkFor(location.hash), "Link to this view copied"); return; }
+  const out = repRun(r), v = state.rv, d = repData(out, v), keep = d.cols.map((_, j) => !v.hide.includes(j));
+  const cols = d.cols.filter((_, j) => keep[j]), rows = d.rows.map(rw => rw.filter((_, j) => keep[j]));
+  const base = `${r.id}-${r.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
+  if (kind === "csv") saveFile(base + ".csv", "﻿" + [cols.map(c => csvCell(c[0])).join(","), ...rows.map(rw => rw.map(csvCell).join(","))].join("\r\n"), "text/csv");
+  else if (kind === "tsv") copyText([cols.map(c => c[0]).join("\t"), ...rows.map(rw => rw.map(x => x == null ? "" : String(x).replace(/[\t\n]/g, " ")).join("\t"))].join("\n"), `${fmt(rows.length)} rows copied; paste into a spreadsheet`);
+  else if (kind === "md") copyText([`| ${cols.map(c => c[0]).join(" | ")} |`, `| ${cols.map(c => NUMT.test(c[1]) ? "---:" : "---").join(" | ")} |`, ...rows.slice(0, 500).map(rw => `| ${rw.map(x => x == null ? "" : String(x).replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n"), "Markdown table copied");
+  else saveFile(base + ".json", JSON.stringify({report: r.id, title: r.title, category: RCATS[r.cat], generated_at: new Date().toISOString(), data_as_of: D.generated_at, source: r.src, requirement: r.fr || null, view: {filter: v.q || null, sort: v.sort, date_range: v.range},
+    tiles: out.tiles, columns: cols.map(c => ({name: c[0], type: c[1]})), rows, notes: out.notes}, null, 1), "application/json");
 }
 const repPool = () => D.profile === "public" ? REPORTS.filter(r => !r.full) : REPORTS;
+function repCard(r) {
+  const h = repHeadline(r), out = repRun(r), s = repSeries(out), fav = repFavs().includes(r.id);
+  const sp = s ? sparkSvg((s.kind === "bar" ? s.pts.slice(0, 24) : s.pts.slice(-36)).map(p => p.v), {w: 120, h: 30, kind: s.kind === "bar" ? "bar" : "line", color: RCOL[r.cat]}) : "";
+  return `<article class="rcard rep" data-rep="${r.id}" tabindex="0" style="--cc:${RCOL[r.cat]}">
+    <div class="toolbar between small"><span class="mono muted">${r.id}</span><button class="star" data-rfav="${r.id}" aria-pressed="${fav}" title="${fav ? "Remove from" : "Add to"} favourites">${fav ? "★" : "☆"}</button></div>
+    <h3>${esc(r.title)}</h3><p class="small muted clamp">${esc(r.desc)}</p>
+    <div class="toolbar between"><div><b class="hv">${esc(h.v)}</b><div class="small muted">${esc(h.l)}</div></div>${sp}</div>
+    <div class="small muted">${esc(r.cadence)} · ${fmt((out.rows || []).length)} rows${r.full ? ' · <span class="tag warn">internal</span>' : ""}</div></article>`;
+}
 S.reports = () => {
   sysReportsInit();
   if (state.sub) { const r = REPORTS.find(x => x.id === state.sub); if (r && repAvail(r) === "ready") return repView(r); }
-  const q = (state.rq || "").toLowerCase(), cat = state.rc || "all", tab = state.rtab || "major";
-  const pool = repPool(), st = r => repAvail(r), ready = pool.filter(r => st(r) === "ready").length;
-  const list = pool.filter(r => (cat === "all" || r.cat === cat) && (!q || (r.id + " " + r.title + " " + r.desc + " " + r.src + " " + (r.fr || "")).toLowerCase().includes(q)));
+  const q = (state.rq || "").toLowerCase(), cat = state.rc || "all", tab = state.rtab || "major", favs = repFavs(), stf = state.rst || "all", sort = state.rsort || "id", view = state.rview || store.get("rep-view", "grid");
+  const pool = repPool(), st = r => repAvail(r), ready = pool.filter(r => st(r) === "ready");
+  let list = pool.filter(r => (cat === "all" || r.cat === cat) && (stf === "all" || (stf === "fav" ? favs.includes(r.id) : st(r) === stf)) && (!q || q.split(/\s+/).every(t => (r.id + " " + r.title + " " + r.desc + " " + r.src + " " + (r.fr || "") + " " + RCATS[r.cat]).toLowerCase().includes(t))));
+  if (sort === "title") list = [...list].sort((a, b) => a.title.localeCompare(b.title)); else if (sort === "rows") list = [...list].sort((a, b) => (st(b) === "ready" ? (repRun(b).rows || []).length : -1) - (st(a) === "ready" ? (repRun(a).rows || []).length : -1));
   const stTag = r => ({ready: '<span class="tag seal">ready</span>', nodata: '<span class="tag plain">no data yet</span>', internal: '<span class="tag plain">internal only</span>'})[st(r)];
+  const recent = repRecent().map(id => pool.find(r => r.id === id)).filter(r => r && st(r) === "ready").slice(0, 4);
+  const favList = favs.map(id => pool.find(r => r.id === id)).filter(r => r && st(r) === "ready");
+  const browsing = !q && cat === "all" && stf === "all";
+  const totalRows = ready.reduce((a, r) => a + (repRun(r).rows || []).length, 0);
+  const items = rs => view === "grid" ? `<div class="rgrid">${rs.map(r => st(r) === "ready" ? repCard(r) : `<article class="rcard rep off"><div class="small mono muted">${r.id}</div><h3>${esc(r.title)}</h3><p class="small muted clamp">${esc(r.desc)}</p>${stTag(r)}</article>`).join("")}</div>`
+    : `<div class="tablebox"><table><thead><tr><th></th><th>Id</th><th>Report</th><th class="hide-sm">Headline</th><th class="hide-sm">Trend</th><th class="num hide-sm">Rows</th><th>Status</th></tr></thead><tbody>
+      ${rs.map(r => { const ok = st(r) === "ready", h = ok ? repHeadline(r) : null, s = ok ? repSeries(repRun(r)) : null;
+        return `<tr class="${ok ? "click" : ""}" ${ok ? `data-rep="${r.id}"` : ""}><td><button class="star" data-rfav="${r.id}" aria-pressed="${favs.includes(r.id)}">${favs.includes(r.id) ? "★" : "☆"}</button></td><td class="mono small">${r.id}</td><td><b class="small">${esc(r.title)}</b><div class="small muted"><span class="cdot" style="background:${RCOL[r.cat]}"></span>${esc(RCATS[r.cat])} · ${esc(r.cadence)}</div></td>
+          <td class="hide-sm small">${h ? `<b>${esc(h.v)}</b> <span class="muted">${esc(h.l)}</span>` : ""}</td><td class="hide-sm">${s ? sparkSvg((s.kind === "bar" ? s.pts.slice(0, 24) : s.pts.slice(-36)).map(p => p.v), {w: 90, h: 22, kind: s.kind === "bar" ? "bar" : "line", color: RCOL[r.cat]}) : ""}</td><td class="num hide-sm">${ok ? fmt((repRun(r).rows || []).length) : "–"}</td><td>${stTag(r)}</td></tr>`; }).join("")}</tbody></table></div>`;
   return `
   <div class="head"><h2>Reports</h2>
-  <p class="lede">${pool.length} major reports computed in this browser from the platform's own data (the same refresh as the rest of the console), and the catalogue of every report the platform specification calls for with where each one stands. Open a report to see it, then download it as CSV or JSON or print it to PDF.</p></div>
+  <p class="lede">${pool.length} major reports computed in this browser from the platform's own data, and the catalogue of every report the platform specification calls for. Open a report to sort, filter and chart it, see its highlights, and export it (CSV for Excel, JSON, Sheets, Markdown or PDF). Every view has its own link.</p></div>
   <div class="tiles">
-    <div class="tile"><b>${pool.length}</b><span>major reports</span></div>
-    <div class="tile"><b>${ready}</b><span>ready with current data</span></div>
-    <div class="tile"><b>${Object.keys(RCATS).length}</b><span>categories</span></div>
-    <div class="tile"><b>${SPEC_REPORTS.length}</b><span>specified platform reports</span></div>
+    <div class="tile"><b>${pool.length}</b><span>major reports in ${Object.keys(RCATS).filter(k => pool.some(r => r.cat === k)).length} categories</span></div>
+    <div class="tile"><b>${ready.length}</b><span>ready with current data</span></div>
+    <div class="tile"><b>${fmt(totalRows)}</b><span>rows across all reports</span></div>
+    <div class="tile"><b>${ago(Date.parse(D.generated_at))}</b><span>data refresh, ${dt(D.generated_at)}</span></div>
   </div>
   <div class="tabs chips"><button class="chip" data-rtab="major" aria-pressed="${tab === "major"}">Major reports (${pool.length})</button><button class="chip" data-rtab="spec" aria-pressed="${tab === "spec"}">Platform report catalogue (${SPEC_REPORTS.length})</button></div>
   ${tab === "spec" ? `<div class="tablebox"><table><thead><tr><th>Requirement</th><th>Report</th><th class="hide-sm">Cadence</th><th class="hide-sm">Audience</th><th>Status</th><th class="hide-sm">Produced by</th><th>Open here</th></tr></thead><tbody>
@@ -2445,15 +2733,20 @@ S.reports = () => {
       <td class="small">${links.map(l => REPORTS.find(r => r.title === l)).filter(r => r && repAvail(r) === "ready").map(r => `<a href="#reports/${r.id}">${r.id}</a>`).join(" ") || '<span class="muted">–</span>'}</td></tr>`).join("")}
     </tbody></table></div>
     <p class="small muted">"Built in the platform" means the module produces the report; it needs customer data or a review cycle before an edition exists. "In this console" means the report is generated here.</p>` : `
-  <div class="toolbar"><input type="search" id="rSearch" placeholder="Search reports by title, data or requirement…" value="${esc(state.rq || "")}" aria-label="Search reports"></div>
-  <div class="chips"><button class="chip" data-rc="all" aria-pressed="${cat === "all"}">All</button>${Object.entries(RCATS).filter(([k]) => pool.some(r => r.cat === k)).map(([k, l]) => `<button class="chip" data-rc="${k}" aria-pressed="${cat === k}">${esc(l)} <span class="muted">${pool.filter(r => r.cat === k).length}</span></button>`).join("")}</div>
-  ${Object.entries(RCATS).filter(([k]) => list.some(r => r.cat === k)).map(([k, l]) => `<div class="card"><h3>${esc(l)}</h3><div class="tablebox"><table><thead><tr><th>Id</th><th>Report</th><th class="hide-sm">Cadence</th><th class="hide-sm">Data</th><th>Status</th></tr></thead><tbody>
-    ${list.filter(r => r.cat === k).map(r => `<tr class="${st(r) === "ready" ? "click" : ""}" ${st(r) === "ready" ? `data-rep="${r.id}"` : ""}><td class="mono small">${r.id}</td><td><b class="small">${esc(r.title)}</b><div class="small muted">${esc(r.desc)}</div></td><td class="hide-sm small">${esc(r.cadence)}</td><td class="hide-sm mono small">${esc(r.src)}</td><td>${stTag(r)}</td></tr>`).join("")}
-    </tbody></table></div></div>`).join("") || `<div class="empty">No report matches “${esc(state.rq)}”.</div>`}`}`;
+  <div class="toolbar"><input type="search" id="rSearch" placeholder="Search reports by title, data, category or requirement…" value="${esc(state.rq || "")}" aria-label="Search reports">
+    <select data-rsel="rst" aria-label="Status"><option value="all">All reports</option><option value="fav" ${stf === "fav" ? "selected" : ""}>Favourites (${favs.length})</option><option value="ready" ${stf === "ready" ? "selected" : ""}>Ready</option><option value="nodata" ${stf === "nodata" ? "selected" : ""}>No data yet</option></select>
+    <select data-rsel="rsort" aria-label="Sort"><option value="id">Sort: catalogue order</option><option value="title" ${sort === "title" ? "selected" : ""}>Sort: title</option><option value="rows" ${sort === "rows" ? "selected" : ""}>Sort: most rows</option></select>
+    <div class="seg" role="group" aria-label="Layout"><button data-rview="grid" aria-pressed="${view === "grid"}">Cards</button><button data-rview="list" aria-pressed="${view === "list"}">List</button></div></div>
+  <div class="chips"><button class="chip" data-rc="all" aria-pressed="${cat === "all"}">All</button>${Object.entries(RCATS).filter(([k]) => pool.some(r => r.cat === k)).map(([k, l]) => `<button class="chip" data-rc="${k}" aria-pressed="${cat === k}"><span class="cdot" style="background:${RCOL[k]}"></span>${esc(l)} <span class="muted">${pool.filter(r => r.cat === k).length}</span></button>`).join("")}</div>
+  ${browsing && favList.length ? `<div class="card flat"><h3>★ Favourites</h3>${items(favList)}</div>` : ""}
+  ${browsing && recent.length ? `<div class="card flat"><h3>Recently opened</h3>${items(recent)}</div>` : ""}
+  ${q || sort !== "id" || stf !== "all" ? (list.length ? `<p class="small muted">${fmt(list.length)} reports</p>${items(list)}` : `<div class="empty">No report matches${q ? ` “${esc(state.rq)}”` : ""}.</div>`)
+    : Object.entries(RCATS).filter(([k]) => list.some(r => r.cat === k)).map(([k, l]) => `<section class="rsec"><h3><span class="cdot" style="background:${RCOL[k]}"></span>${esc(l)} <span class="muted small">${list.filter(r => r.cat === k).length}</span></h3>${items(list.filter(r => r.cat === k))}</section>`).join("")}`}`;
 };
 
-/* ── logs: one stream from the chain, the scheduler, anchoring, ledger operations, the watch and licences ── */
+/* ───────────── logs explorer: query language, time range, histogram zoom, facets, patterns, analytics, detail drawer ───────────── */
 const SEV = ["debug", "info", "notice", "warning", "error", "critical"];
+const SEVC = {debug: "var(--base)", info: "var(--base)", notice: "var(--accent)", warning: "var(--warn)", error: "var(--bad)", critical: "var(--bad)"};
 const sevTag = s => `<span class="tag ${s === "critical" || s === "error" ? "bad" : s === "warning" ? "warn" : s === "notice" ? "" : "plain"}">${s}</span>`;
 function chainSev(t) {
   if (/kill|incident\.opened|breach|tamper/.test(t)) return "critical";
@@ -2462,40 +2755,51 @@ function chainSev(t) {
   if (/^kg\.|^src\.snapshot/.test(t)) return "debug";
   return "info";
 }
-let LOG = null, LOGV = null;
+let LOG = null, LOGV = null, LOGBY = null, LQC = null;
 function buildLog() {
-  const L = [], add = (t, sev, src, type, actor, msg, extra = {}) => t && L.push({t: typeof t === "string" ? t : new Date(t).toISOString(), sev, src, type, actor, msg, ...extra});
-  const Y = SYS()?.log;
+  const L = [], add = (t, sev, src, type, actor, msg, extra = {}) => { if (!t) return; const iso = typeof t === "string" ? t : new Date(t).toISOString(), ms = Date.parse(iso); if (!isFinite(ms)) return;
+    L.push({t: iso, ms, sev, src, type, actor: actor || "", msg: String(msg ?? ""), key: "", labels: [], ...extra}); };
+  const Y = SYS()?.log, I = Y?.index;
+  if (I?.rows) { const shr = new Set(I.shredded || []);
+    I.rows.forEach((r, i) => { const seq = I.first_seq + i, type = I.types[r[1]];
+      add(new Date((I.t0 + r[0]) * 1000).toISOString(), chainSev(type), "chain", type, I.actors[r[2]], r[4] || (shr.has(seq) ? "payload crypto-shredded" : "—"), {seq, key: I.keys[r[3]], compact: true, shredded: shr.has(seq)}); }); }
   for (const e of Y?.recent || []) { const v = e.envelope; const d = Object.entries(e.digest || {}).map(([k, x]) => `${k}=${x}`).join(" · ");
-    add(v.occurred_at, chainSev(v.event_type), "chain", v.event_type, v.actor?.id, d || (e.shredded ? "payload crypto-shredded" : "—"), {seq: e.seq, e}); }
-  for (const c of D.ledger.checkpoints) { const m = /time (\S+)/.exec(c.signed_note || ""); add(m?.[1], "notice", "checkpoint", "checkpoint.signed", c.key_id, `Checkpoint #${c.checkpoint_seq} signed over ${fmt(c.tree_size)} entries, root ${short(c.root)}`); }
-  for (const a of Object.values(D.ledger.anchors || {})) { add(a.first_anchored_at, "info", "anchor", "anchor.stamped", "anchor-ledger", `Checkpoint #${a.checkpoint_seq} anchored: archive ${a.archive?.status || "–"}, Bitcoin ${a.ots?.status || "–"}`);
+    add(v.occurred_at, chainSev(v.event_type), "chain", v.event_type, v.actor?.id, d || (e.shredded ? "payload crypto-shredded" : "—"), {seq: e.seq, e, key: v.signer?.key_id || "", labels: v.labels || [], attrs: e.digest || {}, shredded: e.shredded}); }
+  for (const c of D.ledger.checkpoints) { const m = /time (\S+)/.exec(c.signed_note || ""); add(m?.[1], "notice", "checkpoint", "checkpoint.signed", c.key_id, `Checkpoint #${c.checkpoint_seq} signed over ${fmt(c.tree_size)} entries, root ${short(c.root)}`, {key: c.key_id, cp: c}); }
+  for (const a of Object.values(D.ledger.anchors || {})) { add(a.first_anchored_at, "info", "anchor", "anchor.stamped", "anchor-ledger", `Checkpoint #${a.checkpoint_seq} anchored: archive ${a.archive?.status || "–"}, Bitcoin ${a.ots?.status || "–"}`, {url: a.archive?.url});
     if (a.ots?.status && a.ots.status !== "complete") add(a.first_anchored_at, "notice", "anchor", "anchor.pending", "anchor-ledger", `Checkpoint #${a.checkpoint_seq}: Bitcoin proof still pending`); }
   for (const t of D.tasks?.tasks || []) for (const r of t.runs || []) { const c = r.status !== "completed" ? r.status : r.conclusion;
     add(r.at, c === "failure" || c === "timed_out" ? "error" : c === "cancelled" ? "warning" : "info", "scheduler", "task." + (c || "unknown"), t.id, `${t.name}: ${(c || "").replace("_", " ")} (${r.event})`, {url: r.url}); }
-  for (const c of D.ops.corrections || []) add(c.at, "notice", "ops", "pub.correction", "ledger-ops", c.summary || c.detail, {seq: c.chain_seq});
-  for (const p of D.ops.preregistrations || []) add(p.at, "notice", "ops", "pub.preregistration", "ledger-ops", p.title, {seq: p.chain_seq});
+  for (const c of D.ops.corrections || []) add(c.at, "notice", "ops", "pub.correction", "ledger-ops", c.summary || c.detail, {seq: c.chain_seq, ref: true});
+  for (const p of D.ops.preregistrations || []) add(p.at, "notice", "ops", "pub.preregistration", "ledger-ops", p.title, {seq: p.chain_seq, ref: true});
   for (const e of D.watch?.events || []) add(e.last || e.first, e.level === "alert" ? (e.confirmed ? "critical" : "warning") : "notice", "watch", "watch." + e.level, (e.publishers || []).join(", "), e.title + (e.confirmed ? " (confirmed)" : ""));
   for (const a of D.early_warning?.alerts || []) add(D.early_warning.as_of || D.early_warning.computed_at || D.generated_at, a.level === "high" ? "critical" : a.level === "medium" ? "warning" : "notice", "early-warning", "aiwarn." + (a.kind || "alert"), "engine.aiwarn", a.title, {url: a.url});
-  for (const l of D.licences) { const d = daysTo(l.review_due); if (d != null && d <= 30) add(new Date().toISOString(), d < 0 ? "error" : "warning", "licence", "licence.review_due", "licence-register", `${l.name}: review ${d < 0 ? "overdue by " + -d : "due in " + d} days (${l.review_due})`); }
+  for (const l of D.licences) { const d = daysTo(l.review_due); if (d != null && d <= 30) add(D.generated_at, d < 0 ? "error" : "warning", "licence", "licence.review_due", "licence-register", `${l.name}: review ${d < 0 ? "overdue by " + -d : "due in " + d} days (${l.review_due})`); }
   for (const s of D.watch?.sources || []) if (s.errors) add(s.last_attempt, "warning", "watch", "watch.source_error", s.key, `${s.name}: ${s.errors} errors, last status ${s.last_status}`);
-  L.sort((a, b) => a.t < b.t ? 1 : a.t > b.t ? -1 : (b.seq || 0) - (a.seq || 0));
-  L.forEach((l, i) => l.id = l.seq && l.src === "chain" ? "s" + l.seq : "x" + i);
+  L.sort((a, b) => b.ms - a.ms || (b.seq || 0) - (a.seq || 0));
+  const seen = {};
+  for (const l of L) { let id = l.seq && l.src === "chain" ? "s" + l.seq : "x" + fnv(l.src + l.type + l.t + l.msg); while (seen[id]) id += "_"; seen[id] = 1; l.id = id;
+    l.hay = (l.type + " " + l.actor + " " + l.msg + " " + l.src + " " + l.key + " " + (l.seq ? "#" + l.seq : "") + " " + (l.e ? l.e.entry_hash + " " + l.e.envelope.event_id : "")).toLowerCase();
+    l.tpl = l.msg.replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, "‹uuid›").replace(/\bCVE-\d{4}-\d+\b/gi, "‹cve›").replace(/\b(sha256:)?[0-9a-f]{12,}\b/gi, "‹hash›")
+      .replace(/\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?/g, "‹time›").replace(/\b\d[\d,.]*\b/g, "‹n›").slice(0, 160);
+    l.pat = fnv(l.type + "|" + l.tpl); }
+  LOGBY = new Map(L.filter(l => l.src === "chain").map(l => [l.seq, l]));
   return L;
 }
 function verifyWindow() {
   if (LOGV?.sync) return LOGV.sync;
   const Y = SYS().log, ck = enc.encode(Y.chain_key), pre = enc.encode("cg-chain-v1\0"), evp = enc.encode("cg-event-v1\0");
   const v = {n: 0, badHash: [], badEntry: [], badLink: [], first: Y.recent[0]?.seq, last: Y.recent.at(-1)?.seq, rows: {}};
-  let prev = null;
+  let prev = null; const t0 = performance.now();
   for (const e of Y.recent) {
     const eh = hex(sha256(cat(evp, enc.encode(jcs(e.envelope)))));
     const seq = new Uint8Array(8); new DataView(seq.buffer).setBigUint64(0, BigInt(e.seq));
     const en = hex(sha256(cat(pre, ck, seq, unhex(e.prev_hash), unhex(e.event_hash))));
     const okH = eh === e.event_hash, okE = en === e.entry_hash, okL = prev == null || prev === e.prev_hash;
     if (!okH) v.badHash.push(e.seq); if (!okE) v.badEntry.push(e.seq); if (!okL) v.badLink.push(e.seq);
-    v.rows[e.seq] = {h: okH, e: okE, l: okL}; prev = e.entry_hash; v.n++;
+    v.rows[e.seq] = {h: okH, e: okE, l: okL, ch: eh, ce: en}; prev = e.entry_hash; v.n++;
   }
+  v.ms = performance.now() - t0;
   v.ok = !v.badHash.length && !v.badEntry.length && !v.badLink.length;
   LOGV = {sync: v, sig: null};
   return v;
@@ -2505,59 +2809,207 @@ async function verifySigs() {
   if (LOGV.sig) return;
   LOGV.sig = {state: "run", bad: [], n: 0};
   try {
-    const keys = {};
+    const keys = {}, t0 = performance.now();
     for (const k of D.ledger.chain.keys) keys[k.key_id] = await crypto.subtle.importKey("raw", unhex(k.public_key), {name: "Ed25519"}, false, ["verify"]);
     for (const e of SYS().log.recent) {
       const kid = e.envelope.signer?.key_id, ok = keys[kid] && e.signature ? await crypto.subtle.verify({name: "Ed25519"}, keys[kid], unhex(e.signature), unhex(e.event_hash)) : false;
       if (!ok) LOGV.sig.bad.push(e.seq); LOGV.sync.rows[e.seq].s = ok; LOGV.sig.n++;
     }
+    LOGV.sig.ms = performance.now() - t0;
     LOGV.sig.state = LOGV.sig.bad.length ? "fail" : "ok";
   } catch (err) { LOGV.sig.state = "unsupported"; LOGV.sig.err = err.message; }
   if (location.hash.startsWith("#logs")) render();
 }
-const LOGPAGE = 100;
-function logFilter() {
-  LOG ||= buildLog();
-  const q = (state.gq2 || "").trim().toLowerCase(), min = SEV.indexOf(state.gsev || "debug"), src = state.gsrc || "all", ty = state.gty || "all";
-  const span = {"1h": 36e5, "24h": 864e5, "7d": 6048e5, "30d": 2592e6}[state.gspan || "all"];
-  const since = span ? new Date(Date.now() - span).toISOString() : "";
-  const toks = q.split(/\s+/).filter(Boolean).map(t => { const m = /^(\w+):(.+)$/.exec(t); return m ? {f: m[1], v: m[2]} : {v: t}; });
-  return LOG.filter(l => SEV.indexOf(l.sev) >= min && (src === "all" || l.src === src) && (ty === "all" || l.type === ty) && (!since || l.t >= since)
-    && toks.every(k => k.f === "seq" ? String(l.seq) === k.v : k.f === "actor" ? String(l.actor || "").toLowerCase().includes(k.v) : k.f === "type" ? l.type.toLowerCase().includes(k.v) : k.f === "sev" ? l.sev === k.v : k.f === "src" ? l.src === k.v
-      : (l.t + " " + l.type + " " + (l.actor || "") + " " + l.msg + " " + (l.seq || "") + " " + (l.e ? l.e.entry_hash + " " + l.e.envelope.event_id : "")).toLowerCase().includes(k.v)));
-}
-function logDetail(l) {
-  if (!l.e) return `<div class="small">${esc(l.msg)}${l.url ? ` · <a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener">open</a>` : ""}</div>`;
-  const e = l.e, r = LOGV?.sync?.rows?.[e.seq] || {}, mark = (ok, t) => ok == null ? `<span class="tag plain">${t} …</span>` : `<span class="tag ${ok ? "seal" : "bad"}">${ok ? "✓" : "✕"} ${t}</span>`;
-  return `<div class="chips">${mark(r.h, "event hash")}${mark(r.e, "entry hash")}${mark(r.l, "link to #" + (e.seq - 1))}${mark(r.s, "Ed25519 signature")}</div>
-    <dl class="kv"><dt>Chain entry</dt><dd>#${fmt(e.seq)} on chain <span class="mono">${esc(e.envelope.chain_key)}</span></dd><dt>Event id</dt><dd class="mono small">${esc(e.envelope.event_id)}</dd>
-    <dt>Entry hash</dt><dd class="hash">${esc(e.entry_hash)}</dd><dt>Previous hash</dt><dd class="hash">${esc(e.prev_hash)}</dd><dt>Event hash</dt><dd class="hash">${esc(e.event_hash)}</dd>
-    <dt>Payload hash</dt><dd class="hash">${esc(e.envelope.payload_hash)}</dd><dt>Signed by</dt><dd class="mono small">${esc(e.envelope.signer?.key_id)} (${esc(e.envelope.signer?.identity)})</dd></dl>
-    <pre class="cmd" style="white-space:pre-wrap"><button type="button" data-copy>Copy</button>${esc(JSON.stringify({envelope: e.envelope, payload_digest: e.digest}, null, 2))}</pre>`;
-}
-S.logs = () => {
-  const Y = SYS()?.log;
-  if (!Y || Y.error) return internalOnly("Logs", "Every action on the platform in one stream: signed chain events, checkpoints and anchors, scheduled task runs, ledger operations, attack-watch and early-warning alerts, licence reviews.");
-  const v = verifyWindow(); if (!LOGV.sig) setTimeout(verifySigs, 50);
-  const rows = logFilter(), shown = rows.slice(0, (state.gpage || 1) * LOGPAGE);
-  const cnt = s => LOG.filter(l => l.sev === s).length, srcs = [...new Set(LOG.map(l => l.src))], types = [...new Set(LOG.map(l => l.type))].sort();
-  const sig = LOGV.sig || {state: "run"};
-  const hk = Object.keys(Y.by_hour || {}).sort(), hrs = [];
-  if (hk.length) for (let t = Date.parse(hk[0] + ":00:00Z"), end = Math.max(Date.parse(hk.at(-1) + ":00:00Z"), Date.parse(D.generated_at || 0)); t <= end; t += 36e5) {
-    const h = new Date(t).toISOString().slice(0, 13); hrs.push({label: h.slice(5, 10) + " " + h.slice(11) + ":00", short: h.slice(11) === "00" ? h.slice(5, 10) : "", v: Y.by_hour[h] || 0, n: Y.by_hour[h] || 0});
+const lVerified = l => l.src !== "chain" ? "n/a" : l.compact ? "summary" : (() => { const r = LOGV?.sync?.rows?.[l.seq]; return !r ? "pending" : r.h && r.e && r.l && r.s !== false ? (r.s ? "yes" : "pending") : "no"; })();
+/* query language: words, "phrases", field:value, -field:value, field:val*, seq:>100, seq:100..200, level:>=warning, @attr:value, OR */
+const LFIELDS = {level: "sev", sev: "sev", status: "sev", source: "src", src: "src", type: "type", event: "type", actor: "actor", key: "key", signer: "key", label: "label", seq: "seq", entry: "seq",
+  msg: "msg", message: "msg", id: "id", hash: "hash", verified: "verified", pattern: "pattern"};
+function lqParse(q) {
+  const re = /(-)?(?:(@?[A-Za-z_][\w.]*):)?(?:"([^"]*)"?|(\S+))/g, groups = [], warn = [];
+  let m, joinNext = false;
+  while ((m = re.exec(q))) {
+    if (!m[0]) { re.lastIndex++; continue; }
+    const quoted = m[3] != null, raw = quoted ? m[3] : m[4] || "";
+    if (!m[2] && !quoted && !m[1] && raw === "OR") { if (groups.length) joinNext = true; continue; }
+    let f = m[2] ? (m[2].startsWith("@") ? m[2] : LFIELDS[m[2].toLowerCase()]) : null, val = raw;
+    if (m[2] && !f) { warn.push(`unknown field “${m[2]}”, searched as text`); val = m[2] + ":" + raw; }
+    if (!val && !quoted) continue;
+    const t = {neg: !!m[1], f, raw: m[0], val: val.toLowerCase()};
+    const op = /^(>=|<=|>|<)(.+)$/.exec(val), rg = /^(-?[\d.]+)\.\.(-?[\d.]+)$/.exec(val);
+    if (op) { t.op = op[1]; t.val = op[2].toLowerCase(); } else if (rg) { t.lo = +rg[1]; t.hi = +rg[2]; }
+    else if (!quoted && val.includes("*")) t.re = new RegExp("^" + val.toLowerCase().split("*").map(x => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
+    if (t.f === "sev" && t.op == null && !SEV.includes(t.val) && !t.re) warn.push(`level “${val}” is not one of ${SEV.join(", ")}`);
+    if (joinNext && groups.length) groups.at(-1).push(t); else groups.push([t]);
+    joinNext = false;
   }
-  const srt = hrs.map(x => x.v).sort((a, b) => b - a), cap = srt[0] > 5 * (srt[1] || 1) ? Math.ceil((srt[1] || 1) * 1.25) : null, big = cap ? hrs.find(x => x.v === srt[0]) : null;
-  if (cap) hrs.forEach(x => x.v = Math.min(x.v, cap));
-  return `
-  <div class="head"><h2>Logs</h2>
-  <p class="lede">Every action on the platform in one stream: signed chain events, checkpoints and their external stamps, scheduled task runs, ledger operations, attack-watch and early-warning alerts and licence reviews. The last ${fmt(Y.recent.length)} chain events carry their full signed envelope, so each one is re-verified in this browser; the totals cover all ${fmt(Y.total)} entries.</p></div>
-  <div class="tiles">
-    <div class="tile"><b>${fmt(Y.total)}</b><span>chain entries since ${day(Y.first_at)}</span></div>
-    <div class="tile"><b>${fmt(LOG.length)}</b><span>log lines in this view</span></div>
-    <div class="tile"><b style="color:${cnt("error") + cnt("critical") ? "var(--bad)" : "inherit"}">${fmt(cnt("error") + cnt("critical"))}</b><span>errors and critical</span></div>
-    <div class="tile"><b style="color:${cnt("warning") ? "var(--warn)" : "inherit"}">${fmt(cnt("warning"))}</b><span>warnings</span></div>
-  </div>
-  <div class="card"><h3>Integrity of the detailed window</h3>
+  return {groups, warn, text: groups.flat().filter(t => !t.f && !t.neg && !t.re && !t.op).map(t => t.val).filter(x => x.length > 1)};
+}
+function lMatch(l, t) {
+  const cmp = (a, b) => t.op === ">" ? a > b : t.op === ">=" ? a >= b : t.op === "<" ? a < b : a <= b;
+  const sub = s => { s = String(s ?? "").toLowerCase(); return t.re ? t.re.test(s) : s.includes(t.val); };
+  const ex = s => { s = String(s ?? "").toLowerCase(); return t.re ? t.re.test(s) : s === t.val; };
+  switch (t.f) {
+    case null: return t.re ? t.re.test(l.msg.toLowerCase()) || l.hay.split(/\s+/).some(w => t.re.test(w)) : l.hay.includes(t.val);
+    case "sev": return t.op ? cmp(SEV.indexOf(l.sev), SEV.indexOf(t.val)) : ex(l.sev);
+    case "src": return ex(l.src);
+    case "type": return t.re ? t.re.test(l.type) : l.type.toLowerCase() === t.val || l.type.toLowerCase().includes(t.val);
+    case "actor": return sub(l.actor); case "key": return sub(l.key); case "msg": return sub(l.msg);
+    case "label": return (l.labels || []).some(ex);
+    case "seq": if (!l.seq) return false; if (t.lo != null) return l.seq >= t.lo && l.seq <= t.hi; return t.op ? cmp(l.seq, +t.val) : String(l.seq) === t.val;
+    case "id": return l.id.toLowerCase() === t.val || (l.e?.envelope.event_id || "").startsWith(t.val);
+    case "hash": return !!l.e && [l.e.entry_hash, l.e.event_hash, l.e.prev_hash].some(h => h.startsWith(t.val.replace("sha256:", "")));
+    case "verified": return lVerified(l) === t.val;
+    case "pattern": return l.pat === t.val;
+    default: { const k = t.f.slice(1), v = l.attrs?.[k] ?? (k === "subject" && l.compact ? l.msg : undefined); if (v === undefined) return false;
+      if (t.op && isFinite(+v)) return cmp(+v, +t.val); return sub(v); }
+  }
+}
+const LSPANS = [["15m", "15 min", 9e5], ["1h", "1 hour", 36e5], ["4h", "4 hours", 144e5], ["24h", "24 hours", 864e5], ["7d", "7 days", 6048e5], ["30d", "30 days", 2592e6], ["all", "All time", 0]];
+function lRange() {
+  const anchor = Math.max(Date.parse(D.generated_at) || 0, LOG[0]?.ms || 0) + 6e4, first = LOG.at(-1)?.ms || anchor - 864e5, lt = state.lt || "all";
+  if (lt.startsWith("c:")) { const [a, b] = lt.slice(2).split("-").map(Number); return [a, b, anchor, first]; }
+  const sp = LSPANS.find(s => s[0] === lt)?.[2]; return [sp ? anchor - sp : first, anchor, anchor, first];
+}
+function logQuery() {
+  LOG ||= buildLog();
+  const key = [state.gq2 || "", state.lt || "all", state.lsort || "desc", LOGV?.sig?.state || ""].join("\u0001");
+  if (LQC?.key === key) return LQC;
+  const P = lqParse(state.gq2 || ""), [lo, hi, anchor, first] = lRange(), t0 = performance.now();
+  let rows = LOG.filter(l => l.ms >= lo && l.ms <= hi && P.groups.every(g => g.some(t => lMatch(l, t) !== t.neg)));
+  if (state.lsort === "asc") rows = rows.slice().reverse();
+  LQC = {key, rows, P, lo, hi, anchor, first, ms: performance.now() - t0};
+  return LQC;
+}
+const lq = v => /^[\w.:@\-/]+$/.test(v) ? v : `"${String(v).replace(/"/g, "")}"`;
+function lqToggle(field, val, neg) {             // add or remove a field:value term in the query text (facet clicks, attribute buttons)
+  const term = (neg ? "-" : "") + field + ":" + lq(val), q = state.gq2 || "";
+  const parts = q.match(/-?(?:@?[\w.]+:)?(?:"[^"]*"|\S+)/g) || [];
+  const has = parts.some(p => p === term), opp = (neg ? "" : "-") + field + ":" + lq(val);
+  const next = has ? parts.filter(p => p !== term) : [...parts.filter(p => p !== opp), term];
+  state.gq2 = next.join(" "); state.gpage = 1;
+}
+const lTime = (ms, full) => { const d = new Date(ms); if (state.ltz === "il") { const s = d.toLocaleString("sv-SE", {timeZone: IL, hour12: false}).replace(" ", " "); return full ? s + "." + String(d.getUTCMilliseconds()).padStart(3, "0") : s; }
+  return d.toISOString().slice(0, full ? 23 : 19).replace("T", " "); };
+function lHist(rows, lo, hi, series, {h = 110, zoom = true} = {}) {
+  const span = Math.max(6e4, hi - lo), steps = [6e4, 3e5, 9e5, 18e5, 36e5, 108e5, 216e5, 432e5, 864e5, 6048e5], step = steps.find(s => span / s <= 120) || 6048e5;
+  const start = Math.floor(lo / step) * step, nb = Math.max(1, Math.ceil((hi - start) / step)), B = Array.from({length: nb}, () => series.map(() => 0));
+  for (const l of rows) { const i = Math.floor((l.ms - start) / step); if (i >= 0 && i < nb) { const k = series.findIndex(s => s.test(l)); if (k >= 0) B[i][k]++; } }
+  const tot = B.map(b => b.reduce((a, c) => a + c, 0)), srt = [...tot].sort((a, b) => b - a), cap = srt[0] > 6 * Math.max(1, srt[1]) && srt[1] ? Math.ceil(srt[1] * 1.3) : srt[0] || 1;
+  const W = 1000, L = 40, T = 6, Bm = 20, iw = W - L - 4, ih = h - T - Bm, bw = iw / nb;
+  const fmtT = ms => { const d = new Date(ms); const s = state.ltz === "il" ? d.toLocaleString("sv-SE", {timeZone: IL}) : d.toISOString().replace("T", " "); return step >= 864e5 ? s.slice(5, 10) : span > 2 * 864e5 ? s.slice(5, 13) + "h" : s.slice(11, 16); };
+  let g = [0, .5, 1].map(f => `<line x1="${L}" x2="${W}" y1="${T + ih - f * ih}" y2="${T + ih - f * ih}" stroke="var(--line)"/><text x="${L - 5}" y="${T + ih - f * ih + 3}" font-size="10" text-anchor="end" fill="var(--muted)">${fmt(Math.round(f * cap))}</text>`).join("");
+  const nt = Math.min(nb, 7);
+  for (let k = 0; k < nt; k++) { const i = Math.round(k * (nb - 1) / Math.max(1, nt - 1)); g += `<text x="${L + i * bw + bw / 2}" y="${h - 5}" font-size="10" text-anchor="${k === 0 ? "start" : k === nt - 1 ? "end" : "middle"}" fill="var(--muted)">${esc(fmtT(start + i * step))}</text>`; }
+  B.forEach((b, i) => { let y = T + ih; const a = start + i * step, x = L + i * bw;
+    let rects = ""; const sc = tot[i] > cap ? cap / tot[i] : 1; b.forEach((c, k) => { if (!c) return; const hh = Math.max(1, c * sc / cap * ih); y -= hh; rects += `<rect x="${(x + .5).toFixed(1)}" y="${Math.max(T, y).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${hh.toFixed(1)}" fill="${series[k].color}"/>`; });
+    g += `<g class="hb" ${zoom && tot[i] ? `data-lzoom="${a}-${a + step}"` : ""}><title>${esc(fmtT(a))} – ${esc(fmtT(a + step))}${state.ltz === "il" ? " Israel" : " UTC"}: ${fmt(tot[i])} lines${series.length > 1 ? "\n" + series.map((s, k) => `${s.label}: ${fmt(b[k])}`).filter((_, k) => b[k]).join("\n") : ""}${tot[i] > cap ? "\n(bar cut to keep the rest readable)" : ""}</title><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${ih}"/>${rects}${tot[i] > cap ? `<text x="${x + bw / 2}" y="${T + 8}" font-size="9" text-anchor="middle" fill="var(--bad)">▲</text>` : ""}</g>`; });
+  const stepL = step >= 6048e5 ? "week" : step >= 864e5 ? "day" : step >= 36e5 ? step / 36e5 + " h" : step / 6e4 + " min";
+  return {svg: `<svg class="lhist" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" width="100%" height="${h}" role="img" aria-label="Log lines over time">${g}</svg>`, stepL, B, start, step};
+}
+const SEVSER = [{label: "error / critical", color: "var(--bad)", test: l => l.sev === "error" || l.sev === "critical"}, {label: "warning", color: "var(--warn)", test: l => l.sev === "warning"},
+  {label: "notice", color: "var(--accent)", test: l => l.sev === "notice"}, {label: "info / debug", color: "var(--base)", test: () => true}];
+const LFACETS = [["sev", "Level", l => l.sev], ["src", "Source", l => l.src], ["type", "Event type", l => l.type], ["actor", "Actor", l => l.actor || "–"], ["key", "Signing key", l => l.key || null],
+  ["label", "Label", l => l.labels?.length ? l.labels : null], ["verified", "Integrity", l => lVerified(l)]];
+const LQNAME = {sev: "level", src: "source", type: "type", actor: "actor", key: "key", label: "label", verified: "verified"};
+function lFacets(rows) {
+  return LFACETS.map(([f, label, get]) => { const c = new Map(); for (const l of rows) { let v = get(l); if (v == null) continue; for (const x of Array.isArray(v) ? v : [v]) c.set(x, (c.get(x) || 0) + 1); }
+    let vals = [...c.entries()]; if (f === "sev") vals.sort((a, b) => SEV.indexOf(b[0]) - SEV.indexOf(a[0])); else vals.sort((a, b) => b[1] - a[1]);
+    return {f, label, vals}; });
+}
+const LVIEWS = [["Errors and critical", "level:>=error"], ["Warnings and above", "level:>=warning"], ["Security and access", "type:refused OR type:denied OR type:revoked OR type:kill OR type:signer"],
+  ["Licence gate", "type:src.manifest OR type:src.licence OR source:licence"], ["Forecasts issued", "type:fc.forecast_issued"], ["Questions published", "type:fc.question.published"],
+  ["Ledger operations", "source:ops OR type:pub."], ["Checkpoints and anchors", "source:checkpoint OR source:anchor"], ["Scheduler runs", "source:scheduler"], ["Scheduler problems", "source:scheduler level:>=warning"],
+  ["Attack watch and early warning", "source:watch OR source:early-warning"], ["Knowledge graph changes", "type:kg."], ["Source snapshots", "type:src.snapshot.taken"], ["Unverified entries", "verified:no"]];
+function hl(str, terms) {
+  str = String(str); if (!terms.length) return esc(str);
+  const low = str.toLowerCase(), marks = [];
+  for (const t of terms) { let i = 0; while ((i = low.indexOf(t, i)) >= 0) { marks.push([i, i + t.length]); i += t.length; } }
+  if (!marks.length) return esc(str);
+  marks.sort((a, b) => a[0] - b[0]); let out = "", p = 0;
+  for (const [a, b] of marks) { if (a < p) continue; out += esc(str.slice(p, a)) + "<mark>" + esc(str.slice(a, b)) + "</mark>"; p = b; }
+  return out + esc(str.slice(p));
+}
+function jsonHtml(o) {
+  return esc(JSON.stringify(o, null, 2)).replace(/(&quot;(?:[^&\\]|\\.|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)/g,
+    (m, s, colon, kw, num) => s ? `<span class="${colon ? "jk" : "js"}">${s}</span>${colon || ""}` : kw ? `<span class="jb">${kw}</span>` : `<span class="jn">${num}</span>`);
+}
+function lAttrs(l) {
+  const A = [];
+  const add = (k, v, f, fv) => { if (v == null || v === "") return; A.push([k, v, f, fv ?? v]); };
+  add("time", l.t); add("level", l.sev, "level"); add("source", l.src, "source"); add("event type", l.type, "type"); add("actor", l.actor, "actor");
+  if (l.e) { const v = l.e.envelope; add("actor.type", v.actor?.type); add("actor.role", v.actor?.role); add("signer.key_id", v.signer?.key_id, "key"); add("signer.identity", v.signer?.identity); add("signer.alg", v.signer?.alg);
+    (v.labels || []).forEach(x => add("label", x, "label")); add("chain", v.chain_key); add("chain seq", l.seq, "seq"); add("event id", v.event_id, "id"); add("tenant", v.tenant_id); add("causation", v.causation_event_id); add("schema", v.schema_version + " · " + v.v);
+    add("payload hash", v.payload_hash); add("event hash", l.e.event_hash, "hash"); add("entry hash", l.e.entry_hash, "hash");
+    for (const [k, x] of Object.entries(l.attrs || {})) add("@" + k, x, "@" + k); if (l.shredded) add("payload", "crypto-shredded (erased; hashes still verify)"); }
+  else if (l.compact) { add("signing key", l.key, "key"); add("chain seq", l.seq, "seq"); add("subject", l.msg, "@subject"); if (l.shredded) add("payload", "crypto-shredded"); }
+  else { add("message", l.msg); add("signing key", l.key, "key"); if (l.seq) add("chain seq", l.seq, "seq"); if (l.url) add("link", l.url); }
+  add("pattern", l.pat, "pattern"); add("line id", l.id, "id");
+  return A;
+}
+function lProof(l) {
+  const cpOf = seq => D.ledger.checkpoints.filter(c => c.tree_size >= seq).sort((a, b) => a.tree_size - b.tree_size)[0];
+  const cp = l.seq && l.src === "chain" ? cpOf(l.seq) : null, an = cp ? (D.ledger.anchors || {})[cp.checkpoint_seq] || Object.values(D.ledger.anchors || {}).find(a => a.checkpoint_seq === cp.checkpoint_seq) : null;
+  const cpHtml = l.src !== "chain" ? "" : cp ? `<li><span class="st ok">✓</span><span>Covered by checkpoint #${fmt(cp.checkpoint_seq)} (tree size ${fmt(cp.tree_size)}, root <span class="hash">${esc(short(cp.root))}</span>, key ${esc(cp.key_id)})${an ? `, anchored ${day(an.first_anchored_at)}: archive ${esc(an.archive?.status || "–")}, Bitcoin ${esc(an.ots?.status || "–")}` : ""}</span><span></span></li>`
+    : `<li><span class="st wait">○</span><span>Not yet covered by a signed checkpoint; the next daily checkpoint will include it</span><span></span></li>`;
+  if (!l.e) return l.src === "chain" ? `<ol class="steps">${cpHtml}<li><span class="st wait">○</span><span>This entry is before the detailed window, so its envelope is summarised here. <a href="#verify">Verify the record</a> re-checks every entry, checkpoint and stamp of the whole chain.</span><span></span></li></ol>`
+    : `<p class="small muted">This line comes from ${esc(l.src)} records, not from the signed chain${l.seq ? `; it refers to chain entry <a href="#logs/q=seq:${l.seq}">#${fmt(l.seq)}</a>` : ""}.</p>`;
+  const e = l.e, r = LOGV?.sync?.rows?.[e.seq] || {}, k = (D.ledger.chain.keys || []).find(x => x.key_id === e.envelope.signer?.key_id);
+  const st = (ok, pend) => ok == null ? `<span class="st ${pend ? "run" : "wait"}">${pend ? "…" : "○"}</span>` : `<span class="st ${ok ? "ok" : "fail"}">${ok ? "✓" : "✕"}</span>`;
+  return `<ol class="steps">
+    <li>${st(r.h)}<span><b>Event hash</b> = SHA-256("cg-event-v1\\0" ‖ JCS(envelope))<div class="hash">computed ${esc(r.ch || "–")}<br>published ${esc(e.event_hash)}</div></span><span></span></li>
+    <li>${st(r.e)}<span><b>Entry hash</b> = SHA-256("cg-chain-v1\\0" ‖ "${esc(e.envelope.chain_key)}" ‖ u64(${e.seq}) ‖ prev ‖ event hash)<div class="hash">computed ${esc(r.ce || "–")}<br>published ${esc(e.entry_hash)}</div></span><span></span></li>
+    <li>${st(r.l)}<span><b>Link</b>: previous hash equals the entry hash of <a href="#logs" data-lopen="s${e.seq - 1}">#${fmt(e.seq - 1)}</a><div class="hash">${esc(e.prev_hash)}</div></span><span></span></li>
+    <li>${st(r.s, LOGV?.sig?.state === "run")}<span><b>Ed25519 signature</b> over the event hash by ${esc(e.envelope.signer?.key_id)}${k ? `<div class="hash">public key ${esc(k.public_key)}</div>` : ""}<div class="hash">signature ${esc(e.signature || "none")}</div></span><span></span></li>
+    ${cpHtml}</ol>`;
+}
+function lDrawer(l, rows) {
+  if (!l) return "";
+  const i = rows.indexOf(l), prev = rows[i - 1], next = rows[i + 1], tab = state.ldt || "attrs";
+  const ctx = l.src === "chain" && l.seq ? Array.from({length: 17}, (_, k) => LOGBY.get(l.seq - 8 + k)).filter(Boolean) : (() => { const j = LOG.indexOf(l); return LOG.slice(Math.max(0, j - 8), j + 9); })();
+  const obj = l.e ? {seq: l.seq, entry_hash: l.e.entry_hash, prev_hash: l.e.prev_hash, event_hash: l.e.event_hash, signature: l.e.signature, envelope: l.e.envelope, payload_digest: l.e.digest}
+    : {time: l.t, level: l.sev, source: l.src, event: l.type, actor: l.actor, message: l.msg, chain_seq: l.seq || null, signing_key: l.key || null, url: l.url || null, summary_row: !!l.compact};
+  return `<div class="dback" data-lclose="1"></div><aside class="drawer" role="dialog" aria-label="Log line detail">
+    <div class="dhead"><div class="toolbar between"><div class="toolbar">${sevTag(l.sev)}<span class="mono small">${esc(l.type)}</span>${l.seq ? `<span class="mono small muted">#${fmt(l.seq)}</span>` : ""}</div>
+      <div class="toolbar"><button class="btn ghost sm" data-lnav="${prev?.id || ""}" ${prev ? "" : "disabled"} title="Previous (k)">↑</button><button class="btn ghost sm" data-lnav="${next?.id || ""}" ${next ? "" : "disabled"} title="Next (j)">↓</button>
+      <button class="btn ghost sm" data-lx="permalink" title="Copy a link to this line">Link</button><button class="btn ghost sm" data-lclose="1" title="Close (Esc)">✕</button></div></div>
+      <div class="small"><span class="mono">${esc(lTime(l.ms, true))}</span> ${state.ltz === "il" ? "Israel" : "UTC"} · <span class="muted">${ago(l.ms)}</span> · ${esc(l.actor || "–")}</div>
+      <div class="dmsg">${esc(l.msg)}</div>
+      <div class="seg" role="tablist">${[["attrs", "Attributes"], ["json", "JSON"], ["proof", "Integrity"], ["ctx", "Context"]].map(([k, t]) => `<button role="tab" data-ldt="${k}" aria-pressed="${tab === k}">${t}</button>`).join("")}</div></div>
+    <div class="dbody">
+    ${tab === "attrs" ? `<table class="attrs"><tbody>${lAttrs(l).map(([k, v, f, fv]) => `<tr><th>${esc(k)}</th><td><span class="av" data-copyv="${esc(v)}" title="Click to copy">${esc(v)}</span></td><td class="aact">${f ? `<button data-lfac="${esc(f)}" data-v="${esc(fv)}" title="Filter on this value">＋</button><button data-lfacx="${esc(f)}" data-v="${esc(fv)}" title="Exclude this value">−</button>` : ""}</td></tr>`).join("")}</tbody></table>
+      ${l.url && safeUrl(l.url) ? `<p class="small"><a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener">Open the source record</a></p>` : ""}` : ""}
+    ${tab === "json" ? `<pre class="json"><button type="button" data-lx="copyjson">Copy</button>${jsonHtml(obj)}</pre>` : ""}
+    ${tab === "proof" ? lProof(l) : ""}
+    ${tab === "ctx" ? `<p class="small muted">${l.src === "chain" ? "The 8 chain entries before and after this one, by sequence." : "The lines just before and after this one in time, from every source."}</p>
+      <table class="ctx"><tbody>${ctx.map(c => `<tr class="click ${c === l ? "cur" : ""}" data-lnav="${c.id}"><td class="mono small">${esc(lTime(c.ms).slice(11))}</td><td>${sevTag(c.sev)}</td><td class="mono small">${esc(c.type)}</td><td class="small">${esc(c.msg.slice(0, 90))}</td></tr>`).join("")}</tbody></table>` : ""}
+    </div></aside>`;
+}
+function lPatterns(rows, lo, hi) {
+  const G = new Map(), step = Math.max(6e4, (hi - lo) / 24);
+  for (const l of rows) { let g = G.get(l.pat); if (!g) G.set(l.pat, g = {id: l.pat, type: l.type, tpl: l.tpl, n: 0, sev: l.sev, first: l.ms, last: l.ms, b: Array(24).fill(0), src: l.src});
+    g.n++; if (SEV.indexOf(l.sev) > SEV.indexOf(g.sev)) g.sev = l.sev; g.first = Math.min(g.first, l.ms); g.last = Math.max(g.last, l.ms); const i = Math.min(23, Math.max(0, Math.floor((l.ms - lo) / step))); g.b[i]++; }
+  const P = [...G.values()].sort((a, b) => b.n - a.n);
+  return `<p class="small muted">${fmt(P.length)} patterns in ${fmt(rows.length)} lines. Lines are grouped by event type and message shape: numbers, hashes, identifiers, CVE ids and times are replaced by placeholders. Select a pattern to filter on it.</p>
+  <div class="tablebox tall"><table><thead><tr><th class="num">Count</th><th class="num hide-sm">Share</th><th>Level</th><th>Pattern</th><th class="hide-sm">Over time</th><th class="hide-sm">Last seen</th></tr></thead><tbody>
+  ${P.slice(0, 300).map(g => `<tr class="click" data-lpat="${g.id}"><td class="num mono">${fmt(g.n)}</td><td class="num hide-sm mono small">${pct(g.n / rows.length, 1)}</td><td>${sevTag(g.sev)}</td><td><span class="mono small">${esc(g.type)}</span><div class="small tpl">${esc(g.tpl).replace(/‹(\w+)›/g, '<i>‹$1›</i>')}</div></td><td class="hide-sm">${sparkSvg(g.b, {w: 110, h: 22, kind: "bar", color: SEVC[g.sev]})}</td><td class="hide-sm mono small">${esc(lTime(g.last).slice(0, 16))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function lAnalytics(rows, lo, hi) {
+  const gb = state.lgb || "type", F = LFACETS.find(f => f[0] === gb), C = new Map();
+  for (const l of rows) { let v = F[2](l); if (v == null) continue; for (const x of Array.isArray(v) ? v : [v]) { let c = C.get(x); if (!c) C.set(x, c = {v: x, n: 0, first: l.ms, last: l.ms, sev: {}}); c.n++; c.first = Math.min(c.first, l.ms); c.last = Math.max(c.last, l.ms); c.sev[l.sev] = (c.sev[l.sev] || 0) + 1; } }
+  const top = [...C.values()].sort((a, b) => b.n - a.n), COL = ["var(--accent)", "#6a4fb3", "#b0561a", "var(--seal)", "#8a3f7a", "var(--base)"];
+  const ser = top.slice(0, 5).map((c, i) => ({label: String(c.v), color: COL[i], test: l => { const v = F[2](l); return Array.isArray(v) ? v.includes(c.v) : v === c.v; }}));
+  if (top.length > 5) ser.push({label: "other", color: COL[5], test: () => true});
+  const H = lHist(rows, lo, hi, ser, {h: 150});
+  return `<div class="toolbar"><span class="small muted">Count of lines grouped by</span><div class="seg" role="group">${LFACETS.map(([f, l]) => `<button data-lgb="${f}" aria-pressed="${gb === f}">${l}</button>`).join("")}</div></div>
+    <div class="card"><h3>Top ${Math.min(5, top.length)} ${esc(F[1].toLowerCase())} values over time <span class="small muted">(${H.stepL} buckets)</span></h3>${H.svg}${legend(ser.map(s => [s.color, s.label]))}</div>
+    <div class="tablebox tall"><table><thead><tr><th>${esc(F[1])}</th><th class="num">Lines</th><th class="num hide-sm">Share</th><th>Levels</th><th class="hide-sm">First</th><th class="hide-sm">Last</th><th></th></tr></thead><tbody>
+    ${top.slice(0, 100).map(c => `<tr><td class="mono small" style="overflow-wrap:anywhere">${esc(c.v)}</td><td class="num mono">${fmt(c.n)}</td><td class="num hide-sm mono small">${pct(c.n / rows.length, 1)}</td>
+      <td><span class="sevbar">${SEV.slice().reverse().filter(s => c.sev[s]).map(s => `<i style="flex:${c.sev[s]};background:${SEVC[s]}" title="${s}: ${fmt(c.sev[s])}"></i>`).join("")}</span></td>
+      <td class="hide-sm mono small">${esc(lTime(c.first).slice(0, 16))}</td><td class="hide-sm mono small">${esc(lTime(c.last).slice(0, 16))}</td>
+      <td class="aact"><button data-lfac="${LQNAME[gb]}" data-v="${esc(c.v)}" title="Filter">＋</button><button data-lfacx="${LQNAME[gb]}" data-v="${esc(c.v)}" title="Exclude">−</button></td></tr>`).join("")}</tbody></table></div>`;
+}
+function lIntegrity(Y, v, sig) {
+  return `<div class="card"><h3>Integrity of the detailed window <span class="small muted">(${fmt(v.n)} entries with full envelopes, checked in ${fmt(v.ms, 0)} ms${sig.ms ? ` + ${fmt(sig.ms, 0)} ms for signatures` : ""})</span></h3>
     <ol class="steps">
       <li><span class="st ${v.badHash.length ? "fail" : "ok"}">${v.badHash.length ? "✕" : "✓"}</span><span>Recompute ${fmt(v.n)} event hashes from their envelopes (RFC 8785 + SHA-256)</span><span class="small muted">${v.badHash.length ? "mismatch at #" + v.badHash.slice(0, 3).join(", #") : "all match"}</span></li>
       <li><span class="st ${v.badEntry.length ? "fail" : "ok"}">${v.badEntry.length ? "✕" : "✓"}</span><span>Recompute each chain entry hash</span><span class="small muted">${v.badEntry.length ? "mismatch at #" + v.badEntry.slice(0, 3).join(", #") : "all match"}</span></li>
@@ -2565,40 +3017,107 @@ S.logs = () => {
       <li><span class="st ${{ok: "ok", fail: "fail", run: "run", unsupported: "wait"}[sig.state]}">${{ok: "✓", fail: "✕", run: "…", unsupported: "○"}[sig.state]}</span><span>Check every Ed25519 signature with the published keys</span><span class="small muted">${sig.state === "ok" ? fmt(sig.n) + " valid" : sig.state === "fail" ? sig.bad.length + " invalid, first #" + sig.bad[0] : sig.state === "unsupported" ? "this browser has no Ed25519 (" + esc(sig.err || "") + ")" : "checking…"}</span></li>
       <li><span class="st ${v.last === D.ledger.events ? "ok" : "wait"}">${v.last === D.ledger.events ? "✓" : "○"}</span><span>The window ends at the chain head</span><span class="small muted">head #${fmt(D.ledger.events)}</span></li>
     </ol>
-    <p class="small muted">The whole chain, every checkpoint root and every external stamp are re-checked on <a href="#verify">Verify the record</a>.</p></div>
-  <div class="card"><h3>Activity timeline (chain entries per hour, last 14 days)</h3>${barChart(hrs, {h: 150, tip: it => `${it.label} UTC: ${fmt(it.n)} entries`, labelEvery: 1})}
-    ${big ? `<p class="small muted">The bar at ${esc(big.label)} UTC is cut at ${fmt(cap)} so the rest stays readable; it holds ${fmt(big.n)} entries${big === hrs[0] && hk[0].startsWith(Y.first_at || "-") ? " (the initial import)" : ""}.</p>` : ""}</div>
-  <div class="card"><h3>Search and filter</h3>
-    <div class="toolbar"><input type="search" id="gLogq" placeholder="Search text, or type:fc. actor:ledger-ops seq:17977 sev:warning src:scheduler" value="${esc(state.gq2 || "")}" aria-label="Search the log">
-      <select id="gLogty" aria-label="Event type"><option value="all">All event types</option>${types.map(t => `<option ${state.gty === t ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
-      <select id="gLogspan" aria-label="Time range">${[["all", "All time"], ["1h", "Last hour"], ["24h", "Last 24 hours"], ["7d", "Last 7 days"], ["30d", "Last 30 days"]].map(([k, l]) => `<option value="${k}" ${(state.gspan || "all") === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-    <div class="chips"><span class="small muted">Minimum level</span>${SEV.map(s => `<button class="chip" data-gsev="${s}" aria-pressed="${(state.gsev || "debug") === s}">${s} <span class="muted">${cnt(s)}</span></button>`).join("")}</div>
-    <div class="chips"><span class="small muted">Source</span><button class="chip" data-gsrc="all" aria-pressed="${(state.gsrc || "all") === "all"}">all</button>${srcs.map(s => `<button class="chip" data-gsrc="${s}" aria-pressed="${state.gsrc === s}">${s} <span class="muted">${LOG.filter(l => l.src === s).length}</span></button>`).join("")}</div>
-    <div class="toolbar"><span class="small muted">${fmt(rows.length)} matching lines</span><button class="btn ghost" data-lx="csv">Export CSV</button><button class="btn ghost" data-lx="json">Export JSON</button>${state.gq2 || state.gsev || state.gsrc || state.gty || state.gspan ? '<button class="btn ghost" data-lx="reset">Clear filters</button>' : ""}</div></div>
-  <div class="tablebox tall"><table><thead><tr><th>Time (UTC)</th><th>Level</th><th class="hide-sm">Source</th><th>Event</th><th class="hide-sm">Actor</th><th>Detail</th><th class="num hide-sm">Entry</th></tr></thead><tbody>
-    ${shown.map(l => { const id = l.id, open = state.lopen === id, r = l.e && LOGV?.sync?.rows?.[l.seq];
-      return `<tr class="click" data-glog="${id}" aria-selected="${open}"><td class="mono small">${esc(l.t.slice(0, 19).replace("T", " "))}</td><td>${sevTag(l.sev)}</td><td class="hide-sm small">${esc(l.src)}</td><td class="mono small">${esc(l.type)}</td><td class="hide-sm mono small">${esc(l.actor || "–")}</td><td class="small" style="max-width:34rem;overflow-wrap:anywhere">${esc(String(l.msg).slice(0, 220))}</td><td class="num hide-sm mono small">${l.seq ? `#${fmt(l.seq)}${r ? (r.h && r.e && r.l && r.s !== false ? ' <span style="color:var(--seal)">✓</span>' : ' <span style="color:var(--bad)">✕</span>') : ""}` : ""}</td></tr>
-      ${open ? `<tr><td colspan="7"><div class="detail">${logDetail(l)}</div></td></tr>` : ""}`; }).join("") || '<tr><td colspan="7" class="muted">No log line matches these filters.</td></tr>'}
-  </tbody></table></div>
-  ${rows.length > shown.length ? `<div class="toolbar"><button class="btn ghost" data-lx="more">Show ${Math.min(LOGPAGE, rows.length - shown.length)} more (${fmt(rows.length - shown.length)} left)</button></div>` : ""}
+    <p class="small muted">Older entries (#${fmt(Y.index?.first_seq || 1)} to #${fmt((v.first || 1) - 1)}) are searchable here as summary rows. The whole chain, every checkpoint root and every external stamp are re-checked on <a href="#verify">Verify the record</a>.</p></div>
   <div class="grid g2">
-    <div class="card"><h3>All chain entries by type</h3>${barsList(topEntries(Y.by_type, 12), Y.total)}</div>
+    <div class="card"><h3>All chain entries by type</h3>${barsList(topEntries(Y.by_type, 14), Y.total)}</div>
     <div class="card"><h3>By actor and signing key</h3>
       <div class="tablebox"><table><thead><tr><th>Actor</th><th>Type</th><th class="num">Entries</th><th class="hide-sm">Last</th></tr></thead><tbody>${Y.actors.map(a => `<tr><td class="mono small">${esc(a.id)}</td><td class="small">${esc(a.type)} · ${esc(a.role)}</td><td class="num">${fmt(a.n)}</td><td class="hide-sm mono small">${dt(a.last)}</td></tr>`).join("")}</tbody></table></div>
       <div class="tablebox"><table><thead><tr><th>Signing key</th><th class="num">Entries</th></tr></thead><tbody>${topEntries(Y.keys).map(([k, n]) => `<tr><td class="mono small">${esc(k)}</td><td class="num">${fmt(n)}</td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">Labels: ${topEntries(Y.labels).map(([k, n]) => `${esc(k)} ${fmt(n)}`).join(", ")}.</p></div>
   </div>`;
+}
+const LCOLS = [["time", "Time"], ["sev", "Level"], ["src", "Source"], ["type", "Event"], ["actor", "Actor"], ["key", "Signing key"], ["msg", "Message"], ["seq", "Entry"]];
+function lApplyUrl() {
+  if (state.subRaw === lApplyUrl.last) return;
+  const P = new URLSearchParams(state.subRaw || ""); if (!state.subRaw && lApplyUrl.last == null) { lApplyUrl.last = ""; return; }
+  state.gq2 = P.get("q") || ""; state.lt = P.get("t") || "all"; state.lview = P.get("v") || "list"; state.lopen = P.get("open") || null; state.gpage = 1;
+  if (P.get("tz")) state.ltz = P.get("tz");
+  lApplyUrl.last = state.subRaw;
+}
+S.logs = () => {
+  const Y = SYS()?.log;
+  if (!Y || Y.error) return internalOnly("Logs", "Every action on the platform in one stream: signed chain events, checkpoints and anchors, scheduled task runs, ledger operations, attack-watch and early-warning alerts, licence reviews.");
+  state.wide = true; lApplyUrl();
+  const v = verifyWindow(); if (!LOGV.sig) setTimeout(verifySigs, 50);
+  const Q = logQuery(), rows = Q.rows, view = state.lview || "list", cols = state.lcols || store.get("log-cols", ["time", "sev", "src", "type", "actor", "msg", "seq"]);
+  const url = setUrl("logs", {q: state.gq2, t: state.lt && state.lt !== "all" ? state.lt : null, v: view !== "list" ? view : null, open: state.lopen, tz: state.ltz === "il" ? "il" : null});
+  lApplyUrl.last = url.split("/").slice(1).join("/");
+  const shown = rows.slice(0, (state.gpage || 1) * 200), sig = LOGV.sig || {state: "run"}, H = lHist(rows, Q.lo, Q.hi, SEVSER);
+  const errs = rows.filter(l => SEV.indexOf(l.sev) >= 4).length, warns = rows.filter(l => l.sev === "warning").length, actors = new Set(rows.map(l => l.actor)).size;
+  const F = lFacets(rows), qset = new Set((state.gq2 || "").match(/-?(?:@?[\w.]+:)?(?:"[^"]*"|\S+)/g) || []);
+  const saved = store.get("log-views", []), lt = state.lt || "all", open = state.lopen ? LOG.find(l => l.id === state.lopen) : null;
+  const zoomed = lt.startsWith("c:");
+  const facetHtml = F.map(({f, label, vals}) => { const qn = LQNAME[f], max = Math.max(1, ...vals.map(x => x[1])), more = state.lfx?.[f], lim = more ? 200 : 8;
+    return `<details class="fc" ${f === "key" || f === "label" ? "" : "open"}><summary>${label} <span class="muted">${vals.length}</span></summary>
+      ${vals.length ? vals.slice(0, lim).map(([x, n]) => { const on = qset.has(qn + ":" + lq(x)), off = qset.has("-" + qn + ":" + lq(x));
+        return `<div class="fv ${on ? "on" : ""} ${off ? "off" : ""}"><button class="fvb" data-lfac="${qn}" data-v="${esc(x)}" aria-pressed="${on}" title="${esc(x)}">${f === "sev" ? `<span class="sdot" style="background:${SEVC[x]}"></span>` : ""}<span class="fvn">${esc(x)}</span><span class="fvc">${fmt(n)}</span><i style="width:${(n / max * 100).toFixed(1)}%"></i></button><button class="fx" data-lfacx="${qn}" data-v="${esc(x)}" aria-pressed="${off}" title="Exclude ${esc(x)}">−</button></div>`; }).join("")
+        + (vals.length > 8 ? `<button class="linkbtn" data-lfmore="${f}">${more ? "Show fewer" : `Show all ${vals.length}`}</button>` : "") : '<div class="small muted">none in this range</div>'}</details>`; }).join("");
+  const listHtml = `<div class="toolbar between small"><span class="muted">${fmt(rows.length)} lines${rows.length > shown.length ? `, showing ${fmt(shown.length)}` : ""} · ${state.lsort === "asc" ? "oldest first" : "newest first"}</span>
+      <div class="toolbar"><button class="btn ghost sm" data-lsort="1">${state.lsort === "asc" ? "↑ Oldest first" : "↓ Newest first"}</button>
+      <details class="menu"><summary class="btn ghost sm">Columns ▾</summary><div class="mpop">${LCOLS.map(([k, l]) => `<label><input type="checkbox" data-lcol="${k}" ${cols.includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div></details>
+      <button class="btn ghost sm" data-ldense="1" aria-pressed="${!!state.ldense}">Compact</button></div></div>
+    <div class="tablebox tall logt"><table class="${state.ldense ? "dense" : ""}"><thead><tr>${LCOLS.filter(([k]) => cols.includes(k)).map(([k, l]) => `<th class="${k === "seq" ? "num" : ""} ${["src", "actor", "key"].includes(k) ? "hide-sm" : ""}">${k === "time" ? `Time (${state.ltz === "il" ? "Israel" : "UTC"})` : l}</th>`).join("")}</tr></thead><tbody>
+    ${shown.map(l => { const vr = l.e ? lVerified(l) : null;
+      const cell = {time: `<td class="mono small nowrap">${esc(lTime(l.ms))}</td>`, sev: `<td>${sevTag(l.sev)}</td>`, src: `<td class="hide-sm small">${esc(l.src)}</td>`, type: `<td class="mono small">${hl(l.type, Q.P.text)}</td>`,
+        actor: `<td class="hide-sm mono small">${hl(l.actor || "–", Q.P.text)}</td>`, key: `<td class="hide-sm mono small">${esc(l.key || "–")}</td>`, msg: `<td class="small lmsg">${hl(l.msg.slice(0, 260), Q.P.text)}</td>`,
+        seq: `<td class="num mono small nowrap">${l.seq ? `#${fmt(l.seq)}${vr === "yes" ? ' <span class="ok" title="hash, link and signature verified here">✓</span>' : vr === "no" ? ' <span class="bad" title="verification failed">✕</span>' : l.compact ? ' <span class="muted" title="summary row">·</span>' : ""}` : ""}</td>`};
+      return `<tr class="click lrow" data-glog="${l.id}" aria-selected="${state.lopen === l.id}" style="--sc:${SEVC[l.sev]}">${LCOLS.filter(([k]) => cols.includes(k)).map(([k]) => cell[k]).join("")}</tr>`; }).join("")
+      || `<tr><td colspan="${cols.length}"><div class="empty"><b>No log line matches.</b><span>Widen the time range, remove a filter, or check the query syntax.</span></div></td></tr>`}
+    </tbody></table></div>
+    ${rows.length > shown.length ? `<div class="toolbar"><button class="btn ghost" data-lx="more">Show ${fmt(Math.min(200, rows.length - shown.length))} more (${fmt(rows.length - shown.length)} left)</button></div>` : ""}`;
+  return `
+  <div class="head"><div class="titlebar"><h2>Logs</h2><div class="toolbar small">${v.ok && sig.state === "ok" ? `<span class="tag seal">✓ last ${fmt(v.n)} entries verified in this browser</span>` : sig.state === "run" ? '<span class="tag plain">verifying signatures…</span>' : `<span class="tag ${v.ok ? "warn" : "bad"}">${v.ok ? "hashes verified" : "verification failed"}</span>`}<span class="muted">Data as of ${dt(D.generated_at)}</span></div></div>
+  <p class="lede">Every action on the platform in one searchable stream: all ${fmt(Y.total)} signed chain entries, checkpoints and their external stamps, scheduled task runs, ledger operations, attack-watch and early-warning alerts, and licence reviews. The latest ${fmt(Y.recent.length)} chain entries carry their full signed envelope and are re-verified here; older ones are summary rows.</p></div>
+  <div class="lq card tight">
+    <div class="qrow"><div class="qwrap"><span class="qicon" aria-hidden="true">⌕</span><input type="search" id="gLogq" class="qin" spellcheck="false" autocomplete="off" placeholder='Search: level:>=warning source:scheduler -type:kg.* "forecast issued" seq:18000..18100' value="${esc(state.gq2 || "")}" aria-label="Log query"></div>
+      <details class="menu"><summary class="btn ghost">Views ▾</summary><div class="mpop wide"><div class="lbl">Built-in</div>${LVIEWS.map(([n, q]) => `<button data-lview2="${esc(q)}"><b>${esc(n)}</b><span class="mono muted">${esc(q)}</span></button>`).join("")}
+        ${saved.length ? `<div class="lbl">Saved in this browser</div>${saved.map((s, i) => `<div class="srow"><button data-lview2="${esc(s.q)}" data-lt2="${esc(s.t || "all")}"><b>${esc(s.name)}</b><span class="mono muted">${esc(s.q)}</span></button><button class="fx" data-ldel="${i}" title="Delete">✕</button></div>`).join("")}` : ""}
+        <div class="lbl">Save the current view</div><div class="toolbar"><input type="search" id="lvName" placeholder="Name" aria-label="View name"><button class="btn sm" data-lx="saveview">Save</button></div></div></details>
+      <details class="menu"><summary class="btn ghost">Syntax</summary><div class="mpop wide small syntax">
+        <p><code>word</code> or <code>"exact phrase"</code> searches every field. Terms are combined with AND; put <code>OR</code> between two terms to accept either.</p>
+        <p><code>level:warning</code> <code>level:>=error</code> · <code>source:chain</code> · <code>type:fc.forecast_issued</code> or <code>type:kg.*</code> · <code>actor:ledger-ops</code> · <code>key:svc.*</code> · <code>label:public_safe</code></p>
+        <p><code>seq:18741</code> <code>seq:>18000</code> <code>seq:18000..18100</code> · <code>hash:8b9b30</code> · <code>id:01a22c98</code> · <code>verified:yes|no|summary</code> · <code>pattern:…</code></p>
+        <p><code>@attribute:value</code> searches payload fields, for example <code>@claimant:NVD</code> <code>@attribute:kev.date_added</code> <code>@subject:CVE-2026*</code>.</p>
+        <p>Start any term with <code>-</code> to exclude it. Keys: <kbd>/</kbd> search, <kbd>j</kbd>/<kbd>k</kbd> next and previous line, <kbd>Esc</kbd> close.</p></div></details></div>
+    ${Q.P.warn.length ? `<div class="small warnline">⚠ ${Q.P.warn.map(esc).join("; ")}</div>` : ""}
+    <div class="toolbar between">
+      <div class="seg" role="group" aria-label="Time range">${LSPANS.map(([k, l]) => `<button data-lt="${k}" aria-pressed="${lt === k}">${l}</button>`).join("")}${zoomed ? `<button aria-pressed="true" data-lt="${lt}">${esc(lTime(Q.lo).slice(5, 16))} → ${esc(lTime(Q.hi).slice(5, 16))}</button>` : ""}</div>
+      <div class="toolbar small">${zoomed || lt !== "all" ? '<button class="btn ghost sm" data-lt="all">Reset time</button>' : ""}<div class="seg" role="group" aria-label="Time zone"><button data-ltz="utc" aria-pressed="${state.ltz !== "il"}">UTC</button><button data-ltz="il" aria-pressed="${state.ltz === "il"}">Israel</button></div></div></div>
+    <div class="hwrap">${H.svg}<div class="toolbar between small"><span class="legend">${SEVSER.map(s => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join("")}</span><span class="muted">${H.stepL} buckets · select a bar to zoom in · times relative to the data refresh</span></div></div>
+    <div class="lstats"><div><b>${fmt(rows.length)}</b><span>matching lines</span></div><div><b class="${errs ? "bad" : ""}">${fmt(errs)}</b><span>errors / critical</span></div><div><b class="${warns ? "warnc" : ""}">${fmt(warns)}</b><span>warnings</span></div><div><b>${fmt(actors)}</b><span>actors</span></div><div><b>${fmt(F.find(f => f.f === "type").vals.length)}</b><span>event types</span></div><div><b>${Q.ms < 1 ? "<1" : fmt(Q.ms, 0)} ms</b><span>query time over ${fmt(LOG.length)} lines</span></div></div>
+  </div>
+  <div class="lx ${state.lfo ? "fo" : ""}">
+    <aside class="facets"><div class="toolbar between"><span class="lbl">Facets</span>${state.gq2 ? '<button class="linkbtn" data-lx="reset">Clear query</button>' : ""}</div>${facetHtml}</aside>
+    <div class="lmain">
+      <div class="toolbar between"><div class="seg" role="tablist" aria-label="View">${[["list", "List"], ["patterns", "Patterns"], ["analytics", "Analytics"], ["integrity", "Integrity"]].map(([k, l]) => `<button role="tab" data-lview="${k}" aria-pressed="${view === k}">${l}</button>`).join("")}</div>
+        <div class="toolbar"><button class="btn ghost sm mob" data-lfo="1">Facets</button><button class="btn ghost sm" data-lx="link">Copy link</button><details class="menu"><summary class="btn ghost sm">Export ▾</summary><div class="mpop"><button data-lx="csv">CSV (${fmt(rows.length)} lines)</button><button data-lx="json">JSON</button><button data-lx="copy">Copy visible lines</button></div></details></div></div>
+      ${view === "patterns" ? lPatterns(rows, Q.lo, Q.hi) : view === "analytics" ? lAnalytics(rows, Q.lo, Q.hi) : view === "integrity" ? lIntegrity(Y, v, sig) : listHtml}
+    </div>
+  </div>
+  ${open ? lDrawer(open, rows.includes(open) ? rows : LOG) : ""}`;
 };
 function barsList(entries, total) {
   const mx = Math.max(1, ...entries.map(e => e[1]));
   return `<div class="bars">${entries.map(([k, n]) => `<div class="bar"><span class="mono small" style="overflow-wrap:anywhere">${esc(k)}</span><span class="track"><span class="fill" style="width:${(n / mx * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${total ? pct(n / total, 1) : fmt(n)}</span></div>`).join("")}</div>`;
 }
 function logExport(kind) {
-  if (kind === "reset") { Object.assign(state, {gq2: "", gsev: null, gsrc: null, gty: null, gspan: null, gpage: 1}); render(); return; }
+  if (kind === "reset") { Object.assign(state, {gq2: "", gpage: 1}); render(); return; }
   if (kind === "more") { state.gpage = (state.gpage || 1) + 1; render(); return; }
-  const rows = logFilter().map(l => ({time: l.t, level: l.sev, source: l.src, event: l.type, actor: l.actor || "", detail: l.msg, chain_seq: l.seq || "", entry_hash: l.e?.entry_hash || "", url: l.url || ""}));
-  if (kind === "csv") saveFile("cyber-genesis-log.csv", [Object.keys(rows[0] || {time: 1}).join(","), ...rows.map(r => Object.values(r).map(csvCell).join(","))].join("\n"), "text/csv");
-  else saveFile("cyber-genesis-log.json", JSON.stringify({exported_at: new Date().toISOString(), data_as_of: D.generated_at, lines: rows}, null, 1), "application/json");
+  if (kind === "link" || kind === "permalink") { copyText(linkFor(location.hash), kind === "permalink" ? "Link to this line copied" : "Link to this search copied"); return; }
+  if (kind === "saveview") { const n = ($("#lvName")?.value || "").trim() || (state.gq2 || "all lines").slice(0, 40); store.set("log-views", [...store.get("log-views", []), {name: n, q: state.gq2 || "", t: state.lt || "all"}]); toast("View saved: " + n); render(); return; }
+  const Q = logQuery();
+  if (kind === "copyjson") { const l = LOG.find(x => x.id === state.lopen); if (l) copyText(JSON.stringify(l.e ? {seq: l.seq, entry_hash: l.e.entry_hash, prev_hash: l.e.prev_hash, event_hash: l.e.event_hash, signature: l.e.signature, envelope: l.e.envelope, payload_digest: l.e.digest} : {time: l.t, level: l.sev, source: l.src, event: l.type, actor: l.actor, message: l.msg, chain_seq: l.seq || null}, null, 2), "JSON copied"); return; }
+  const rows = Q.rows.map(l => ({time: l.t, level: l.sev, source: l.src, event: l.type, actor: l.actor || "", signing_key: l.key || "", detail: l.msg, chain_seq: l.seq || "", entry_hash: l.e?.entry_hash || "", verified: lVerified(l), url: l.url || ""}));
+  if (kind === "copy") { copyText(rows.slice(0, (state.gpage || 1) * 200).map(r => `${r.time} ${r.level.toUpperCase()} [${r.source}] ${r.event} ${r.actor} ${r.detail}`).join("\n"), "Lines copied"); return; }
+  if (kind === "csv") saveFile("cyber-genesis-log.csv", "﻿" + [Object.keys(rows[0] || {time: 1}).join(","), ...rows.map(r => Object.values(r).map(csvCell).join(","))].join("\r\n"), "text/csv");
+  else saveFile("cyber-genesis-log.json", JSON.stringify({exported_at: new Date().toISOString(), data_as_of: D.generated_at, query: state.gq2 || "", time_range: state.lt || "all", lines: rows}, null, 1), "application/json");
+}
+function logKeys(e) {
+  if (!location.hash.startsWith("#logs") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  const Q = LQC; if (!Q) return;
+  if (e.key === "Escape" && state.lopen) { state.lopen = null; render(); return; }
+  if (e.key === "j" || e.key === "k") { const rows = Q.rows, i = rows.findIndex(l => l.id === state.lopen), j = i < 0 ? 0 : Math.min(rows.length - 1, Math.max(0, i + (e.key === "j" ? 1 : -1)));
+    if (rows[j]) { state.lopen = rows[j].id; if (j >= (state.gpage || 1) * 200) state.gpage = Math.ceil((j + 1) / 200); render(); document.querySelector(`tr[data-glog="${rows[j].id}"]`)?.scrollIntoView({block: "nearest"}); } }
 }
 
 /* ── users, groups, customers (internal) ── */
@@ -2688,17 +3207,46 @@ S.customers = () => {
 const ROUTES = Object.keys(S);
 function render() {
   if (!D) return;
-  const h = decodeURIComponent(location.hash.slice(1)); let r = h.split("/")[0]; state.sub = h.split("/")[1] || null; if (!ROUTES.includes(r)) r = "overview";
+  const raw = location.hash.slice(1), i = raw.indexOf("/"), rest = i < 0 ? "" : raw.slice(i + 1), j = rest.indexOf("/");
+  let r = decodeURIComponent(i < 0 ? raw : raw.slice(0, i)); if (!ROUTES.includes(r)) r = "overview";
+  state.subRaw = rest; state.sub = rest && !rest.includes("=") ? decodeURIComponent(j < 0 ? rest : rest.slice(0, j)) : null; state.subParams = new URLSearchParams(j < 0 ? "" : rest.slice(j + 1));
   document.querySelectorAll(".rail a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + r ? "page" : "false"));
-  $("#pane").innerHTML = `<section>${S[r]()}</section>`;
+  const pane = $("#pane"), menus = state.keepMenus ? [...pane.querySelectorAll("details.menu")].map(d => d.open) : null, sy = scrollY;
+  state.wide = false;
+  const html = S[r]();
+  pane.innerHTML = `<section class="${state.wide ? "wide" : ""}">${html}</section>`;
+  if (menus) { pane.querySelectorAll("details.menu").forEach((d, k) => { if (menus[k]) d.open = true; }); scrollTo({top: sy}); state.keepMenus = false; }
 }
 function bindOnce() {
   const pane = $("#pane");
   pane.addEventListener("click", e => {
-    const t = e.target.closest("[data-rtab],[data-rc],[data-rep],[data-rx],[data-gsev],[data-gsrc],[data-glog],[data-lx],[data-grole],[data-glogq],[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#kAI,#cAsk");
+    const t = e.target.closest("[data-rfav],[data-rv],[data-rsort],[data-rview],[data-lfac],[data-lfacx],[data-lfmore],[data-lt],[data-ltz],[data-lzoom],[data-lview],[data-lview2],[data-ldel],[data-lsort],[data-ldense],[data-lfo],[data-lgb],[data-lpat],[data-lnav],[data-lclose],[data-ldt],[data-lopen],[data-copyv],[data-rtab],[data-rc],[data-rep],[data-rx],[data-gsev],[data-gsrc],[data-glog],[data-lx],[data-grole],[data-glogq],[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#kAI,#cAsk");
     if (!t) return;
+    const ds = t.dataset, R2 = () => render();
+    if (ds.rfav) { e.preventDefault(); const f = repFavs(), on = f.includes(ds.rfav); store.set("rep-favs", on ? f.filter(x => x !== ds.rfav) : [...f, ds.rfav]); toast(on ? "Removed from favourites" : "Added to favourites"); R2(); return; }
+    if (ds.rv && state.rv) { const k = ds.rv, v = ds.v; if (k === "page") state.rv.page = +v; else if (k === "bars") state.rv.bars = v === "1"; else state.rv[k] = v; R2(); return; }
+    if (ds.rsort && state.rv) { const j = ds.rsort, s0 = state.rv.sort; state.rv.sort = parseInt(s0) === +j && s0 ? (s0.endsWith("a") ? j + "d" : null) : j + (NUMT.test(repRun(REPORTS.find(x => x.id === state.rv.id)).cols[+j]?.[1]) ? "d" : "a"); state.rv.page = 1; R2(); return; }
+    if (ds.rview) { state.rview = ds.rview; store.set("rep-view", ds.rview); R2(); return; }
+    if (ds.lfac || ds.lfacx) { lqToggle(ds.lfac || ds.lfacx, ds.v, !!ds.lfacx); state.keepMenus = false; R2(); return; }
+    if (ds.lfmore) { state.lfx = {...(state.lfx || {}), [ds.lfmore]: !(state.lfx || {})[ds.lfmore]}; R2(); return; }
+    if (ds.lzoom) { state.lt = "c:" + ds.lzoom; state.gpage = 1; R2(); return; }
+    if (ds.lt) { state.lt = ds.lt; state.gpage = 1; R2(); return; }
+    if (ds.ltz) { state.ltz = ds.ltz; R2(); return; }
+    if (ds.lview) { state.lview = ds.lview; R2(); return; }
+    if (ds.lview2 != null) { state.gq2 = ds.lview2; if (ds.lt2) state.lt = ds.lt2; state.gpage = 1; state.lview = state.lview === "integrity" ? "list" : state.lview; R2(); return; }
+    if (ds.ldel) { const sv = store.get("log-views", []); sv.splice(+ds.ldel, 1); store.set("log-views", sv); state.keepMenus = true; R2(); return; }
+    if (ds.lsort) { state.lsort = state.lsort === "asc" ? "desc" : "asc"; R2(); return; }
+    if (ds.ldense) { state.ldense = !state.ldense; R2(); return; }
+    if (ds.lfo) { state.lfo = !state.lfo; R2(); return; }
+    if (ds.lgb) { state.lgb = ds.lgb; R2(); return; }
+    if (ds.lpat) { lqToggle("pattern", ds.lpat, false); state.lview = "list"; R2(); return; }
+    if (ds.lnav) { state.lopen = ds.lnav; R2(); return; }
+    if (ds.lopen) { e.preventDefault(); state.lopen = ds.lopen; R2(); return; }
+    if (ds.lclose) { state.lopen = null; R2(); return; }
+    if (ds.ldt) { state.ldt = ds.ldt; R2(); return; }
+    if (ds.copyv != null) { copyText(ds.copyv, "Value copied"); return; }
     if (t.dataset.rtab) { state.rtab = t.dataset.rtab; render(); return; }
-    if (t.dataset.rc) { state.rc = t.dataset.rc; render(); return; }
+    if (t.dataset.rc) { state.rc = t.dataset.rc; if (state.sub) location.hash = "reports"; else render(); return; }
     if (t.dataset.rep) { location.hash = "reports/" + t.dataset.rep; return; }
     if (t.dataset.rx) { repExport(t.dataset.rx); return; }
     if (t.dataset.gsev) { state.gsev = t.dataset.gsev; state.gpage = 1; render(); return; }
@@ -2706,7 +3254,7 @@ function bindOnce() {
     if (t.dataset.glog) { if (e.target.closest("a,button")) return; state.lopen = state.lopen === t.dataset.glog ? null : t.dataset.glog; render(); return; }
     if (t.dataset.lx) { logExport(t.dataset.lx); return; }
     if (t.dataset.grole) { state.grole = state.grole === t.dataset.grole ? null : t.dataset.grole; render(); return; }
-    if (t.dataset.glogq) { e.preventDefault(); Object.assign(state, {gq2: t.dataset.glogq, gsev: null, gsrc: null, gty: null, gspan: null, gpage: 1}); location.hash = "logs"; return; }
+    if (t.dataset.glogq) { e.preventDefault(); location.hash = "logs/q=" + encodeURIComponent(t.dataset.glogq); return; }
     if (t.dataset.bk) { if (t.dataset.bd) state.bd = t.dataset.bd; state.bk = t.dataset.bk; render(); }
     else if (t.dataset.bp || t.dataset.br || t.dataset.bc || t.dataset.bf) { for (const k of ["bp", "br", "bc", "bf"]) if (t.dataset[k]) state[k] = t.dataset[k]; render(); }
     else if (t.dataset.bd) { state.bd = t.dataset.bd; state.bk = null; render(); }
@@ -2737,14 +3285,25 @@ function bindOnce() {
   });
   pane.addEventListener("input", e => {
     if (e.target.id === "qSearch") { state.q = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#qSearch"); i.focus(); i.setSelectionRange(pos, pos); }
-    for (const [id, k] of [["rSearch", "rq"], ["gLogq", "gq2"], ["uSearch", "uq"]]) if (e.target.id === id) { state[k] = e.target.value; state.gpage = 1; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
+    if (e.target.id === "gLogq") { const el = e.target; clearTimeout(bindOnce.lqT); bindOnce.lqT = setTimeout(() => { state.gq2 = el.value; state.gpage = 1; const pos = el.selectionStart; render(); const i = $("#gLogq"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }, 140); return; }
+    if (e.target.id === "rvq" && state.rv) { state.rv.q = e.target.value; state.rv.page = 1; const pos = e.target.selectionStart; render(); const i = $("#rvq"); i.focus(); i.setSelectionRange(pos, pos); return; }
+    for (const [id, k] of [["rSearch", "rq"], ["uSearch", "uq"]]) if (e.target.id === id) { state[k] = e.target.value; state.gpage = 1; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
     for (const [id, k] of [["lSearch", "lq"], ["eSearch", "eq"]]) if (e.target.id === id) { state[k] = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#" + id); i.focus(); i.setSelectionRange(pos, pos); }
     if (e.target.id === "kSearch") { state.kq = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#kSearch"); i.focus(); i.setSelectionRange(pos, pos); }
   });
   pane.addEventListener("change", e => { if (e.target.id === "eArea") { state.ea = e.target.value; render(); }
+    const ds = e.target.dataset;
+    if (ds.rvs && state.rv) { const k = ds.rvs, v = e.target.value; state.rv[k] = ["x", "y", "size"].includes(k) ? +v : v; if (k !== "x" && k !== "y") state.rv.page = 1; if (k === "x" || k === "y") state.rv.chart = /^(col|line|rank)$/.test(state.rv.chart) ? state.rv.chart : "col"; render(); }
+    if (ds.rcol != null && state.rv) { const j = +ds.rcol; state.rv.hide = e.target.checked ? state.rv.hide.filter(x => x !== j) : [...state.rv.hide, j]; state.keepMenus = true; render(); }
+    if (ds.rsel) { state[ds.rsel] = e.target.value; render(); }
+    if (ds.lcol) { const c = state.lcols || store.get("log-cols", ["time", "sev", "src", "type", "actor", "msg", "seq"]); state.lcols = e.target.checked ? LCOLS.map(x => x[0]).filter(k => c.includes(k) || k === ds.lcol) : c.filter(k => k !== ds.lcol); store.set("log-cols", state.lcols); state.keepMenus = true; render(); }
     if (e.target.id === "gLogty") { state.gty = e.target.value; state.gpage = 1; render(); }
     if (e.target.id === "gLogspan") { state.gspan = e.target.value; state.gpage = 1; render(); } });
   pane.addEventListener("keydown", e => { if (e.target.id === "cq" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(e.target.value); } });
+  pane.addEventListener("keydown", e => { if (e.target.id === "lvName" && e.key === "Enter") { e.preventDefault(); logExport("saveview"); }
+    if (e.target.matches?.("article.rep[data-rep]") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "reports/" + e.target.dataset.rep; } });
+  document.addEventListener("keydown", logKeys);
+  document.addEventListener("click", e => { if (!e.target.closest("details.menu")) document.querySelectorAll("details.menu[open]").forEach(d => d.open = false); });
   addEventListener("hashchange", () => { render(); scrollTo({top: 0}); });
 }
 function header() {
