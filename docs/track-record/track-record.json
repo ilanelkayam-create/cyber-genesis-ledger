@@ -43,9 +43,9 @@
   "specific_rate": 0.38285714285714284
  },
  "ambiguity_rate": null,
- "as_of": "2026-11-29T07:20:12Z",
+ "as_of": "2026-11-30T13:15:33Z",
  "chain": {
-  "day": 2,
+  "day": 3,
   "first_external_anchor": "2026-11-28T15:38:49Z",
   "genesis_at": "2026-11-27T22:19:48.000061Z",
   "genesis_hash": "176b6ab4ce8666476a819bd8828ce74043f4a1f1189382acbe45b9fdf360755c",
@@ -228,25 +228,55 @@
      "status": "complete"
     }
    }
+  },
+  {
+   "anchored_at": "2026-11-30T13:15:43Z",
+   "archive": null,
+   "bitcoin": "pending",
+   "bitcoin_completed_at": null,
+   "files": {
+    "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000006.json",
+    "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000006/digicert.tsr",
+    "freetsa": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000006/freetsa.tsr",
+    "note": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/anchors/000006/note.txt",
+    "ots": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000006/note.txt.ots"
+   },
+   "key_id": "svc.ledger-job.checkpoint.2026q4",
+   "note_sha256": "427a432691509f68512a4a20ec6af2c33bc061133f583a91de11fc8c48440612",
+   "prev_tree_size": 17951,
+   "root": "sha256:3528c78e69e85267753fede44cd51a983ad5adf07ac6738614ecc650003c064e",
+   "seq": 6,
+   "signed_at": "2026-11-30T13:15:33Z",
+   "tree_size": 18741,
+   "tsa": {
+    "digicert": {
+     "gen_time": "2026-11-30T13:15:46Z",
+     "status": "complete"
+    },
+    "freetsa": {
+     "gen_time": "2026-11-30T13:15:45Z",
+     "status": "complete"
+    }
+   }
   }
  ],
  "counts": {
   "annulled": 0,
-  "checkpoints": 5,
+  "checkpoints": 6,
   "checkpoints_bitcoin_confirmed": 5,
   "commitment_batches": 0,
   "committed_unrevealed": 1,
   "corrections": 0,
-  "events": 17951,
-  "forecasts": 164,
+  "events": 18741,
+  "forecasts": 178,
   "forecasts_by_series": {
-   "baseline": 82,
-   "platform": 82
+   "baseline": 89,
+   "platform": 89
   },
   "private_commitments": 0,
-  "questions": 82,
+  "questions": 89,
   "resolved": 0,
-  "revealed": 163,
+  "revealed": 177,
   "scored": 0
  },
  "evaluation_points": [
@@ -264,8 +294,8 @@
  "format": "cg-track-record@1",
  "lock_in": {
   "anchored_after_close": 2,
-  "anchored_before_close": 162,
-  "forecasts_checked": 164,
+  "anchored_before_close": 176,
+  "forecasts_checked": 178,
   "issued_after_close": 2,
   "max_lead_days": 153.3,
   "median_lead_days": 33.3,
@@ -369,6 +399,14 @@
    "events": 17951,
    "forecasts": 164,
    "questions": 82,
+   "resolved": 0
+  },
+  {
+   "checkpoints": 6,
+   "date": "2026-11-30",
+   "events": 18741,
+   "forecasts": 178,
+   "questions": 89,
    "resolved": 0
   }
  ]
