@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-11-30T15:41:28+00:00",
+ "checked_at": "2026-11-30T16:42:17+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -10,6 +10,7 @@
    "ncsc-uk",
    "cccs-ca",
    "aiid",
+   "mitre-atlas",
    "gdelt",
    "bleepingcomputer",
    "therecord",
@@ -22,7 +23,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 9,
+  "new_findings": 0,
   "issues": []
  },
  "rules": {
@@ -42,8 +43,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +57,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +71,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +85,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +99,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,10 +113,10 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": null,
-   "last_attempt": "2026-11-30T14:31:06+00:00",
-   "last_status": "error: HTTP 404",
-   "errors": 1
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
+   "last_status": "ok, 0 items",
+   "errors": 0
   },
   {
    "key": "gdelt",
@@ -127,9 +128,9 @@
    "licence_url": "https://www.gdeltproject.org/about.html#termsofuse",
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "HTTP 429, retry after 3600s",
-   "errors": 2
+   "errors": 3
   },
   {
    "key": "bleepingcomputer",
@@ -140,8 +141,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +155,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +169,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +183,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +197,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +212,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,9 +225,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -238,9 +239,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -252,8 +253,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,8 +267,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-11-30T15:41:28+00:00",
-   "last_attempt": "2026-11-30T15:41:28+00:00",
+   "last_ok": "2026-11-30T16:42:17+00:00",
+   "last_attempt": "2026-11-30T16:42:17+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
