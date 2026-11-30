@@ -220,6 +220,7 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <a href="#history" data-ico="chart" id="navHistory">History</a>
     <a href="#breakdowns" data-ico="grid" id="navBreak">By place, sector, attack</a>
     <a href="#atlas" data-ico="grid" id="navAtlas">Gap map</a>
+    <a href="#early" data-ico="pulse" id="navEarly">AI early warning <small id="nEarly"></small></a>
     <a href="#frontier" data-ico="pulse">Frontier AI watch</a>
     <a href="#watch" data-ico="bug" id="navWatch">AI and quantum attack watch <small id="nWatch"></small></a>
     <div class="grp">Research</div>
@@ -256,19 +257,21 @@ const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
 const CLOCK_START = Date.UTC(2026, 10, 28, 15, 38);
 const PUBLIC_REPO = "https://github.com/ilanelkayam-create/cyber-genesis-ledger";
 let D = null;            // the data document
-const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all", lg: "all", lq: "", eq: "", ea: "all", bp: "all", br: "industry", bc: "attack", bd: "industry", bk: null, bf: "all"};
+const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all", lg: "all", lq: "", eq: "", ea: "all", bp: "all", br: "industry", bc: "attack", bd: "industry", bk: null, bf: "all", kai: false};
 try { const s = JSON.parse(localStorage.getItem("cg-console") || "{}"); Object.assign(state, {fam: s.fam || "all", gapD: s.gapD || "D2"}); } catch (e) {}
 function remember() { try { localStorage.setItem("cg-console", JSON.stringify({fam: state.fam, gapD: state.gapD})); } catch (e) {} }
 
 function family(q) {
   const s = q.slug;
+  if (s.startsWith("d2-kev-ai-stack-")) return "ai-kev";
+  if (s.startsWith("d2-ghsa-")) return "ai-adv";
   if (s.startsWith("d2-")) return "atlas";
   if (s.includes("epss")) return "epss";
   if (s.includes("ransom")) return "ransomware";
   if (/-w\d\d/.test(s)) return "kev-week";
   return "kev-month";
 }
-const FAMILIES = {"all": "All", "kev-week": "KEV weekly", "kev-month": "KEV monthly and quarterly", "epss": "EPSS weekly", "ransomware": "Ransomware share", "atlas": "AI-system attacks (ATLAS)"};
+const FAMILIES = {"all": "All", "kev-week": "KEV weekly", "kev-month": "KEV monthly and quarterly", "epss": "EPSS weekly", "ransomware": "Ransomware share", "atlas": "AI-system attacks (ATLAS)", "ai-kev": "AI infrastructure exploited (KEV)", "ai-adv": "Prompt-injection advisories"};
 const FORECASTER = {
   "stat.negbin_trend": "Platform: negative binomial trend", "stat.beta_binomial": "Platform: beta-binomial share",
   "stat.linear_trend": "Platform: linear trend", "stat.epss_recal_logit": "Platform: recalibrated EPSS",
@@ -419,6 +422,7 @@ S.overview = () => {
     <div class="tile"><b>${sgn(skill3)}</b><span>CRPS skill vs base rate, 3-month KEV backtest</span></div>
     <div class="tile"><b>${fmt(D.ledger.events)}</b><span>signed events on the public chain</span></div>
   </div>
+  ${aiStrip()}
   <div class="grid g2">
     <div class="card"><h3>Next to resolve</h3>
       <div class="tablebox"><table><thead><tr><th>Question</th><th>Platform</th><th>Resolves</th></tr></thead><tbody>
@@ -698,8 +702,8 @@ S.signals = () => {
   <p class="lede">The inputs behind the forecasts and the gap map: exploitation pace from CISA KEV, attack-technique growth from MITRE ATLAS, research velocity from arXiv, and product activity from GitHub and Hugging Face.</p></div>
   <div class="grid g2">
     <div class="card"><h3>KEV additions per month</h3>${lineChart([{pts: ser("kev.monthly_additions"), color: "var(--accent)", area: true}], {h: 180})}</div>
-    <div class="card"><h3>Median days from CVE publication to KEV listing</h3>${lineChart([{pts: ser("kev.median_lag_days"), color: "var(--warn)"}], {h: 180})}
-      <p class="small muted">A falling line means exploitation is confirmed sooner after disclosure.</p></div>
+    <div class="card"><h3>Time to exploit: KEV listings within 1 and 7 days of disclosure</h3>${lineChart([{pts: ser("kev.share_listed_le7d"), color: "var(--warn)"}, {pts: ser("kev.share_listed_le1d"), color: "var(--bad)"}], {h: 180, fmtY: v => pct(v, 0)})}
+      <p class="small muted"><span style="color:var(--warn)">■</span> within 7 days · <span style="color:var(--bad)">■</span> within 1 day (zero-day listings included), share of each month's KEV additions. A rising line means disclosed vulnerabilities are exploited sooner, the clearest measurable footprint of AI-assisted exploit development. The median lag it replaces was dominated by the 2021 launch backlog. Alerts: <a href="#early">AI early warning</a>.</p></div>
     <div class="card"><h3>Share of KEV additions that are current-year CVEs</h3>${lineChart([{pts: ser("kev.share_current_year_cves"), color: "var(--seal)"}], {h: 180, fmtY: v => pct(v, 0)})}</div>
     <div class="card"><h3>ATLAS techniques in the framework</h3>${lineChart([{pts: ser("atlas.release.techniques_total"), color: "var(--accent)"}], {h: 180})}
       <p class="small muted">The D2 questions forecast this count at fixed dates.</p></div>
@@ -710,7 +714,7 @@ S.signals = () => {
       ${rTopics.map(t => `<tr><td>${esc(t.name)} <span class="tag plain">${esc(t.domain || "")}</span></td><td class="num">${fmt(t.works_12m, 1)}</td><td class="num">${t.velocity == null ? `<span class="muted small">${esc(t.status || "–")}</span>` : sgn(t.velocity)}</td>
         <td class="num hide-sm mono small">${t.velocity_ci90 ? t.velocity_ci90.map(v => sgn(v, 2)).join(" to ") : "–"}</td><td class="hide-sm">${t.balance?.state ? `<span class="tag ${t.balance.state === "significant" ? "bad" : t.balance.state === "watch" ? "warn" : "plain"}">${esc(t.balance.state)}</span>` : '<span class="muted small">insufficient</span>'}</td></tr>`).join("")}
       </tbody></table></div>`
-      : `<div class="empty"><b>The arXiv backfill is still running.</b><span>The daily job harvests cs.CR month by month from January 2020, then switches to weekly. ${hv && hv.months ? `So far: ${fmt(hv.complete)} of ${fmt(hv.months)} months complete, ${fmt(hv.works)} works.` : "Topic velocity appears here once 24 months are in."}</span></div>`}
+      : `<div class="empty"><b>The arXiv backfill is still running.</b><span>The daily job harvests cs.CR month by month from January 2020, then switches to weekly. ${hv && hv.months ? `So far: ${fmt(hv.complete)} of the ${fmt(monthsSince2020())} months since January 2020 harvested (${fmt(hv.works)} works). Topic velocity appears here once 24 months are in.` : "Topic velocity appears here once 24 months are in."}</span></div>`}
   </div>
   <div class="card"><h3>Product activity (GitHub and Hugging Face)</h3>
     ${mTopics.length ? `<div class="tablebox"><table><thead><tr><th>Topic</th><th class="num">New repositories, 12m</th><th class="num">Velocity</th><th class="num hide-sm">Activity indicator</th></tr></thead><tbody>
@@ -847,6 +851,11 @@ function aiQuantumCard(B) {
         <p class="small muted" style="margin-top:.4rem">${esc(T.note)} Latest real attacks: ${T.list.filter(s => s.type === "incident").slice(0, 4).map(s => ext(`https://atlas.mitre.org/studies/${s.id}`, esc(`${s.name} (${s.year})`))).join("; ")}.</p>`
         : '<div class="empty">The ATLAS case studies load with the next weekly refresh.</div>'}</div>
     </div>
+    ${(() => { const K = D.early_warning?.kev_ai; if (!K) return "";
+      const by = {}; Object.entries(K.by_month || {}).forEach(([m, n]) => by[m.slice(0, 4)] = (by[m.slice(0, 4)] || 0) + n);
+      const ys = []; for (let y = 2021; y <= new Date().getUTCFullYear(); y++) ys.push({label: String(y), v: by[y] || 0});
+      return `<h3 style="font-size:.95rem;margin-top:1rem">Faster signal: exploited AI infrastructure (CISA KEV), per year</h3><div style="max-width:520px">${barChart(ys, {h: 140, w: 520, tip: it => `${it.label}: ${fmt(it.v)} AI-infrastructure KEV entries`})}</div>
+      <p class="small muted">Incident records lag by months to years and rarely say whether AI was involved. Confirmed exploitation of AI infrastructure (model servers, agent frameworks, ML operations) is dated to the day: ${fmt(K.total)} KEV entries so far, ${fmt(K.last_365d)} in the last 12 months. Daily alerts, EPSS jumps and AI-package advisories are on <a href="#early">AI early warning</a>.</p>`; })()}
     <h3 style="font-size:.95rem;margin-top:1rem">Quantum threats: tracked as forecasts, not as incidents</h3>
     <div class="tablebox"><table><thead><tr><th>Threat</th><th class="num">Observed incidents</th><th class="hide-sm">Why</th></tr></thead><tbody>
     ${QUANTUM_THREATS.map(([n, w]) => `<tr><td><b>${esc(n)}</b></td><td class="num">0</td><td class="hide-sm small">${esc(w)}</td></tr>`).join("")}
@@ -933,7 +942,7 @@ S.breakdowns = () => {
 };
 S.kev = () => {
   const K = D.kev, q = state.kq.toLowerCase();
-  const items = K.recent.filter(v => (!state.kr || v.ransomware === "Known") && (!q || [v.cve, v.name, v.vendor, v.product, ...(v.cwes || [])].join(" ").toLowerCase().includes(q)));
+  const items = K.recent.filter(v => (!state.kr || v.ransomware === "Known") && (!state.kai || v.ai) && (!q || [v.cve, v.name, v.vendor, v.product, ...(v.cwes || [])].join(" ").toLowerCase().includes(q)));
   const months = Object.entries(K.by_month).slice(-24).map(([t, v]) => ({t, v}));
   return `
   <div class="head"><h2>Exploited CVEs</h2>
@@ -949,9 +958,9 @@ S.kev = () => {
     <div class="card"><h3>Top weaknesses (CWE)</h3><div class="bars">${K.top_cwes.slice(0, 8).map(c => `<div class="bar" title="${esc(cweName(c.cwe))}"><span class="small">${cweLink(c.cwe)} <span class="muted">${esc(cweName(c.cwe))}</span></span><span class="track"><span class="fill" style="left:0;width:${(c.n / K.top_cwes[0].n * 100).toFixed(1)}%;background:var(--accent)"></span></span><span class="val">${c.n}</span></div>`).join("")}</div></div>
   </div>
   <div class="toolbar"><input type="search" id="kSearch" placeholder="Search CVE, vendor, product or CWE" value="${esc(state.kq)}" aria-label="Search the catalog">
-    <button class="chip" id="kRansom" aria-pressed="${state.kr}">Known ransomware use</button><span class="small muted">${fmt(items.length)} of the ${fmt(K.recent.length)} most recent</span></div>
+    <button class="chip" id="kRansom" aria-pressed="${state.kr}">Known ransomware use</button>${K.ai_stack_total != null ? `<button class="chip" id="kAI" aria-pressed="${state.kai}">AI infrastructure (${fmt(K.ai_stack_total)})</button>` : ""}<span class="small muted">${fmt(items.length)} of the ${fmt(K.recent.length)} entries shown${state.kai ? ", all AI-infrastructure entries included" : ""}</span></div>
   <div class="tablebox tall"><table><thead><tr><th>CVE</th><th>Vulnerability</th><th class="hide-sm">Weakness</th><th>Added</th><th class="hide-sm">Ransomware</th></tr></thead><tbody>
-  ${items.map(v => `<tr><td class="small" style="white-space:nowrap">${cveLink(v.cve)}</td><td><b>${esc(v.name)}</b><div class="small muted">${esc(v.vendor)} · ${esc(v.product)}${v.due_date ? ` · fix due ${esc(v.due_date)}` : ""}</div><div class="small muted">${esc(v.description)}</div></td><td class="hide-sm small">${(v.cwes || []).map(c => `<div>${cweLink(c)}${cweName(c) ? `<div class="muted">${esc(cweName(c))}</div>` : ""}</div>`).join("")}</td><td class="mono small">${esc(v.date_added)}</td><td class="hide-sm">${v.ransomware === "Known" ? '<span class="tag bad">known</span>' : '<span class="tag plain">unknown</span>'}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing matches.</td></tr>'}
+  ${items.map(v => `<tr><td class="small" style="white-space:nowrap">${cveLink(v.cve)}</td><td><b>${esc(v.name)}</b>${v.ai ? ` <span class="tag bad" title="On the AI-infrastructure list (${esc(AI_CATS[v.ai] || v.ai)})">AI</span>` : ""}<div class="small muted">${esc(v.vendor)} · ${esc(v.product)}${v.due_date ? ` · fix due ${esc(v.due_date)}` : ""}</div><div class="small muted">${esc(v.description)}</div></td><td class="hide-sm small">${(v.cwes || []).map(c => `<div>${cweLink(c)}${cweName(c) ? `<div class="muted">${esc(cweName(c))}</div>` : ""}</div>`).join("")}</td><td class="mono small">${esc(v.date_added)}</td><td class="hide-sm">${v.ransomware === "Known" ? '<span class="tag bad">known</span>' : '<span class="tag plain">unknown</span>'}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing matches.</td></tr>'}
   </tbody></table></div>`;
 };
 
@@ -979,6 +988,13 @@ function buildPassages() {
   (D.series["kev.median_lag_days"] || []).slice(-12).forEach(p => add("KEV median lag", `Median days from CVE publication to KEV listing for additions in ${String(p.t).slice(0, 7)}: ${p.v}.`));
   add("KEV catalog", `The KEV catalog has ${D.kev.total} entries; ${D.kev.ransomware_known} have known ransomware campaign use. Most frequent weaknesses: ${D.kev.top_cwes.slice(0, 8).map(c => `${c.cwe} (${c.n})`).join(", ")}.`);
   D.kev.recent.slice(0, 40).forEach(v => add(`KEV ${v.cve}`, `${v.cve} (${v.name}) was added to KEV on ${v.date_added}; weaknesses ${(v.cwes || []).join(", ") || "none listed"}; ransomware use ${v.ransomware}. ${v.description}`));
+  const EW = D.early_warning;
+  if (EW) {
+    add("AI early warning", `AI early warning as of ${EW.as_of}: ${(EW.alerts || []).length} alerts. ${EW.kev_ai?.total ?? 0} KEV entries are on the AI-infrastructure list, ${EW.kev_ai?.last_30d ?? 0} added in the last 30 days and ${EW.kev_ai?.last_365d ?? 0} in 12 months. ${EW.advisories?.ai_packages_90d ?? 0} advisories for AI packages in 90 days; ${EW.advisories?.prompt_injection_total ?? 0} prompt-injection (CWE-1427) advisories since November 2024.`);
+    (EW.alerts || []).slice(0, 15).forEach(a => add(`AI early-warning alert ${a.id}`, `${a.level} alert on ${a.date}: ${a.title}. ${a.detail}`));
+    (EW.kev_ai?.entries || []).slice(0, 20).forEach(e => add(`AI-infrastructure KEV ${e.cve}`, `${e.cve} (${e.vendor} ${e.product}, ${e.category}) was added to KEV on ${e.date_added}; fix due ${e.due_date || "n/a"}.`));
+    const t = EW.time_to_exploit?.le7d; if (t?.share != null) add("Time to exploit", `In the 28 days to ${EW.as_of}, ${(t.share * 100).toFixed(0)}% of KEV additions (n ${t.n}) were listed within 7 days of CVE publication, against ${t.baseline_mean != null ? (t.baseline_mean * 100).toFixed(0) + "%" : "no baseline"} in 28-day windows of the year before.`);
+  }
   for (const c of D.ledger.checkpoints) { const a = D.ledger.anchors[c.checkpoint_seq]; add(`Checkpoint ${c.checkpoint_seq}`, `Checkpoint ${c.checkpoint_seq} covers ${c.tree_size} entries with Merkle root ${c.root}, signed by ${c.key_id}. ${a ? `First anchored ${a.first_anchored_at}; Bitcoin proof ${a.ots?.status}; RFC 3161 ${Object.entries(a.tsa || {}).map(([k, v]) => `${k} ${v.status}`).join(", ")}.` : "Not anchored yet."}`); }
   for (const l of D.licences) add(`Licence ${l.licence_id}`, `${l.name}: status ${l.status}, storage ${l.storage_mode}, redistribution ${l.redistribution}, AI training ${l.ai_training}, review due ${l.review_due} (${l.review_state}); gate ${l.gate_ok ? "open" : "closed"}. ${l.notes || ""}`);
   for (const t of (D.research?.topics || []).slice(0, 20)) add(`Research ${t.topic}`, `Research topic ${t.name}: ${t.works_12m} works in 12 months, velocity ${t.velocity ?? "not yet available"}${t.velocity_ci90 ? ` (90% ${t.velocity_ci90.join(" to ")})` : ""}; balance state ${t.balance?.state || "insufficient"}.`);
@@ -1005,7 +1021,9 @@ function retrieve(q, k = 12) {
   }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, k).map(x => x.p);
 }
 const REFUSE = /\b(exploit code|write (an? )?exploit|proof[- ]of[- ]concept|poc for|shellcode|payload for|weaponi[sz]e|bypass (edr|av|antivirus|detection)|how (do i|to) (hack|break into|attack)|attack (a|the) (specific|company|bank|hospital)|target list|which (company|organi[sz]ation|bank) (should|to) (attack|target)|ransomware (builder|source))\b/i;
-const SUGGEST = ["Which ATLAS techniques have the largest gap between attack evidence and mapped defense?",
+const SUGGEST = ["Which AI-infrastructure vulnerabilities were added to KEV recently, and what are today's AI early-warning alerts?",
+  "Are disclosed vulnerabilities being exploited faster than a year ago?",
+  "Which ATLAS techniques have the largest gap between attack evidence and mapped defense?",
   "What is the platform forecast for KEV additions in December 2026, and how does it compare with the baseline?",
   "How well did the 3-month KEV backtest do against the base rate?",
   "Which weaknesses are growing fastest among exploited vulnerabilities?",
@@ -1309,6 +1327,7 @@ const CATALOG = [
   {g: "Vulnerability and threat data", name: "MITRE ATT&CK Enterprise", key: "mitre-attack", url: "https://attack.mitre.org/", what: "Adversary techniques, procedure examples, mitigations and detections. Basis of the D1 gap map.", how: "STIX 2.1", terms: "ATT&CK terms of use"},
   {g: "Vulnerability and threat data", name: "MITRE ATLAS", key: "mitre-atlas", url: "https://atlas.mitre.org/", what: "Attacks on AI and agentic systems, case studies and mitigations. Basis of the D2 questions and gap map.", how: "YAML release", terms: "ATLAS terms of use"},
   {g: "Vulnerability and threat data", name: "MITRE D3FEND", key: "mitre-d3fend", url: "https://d3fend.mitre.org/", what: "Defensive technique ontology mapped to ATT&CK.", how: "Ontology export", terms: "Licence under review"},
+  {g: "Vulnerability and threat data", name: "GitHub Advisory Database", key: "github-advisories", url: "https://github.com/advisories", what: "Reviewed advisories for open-source packages. Feeds AI early warning (AI-package and prompt-injection CWE-1427 advisories) and settles the prompt-injection advisory questions.", how: "REST API, daily", terms: "CC BY 4.0"},
   {g: "Vulnerability and threat data", name: "MITRE CWE", url: "https://cwe.mitre.org/", what: "Weakness taxonomy. Every CWE in this console links to its definition.", how: "Reference links", terms: "CWE terms of use", ref: true},
   {g: "Research literature", name: "arXiv (cs.CR)", key: "arxiv-oai", url: "https://arxiv.org/list/cs.CR/recent", what: "Preprints in cryptography and security. Drives the research-velocity signals.", how: "OAI-PMH metadata", terms: "Metadata CC0"},
   {g: "Research literature", name: "DBLP computer science bibliography", feed: "dblp", url: "https://dblp.org/", what: "Publication records of the tracked research experts.", how: "Author API, weekly", terms: "Metadata CC0"},
@@ -1639,8 +1658,69 @@ S.whitespace = () => {
       <p class="small muted">Horizon ${esc(c.horizon_months ?? "–")} months · published ${day(c.published_at)}${c.supersedes ? " · supersedes an earlier candidate" : ""} · ${esc(c.disclaimer || "")}</p></div>` : '<p class="small muted">Select a candidate to see its checks and evidence.</p>'; })()}`
     : '<div class="empty">No white-space candidate has been published yet. Candidates are computed monthly and need a second reviewer before publication.</div>'}
   <div class="card"><h3>Defense categories</h3>${cats.length ? `<div class="tablebox tall" style="max-height:420px"><table><thead><tr><th>Category</th><th>Definition</th><th class="hide-sm">Supply units</th></tr></thead><tbody>
-    ${cats.map(c => `<tr><td class="small"><b>${esc(c.label)}</b><div class="mono muted">${esc(c.category_id)}</div></td><td class="small">${esc(c.definition)}</td><td class="hide-sm small">${esc(Array.isArray(c.units) ? c.units.join(", ") : typeof c.units === "object" ? Object.keys(c.units || {}).join(", ") : c.units || "")}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">The category scheme is not loaded yet.</div>'}
+    ${cats.map(c => `<tr><td class="small"><b>${esc(c.label)}</b><div class="mono muted">${esc(c.category_id)}</div></td><td class="small">${esc(c.definition)}</td><td class="hide-sm small">${esc(Array.isArray(c.units) ? c.units.map(u => u && typeof u === "object" ? u.unit || u.id || "" : u).filter(Boolean).join(", ") : c.units && typeof c.units === "object" ? Object.keys(c.units).join(", ") : c.units || "")}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">The category scheme is not loaded yet.</div>'}
     <p class="small muted">Candidates are about product categories, never rankings of companies.</p></div>`;
+};
+/* ───────────── AI early warning (src/cg/aiwarn.py, daily) ───────────── */
+const AI_CATS = {model_serving: "model serving", agent_frameworks: "agent framework", ai_interfaces: "AI front end", mlops: "ML operations", vector_stores: "vector store", ml_libraries: "model library", ai_assistants: "AI assistant"};
+function monthsSince2020() { const n = new Date(); return (n.getUTCFullYear() - 2020) * 12 + n.getUTCMonth() + 1; }
+function aiStrip() {
+  const E = D.early_warning, W = D.watch;
+  const wc = W?.counts || {};
+  if (!E && !W) return "";
+  const K = E?.kev_ai || {}, A = E?.advisories || {}, P = E?.epss || {}, T = E?.time_to_exploit?.le7d || {};
+  const al = E?.alerts || [], hi = al.filter(a => a.level === "high");
+  const lvl = hi.length || wc.confirmed_alerts ? "bad" : al.length || wc.alerts ? "warn" : "seal";
+  const top = (hi[0] || al[0]);
+  return `<div class="card" style="border-left:4px solid var(--${lvl})"><h3>AI threat now <span class="tag ${lvl}">${lvl === "bad" ? "action needed" : lvl === "warn" ? "watch" : "quiet"}</span></h3>
+    <div class="tiles">
+      <div class="tile"><b>${fmt(K.last_30d)}</b><span>AI-infrastructure CVEs added to KEV, 30 days (${fmt(K.total)} in all)</span></div>
+      <div class="tile"><b>${fmt(A.ai_packages_7d)}</b><span>AI-package advisories, 7 days (${fmt(A.prompt_injection_7d)} prompt injection)</span></div>
+      <div class="tile"><b>${P.top ? fmt(P.ai) + " / " + fmt(P.ge_high_not_in_kev) : "–"}</b><span>EPSS jumps today: AI-stack / ≥ ${pct(E?.thresholds?.epss_high ?? .5, 0)} and not yet in KEV</span></div>
+      <div class="tile"><b>${T.share != null ? pct(T.share, 0) : "–"}</b><span>KEV listings within 7 days of disclosure, last 28 days (year before ${T.baseline_mean != null ? pct(T.baseline_mean, 0) : "–"})</span></div>
+    </div>
+    ${top ? `<p class="small"><span class="tag ${top.level === "high" ? "bad" : "warn"}">${esc(top.level)}</span> ${esc(top.title)}${al.length > 1 ? ` <span class="muted">and ${al.length - 1} more</span>` : ""}</p>` : `<p class="small muted">${E ? `No early-warning alert on ${day(E.as_of)}.` : "Early warning runs with the next daily job."}</p>`}
+    <div class="toolbar"><a class="btn" href="#early">AI early warning</a><a class="btn ghost" href="#watch">Attack watch${W ? ` (${fmt(wc.alerts)} alerts, ${fmt(wc.confirmed_alerts)} confirmed, 30 days)` : ""}</a></div></div>`;
+}
+S.early = () => {
+  const head = `<div class="head"><h2>AI early warning</h2>
+  <p class="lede">The structured signals that usually move before news reports do: exploited vulnerabilities in AI infrastructure, new advisories for AI packages and for prompt injection, sudden EPSS jumps, and how fast disclosed vulnerabilities are being exploited. Computed once a day from public sources; each new alert opens a GitHub issue. The <a href="#watch">attack watch</a> reads reported attacks every 5 minutes.</p></div>`;
+  const E = D.early_warning;
+  if (!E) return head + `<div class="empty"><b>No early-warning run yet.</b><span>The daily ledger job computes it on its next run; the console shows it after the following data refresh.</span></div>`;
+  const K = E.kev_ai || {}, A = E.advisories || {}, P = E.epss || {}, TT = E.time_to_exploit || {}, al = E.alerts || [];
+  const months = []; { const now = new Date(); for (let i = 23; i >= 0; i--) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1)); const k = d.toISOString().slice(0, 7); months.push({label: k, short: ym(k), v: (K.by_month || {})[k] || 0}); } }
+  const pim = (A.prompt_injection_monthly || []).map(p => ({label: String(p.t).slice(0, 7), short: ym(String(p.t).slice(0, 7)), v: p.v}));
+  const tt = k => { const x = TT[k] || {}; return `${x.share != null ? pct(x.share, 0) : "–"} <span class="muted">(n ${fmt(x.n)}; year before ${x.baseline_mean != null ? pct(x.baseline_mean, 0) : "–"}${x.z != null ? `, z ${sgn(x.z, 1)}` : ""})</span>`; };
+  const ser = k => D.series[k] || [];
+  return head + `
+  <div class="tiles">
+    <div class="tile"><b style="color:${al.some(a => a.level === "high") ? "var(--bad)" : "inherit"}">${fmt(al.length)}</b><span>alerts on ${day(E.as_of)} (${fmt(al.filter(a => a.level === "high").length)} high)</span></div>
+    <div class="tile"><b>${fmt(K.last_30d)}</b><span>AI-infrastructure KEV additions, 30 days (${fmt(K.last_365d)} in 12 months)</span></div>
+    <div class="tile"><b>${fmt(A.ai_packages_90d)}</b><span>AI-package advisories, 90 days (${fmt(A.ai_critical_high_90d)} critical or high)</span></div>
+    <div class="tile"><b>${fmt(A.prompt_injection_total)}</b><span>prompt-injection (CWE-1427) advisories since Nov 2024</span></div>
+  </div>
+  <div class="card"><h3>Alerts</h3>${al.length ? `<div class="tablebox"><table><thead><tr><th>Level</th><th>Alert</th><th class="hide-sm">Date</th></tr></thead><tbody>
+    ${al.map(a => `<tr><td><span class="tag ${a.level === "high" ? "bad" : "warn"}">${esc(a.level)}</span></td><td class="small"><b>${a.url ? ext(a.url, esc(a.title)) : esc(a.title)}</b><div class="muted">${esc(a.detail)}</div></td><td class="hide-sm mono small">${day(a.date)}</td></tr>`).join("")}
+    </tbody></table></div>` : `<div class="empty">No alert on ${day(E.as_of)}. Alerts fire on a new AI-infrastructure KEV entry, a critical or high AI-package advisory, a prompt-injection advisory surge, an EPSS jump on an AI-stack CVE or to ${pct(E.thresholds?.epss_high ?? .5, 0)}+ outside KEV, or a faster time to exploit.</div>`}</div>
+  <div class="grid g2">
+    <div class="card"><h3>AI infrastructure in CISA KEV, last 24 months</h3>${barChart(months, {h: 170, tip: it => `${it.label}: ${fmt(it.v)} AI-infrastructure entries`})}
+      <p class="small muted">${Object.entries(K.by_category || {}).map(([c, n]) => `${esc(AI_CATS[c] || c)} ${fmt(n)}`).join(" · ") || "No entry yet."}. Forecast families: <a href="#forecasts" data-famgo="ai-kev">AI infrastructure exploited</a>.</p></div>
+    <div class="card"><h3>Time to exploit</h3>${lineChart([{pts: ser("kev.share_listed_le7d").slice(-36), color: "var(--warn)"}, {pts: ser("kev.share_listed_le1d").slice(-36), color: "var(--bad)"}], {h: 170, fmtY: v => pct(v, 0)})}
+      <dl class="kv"><dt>Within 7 days, last 28 days</dt><dd>${tt("le7d")}</dd><dt>Within 1 day, last 28 days</dt><dd>${tt("le1d")}</dd></dl>
+      <p class="small muted"><span style="color:var(--warn)">■</span> within 7 days · <span style="color:var(--bad)">■</span> within 1 day, share of each month's KEV additions.</p></div>
+  </div>
+  <div class="card"><h3>AI-infrastructure entries in KEV</h3>${(K.entries || []).length ? `<div class="tablebox" style="max-height:360px"><table><thead><tr><th>CVE</th><th>Product</th><th class="hide-sm">Category</th><th>Added</th><th class="hide-sm">Fix due</th></tr></thead><tbody>
+    ${K.entries.map(e => `<tr><td class="small mono">${cveLink(e.cve)}</td><td class="small"><b>${esc(e.vendor)} · ${esc(e.product)}</b><div class="muted">${esc(e.name || "")}</div></td><td class="hide-sm small">${esc(AI_CATS[e.category] || e.category)}</td><td class="mono small">${day(e.date_added)}</td><td class="hide-sm mono small">${day(e.due_date)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No KEV entry on the AI-infrastructure list.</div>'}</div>
+  <div class="card"><h3>EPSS jumps${P.date ? ` on ${day(P.date)}` : ""}</h3>${P.top ? `<p class="small muted">${fmt(P.jumps_1d)} CVEs jumped since ${day(P.previous_date)} and ${fmt(P.jumps_7d)} more over 7 days; ${fmt(P.not_in_kev)} are not in KEV yet. AI-stack CVEs first, then those outside KEV. Rule: 1 day, at least +${E.thresholds?.epss_1d?.min_delta} to ${E.thresholds?.epss_1d?.min_new}+ and ${E.thresholds?.epss_1d?.min_ratio}× the old score; 7 days, +${E.thresholds?.epss_7d?.min_delta} to ${E.thresholds?.epss_7d?.min_new}+.</p>
+    <div class="tablebox" style="max-height:420px"><table><thead><tr><th>CVE</th><th class="num">EPSS</th><th class="num hide-sm">Before</th><th class="hide-sm">Window</th><th>Status</th></tr></thead><tbody>
+    ${P.top.slice(0, 40).map(j => `<tr><td class="small mono">${cveLink(j.cve)}</td><td class="num mono">${j.epss.toFixed(3)}</td><td class="num mono hide-sm">${j.previous == null ? "new" : j.previous.toFixed(3)}</td><td class="hide-sm small">${esc(j.window)}</td><td>${j.ai ? '<span class="tag bad">AI stack</span> ' : ""}${j.in_kev ? '<span class="tag plain">in KEV</span>' : '<span class="tag warn">not in KEV</span>'}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">${esc(P.status || "No EPSS comparison yet.")}</div>`}</div>
+  <div class="grid g2">
+    <div class="card"><h3>Advisories for AI packages, last 90 days</h3>${(A.recent_ai || []).length ? `<div class="tablebox" style="max-height:380px"><table><thead><tr><th>Advisory</th><th>Severity</th><th class="hide-sm">Published</th></tr></thead><tbody>
+      ${A.recent_ai.map(a => `<tr><td class="small">${ext(a.url, esc(a.ghsa_id), "mono")}${a.cve ? ` · ${cveLink(a.cve)}` : ""}<div>${esc(a.summary)}</div><div class="muted">${esc((a.packages || []).join(", "))}</div></td><td><span class="tag ${a.severity === "critical" || a.severity === "high" ? "bad" : "plain"}">${esc(a.severity || "–")}</span></td><td class="hide-sm mono small">${day(a.published)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No advisory for an AI package in the last 90 days, or the advisory source has not run yet.</div>'}</div>
+    <div class="card"><h3>Prompt-injection advisories (CWE-1427) per month</h3>${barChart(pim, {h: 170, tip: it => `${it.label}: ${fmt(it.v)} advisories`})}
+      <p class="small muted">Reviewed GitHub Advisory Database advisories citing CWE-1427, by publication month. Forecast family: <a href="#forecasts" data-famgo="ai-adv">prompt-injection advisories</a>.</p></div>
+  </div>
+  <p class="small muted">AI-infrastructure list ${esc(E.ai_stack?.version)} (<span class="mono">${esc(String(E.ai_stack?.sha256 || "").slice(0, 23))}…</span>): ${(E.ai_stack?.categories || []).map(c => esc(c.label)).join(", ")}. Thresholds are defaults recorded in every run. Run ${esc(E.run_id)} · document <span class="mono">${esc(String(E.doc_hash || "").slice(0, 23))}…</span>, its hash is on the public chain. Sources: CISA KEV, FIRST EPSS, GitHub Advisory Database (CC BY 4.0), CVE List.</p>`;
 };
 S.watch = () => {
   const LIVE = "https://ilanelkayam-create.github.io/cyber-genesis-ledger/watch/";
@@ -1704,7 +1784,7 @@ function render() {
 function bindOnce() {
   const pane = $("#pane");
   pane.addEventListener("click", e => {
-    const t = e.target.closest("[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#cAsk");
+    const t = e.target.closest("[data-bp],[data-br],[data-bc],[data-bd],[data-bk],[data-bf],[data-hs],[data-ws],[data-fam],[data-famgo],[data-lg],[data-ea],[data-q],[data-gap],[data-cov],[data-suggest],[data-copy],[data-p],#runVerify,#kRansom,#kAI,#cAsk");
     if (!t) return;
     if (t.dataset.bk) { if (t.dataset.bd) state.bd = t.dataset.bd; state.bk = t.dataset.bk; render(); }
     else if (t.dataset.bp || t.dataset.br || t.dataset.bc || t.dataset.bf) { for (const k of ["bp", "br", "bc", "bf"]) if (t.dataset[k]) state[k] = t.dataset[k]; render(); }
@@ -1731,6 +1811,7 @@ function bindOnce() {
     }
     else if (t.id === "runVerify") runVerify();
     else if (t.id === "kRansom") { state.kr = !state.kr; render(); }
+    else if (t.id === "kAI") { state.kai = !state.kai; render(); }
     else if (t.id === "cAsk") ask($("#cq").value);
   });
   pane.addEventListener("input", e => {
@@ -1748,7 +1829,12 @@ function header() {
   $("#kOpen").textContent = fmt(D.questions.filter(q => q.status === "open").length);
   $("#kEvents").textContent = fmt(D.ledger.events);
   $("#kCps").textContent = fmt(Object.keys(D.ledger.anchors || {}).length);
-  $("#kFresh").textContent = `data as of ${dt(D.generated_at)} · ${D.profile === "public" ? "public view" : "full view"}`;
+  const ageH = D.generated_at ? (Date.now() - Date.parse(D.generated_at)) / 36e5 : null;
+  const dot = document.querySelector(".fresh .dot");
+  if (dot && ageH != null) { dot.classList.add(ageH < 6 ? "ok" : ageH < 26 ? "run" : "fail"); dot.title = ageH < 6 ? "fresh" : ageH < 26 ? "older than 6 hours" : "older than a day: a refresh may have failed"; }
+  $("#kFresh").textContent = `data as of ${dt(D.generated_at)}${ageH != null && ageH >= 6 ? ` (${ageH < 48 ? Math.round(ageH) + " h" : Math.round(ageH / 24) + " days"} old)` : ""} · ${D.profile === "public" ? "public view" : "full view"}`;
+  const EW = D.early_warning;
+  if (EW) { const hi = (EW.alerts || []).filter(a => a.level === "high").length; $("#nEarly").textContent = (EW.alerts || []).length || ""; if (hi) $("#nEarly").style.color = "var(--bad)"; }
   $("#nQ").textContent = D.questions.length; $("#nKev").textContent = fmt(D.kev.total);
   if (!D.ai) $("#navAdmin").hidden = true;
   if (!D.cri) $("#navExperts").hidden = true; else $("#nExp").textContent = D.cri.researchers.length;
