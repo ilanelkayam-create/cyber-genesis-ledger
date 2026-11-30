@@ -1537,8 +1537,10 @@ const moduleMissing = (k, what) => D[k] == null || D[k].error ? `<div class="emp
 const IL = "Asia/Jerusalem";
 const ilTime = d => d.toLocaleTimeString("en-GB", {timeZone: IL, hour: "2-digit", minute: "2-digit"});
 const ilWhen = s => { if (!s) return "–"; const d = new Date(s); return d.toLocaleDateString("en-GB", {timeZone: IL, day: "numeric", month: "short"}) + " " + ilTime(d); };
-const cronEvery = c => +(/^\*\/(\d+)\s+\*\s+\*\s+\*\s+\*$/.exec(c || "") || [])[1] || 0;   // "*/N * * * *"
+const cronEvery = c => /^\d+\s+\*\s+\*\s+\*\s+\*$/.test(c || "") ? 60 : +(/^\*\/(\d+)\s+\*\s+\*\s+\*\s+\*$/.exec(c || "") || [])[1] || 0;   // "M * * * *" hourly, "*/N * * * *"
 const cronNext = (c, from = new Date()) => {        // "M H * * *" and "*/N * * * *" (UTC); other shapes are shown as written
+  const hm = /^(\d+)\s+\*\s+\*\s+\*\s+\*$/.exec(c || "");
+  if (hm) { const n = new Date(from); n.setUTCSeconds(0, 0); n.setUTCMinutes(+hm[1]); if (n <= from) n.setUTCHours(n.getUTCHours() + 1); return n; }
   const ev = cronEvery(c); if (ev) { const n = new Date(from); n.setUTCSeconds(0, 0); n.setUTCMinutes((Math.floor(n.getUTCMinutes() / ev) + 1) * ev); return n; }
   const m = /^(\d+)\s+(\d+)\s+\*\s+\*\s+\*$/.exec(c || ""); if (!m) return null;
   const n = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate(), +m[2], +m[1]));
@@ -1556,7 +1558,7 @@ S.scheduler = () => {
   const rows = T.tasks.map(t => ({...t, next: cronNext(t.cron), last: (t.runs || [])[0]}));
   const timed = rows.filter(r => r.next && !cronEvery(r.cron)).sort((a, b) => a.next - b.next);
   const failing = rows.filter(r => r.last && r.last.status === "completed" && !["success", "merged", "skipped", "open", "closed"].includes(r.last.conclusion));
-  const when = r => r.cron ? (cronEvery(r.cron) ? `Every ${cronEvery(r.cron)} min` : cronNext(r.cron) ? `Daily ${ilTime(cronNext(r.cron))}` : `<span class="mono">${esc(r.cron)}</span> UTC`) : `After ${esc(String(r.after).split(", ").map(a => T.tasks.find(x => x.id === a)?.name || a).join(", "))}`;
+  const when = r => r.cron ? (cronEvery(r.cron) ? (cronEvery(r.cron) === 60 ? `Hourly at :${String(r.cron.split(/\s+/)[0]).padStart(2, "0")}` : `Every ${cronEvery(r.cron)} min`) : cronNext(r.cron) ? `Daily ${ilTime(cronNext(r.cron))}` : `<span class="mono">${esc(r.cron)}</span> UTC`) : `After ${esc(String(r.after).split(", ").map(a => T.tasks.find(x => x.id === a)?.name || a).join(", "))}`;
   const kind = k => k === "claude-task" ? '<span class="tag plain">Claude task</span>' : '<span class="tag plain">GitHub Action</span>';
   return `
   <div class="head"><h2>Scheduler</h2>
