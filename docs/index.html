@@ -49,6 +49,7 @@ code,.mono{font-family:var(--f-mono);font-size:.84em}
 .kpi span{font:400 .72rem/1.2 var(--f-mono);color:var(--band-muted)}
 .fresh{font:400 .72rem/1.3 var(--f-mono);color:var(--band-muted);display:flex;gap:.6rem;align-items:center}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--clock);display:inline-block}
+.dots{display:inline-flex;gap:3px}.dot.ok{background:var(--seal)}.dot.fail{background:var(--bad)}.dot.skip{background:var(--base)}.dot.run{background:var(--warn)}
 
 /* shell */
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:70vh}
@@ -228,6 +229,7 @@ ol.papers{margin:0;padding-left:1.1rem;display:grid;gap:.3rem;font-size:.82rem}
     <div class="grp">Platform</div>
     <a href="#sources" data-ico="key">Sources and licences</a>
     <a href="#tenants" data-ico="people" id="navTenants">Tenants <small id="nTen"></small></a>
+    <a href="#scheduler" data-ico="clock" id="navSched">Scheduler <small id="nSched"></small></a>
     <a href="#admin" data-ico="gear" id="navAdmin">Admin</a>
   </nav>
   <main class="pane" id="pane">
@@ -1180,6 +1182,7 @@ const ICO = {
   book: "M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v14h-7",
   chat: "M4 5h16v11H9l-5 4z",
   key: "M15 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10.5 13.5L3 21M6 18l2 2M8 16l2 2",
+  clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3.5 2",
   gear: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1",
 };
 function icons() {
@@ -1529,6 +1532,57 @@ const val = x => x == null ? null : typeof x === "object" ? (x.value ?? x.p50 ??
 const days = d => d == null ? "–" : d >= 365 ? (d / 365).toFixed(1) + " y" : d >= 60 ? Math.round(d / 30.4) + " mo" : d + " d";
 const TIER = {T1_state: "Tier 1 · state actors", T2_organised: "Tier 2 · organised groups", T3_commodity: "Tier 3 · commodity"};
 const moduleMissing = (k, what) => D[k] == null || D[k].error ? `<div class="empty">${D[k]?.error ? `The ${what} tables are not in this data yet (${esc(D[k].error)}).` : `The ${what} module is not in this data yet. It appears after the next data refresh.`}</div>` : null;
+// ── Scheduler: every task that runs on its own (manifests/scheduler/tasks.yaml + recent runs from app-data) ──
+const IL = "Asia/Jerusalem";
+const ilTime = d => d.toLocaleTimeString("en-GB", {timeZone: IL, hour: "2-digit", minute: "2-digit"});
+const ilWhen = s => { if (!s) return "–"; const d = new Date(s); return d.toLocaleDateString("en-GB", {timeZone: IL, day: "numeric", month: "short"}) + " " + ilTime(d); };
+const cronEvery = c => +(/^\*\/(\d+)\s+\*\s+\*\s+\*\s+\*$/.exec(c || "") || [])[1] || 0;   // "*/N * * * *"
+const cronNext = (c, from = new Date()) => {        // "M H * * *" and "*/N * * * *" (UTC); other shapes are shown as written
+  const ev = cronEvery(c); if (ev) { const n = new Date(from); n.setUTCSeconds(0, 0); n.setUTCMinutes((Math.floor(n.getUTCMinutes() / ev) + 1) * ev); return n; }
+  const m = /^(\d+)\s+(\d+)\s+\*\s+\*\s+\*$/.exec(c || ""); if (!m) return null;
+  const n = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate(), +m[2], +m[1]));
+  if (n <= from) n.setUTCDate(n.getUTCDate() + 1); return n;
+};
+const inHours = d => { const h = (d - new Date()) / 3.6e6; return h < 1 ? `in ${Math.max(1, Math.round(h * 60))} min` : `in ${h.toFixed(h < 10 ? 1 : 0)} h`; };
+const runTag = r => { const c = r.status !== "completed" ? r.status : r.conclusion;
+  const cls = {success: "seal", merged: "seal", open: "warn", in_progress: "warn", queued: "warn", skipped: "plain", closed: "plain"}[c] || "bad";
+  return `<span class="tag ${cls}">${esc((c || "unknown").replace("_", " "))}</span>`; };
+const dotCls = r => { const c = r.status !== "completed" ? "run" : r.conclusion; return c === "success" || c === "merged" ? "ok" : c === "skipped" || c === "closed" ? "skip" : c === "run" || c === "open" ? "run" : "fail"; };
+
+S.scheduler = () => {
+  const T = D.tasks;
+  if (!T) return `<div class="head"><h2>Scheduler</h2></div><div class="empty">The task list appears after the next daily data refresh.</div>`;
+  const rows = T.tasks.map(t => ({...t, next: cronNext(t.cron), last: (t.runs || [])[0]}));
+  const timed = rows.filter(r => r.next && !cronEvery(r.cron)).sort((a, b) => a.next - b.next);
+  const failing = rows.filter(r => r.last && r.last.status === "completed" && !["success", "merged", "skipped", "open", "closed"].includes(r.last.conclusion));
+  const when = r => r.cron ? (cronEvery(r.cron) ? `Every ${cronEvery(r.cron)} min` : cronNext(r.cron) ? `Daily ${ilTime(cronNext(r.cron))}` : `<span class="mono">${esc(r.cron)}</span> UTC`) : `After ${esc(String(r.after).split(", ").map(a => T.tasks.find(x => x.id === a)?.name || a).join(", "))}`;
+  const kind = k => k === "claude-task" ? '<span class="tag plain">Claude task</span>' : '<span class="tag plain">GitHub Action</span>';
+  return `
+  <div class="head"><h2>Scheduler</h2>
+  <p class="lede">Every task that runs on its own: the GitHub Actions jobs and the Claude scheduled tasks. Times are Israel time. Last runs are as of the data refresh at ${ilWhen(T.collected_at)}; a Claude task that leaves no record on GitHub shows its schedule only. Change a schedule by pull request (manifests/scheduler/tasks.yaml and the workflow) or by asking Claude in the project.</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${rows.length}</b><span>tasks</span></div>
+    <div class="tile"><b>${timed.length}</b><span>on a daily clock</span></div>
+    <div class="tile"><b>${failing.length}</b><span>whose last run failed</span></div>
+    <div class="tile"><b>${timed[0] ? ilTime(timed[0].next) : "–"}</b><span>next: ${esc(timed[0]?.name || "none")}</span></div>
+  </div>
+  ${failing.length ? `<div class="card"><h3>Needs attention</h3><ul class="plain small">${failing.map(r => `<li><b>${esc(r.name)}</b>: last run ${ilWhen(r.last.at)} ended ${runTag(r.last)}${r.last.url ? ` · <a href="${esc(r.last.url)}" target="_blank" rel="noopener">log</a>` : ""}</li>`).join("")}</ul></div>` : ""}
+  <div class="card"><h3>Daily order (Israel time)</h3>
+    <ol class="plain small">${timed.map(r => `<li><b>${ilTime(r.next)}</b> ${esc(r.name)} <span class="muted">(${inHours(r.next)})</span>${rows.filter(x => (x.after || "").includes(r.id)).map(x => `<div class="muted">then ${esc(x.name)}</div>`).join("")}</li>`).join("")}</ol>
+    <p class="small muted">GitHub often starts scheduled workflows late (up to about 1.5 hours), so jobs that run "after" another follow its real finish time.</p></div>
+  <div class="card"><h3>All tasks</h3>
+    <div class="tablebox"><table><thead><tr><th>Task</th><th>Schedule</th><th>Next run</th><th>Last run</th><th class="hide-sm">Recent</th><th class="hide-sm">What it does</th></tr></thead><tbody>
+    ${rows.map(r => `<tr>
+      <td><b class="small">${esc(r.name)}</b><div>${kind(r.kind)}${r.repo && !/\/cyber-genesis$/.test(r.repo) ? ` <span class="small muted">in ${esc(r.repo.split("/")[1])}</span>` : ""}</div></td>
+      <td class="small">${when(r)}</td>
+      <td class="small">${r.next ? `${ilWhen(r.next.toISOString())}<div class="muted">${inHours(r.next)}</div>` : '<span class="muted">follows its trigger</span>'}</td>
+      <td class="small">${r.last ? `${ilWhen(r.last.at)} ${runTag(r.last)}${r.last.url ? ` <a href="${esc(r.last.url)}" target="_blank" rel="noopener">open</a>` : ""}` : `<span class="muted">${esc(r.note || "no run recorded yet")}</span>`}</td>
+      <td class="hide-sm"><span class="dots">${(r.runs || []).slice().reverse().map(x => `<i class="dot ${dotCls(x)}" title="${esc(ilWhen(x.at) + " " + (x.conclusion || x.status))}"></i>`).join("")}</span></td>
+      <td class="hide-sm small">${esc(r.what)}${r.writes ? `<div class="muted">Writes: ${esc(r.writes)}</div>` : ""}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${(T.errors || []).length ? `<p class="small muted">Run status could not be read: ${T.errors.map(esc).join("; ")}</p>` : ""}</div>`;
+};
+
 S.frontier = () => {
   const miss = moduleMissing("frontier", "Frontier Capability Watch");
   const head = `<div class="head"><h2>Frontier AI watch</h2>
@@ -1647,6 +1701,7 @@ function header() {
   if (!Object.keys(D.gaps || {}).length) $("#navAtlas").hidden = true;
   if (!(D.history?.series || []).length) $("#navHistory").hidden = true;
   if (!D.breakdowns?.dimensions) $("#navBreak").hidden = true;
+  if (!D.tasks) $("#navSched").hidden = !D.ai; else $("#nSched").textContent = D.tasks.tasks.length;
   if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
