@@ -90,6 +90,9 @@ tr.click:hover,tr[aria-selected="true"]{background:var(--accent-soft)}
 .tag.warn{background:var(--warn-soft);color:var(--warn)}
 .tag.bad{background:var(--bad-soft);color:var(--bad)}
 .tag.plain{background:var(--sunk);color:var(--muted)}
+button.tag{border:0;cursor:pointer}
+a.tag{text-decoration:none}
+.lx-ob li{padding:.2rem 0}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .chip{font:500 .8rem/1 var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:.42rem .72rem;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
@@ -230,6 +233,17 @@ details summary{cursor:pointer;color:var(--accent)}
     <a href="#whitespace" data-ico="target">Defense white space</a>
     <a href="#library" data-ico="book">Source library <small id="nLib"></small></a>
     <a href="#copilot" data-ico="chat">Ask the copilot</a>
+    <div class="grp">Legal</div>
+    <a href="#legal" data-ico="scale">Legal overview</a>
+    <a href="#legal-check" data-ico="check">Check my obligations</a>
+    <a href="#legal-ai" data-ico="chip">AI regulations <small id="nLAi"></small></a>
+    <a href="#legal-quantum" data-ico="atom">Quantum and PQC <small id="nLQ"></small></a>
+    <a href="#legal-risk" data-ico="shield">Critical and advanced risk <small id="nLR"></small></a>
+    <a href="#legal-privacy" data-ico="lock">Privacy and data protection <small id="nLP"></small></a>
+    <a href="#legal-countries" data-ico="globe">By country</a>
+    <a href="#legal-clocks" data-ico="clock">Deadlines and clocks</a>
+    <a href="#legal-controls" data-ico="key">Mitigation controls</a>
+    <a href="#legal-standards" data-ico="book">Standards and frameworks</a>
     <div class="grp">Platform</div>
     <a href="#sources" data-ico="key">Sources and licences</a>
     <a href="#tenants" data-ico="people" id="navTenants">Tenants <small id="nTen"></small></a>
@@ -1210,6 +1224,12 @@ const ICO = {
   chat: "M4 5h16v11H9l-5 4z",
   key: "M15 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M10.5 13.5L3 21M6 18l2 2M8 16l2 2",
   clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3.5 2",
+  scale: "M12 3v18M7 21h10M4 7h16M4 7l-3 7a3 3 0 0 0 6 0zM20 7l-3 7a3 3 0 0 0 6 0zM12 3l-1 2h2z",
+  check: "M9 4h6v3H9zM6 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M8 13l3 3l5-6",
+  chip: "M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4",
+  atom: "M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2M12 3c3 0 4 4 4 9s-1 9-4 9s-4-4-4-9s1-9 4-9M4.2 7.5c1.5-2.6 5.6-1.4 9.9 1.1s7.4 5.5 5.9 8.1s-5.6 1.4-9.9-1.1s-7.4-5.5-5.9-8.1",
+  lock: "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2",
+  globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9",
   report: "M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8M9 9h3",
   log: "M4 5h16M4 10h16M4 15h10M4 20h7M17 15l2 2l3-4",
   user: "M12 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 3.5-7 8-7s8 3 8 7",
@@ -1468,6 +1488,11 @@ function buildIndex() {
     for (const a of D.cri.articles) add("Article", a.title, `${day(a.date)} · ${(D.cri.feeds.find(f => f.key === a.source) || {}).name || a.source}`, {url: safeUrl(a.url)});
     for (const r of D.cri.researchers) for (const p of r.dblp?.latest || []) add("Paper", p.title, `${r.name} · ${p.venue || ""} ${p.year || ""}`, {url: safeUrl(p.url)});
   }
+  if (D.legal) {
+    for (const e of D.legal.instruments) add("Law", `${e.short} · ${lxName(e.jur)}`, `${e.title} · ${(D.legal.statuses[e.status] || {}).label || e.status} · ${e.topics.join(" ")}`, {go: "legal-countries", lx: e.id});
+    for (const j of D.legal.jurisdictions) add("Jurisdiction", j.name, "laws on AI, quantum, critical risk and privacy", {go: "legal-countries", lj: j.key});
+  }
+  for (const [k, label] of [["legal", "Legal overview"], ["legal-check", "Check my legal obligations"], ["legal-clocks", "Incident notification deadlines"], ["legal-controls", "Mitigation controls"], ["legal-standards", "Standards and frameworks"], ["legal-ai", "AI regulations"], ["legal-quantum", "Quantum and post-quantum cryptography rules"], ["legal-risk", "Critical and advanced cyber risk rules"], ["legal-privacy", "Privacy and data protection laws"]]) add("Page", label, "legal", {go: k});
   for (const [k, label] of [["overview", "Overview"], ["analytics", "Analytics"], ["frontier", "Frontier AI watch"], ["whitespace", "Defense white space"], ["scores", "Scores and backtests"], ["verify", "Verify the record"], ["signals", "Signals"], ["copilot", "Ask the copilot"], ["library", "Source library"]])
     add("Page", label, "", {go: k});
   return I;
@@ -1493,6 +1518,8 @@ function gopen(i, newTab = false) {
   if (a.kq != null) { state.kq = a.kq; state.kr = false; }
   if (a.eq != null) { state.eq = a.eq; state.ea = "all"; }
   if (a.lq != null) { state.lq = a.lq; state.lg = "all"; }
+  if (a.lx) { const ins = D.legal.instruments.find(x => x.id === a.lx); if (ins) { LX.lj = ins.jur; LX.open = ins.id; setTimeout(() => document.getElementById("lx-" + ins.id)?.scrollIntoView({block: "center", behavior: "smooth"}), 120); } }
+  if (a.lj) { LX.lj = a.lj; LX.open = null; LX.region = "all"; }
   if (location.hash === "#" + a.go) render(); else location.hash = a.go;
   if (a.q) setTimeout(() => $("#qDetail")?.scrollIntoView({block: "start", behavior: "smooth"}), 60);
 }
@@ -1788,6 +1815,266 @@ function watchLive() {
     .finally(() => { WATCH.busy = false; if (location.hash === "#watch" && WATCH.live) render(); });
 }
 setInterval(() => { if (location.hash === "#watch") watchLive(); }, 60000);
+/* ───────────── Legal: global regulations for AI, quantum (PQC), critical and advanced risk, and privacy ─────────────
+   Data: D.legal (src/cg/legal_atlas.py from manifests/legal-atlas). Legal information, not legal advice: the check
+   says "may apply" or "check", never "does not apply"; every entry shows its official source, grade and review date. */
+const LX = {jur: [], roles: [], topics: ["ai", "quantum", "risk", "privacy"], std: true, q: "", region: "all", st: "all", open: null, lj: null, lc: null, cq: ""};
+try { const s = JSON.parse(localStorage.getItem("cg-legal") || "null"); if (s) { LX.jur = s.jur || []; LX.roles = s.roles || []; if (s.topics?.length) LX.topics = s.topics; if (s.std != null) LX.std = s.std; } } catch (e) {}
+function lxSave() { try { localStorage.setItem("cg-legal", JSON.stringify({jur: LX.jur, roles: LX.roles, topics: LX.topics, std: LX.std})); } catch (e) {} }
+const LXT = {ai: "AI", quantum: "Quantum and PQC", risk: "Critical and advanced risk", privacy: "Privacy"};
+const LXPAGE = {ai: "legal-ai", quantum: "legal-quantum", risk: "legal-risk", privacy: "legal-privacy"};
+const LXGROUPS = [["binding", "Binding now", ["binding", "binding_partially"]], ["coming", "Adopted, coming into force", ["not_yet_in_force", "pending_final_rule"]],
+  ["stayed", "Stayed", ["stayed"]], ["proposed", "Proposed or in the legislature: not law", ["in_legislature", "proposed"]], ["voluntary", "Standards and guidance", ["voluntary"]], ["ended", "No longer in force", ["ended"]]];
+const lxGroup = st => (LXGROUPS.find(g => g[2].includes(st)) || LXGROUPS[0])[0];
+const lxJ = () => Object.fromEntries((D.legal?.jurisdictions || []).map(j => [j.key, j]));
+const lxName = k => lxJ()[k]?.name || k;
+function lxChain(k) { const J = lxJ(), out = []; let c = k; while (c && J[c] && !out.includes(c)) { out.push(c); c = J[c].parent; } return out; }
+function lxStatus(st) { const s = D.legal.statuses[st] || {label: st, tone: "muted"}; const cls = {ok: "seal", warning: "warn", danger: "bad", info: "", muted: "plain"}[s.tone] ?? "plain"; return `<span class="tag ${cls}" title="${esc(s.label)}">${esc(s.label.split(":")[0])}</span>`; }
+function lxHours(h) { if (!h) return "no fixed hours"; if (h < 48) return `${h} h`; const d = h / 24; return `${Number.isInteger(d) ? d : d.toFixed(1)} days`; }
+function lxNextDate(e) { const t = D.legal.as_of; const f = (e.dates || []).find(x => x.d >= t.slice(0, x.d.length)); return f || (e.dates || []).slice(-1)[0] || null; }
+const lxRegOrder = e => { const r = lxJ()[e.jur]?.region; const i = Object.keys(D.legal.regions).indexOf(r); return (i < 0 ? 99 : i) + (lxJ()[e.jur]?.parent ? .5 : 0); };
+const lxEmpty = () => `<div class="head"><h2>Legal</h2></div><div class="empty"><b>The legal atlas is not in this data file yet.</b><span>It is added by the next console data refresh (cg app-data reads manifests/legal-atlas).</span></div>`;
+const lxNotice = () => `<p class="note">${esc(D.legal.notice)}</p>`;
+function lxTopicsTags(e) { return e.topics.map(t => `<a class="tag plain" href="#${LXPAGE[t]}">${esc(LXT[t])}</a>`).join(" "); }
+
+function lxDetail(e, why = "") {
+  const L = D.legal, th = L.controls.themes || {}, today = L.as_of;
+  const rs = e.review_state === "overdue" ? '<span class="tag bad">review overdue</span>' : e.review_state === "due_soon" ? '<span class="tag warn">review due soon</span>' : '<span class="tag seal">review current</span>';
+  return `<div class="detail" id="lx-${esc(e.id)}">
+    <div class="head"><div class="chips">${lxStatus(e.status)} <span class="tag plain">${esc(lxName(e.jur))}</span> <span class="tag plain">${esc(e.kind.replace(/_/g, " "))}</span> ${lxTopicsTags(e)}</div>
+      <h3>${esc(e.short)}</h3><p class="small muted">${esc(e.title)}</p></div>
+    ${e.status_note ? `<p class="note"><b>Status.</b> ${esc(e.status_note)}</p>` : ""}
+    ${why ? `<p class="small"><b>Why it may apply to you:</b> ${why}</p>` : ""}
+    <p>${esc(e.summary)}</p>
+    <dl class="kv"><dt>Who it covers</dt><dd>${(e.applies.roles || []).map(r => `<span class="tag plain">${esc(L.roles[r] || r)}</span>`).join(" ")}${e.applies.note ? `<div class="small muted" style="margin-top:.3rem">${esc(e.applies.note)}</div>` : ""}</dd>
+    ${e.penalty ? `<dt>Penalties</dt><dd class="small">${esc(e.penalty)}</dd>` : ""}</dl>
+    ${(e.obligations || []).length ? `<div><div class="lbl">What it requires and how to mitigate</div><ul class="plain lx-ob">${e.obligations.map(o => `<li>${esc(o.text)}${(o.controls || []).length ? `<div class="chips" style="margin-top:.3rem">${o.controls.map(c => `<button class="tag" data-lxc="${esc(c)}" title="${esc(th[c]?.does || "")}">${esc(th[c]?.label || c)}</button>`).join("")}</div>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${(e.clocks || []).length ? `<div><div class="lbl">Notification clocks</div><ul class="plain">${e.clocks.map(c => `<li><b class="mono">${esc(lxHours(c.hours))}</b> to ${esc(c.to)}: <span class="small">${esc(c.what)}</span></li>`).join("")}</ul></div>` : ""}
+    ${(e.dates || []).length ? `<div><div class="lbl">Key dates</div><ul class="plain">${e.dates.map(x => `<li class="small"><span class="mono" style="${x.d >= today.slice(0, x.d.length) ? "color:var(--accent);font-weight:600" : "color:var(--muted)"}">${esc(x.d)}</span> ${esc(x.what)}</li>`).join("")}</ul></div>` : ""}
+    <div class="small"><div class="lbl">Source and review</div>
+      Official source: ${ext(e.url, esc(e.url.replace(/^https:\/\//, "").slice(0, 90)))}<br>
+      Grade: ${esc(e.grade)} · ${esc(L.grades[e.grade] || "")} · last reviewed <span class="mono">${esc(e.reviewed)}</span>, next review <span class="mono">${esc(e.next_review)}</span> ${rs}
+      ${(e.checked_with || []).length ? `<br>Recent status cross-checked with secondary sources (not authorities): ${e.checked_with.map((u, i) => ext(u, "source " + (i + 1))).join(", ")}` : ""}</div>
+  </div>`;
+}
+
+function lxList(items, {why = null, empty = "Nothing matches these filters."} = {}) {
+  if (!items.length) return `<div class="empty">${empty}</div>`;
+  return `<div class="tablebox"><table><thead><tr><th>Instrument</th><th class="hide-sm">Jurisdiction</th><th>Status</th><th class="hide-sm">Next or last date</th></tr></thead><tbody>
+  ${items.map(e => { const nd = lxNextDate(e); const op = LX.open === e.id;
+    return `<tr class="click" data-lxo="${esc(e.id)}" aria-selected="${op}"><td><b>${esc(e.short)}</b><div class="small muted">${esc(e.summary.length > 150 ? e.summary.slice(0, 147) + "…" : e.summary)}</div></td><td class="hide-sm small">${esc(lxName(e.jur))}</td><td>${lxStatus(e.status)}</td><td class="hide-sm small">${nd ? `<span class="mono">${esc(nd.d)}</span><div class="muted">${esc(nd.what)}</div>` : "–"}</td></tr>${op ? `<tr><td colspan="4" style="padding:0">${lxDetail(e, why ? why(e) : "")}</td></tr>` : ""}`; }).join("")}
+  </tbody></table></div>`;
+}
+
+function lxFilters(withTopic = false) {
+  const L = D.legal, regs = Object.entries(L.regions);
+  const stOpts = [["all", "All"], ["binding", "Binding"], ["coming", "Coming"], ["proposed", "Not law yet"], ["voluntary", "Standards and guidance"]];
+  return `<div class="toolbar"><input type="search" id="lxq" placeholder="Search instruments, countries, obligations…" value="${esc(LX.q)}" aria-label="Search legal instruments">
+    <select id="lxreg" aria-label="Region"><option value="all">All regions</option>${regs.map(([k, v]) => `<option value="${k}"${LX.region === k ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+    <div class="chips" role="group" aria-label="Status">${stOpts.map(([k, v]) => `<button class="chip" data-lxs="${k}" aria-pressed="${LX.st === k}">${esc(v)}</button>`).join("")}</div>`;
+}
+function lxFilter(items) {
+  const J = lxJ(), q = LX.q.trim().toLowerCase();
+  return items.filter(e => (LX.region === "all" || J[e.jur]?.region === LX.region)
+    && (LX.st === "all" || lxGroup(e.status) === LX.st || (LX.st === "proposed" && lxGroup(e.status) === "proposed"))
+    && (!q || [e.short, e.title, e.summary, lxName(e.jur), e.status_note || "", ...(e.obligations || []).map(o => o.text)].join(" ").toLowerCase().includes(q)));
+}
+
+S.legal = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const I = L.instruments, J = lxJ(), today = L.as_of;
+  const by = t => I.filter(e => e.topics.includes(t));
+  const bind = xs => xs.filter(e => L.statuses[e.status]?.binding).length;
+  const regions = Object.entries(L.regions);
+  const up = L.upcoming.slice(0, 12);
+  return `<div class="head"><h2>Legal</h2>
+    <p class="lede">Rules on AI, quantum and post-quantum cryptography, critical and advanced cyber risk, and privacy, country by country, with what each one requires, its deadlines and notification clocks, and the controls that mitigate it. Every entry links to the official text and shows when it was last reviewed.</p></div>
+  ${lxNotice()}
+  <div class="tiles"><div class="tile"><b>${fmt(L.counts.instruments)}</b><span>instruments</span></div><div class="tile"><b>${fmt(L.counts.jurisdictions)}</b><span>jurisdictions with entries (${fmt((L.jurisdictions || []).length)} selectable, EU members inherit EU law)</span></div>
+    <div class="tile"><b>${fmt(L.counts.binding)}</b><span>binding now (fully or in part)</span></div><div class="tile"><b>${fmt(L.counts.not_binding_yet)}</b><span>adopted or proposed, not binding yet</span></div></div>
+  <div class="card"><h3>Check what applies to you</h3><p class="small">Pick the countries where you operate or have customers and what your organisation does. The check lists the rules that may apply, what they require, the shortest notification clocks, and a combined mitigation plan mapped to NIST CSF 2.0, ISO/IEC 27001 and ISO/IEC 42001.</p>
+    <div class="toolbar"><a class="btn" href="#legal-check">Check my obligations</a><a class="btn ghost" href="#legal-clocks">Deadlines and clocks</a><a class="btn ghost" href="#legal-controls">Mitigation controls</a></div></div>
+  <div class="grid g2">${Object.entries(LXT).map(([t, lab]) => { const xs = by(t); return `<a class="card" href="#${LXPAGE[t]}" style="text-decoration:none;color:inherit"><h3>${esc(L.topics[t])}</h3><p class="small muted">${fmt(xs.length)} instruments · ${fmt(bind(xs))} binding · ${fmt(new Set(xs.map(e => e.jur)).size)} jurisdictions</p><p class="small">${esc(xs.filter(e => L.statuses[e.status]?.binding).sort((a, b) => lxRegOrder(a) - lxRegOrder(b)).slice(0, 5).map(e => e.short).join(" · "))}${xs.length > 5 ? " …" : ""}</p></a>`; }).join("")}</div>
+  <div class="card"><h3>Coverage by region</h3><div class="tablebox"><table><thead><tr><th>Region</th>${Object.values(LXT).map(v => `<th class="num">${esc(v)}</th>`).join("")}<th class="num">Total</th></tr></thead><tbody>
+    ${regions.map(([rk, rv]) => { const xs = I.filter(e => J[e.jur]?.region === rk); return `<tr class="click" data-lxr="${rk}"><td>${esc(rv)}</td>${Object.keys(LXT).map(t => `<td class="num">${fmt(xs.filter(e => e.topics.includes(t)).length)}</td>`).join("")}<td class="num"><b>${fmt(xs.length)}</b></td></tr>`; }).join("")}
+  </tbody></table></div><p class="small muted">${esc(L.coverage?.statement || "")}</p></div>
+  <div class="card"><h3>Next dates</h3>${up.length ? `<ul class="plain">${up.map(u => { const e = I.find(x => x.id === u.id); return `<li class="small"><span class="mono" style="color:var(--accent)">${esc(u.d)}</span> <a href="#legal-countries" data-lxopen="${esc(u.id)}">${esc(e?.short || u.id)}</a> (${esc(lxName(e?.jur))}): ${esc(u.what)}</li>`; }).join("")}</ul><p class="small"><a href="#legal-clocks">All deadlines and notification clocks</a></p>` : '<div class="empty">No dated milestone in the next 24 months.</div>'}</div>
+  <p class="small muted">Data as of ${esc(today)}. Grades: U = not yet verified against the official text; V = checked by a reviewer. Entries are reviewed every ${fmt(L.review_days)} days. Built from manifests/legal-atlas in the repository; the full legal knowledge base (FR-LEG-01..16) adds obligation clocks per incident and counsel review.</p>`;
+};
+
+function lxTopic(t) {
+  const L = D.legal; if (!L) return lxEmpty();
+  const xs = lxFilter(L.instruments.filter(e => e.topics.includes(t)));
+  const intro = {
+    ai: "Laws, regulations and standards on developing and using AI: bans, high-risk duties, transparency and labelling, frontier-model safety, automated decisions about people, and AI in employment.",
+    quantum: "Post-quantum cryptography mandates and roadmaps: cryptographic inventories, migration plans and the dates by which RSA and elliptic-curve cryptography must be replaced (2030 to 2035 in most countries).",
+    risk: "Advanced and critical cyber risk: critical infrastructure and essential services, incident and ransomware reporting, operational resilience, data centres and cloud, product security and supply chain.",
+    privacy: "Privacy and data protection laws: lawful processing, rights, impact assessments, cross-border transfers and breach notification, including automated-decision rules.",
+  }[t];
+  const all = L.instruments.filter(e => e.topics.includes(t));
+  const notLaw = all.filter(e => ["proposed", "coming", "stayed"].includes(lxGroup(e.status))).length;
+  return `<div class="head"><h2>${esc(L.topics[t])}</h2><p class="lede">${esc(intro)}</p></div>
+  ${lxNotice()}
+  ${lxFilters()}
+  <p class="small muted">${fmt(xs.length)} of ${fmt(all.length)} shown · ${fmt(all.filter(e => L.statuses[e.status]?.binding).length)} binding, ${fmt(notLaw)} adopted, stayed or proposed but not binding yet. Select a row for obligations, clocks, dates and the official source.</p>
+  ${lxList(xs)}
+  ${t === "quantum" ? `<div class="card"><h3>Common post-quantum milestones</h3><ul class="plain small"><li><b>Now:</b> build a cryptographic inventory (CBOM) and a migration plan (US, EU, UK, Canada, Australia, India).</li><li><b>2030:</b> quantum-safe key establishment for high-value federal systems (US), high-risk use cases (EU), traditional asymmetric crypto retired from Australian government systems; NIST proposes deprecating RSA and ECC.</li><li><b>2031:</b> high-priority migrations (UK, Canada); post-quantum signatures for US federal high-value systems.</li><li><b>2035:</b> migration complete (US NSM-10 and CNSA 2.0, EU, UK, Canada); NIST proposes disallowing quantum-vulnerable algorithms.</li></ul><p class="small muted">Approved algorithms: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205). Mitigation themes: <button class="tag" data-lxc="crypto_inventory">cryptographic inventory</button> <button class="tag" data-lxc="pqc_migration">migration plan and crypto agility</button> <button class="tag" data-lxc="pqc_procurement">quantum-safe procurement</button></p></div>` : ""}`;
+}
+S["legal-ai"] = () => lxTopic("ai");
+S["legal-quantum"] = () => lxTopic("quantum");
+S["legal-risk"] = () => lxTopic("risk");
+S["legal-privacy"] = () => lxTopic("privacy");
+S["legal-standards"] = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const xs = lxFilter(L.instruments.filter(e => ["standard", "guidance", "treaty"].includes(e.kind)));
+  const fw = L.controls.frameworks || {};
+  return `<div class="head"><h2>Standards and frameworks</h2><p class="lede">Standards, guidance and treaties. They bind no one by themselves, but laws, regulators and contracts often require them, and they are the usual way to show that a legal duty is met.</p></div>
+  ${lxNotice()}${lxFilters()}${lxList(xs)}
+  <div class="card"><h3>Frameworks used for the control mapping</h3><ul class="plain small">${Object.values(fw).map(f => `<li>${ext(f.url, esc(f.name))}</li>`).join("")}</ul><p class="small muted">Mappings from control themes to these frameworks are platform defaults, not reviewed crosswalks. See <a href="#legal-controls">Mitigation controls</a>.</p></div>`;
+};
+
+function lxSelectedJurs() {
+  const J = lxJ(), set = new Set();
+  for (const k of LX.jur) { for (const c of lxChain(k)) set.add(c); if (k === "us" || k.startsWith("us-")) set.add("us-states"); }
+  if (LX.std) { set.add("intl"); set.add("coe"); }
+  return set;
+}
+function lxMatches() {
+  const L = D.legal, J = lxJ(), js = lxSelectedJurs(), eea = LX.jur.some(k => J[k]?.eea), roles = new Set(LX.roles);
+  return L.instruments.filter(e => {
+    const inJ = js.has(e.jur) || (eea && e.eea);
+    if (!inJ) return false;
+    if (!e.topics.some(t => LX.topics.includes(t))) return false;
+    const std = ["standard", "guidance", "treaty"].includes(e.kind);
+    if (std && !LX.std) return false;
+    if (!roles.size) return true;
+    return e.applies.roles.includes("any_org") || e.applies.roles.some(r => roles.has(r));
+  });
+}
+function lxWhy(e) {
+  const L = D.legal, J = lxJ(), sel = LX.jur.filter(k => lxChain(k).includes(e.jur) || (e.jur === "us-states" && (k === "us" || k.startsWith("us-"))) || (e.eea && J[k]?.eea));
+  const where = ["intl", "coe"].includes(e.jur) ? "it is an international standard or treaty" : `you selected ${sel.map(k => esc(lxName(k))).join(", ") || esc(lxName(e.jur))}${sel.some(k => k !== e.jur) && e.jur !== "us-states" ? ` (${esc(lxName(e.jur))} rules apply there)` : ""}`;
+  const rs = e.applies.roles.includes("any_org") ? "it covers organisations generally" : (() => { const m = e.applies.roles.filter(r => LX.roles.includes(r)); return m.length ? `your activities include: ${m.map(r => esc(L.roles[r] || r)).join("; ")}` : "no activity was selected, so every rule there is shown"; })();
+  return `${where}, and ${rs}. Confirm the scope and thresholds in the official text.`;
+}
+S["legal-check"] = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const J = L.jurisdictions, regs = Object.entries(L.regions).filter(([k]) => !["intl"].includes(k));
+  const pick = `<div class="card"><h3>1. Where you operate or have customers</h3>
+    <div class="toolbar"><input type="search" id="lxcq" placeholder="Filter countries…" value="${esc(LX.cq)}" aria-label="Filter countries"><button class="btn ghost" data-lxall="eu">All EU</button><button class="btn ghost" data-lxall="us">US and states</button><button class="btn ghost" data-lxall="none">Clear</button></div>
+    ${regs.map(([rk, rv]) => { const js = J.filter(j => j.region === rk && j.kind !== "international" && (!LX.cq || j.name.toLowerCase().includes(LX.cq.toLowerCase()))); return js.length ? `<div><div class="lbl" style="margin:.4rem 0">${esc(rv)}</div><div class="chips">${js.map(j => `<button class="chip" data-lxj="${esc(j.key)}" aria-pressed="${LX.jur.includes(j.key)}">${esc(j.name)}</button>`).join("")}</div></div>` : ""; }).join("")}
+    <p class="small muted">EU member states include EU law; EEA states include the GDPR and ePrivacy rules; US states include federal law. Choosing the US also lists the multi-state privacy and breach laws.</p></div>
+  <div class="card"><h3>2. What your organisation does</h3><div class="chips">${Object.entries(L.roles).filter(([k]) => k !== "any_org").map(([k, v]) => `<button class="chip" data-lxrole="${k}" aria-pressed="${LX.roles.includes(k)}">${esc(v)}</button>`).join("")}</div>
+    <h3 style="margin-top:.4rem">3. Topics</h3><div class="chips">${Object.entries(LXT).map(([k, v]) => `<button class="chip" data-lxt="${k}" aria-pressed="${LX.topics.includes(k)}">${esc(v)}</button>`).join("")}<button class="chip" data-lxstd="1" aria-pressed="${LX.std}">Include standards and guidance</button></div></div>`;
+  const head = `<div class="head"><h2>Check my obligations</h2><p class="lede">Screening for the rules on AI, quantum, critical risk and privacy that may apply to you, what they require, and a combined mitigation plan. Your choices stay in this browser only.</p></div>${lxNotice()}`;
+  if (!LX.jur.length) return head + pick + `<div class="empty"><b>Select at least one country or region to see results.</b><span>Start with where your organisation is established and where your customers or users are.</span></div>`;
+  const M = lxMatches();
+  const groups = LXGROUPS.map(([k, lab]) => [k, lab, M.filter(e => lxGroup(e.status) === k)]).filter(g => g[2].length);
+  const live = M.filter(e => ["binding", "coming"].includes(lxGroup(e.status)));
+  const th = L.controls.themes || {}, cnt = {};
+  for (const e of live) for (const o of e.obligations || []) for (const c of o.controls || []) (cnt[c] ||= new Set()).add(e.id);
+  const plan = Object.entries(cnt).sort((a, b) => b[1].size - a[1].size);
+  const clocks = live.flatMap(e => (e.clocks || []).filter(c => c.hours > 0).map(c => ({...c, e}))).sort((a, b) => a.hours - b.hours);
+  const upcoming = live.flatMap(e => (e.dates || []).filter(x => x.d >= L.as_of.slice(0, x.d.length)).map(x => ({...x, e}))).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 15);
+  return head + pick + `
+  <div class="tiles"><div class="tile"><b>${fmt(M.length)}</b><span>instruments may apply or are relevant</span></div><div class="tile"><b>${fmt(M.filter(e => lxGroup(e.status) === "binding").length)}</b><span>binding now</span></div>
+    <div class="tile"><b>${fmt(M.filter(e => lxGroup(e.status) === "coming").length)}</b><span>adopted, coming into force</span></div><div class="tile"><b>${clocks.length ? esc(lxHours(clocks[0].hours)) : "–"}</b><span>shortest notification clock${clocks.length ? ` (${esc(clocks[0].e.short)})` : ""}</span></div></div>
+  <div class="toolbar"><button class="btn ghost" data-lxexp="json">Download results (JSON)</button><button class="btn ghost" data-lxexp="csv">Download results (CSV)</button></div>
+  <div class="card"><h3>Your mitigation plan</h3><p class="small muted">Control themes required by the binding and coming rules above, most widely required first. Each theme maps to framework controls you may already have.</p>
+    ${plan.length ? `<div class="tablebox"><table><thead><tr><th>Control theme</th><th class="num">Rules</th><th class="hide-sm">Framework references</th></tr></thead><tbody>${plan.map(([c, ids]) => `<tr class="click" data-lxc="${esc(c)}"><td><b>${esc(th[c]?.label || c)}</b><div class="small muted">${esc(th[c]?.does || "")}</div></td><td class="num">${fmt(ids.size)}</td><td class="hide-sm small mono">${lxRefs(th[c])}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No binding or coming rule matched.</div>'}</div>
+  <div class="grid g2"><div class="card"><h3>Notification clocks that may apply</h3>${clocks.length ? `<ul class="plain small">${clocks.slice(0, 14).map(c => `<li><b class="mono">${esc(lxHours(c.hours))}</b> · ${esc(c.e.short)} → ${esc(c.to)}</li>`).join("")}</ul>` : '<div class="empty">No fixed-hour clock matched.</div>'}<p class="small"><a href="#legal-clocks">Compare all clocks</a></p></div>
+    <div class="card"><h3>Upcoming dates</h3>${upcoming.length ? `<ul class="plain small">${upcoming.map(x => `<li><span class="mono" style="color:var(--accent)">${esc(x.d)}</span> ${esc(x.e.short)}: ${esc(x.what)}</li>`).join("")}</ul>` : '<div class="empty">No upcoming date.</div>'}</div></div>
+  ${groups.map(([k, lab, xs]) => `<div class="card"><h3>${esc(lab)} <span class="tag plain">${fmt(xs.length)}</span></h3>${lxList(xs, {why: lxWhy})}</div>`).join("")}`;
+};
+function lxRefs(t) { if (!t?.refs) return "–"; const fw = D.legal.controls.frameworks || {}; return Object.entries(t.refs).map(([k, v]) => `${esc(fw[k]?.name || k)}: ${esc(v.join(", "))}`).join("<br>"); }
+function lxExport(kind) {
+  const L = D.legal, M = lxMatches(), stamp = L.as_of;
+  const rows = M.map(e => ({id: e.id, jurisdiction: lxName(e.jur), instrument: e.short, title: e.title, status: L.statuses[e.status]?.label || e.status, topics: e.topics.join("|"),
+    obligations: (e.obligations || []).map(o => o.text).join(" | "), clocks: (e.clocks || []).map(c => `${lxHours(c.hours)} to ${c.to}`).join(" | "),
+    next_date: lxNextDate(e)?.d || "", controls: [...new Set((e.obligations || []).flatMap(o => o.controls || []))].join("|"), source: e.url, grade: e.grade, reviewed: e.reviewed}));
+  let blob, name;
+  if (kind === "csv") { const cols = Object.keys(rows[0] || {id: 1}); const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    blob = new Blob([[cols.join(","), ...rows.map(r => cols.map(c => q(r[c])).join(","))].join("\n")], {type: "text/csv"}); name = `legal-check-${stamp}.csv`; }
+  else { blob = new Blob([JSON.stringify({notice: L.notice, as_of: stamp, profile: {jurisdictions: LX.jur, activities: LX.roles, topics: LX.topics, standards: LX.std}, results: rows}, null, 1)], {type: "application/json"}); name = `legal-check-${stamp}.json`; }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {}
+}
+
+S["legal-countries"] = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const J = L.jurisdictions, I = L.instruments, regs = Object.entries(L.regions);
+  const own = k => I.filter(e => e.jur === k);
+  const all = k => { const ch = lxChain(k), j = lxJ()[k]; return I.filter(e => ch.includes(e.jur) || (j?.eea && e.eea)); };
+  const sel = LX.lj && lxJ()[LX.lj] ? LX.lj : null;
+  const rows = regs.filter(([rk]) => LX.region === "all" || LX.region === rk).map(([rk, rv]) => { const js = J.filter(j => j.region === rk); return js.length ? `<tr><td colspan="6" class="lbl" style="padding-top:.8rem">${esc(rv)}</td></tr>${js.map(j => { const xs = all(j.key); const o = own(j.key).length;
+    return `<tr class="click" data-lxj2="${esc(j.key)}" aria-selected="${sel === j.key}"><td>${esc(j.name)}${j.parent ? ` <span class="small muted">+ ${esc(lxName(j.parent))}</span>` : ""}${j.eea ? ' <span class="small muted">+ EEA</span>' : ""}</td>${Object.keys(LXT).map(t => { const n = xs.filter(e => e.topics.includes(t)).length; return `<td class="num${n ? "" : " muted"}">${fmt(n)}</td>`; }).join("")}<td class="num hide-sm">${fmt(o)}</td></tr>`; }).join("")}` : ""; }).join("");
+  const detail = sel ? (() => { const xs = all(sel); const j = lxJ()[sel];
+    return `<div class="card" id="lxjd"><h3>${esc(j.name)}</h3><p class="small muted">${fmt(xs.length)} instruments${j.parent ? `, including ${esc(lxName(j.parent))} rules` : ""}${j.eea ? ", including EU rules that apply in the EEA" : ""}. ${xs.length ? "" : "No entry yet: this does not mean there is no rule."}</p>
+      ${Object.entries(LXT).map(([t, lab]) => { const ys = xs.filter(e => e.topics.includes(t)); return ys.length ? `<div><div class="lbl" style="margin:.3rem 0">${esc(lab)}</div>${lxList(ys)}</div>` : ""; }).join("")}</div>`; })() : "";
+  return `<div class="head"><h2>By country</h2><p class="lede">Every covered jurisdiction with its count of AI, quantum, critical-risk and privacy instruments, including what it inherits (EU law in member states, federal law in US states). Select a row to see them.</p></div>
+  ${lxNotice()}${detail}
+  <div class="toolbar"><select id="lxreg" aria-label="Region"><option value="all">All regions</option>${regs.map(([k, v]) => `<option value="${k}"${LX.region === k ? " selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+  <div class="tablebox"><table><thead><tr><th>Jurisdiction</th>${Object.values(LXT).map(v => `<th class="num">${esc(v)}</th>`).join("")}<th class="num hide-sm">Own entries</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+};
+
+S["legal-clocks"] = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const I = L.instruments, today = L.as_of;
+  const clocks = I.flatMap(e => (e.clocks || []).map(c => ({...c, e}))).filter(c => !LX.q || (c.e.short + c.to + c.what + lxName(c.e.jur)).toLowerCase().includes(LX.q.toLowerCase())).sort((a, b) => (a.hours || 1e9) - (b.hours || 1e9));
+  const past = I.flatMap(e => (e.dates || []).map(x => ({...x, e}))).filter(x => x.d < today.slice(0, x.d.length) && x.d >= String(Number(today.slice(0, 4)) - 1) + today.slice(4, x.d.length)).sort((a, b) => b.d.localeCompare(a.d));
+  const up = L.upcoming;
+  return `<div class="head"><h2>Deadlines and clocks</h2><p class="lede">How fast each regime expects you to report an incident, breach or ransom payment, and the dated milestones ahead. Clocks only run once a rule is in force; proposed rules are labelled.</p></div>
+  ${lxNotice()}
+  <div class="toolbar"><input type="search" id="lxq" placeholder="Filter clocks by country, regulator or rule…" value="${esc(LX.q)}" aria-label="Filter clocks"></div>
+  <div class="card"><h3>Incident, breach and ransom notification clocks <span class="tag plain">${fmt(clocks.length)}</span></h3>
+    <div class="tablebox tall"><table><thead><tr><th class="num">Deadline</th><th>Rule</th><th class="hide-sm">Report to</th><th>What</th></tr></thead><tbody>
+    ${clocks.map(c => `<tr class="click" data-lxopen="${esc(c.e.id)}"><td class="num mono"><b>${esc(lxHours(c.hours))}</b></td><td><b>${esc(c.e.short)}</b><div class="small muted">${esc(lxName(c.e.jur))}</div>${lxGroup(c.e.status) !== "binding" ? ` ${lxStatus(c.e.status)}` : ""}</td><td class="hide-sm small">${esc(c.to)}</td><td class="small">${esc(c.what)}</td></tr>`).join("")}
+    </tbody></table></div><p class="small muted">Hours are shown as written in the rule; business-day and "as soon as feasible" deadlines are converted or marked. The incident view of the legal knowledge base (FR-LEG-13) computes exact due times per incident.</p></div>
+  <div class="grid g2"><div class="card"><h3>Coming up (24 months)</h3>${up.length ? `<ul class="plain small">${up.map(u => { const e = I.find(x => x.id === u.id); return `<li><span class="mono" style="color:var(--accent)">${esc(u.d)}</span> <a href="#legal-countries" data-lxopen="${esc(u.id)}">${esc(e.short)}</a> (${esc(lxName(e.jur))}): ${esc(u.what)}</li>`; }).join("")}</ul>` : '<div class="empty">None.</div>'}</div>
+    <div class="card"><h3>Started in the last 12 months</h3>${past.length ? `<ul class="plain small">${past.map(x => `<li><span class="mono muted">${esc(x.d)}</span> <a href="#legal-countries" data-lxopen="${esc(x.e.id)}">${esc(x.e.short)}</a> (${esc(lxName(x.e.jur))}): ${esc(x.what)}</li>`).join("")}</ul>` : '<div class="empty">None.</div>'}</div></div>`;
+};
+
+S["legal-controls"] = () => {
+  const L = D.legal; if (!L) return lxEmpty();
+  const th = L.controls.themes || {}, I = L.instruments;
+  const use = {}; for (const e of I) for (const o of e.obligations || []) for (const c of o.controls || []) (use[c] ||= new Map()).set(e.id, e);
+  const groups = {governance: "Governance", ai: "AI", quantum: "Quantum and cryptography", security: "Security", incident: "Incidents", privacy: "Privacy"};
+  const sel = LX.lc && th[LX.lc] ? LX.lc : null;
+  const detail = sel ? (() => { const xs = [...(use[sel] || new Map()).values()]; return `<div class="card" id="lxcd"><h3>${esc(th[sel].label)}</h3><p>${esc(th[sel].does)}</p><p class="small mono">${lxRefs(th[sel])}</p>
+    <p class="small muted">Required or recommended by ${fmt(xs.length)} instruments:</p>${lxList(xs.sort((a, b) => (lxGroup(a.status) === "binding" ? 0 : 1) - (lxGroup(b.status) === "binding" ? 0 : 1)))}</div>`; })() : "";
+  return `<div class="head"><h2>Mitigation controls</h2><p class="lede">The control themes that satisfy the obligations in the atlas, how many rules ask for each, and where each sits in NIST CSF 2.0, ISO/IEC 27001:2022, ISO/IEC 42001 and the NIST AI RMF. Implement a theme once and it counts toward every rule that needs it.</p></div>
+  ${lxNotice()}${detail}
+  ${Object.entries(groups).map(([g, lab]) => { const ts = Object.entries(th).filter(([, v]) => v.group === g); return ts.length ? `<div class="card"><h3>${esc(lab)}</h3><div class="tablebox"><table><thead><tr><th>Theme</th><th class="num">Rules</th><th class="hide-sm">Framework references</th></tr></thead><tbody>
+    ${ts.sort((a, b) => (use[b[0]]?.size || 0) - (use[a[0]]?.size || 0)).map(([k, v]) => `<tr class="click" data-lxc="${esc(k)}" aria-selected="${sel === k}"><td><b>${esc(v.label)}</b><div class="small muted">${esc(v.does)}</div></td><td class="num">${fmt(use[k]?.size || 0)}</td><td class="hide-sm small mono">${lxRefs(v)}</td></tr>`).join("")}</tbody></table></div></div>` : ""; }).join("")}
+  <p class="small muted">Mappings are platform defaults [A], not reviewed crosswalks; reviewed mappings (FR-LEG-16) replace them when available.</p>`;
+};
+
+function bindLegal() {
+  const pane = $("#pane");
+  pane.addEventListener("click", e => {
+    const t = e.target.closest("[data-lxo],[data-lxs],[data-lxj],[data-lxj2],[data-lxrole],[data-lxt],[data-lxstd],[data-lxall],[data-lxc],[data-lxr],[data-lxopen],[data-lxexp]");
+    if (!t || !D?.legal) return;
+    e.preventDefault();
+    const d = t.dataset;
+    if (d.lxo) { LX.open = LX.open === d.lxo ? null : d.lxo; render(); if (LX.open) setTimeout(() => document.getElementById("lx-" + LX.open)?.scrollIntoView({block: "nearest", behavior: "smooth"}), 30); }
+    else if (d.lxs) { LX.st = d.lxs; render(); }
+    else if (d.lxj) { LX.jur = LX.jur.includes(d.lxj) ? LX.jur.filter(x => x !== d.lxj) : [...LX.jur, d.lxj]; lxSave(); render(); }
+    else if (d.lxj2) { LX.lj = d.lxj2; LX.open = null; render(); $("#lxjd")?.scrollIntoView({block: "start", behavior: "smooth"}); }
+    else if (d.lxrole) { LX.roles = LX.roles.includes(d.lxrole) ? LX.roles.filter(x => x !== d.lxrole) : [...LX.roles, d.lxrole]; lxSave(); render(); }
+    else if (d.lxt) { LX.topics = LX.topics.includes(d.lxt) ? LX.topics.filter(x => x !== d.lxt) : [...LX.topics, d.lxt]; if (!LX.topics.length) LX.topics = [d.lxt]; lxSave(); render(); }
+    else if (d.lxstd) { LX.std = !LX.std; lxSave(); render(); }
+    else if (d.lxall) { const J = D.legal.jurisdictions; if (d.lxall === "none") LX.jur = []; else { const add = J.filter(j => d.lxall === "eu" ? (j.key === "eu" || j.parent === "eu") : (j.key === "us" || j.parent === "us")).map(j => j.key); LX.jur = [...new Set([...LX.jur, ...add])]; } lxSave(); render(); }
+    else if (d.lxc) { LX.lc = d.lxc; if (location.hash !== "#legal-controls") location.hash = "legal-controls"; else render(); setTimeout(() => $("#lxcd")?.scrollIntoView({block: "start", behavior: "smooth"}), 60); }
+    else if (d.lxr) { LX.region = d.lxr; LX.st = "all"; LX.lj = null; location.hash = "legal-countries"; }
+    else if (d.lxopen) { const ins = D.legal.instruments.find(x => x.id === d.lxopen); if (ins) { LX.lj = ins.jur; LX.open = ins.id; if (location.hash !== "#legal-countries") location.hash = "legal-countries"; else render(); setTimeout(() => document.getElementById("lx-" + ins.id)?.scrollIntoView({block: "center", behavior: "smooth"}), 80); } }
+    else if (d.lxexp) lxExport(d.lxexp);
+  });
+  pane.addEventListener("input", e => {
+    const id = e.target.id;
+    if (id === "lxq" || id === "lxcq") { if (id === "lxq") LX.q = e.target.value; else LX.cq = e.target.value; const pos = e.target.selectionStart; render(); const i = $("#" + id); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+  });
+  pane.addEventListener("change", e => { if (e.target.id === "lxreg") { LX.region = e.target.value; render(); } });
+}
+
 /* ───────────── routing and events ───────────── */
 /* ───────────── System: reports, logs, users, groups, customers ─────────────
    Reports are computed in the browser from this page's data (nothing is typed in by hand), so a report always
@@ -2482,6 +2769,7 @@ function header() {
   if (!D.tasks) $("#navSched").hidden = !D.ai; else $("#nSched").textContent = D.tasks.tasks.length;
   if (!D.tenancy) $("#navTenants").hidden = true; else $("#nTen").textContent = (D.tenancy.tenants || []).length;
   $("#nLib").textContent = libItems().length;
+  if (D.legal) { const c = D.legal.counts.by_topic; $("#nLAi").textContent = c.ai; $("#nLQ").textContent = c.quantum; $("#nLR").textContent = c.risk; $("#nLP").textContent = c.privacy; }
   sysReportsInit(); $("#nRep").textContent = repPool().length;
   const SY = D.system;
   for (const id of ["navLogs", "navUsers", "navGroups", "navCust"]) $("#" + id).hidden = !SY;
@@ -2489,7 +2777,7 @@ function header() {
     $("#nGrp").textContent = (SY.groups?.tenant_roles?.length || 0) + (SY.groups?.staff_roles?.length || 0); $("#nCust").textContent = (SY.customers || []).length; }
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
 }
-icons(); bindOnce(); bindSearch();
+icons(); bindOnce(); bindLegal(); bindSearch();
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; header(); render(); })
   .catch(e => { $("#pane").innerHTML = `<section><div class="empty"><b>The console data could not be loaded.</b><span>${esc(e.message)}. Reload the page; if it persists, the daily data refresh may not have run yet.</span></div></section>`; });
 </script>
