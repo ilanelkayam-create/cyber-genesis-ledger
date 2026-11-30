@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attack watch</title>
+<link rel="alternate" type="application/atom+xml" title="Attack watch alerts" href="alerts.xml">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mut:#6b6b66;--line:#e3e2dc;--acc:#2f5fd0;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff4d6;--ok:#1e7a46;--okbg:#e6f4ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--ink:#ecebe6;--mut:#a3a29b;--line:#2f2f2c;--acc:#8fb0ff;--bad:#ff8a80;--badbg:#3a1714;--warn:#f2c46b;--warnbg:#3a2d0c;--ok:#7fd3a0;--okbg:#10301d}}
+:root[data-theme="dark"]{--bg:#121211;--card:#1c1c1a;--ink:#ecebe6;--mut:#a3a29b;--line:#2f2f2c;--acc:#8fb0ff;--bad:#ff8a80;--badbg:#3a1714;--warn:#f2c46b;--warnbg:#3a2d0c;--ok:#7fd3a0;--okbg:#10301d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+.lede{color:var(--mut);margin:0 0 16px;max-width:780px}a{color:var(--acc)}.mut{color:var(--mut)}.small{font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.tile b{display:block;font-size:24px}.tile span{color:var(--mut);font-size:13px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.ev h3{font-size:15px;margin:0 0 4px}.ev ul{margin:6px 0 0;padding-left:18px}.ev li{margin:3px 0}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;margin-right:4px}
+.alert{background:var(--badbg);color:var(--bad)}.watch{background:var(--warnbg);color:var(--warn)}.ok{background:var(--okbg);color:var(--ok)}.plain{background:var(--line);color:var(--ink)}
+.box{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;max-width:100%}
+.note{border-left:3px solid var(--acc);padding:8px 12px;background:var(--card);margin:12px 0;font-size:14px}
+@media (max-width:640px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Attack watch: AI and quantum</h1>
+<p class="lede">An automatic check, every 5 minutes, for large AI-enabled or quantum-related attacks on a named industry or country. Each finding links to its source with the publisher, publication and retrieval time and the source's licence. Findings are keyword matches on public headlines and advisories, not verified analysis.</p>
+<div id="app"><p class="mut">Loading…</p></div>
+<p class="small mut">Subscribe to confirmed and unconfirmed alerts: <a href="alerts.xml">Atom feed</a> · raw data: <a href="watch.json">watch.json</a> · method and code: <a href="https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/tools/attack_watch.py">tools/attack_watch.py</a> · <a href="../">Cyber Genesis console</a></p>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = s => s ? new Date(s).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "–";
+const safe = u => /^https?:\/\//.test(u || "") ? u : "#";
+let D = null, F = {level: "", kind: "", target: ""};
+function view() {
+  const fx = Object.fromEntries(D.findings.map(f => [f.id, f]));
+  const evs = D.events.filter(e => (!F.level || e.level === F.level || (F.level === "confirmed" && e.level === "alert" && e.confirmed))
+    && (!F.kind || e.kinds.includes(F.kind)) && (!F.target || [...e.industries, ...e.countries].includes(F.target)));
+  const kinds = [...new Set(D.events.flatMap(e => e.kinds))].sort();
+  const targets = [...new Set(D.events.flatMap(e => [...e.industries, ...e.countries]))].sort();
+  const sel = (k, opts, label) => `<select data-f="${k}" aria-label="${label}"><option value="">${label}: all</option>${opts.map(o => `<option ${F[k] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  const age = (Date.now() - new Date(D.checked_at)) / 60000;
+  document.getElementById("app").innerHTML = `
+  <div class="tiles">
+    <div class="tile"><b>${D.counts.confirmed_alerts}</b><span>confirmed alerts (30 days)</span></div>
+    <div class="tile"><b>${D.counts.alerts}</b><span>alerts, incl. unconfirmed</span></div>
+    <div class="tile"><b>${D.counts.watch}</b><span>watch items</span></div>
+    <div class="tile"><b>${age < 90 ? "live" : Math.round(age / 60) + " h ago"}</b><span>last check ${when(D.checked_at)}</span></div>
+  </div>
+  <div class="note"><b>Alert</b> = an AI-or-quantum attack, a scale phrase (campaign, mass exploitation, hundreds of victims…) and a named industry or country. <b>Confirmed</b> = an official agency (CISA, NCSC, CCCS) or two or more independent publishers report it. Confirmed alerts also open an issue in this repository. Cadence: ${esc(D.cadence)}.</div>
+  <h2>Events</h2>
+  <div class="filters"><select data-f="level" aria-label="Level"><option value="">Level: all</option>${["confirmed", "alert", "watch"].map(o => `<option ${F.level === o ? "selected" : ""}>${o}</option>`).join("")}</select>${sel("kind", kinds, "Kind")}${sel("target", targets, "Target")}</div>
+  ${evs.length ? evs.map(e => `<div class="ev"><h3><span class="tag ${e.level}">${e.level}</span>${e.level === "alert" ? `<span class="tag ${e.confirmed ? "ok" : "plain"}">${e.confirmed ? "confirmed" : "unconfirmed"}</span>` : ""}${esc(e.title)}${e.issue ? ` <a class="small" href="https://github.com/ilanelkayam-create/cyber-genesis-ledger/issues/${+e.issue}">issue #${+e.issue}</a>` : ""}</h3>
+    <div class="small mut">${when(e.first)} – ${when(e.last)} · ${e.publishers.length} publisher${e.publishers.length > 1 ? "s" : ""}</div>
+    <ul class="small">${e.findings.map(i => fx[i]).filter(Boolean).map(f => `<li><a href="${esc(safe(f.url))}" rel="noopener nofollow">${esc(f.title)}</a> — ${esc(f.publisher)}${f.publisher_country ? ` (${esc(f.publisher_country)})` : ""}${f.publisher !== f.source_name ? ` via ${esc(f.source_name)}` : ""} · published ${when(f.published)} · retrieved ${when(f.retrieved)} · <span class="mut">licence: ${esc(f.licence)}</span><br><span class="mut">matched: ${esc([...f.matched, ...f.scale].join(", "))}${f.actors.length ? ` · actor named: ${esc(f.actors.join(", "))}` : ""}</span></li>`).join("")}</ul></div>`).join("")
+    : `<p class="mut">No event matches. The watch has found no AI- or quantum-related attack on a named industry or country in the last 30 days${F.level || F.kind || F.target ? " for this filter" : ""}.</p>`}
+  <h2>Sources checked</h2>
+  <div class="box"><table><thead><tr><th>Source</th><th>Every</th><th class="hide-sm">Licence and storage</th><th>Last success</th><th class="hide-sm">Status</th></tr></thead><tbody>
+  ${D.sources.map(s => `<tr><td><a href="${esc(safe(s.url))}">${esc(s.name)}</a> <span class="tag plain">${esc(s.tier)}</span></td><td>${s.every_min} min</td><td class="hide-sm">${s.licence_url ? `<a href="${esc(safe(s.licence_url))}">${esc(s.licence)}</a>` : esc(s.licence)}; ${esc(s.storage)}</td><td>${when(s.last_ok)}</td><td class="hide-sm">${esc(s.last_status || "not polled yet")}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+document.addEventListener("change", e => { const k = e.target.dataset.f; if (k) { F[k] = e.target.value; view(); } });
+async function load() {
+  try { const r = await fetch("watch.json?t=" + Date.now(), {cache: "no-store"}); D = await r.json(); view(); }
+  catch (e) { if (!D) document.getElementById("app").innerHTML = `<p class="mut">The watch has not published data yet.</p>`; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
