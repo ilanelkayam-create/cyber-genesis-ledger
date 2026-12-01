@@ -287,9 +287,9 @@
   },
   {
    "anchored_at": "2026-12-01T08:45:31Z",
-   "archive": null,
-   "bitcoin": "pending",
-   "bitcoin_completed_at": null,
+   "archive": "https://web.archive.org/web/20261201200839/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000007.json",
+   "bitcoin": "complete",
+   "bitcoin_completed_at": "2026-12-01T20:08:48Z",
    "files": {
     "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000007.json",
     "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000007/digicert.tsr",
@@ -319,7 +319,7 @@
  "counts": {
   "annulled": 0,
   "checkpoints": 7,
-  "checkpoints_bitcoin_confirmed": 6,
+  "checkpoints_bitcoin_confirmed": 7,
   "commitment_batches": 0,
   "committed_unrevealed": 1,
   "corrections": 0,
