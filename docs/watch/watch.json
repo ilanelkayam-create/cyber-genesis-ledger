@@ -1523,5 +1523,26 @@
    ],
    "actors": []
   }
- ]
+ ],
+ "ai_content": {
+  "page": "watch/index.html",
+  "kind": "attack-watch",
+  "ai_involvement": "ai_assisted",
+  "ai_generated": false,
+  "generator": "Anthropic Claude",
+  "human_reviewed": null,
+  "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+  "parts": [
+   {
+    "what": "findings, alerts and their headlines",
+    "level": "computed",
+    "how": "collected and matched by rules in tools/attack_watch.py; headlines are quoted from the linked sources, not written by an AI model"
+   },
+   {
+    "what": "interface text",
+    "level": "ai_assisted",
+    "how": "drafted with an AI model while the tool was written, fixed in the page source"
+   }
+  ]
+ }
 }

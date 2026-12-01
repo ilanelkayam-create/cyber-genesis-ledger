@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html data-ai-involvement="ai_assisted" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta name="ai-generated" content="false"><meta name="cg:ai-involvement" content="ai_assisted"><meta name="cg:ai-generator" content="Anthropic Claude"><meta name="cg:human-reviewed" content="unknown"><meta name="cg:digital-source-type" content="http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"><link rel="describedby" type="application/json" href="ai-content.json" title="AI content disclosure"><script type="application/ld+json" id="cg-ai-label">{"@context":"https://schema.org","@type":"WebPage","name":"Cyber Genesis public console","additionalProperty":[{"@type":"PropertyValue","name":"ai_generated","value":false},{"@type":"PropertyValue","name":"ai_involvement","value":"ai_assisted"},{"@type":"PropertyValue","name":"generator","value":"Anthropic Claude"},{"@type":"PropertyValue","name":"human_reviewed","value":null},{"@type":"PropertyValue","name":"digital_source_type","value":"http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"}],"subjectOf":{"@type":"DigitalDocument","name":"AI content disclosure","encodingFormat":"application/json","url":"ai-content.json"}}</script></head><body>
 <title>Cyber Genesis Console</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -351,7 +351,7 @@ table.ctx td{padding:.3rem .5rem}table.ctx tr.cur{background:var(--accent-soft);
 </div>
 <footer>Forecasts are probabilistic statements, not assertions of fact. No public forecast names a vendor, product, threat actor or person.
 Sources: CISA KEV; FIRST EPSS; VERIS Community Database (Verizon RISK Team, CC BY-SA 4.0; breakdown aggregates shared alike); NVD; DBLP (CC0); MITRE ATT&amp;CK® and ATLAS™ © The MITRE Corporation; CVE records © MITRE under the CVE Program Terms of Use; arXiv metadata.
-Platform content CC BY 4.0 [A]. <span id="fCommit"></span></footer>
+Platform content CC BY 4.0 [A]. <span id="fCommit"></span><aside id="cg-ai-disclosure" role="note" aria-label="AI content disclosure" data-ai-involvement="ai_assisted" style="margin:12px auto;max-width:1080px;padding:10px 14px;border-radius:8px;font:13.5px/1.5 system-ui,sans-serif;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;">AI disclosure: the forecasts, scores and charts here are computed by statistical code from the cited public sources, not written by an AI model. The interface text was drafted with AI assistance (Anthropic Claude). Any text an AI model writes on this page, such as a copilot answer or an LLM forecast, is marked where it appears. <a href="ai-content.json" style="color:inherit">Machine-readable disclosure</a>.</aside></footer>
 
 <script>
 "use strict";
@@ -389,6 +389,11 @@ const FORECASTER = {
   "baseline.base_rate": "Base rate", "baseline.seasonal_naive": "Seasonal naive", "baseline.random_walk": "Random walk",
   "external.epss": "EPSS as-is", "llm.judgmental.sonnet-5.5": "LLM judgmental", "human.analyst": "Analyst"};
 const fname = id => FORECASTER[id] || id;
+/* AI Act Art. 50 / FR-PUB-04: anything an AI model wrote is marked where it appears (see ai-content.json) */
+const isAI = id => String(id || "").startsWith("llm.");
+const AI_TAG = '<span class="tag warn" data-ai-involvement="ai_generated" title="Produced by an AI model (Anthropic Claude)">AI-generated</span>';
+const fcell = id => esc(fname(id)) + (isAI(id) ? " " + AI_TAG : "");
+const AI_ANSWER = '<p class="small muted" data-ai-involvement="ai_generated">' + AI_TAG + ' Written by an AI model (Anthropic Claude) from the passages shown, checked automatically: a sentence without a valid citation is removed. Not reviewed by a person.</p>';
 
 function valueText(v, html = true) {
   if (!v) return "–";
@@ -595,8 +600,8 @@ function qDetail(q) {
     <div class="chips"><span class="tag">${esc(q.domain)}</span><span class="tag plain">${esc(q.qclass)}</span><span class="tag plain">${esc(FAMILIES[family(q)])}</span>${statusTag(q)}</div>
     <h3>${esc(q.title)}</h3>
     <div class="vs">
-      <div><span class="lbl">Platform · ${esc(fname(p?.forecaster))}</span><b class="big">${valueText(p?.value)}</b></div>
-      <div><span class="lbl">Baseline · ${esc(fname(b?.forecaster))}</span><b class="big">${valueText(b?.value)}</b></div>
+      <div><span class="lbl">Platform · ${fcell(p?.forecaster)}</span><b class="big">${valueText(p?.value)}</b></div>
+      <div><span class="lbl">Baseline · ${fcell(b?.forecaster)}</span><b class="big">${valueText(b?.value)}</b></div>
     </div>
     ${distChart(p?.value, b?.value)}
     ${p?.value?.pmf ? legend([["var(--accent)", "platform probability per count"], ["var(--base)", "baseline"]]) : ""}
@@ -609,12 +614,12 @@ function qDetail(q) {
       <dt>Question record hash</dt><dd class="hash">${esc(q.record_hash)}</dd>
     </dl>
     <div class="tablebox"><table><thead><tr><th>Series</th><th>Version</th><th>Forecaster</th><th>Issued</th><th>Value</th><th class="hide-sm">Record hash</th><th>Checkpoint</th><th>Score</th></tr></thead><tbody>
-    ${q.forecasts.map(f => `<tr><td>${esc(f.series)}</td><td>v${f.version}</td><td>${esc(fname(f.forecaster))}</td><td class="mono">${dt(f.issued_at)}</td>
+    ${q.forecasts.map(f => `<tr><td>${esc(f.series)}</td><td>v${f.version}</td><td>${fcell(f.forecaster)}</td><td class="mono">${dt(f.issued_at)}</td>
       <td>${valueText(f.value)}</td><td class="hash hide-sm">${esc(short(f.record_hash))}</td>
       <td>${f.ledger?.checkpoint ? `#${f.ledger.checkpoint} <span class="muted small">entry ${fmt(f.ledger.chain_seq)}</span>` : '<span class="muted">pending</span>'}</td>
       <td class="mono">${Object.entries(f.scores || {}).map(([k, v]) => `${esc(k)} ${v.toFixed(3)}`).join("<br>") || "–"}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="small muted">Statistical model output. No generative AI produced these values. Forecast records are salted and hashed: SHA-256("cg-ledger-v1\\0" + entry type + "\\0" + JCS(record)).</p>
+    <p class="small muted">${q.forecasts.some(f => isAI(f.forecaster)) ? "Rows marked AI-generated were produced by an AI model; all other values are statistical model output." : "Statistical model output. No generative AI produced these values."} Forecast records are salted and hashed: SHA-256("cg-ledger-v1\\0" + entry type + "\\0" + JCS(record)).</p>
   </div>`;
 }
 
@@ -622,7 +627,7 @@ S.scores = () => {
   const live = D.scoreboard.filter(s => s.mode === "live"), rep = D.scoreboard.filter(s => s.mode === "backtest");
   const board = rows => {
     const by = {}; rows.forEach(r => (by[r.qclass + "|" + r.forecaster] ||= {qclass: r.qclass, f: r.forecaster})[r.rule] = r);
-    return Object.values(by).map(o => `<tr><td>${esc(o.qclass)}</td><td>${esc(fname(o.f))}</td>${["crps", "log", "brier"].map(k => `<td class="num">${o[k] ? o[k].mean.toFixed(3) : "–"}</td>`).join("")}<td class="num">${fmt(Math.max(...["crps", "log", "brier"].map(k => o[k]?.n || 0)))}</td></tr>`).join("");
+    return Object.values(by).map(o => `<tr><td>${esc(o.qclass)}</td><td>${fcell(o.f)}</td>${["crps", "log", "brier"].map(k => `<td class="num">${o[k] ? o[k].mean.toFixed(3) : "–"}</td>`).join("")}<td class="num">${fmt(Math.max(...["crps", "log", "brier"].map(k => o[k]?.n || 0)))}</td></tr>`).join("");
   };
   const bars = [];
   for (const b of D.backtests) {
@@ -1168,7 +1173,7 @@ async function ask(q) {
   sampleP ||= (window.claude?.use ? window.claude.use("sample") : Promise.resolve(null));
   const sample = await sampleP;
   if (!sample) {   // no model here: extractive answer from the top passages (the prototype's local route)
-    out.innerHTML = `<p class="small muted">The model route is not available in this view, so these are the best-matching facts, each with its source.</p>` +
+    out.innerHTML = `<p class="small muted" data-ai-involvement="computed">The model route is not available in this view, so these are the best-matching facts, each with its source. No AI model wrote this answer.</p>` +
       hits.slice(0, 4).map(p => `<p>${esc(p.text.length > 320 ? p.text.slice(0, 317) + "…" : p.text)}<button class="cite" data-p="${p.id}">P${p.id}</button></p>`).join("");
     btn.disabled = false; stEl.textContent = ""; return;
   }
@@ -1186,7 +1191,7 @@ ${hits.map(p => `[P${p.id}] (${p.src}) ${p.text}`).join("\n")}
 
 Question: ${q}`;
   try {
-    const r = await sample(prompt, {modelTier: "default", onText: ({text}) => { out.innerHTML = `<p>${esc(text)}</p>`; }});
+    const r = await sample(prompt, {modelTier: "default", onText: ({text}) => { out.innerHTML = AI_ANSWER + `<div data-ai-involvement="ai_generated"><p>${esc(text)}</p></div>`; }});
     renderAnswer(r.text, hits);
     stEl.textContent = "";
   } catch (e) {
@@ -1207,7 +1212,7 @@ function renderAnswer(text, hits) {
     const isA = /^Assumption:/i.test(body);
     return `<p>${isA ? '<span class="tag warn">assumption</span> ' : ""}${esc(body.replace(/^Assumption:\s*/i, ""))}${[...new Set(ids)].map(i => `<button class="cite" data-p="${i}">P${i}</button>`).join("")}</p>`;
   }).join("");
-  $("#cAnswer").innerHTML = (html || '<p class="muted">The answer had no sentence with a valid citation, so nothing is shown.</p>') +
+  $("#cAnswer").innerHTML = (html ? AI_ANSWER + `<div data-ai-involvement="ai_generated">${html}</div>` : '<p class="muted">The answer had no sentence with a valid citation, so nothing is shown.</p>') +
     (dropped ? `<p class="small muted">${dropped} uncited sentence${dropped > 1 ? "s were" : " was"} removed.</p>` : "");
 }
 
@@ -1432,7 +1437,7 @@ S.analytics = () => {
   <div class="grid g2">
     <div class="card"><h3>Backtest scoreboard (lower is better)</h3>
       <div class="tablebox"><table><thead><tr><th>Class</th><th>Forecaster</th><th>Rule</th><th class="num">Scored</th><th class="num">Mean</th></tr></thead><tbody>
-      ${sb.map(r => `<tr><td class="small">${esc(r.qclass)}</td><td class="small">${esc(fname(r.forecaster))}</td><td class="mono small">${esc(r.rule)}</td><td class="num">${fmt(r.n)}</td><td class="num mono">${fmt(r.mean, 3)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No scored backtest yet.</td></tr>'}
+      ${sb.map(r => `<tr><td class="small">${esc(r.qclass)}</td><td class="small">${fcell(r.forecaster)}</td><td class="mono small">${esc(r.rule)}</td><td class="num">${fmt(r.n)}</td><td class="num mono">${fmt(r.mean, 3)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No scored backtest yet.</td></tr>'}
       </tbody></table></div><p class="small muted">Details and skill against baselines are on <a href="#scores">Scores and backtests</a>.</p></div>
     <div class="card"><h3>What the public chain records</h3>${hbars(evt, {label: r => `<span class="mono">${esc(r.name)}</span>`})}
       <p class="small muted">${fmt(D.ledger.events)} signed events by type. Every event is in a signed, anchored Merkle checkpoint.</p></div>

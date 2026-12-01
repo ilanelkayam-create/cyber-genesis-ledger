@@ -42,6 +42,32 @@
   "resolvable_rate": 0.6742857142857143,
   "specific_rate": 0.38285714285714284
  },
+ "ai_content": {
+  "ai_generated": false,
+  "ai_involvement": "ai_assisted",
+  "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+  "generator": "Anthropic Claude",
+  "human_reviewed": null,
+  "kind": "track-record",
+  "page": "track-record/index.html",
+  "parts": [
+   {
+    "how": "recomputed by tools/build_track_record.py from the public ledger alone",
+    "level": "computed",
+    "what": "forecasts, scores and charts"
+   },
+   {
+    "how": "drafted with an AI model while the tool was written, fixed in the tool source",
+    "level": "ai_assisted",
+    "what": "explanatory text"
+   },
+   {
+    "how": "aggregates of AI-generated grades; see the Accountability Index page and its disclosure",
+    "level": "ai_generated",
+    "what": "Accountability Index totals"
+   }
+  ]
+ },
  "ambiguity_rate": 0.0,
  "as_of": "2026-12-01T08:45:17Z",
  "chain": {

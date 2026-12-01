@@ -531,8 +531,16 @@ def append_archive(out: str, new: list[dict]) -> int:
     return len(new)
 
 
+def _ai_labels():
+    """AI Act Art. 50 marking (FR-PUB-04); tools/ai_labels.py is published next to this tool."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ai_labels
+    return ai_labels
+
+
 def write_outputs(out: str, doc: dict) -> None:
     os.makedirs(out, exist_ok=True)
+    doc = {**doc, "ai_content": _ai_labels().record("attack-watch", "watch/index.html")}
     with open(os.path.join(out, "watch.json"), "w") as fh:
         json.dump(doc, fh, indent=1, ensure_ascii=False)
     al = [e for e in doc["events"] if e["level"] == "alert"][:50]
@@ -550,11 +558,11 @@ def write_outputs(out: str, doc: dict) -> None:
     page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "attack_watch.html")
     if os.path.exists(page):
         with open(page) as src, open(os.path.join(out, "index.html"), "w") as dst:
-            dst.write(src.read())
+            dst.write(_ai_labels().apply(src.read(), "attack-watch", "watch/index.html"))
 
 
 def volatile_free(doc: dict) -> str:
-    d = {k: v for k, v in doc.items() if k not in ("checked_at", "sources", "run")}
+    d = {k: v for k, v in doc.items() if k not in ("checked_at", "sources", "run", "ai_content")}
     return json.dumps(d, sort_keys=True)
 
 

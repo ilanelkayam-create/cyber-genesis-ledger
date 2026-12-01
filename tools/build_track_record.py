@@ -20,8 +20,12 @@ import html
 import json
 import math
 import statistics
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ai_labels  # AI Act Art. 50 marking (FR-PUB-04); published next to this tool
 
 EPS = 1e-6
 FAMILIES = {  # value_kind -> (family label, primary rule, secondary rule)
@@ -702,8 +706,9 @@ def main() -> int:
     a = ap.parse_args()
     d = build(a.ledger, a.index, a.repo)
     a.out.mkdir(parents=True, exist_ok=True)
+    d["ai_content"] = ai_labels.record("track-record", "track-record/index.html")
     (a.out / "track-record.json").write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
-    (a.out / "index.html").write_text(render(d))
+    (a.out / "index.html").write_text(ai_labels.apply(render(d), "track-record", "track-record/index.html"))
     print(json.dumps({"as_of": d["as_of"], "day": d["chain"]["day"], **{k: d["counts"][k] for k in
                       ("questions", "forecasts", "checkpoints", "resolved", "scored")}}))
     return 0
