@@ -19,6 +19,7 @@ The repository is updated automatically after each daily ledger run (about 06:15
 | `tools/build_track_record.py` | Rebuilds the track record page from `ledger/` alone (standard library only), so you can check that every number on it comes from the chain. |
 | `docs/index/` | The Cyber Predictions Accountability Index: published cyber predictions by other organisations, graded for whether they can be checked and scored against public evidence. Method in `ledger-ops/preregistrations/2026-11-28-accountability-index-method.md`. |
 | `docs/track-record/` | The track record: days running, questions, forecasts locked before close, checkpoints with their anchors, scores against the pre-registered baselines once questions resolve, and the Index totals. `track-record.json` holds the same numbers. |
+| `docs/verify/` | The ledger verifier in your browser: the open Go verifier compiled to WebAssembly. It runs the conformance self-test and checks a log folder or proof bundle you pick, with nothing uploaded. `manifest.json` gives the sha256 of the WebAssembly and how to rebuild it. |
 | `docs/` | The public web console: forecasts, scores, checkpoints and an in-browser verifier. Open `docs/index.html`, or the GitHub Pages site of this repository when it is enabled. |
 
 ## Verify it yourself

@@ -111,6 +111,27 @@
    ]
   },
   {
+   "page": "verify/index.html",
+   "kind": "verifier",
+   "ai_involvement": "ai_assisted",
+   "ai_generated": false,
+   "generator": "Anthropic Claude",
+   "human_reviewed": null,
+   "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
+   "parts": [
+    {
+     "what": "verification results",
+     "level": "computed",
+     "how": "computed in the browser by the open Go verifier compiled to WebAssembly; no AI model is involved"
+    },
+    {
+     "what": "interface text and verifier source code",
+     "level": "ai_assisted",
+     "how": "drafted with an AI model while the software was written, fixed in the page and source"
+    }
+   ]
+  },
+  {
    "page": "index/committed/index.html",
    "kind": "accountability-index",
    "ai_involvement": "ai_generated",

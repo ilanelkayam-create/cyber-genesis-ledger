@@ -107,6 +107,20 @@ POLICY: dict[str, dict] = {
                   "linked sources, not written by an AI model. The interface text was drafted with AI assistance "
                   "(Anthropic Claude).",
     },
+    "verifier": {
+        "title": "Ledger verifier",
+        "level": "ai_assisted", "ai_generated": False, "human_reviewed": None,
+        "source_type": "compositeWithTrainedAlgorithmicMedia",
+        "parts": [
+            {"what": "verification results", "level": "computed",
+             "how": "computed in the browser by the open Go verifier compiled to WebAssembly; no AI model is involved"},
+            {"what": "interface text and verifier source code", "level": "ai_assisted",
+             "how": "drafted with an AI model while the software was written, fixed in the page and source"},
+        ],
+        "notice": "AI disclosure: verification results here are computed by the open verifier code running in your "
+                  "browser, not by an AI model. The page text and the verifier code were written with AI assistance "
+                  "(Anthropic Claude).",
+    },
 }
 
 # Public paths (relative to docs/) and their policy key. The check fails on any other page, so a new page cannot go
@@ -116,6 +130,7 @@ PAGES = {
     "track-record/index.html": "track-record",
     "index/index.html": "accountability-index",
     "watch/index.html": "attack-watch",
+    "verify/index.html": "verifier",
 }
 SKIP = ("index/committed/",)  # byte-identical hash-committed copies, labelled through ai-content.json only
 

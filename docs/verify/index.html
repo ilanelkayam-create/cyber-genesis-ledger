@@ -1,0 +1,157 @@
+<!doctype html>
+<html data-ai-involvement="ai_assisted" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger verifier</title>
+<meta name="description" content="Verify Cyber Genesis ledger logs and proof bundles in your browser. The open Go verifier compiled to WebAssembly; nothing is uploaded.">
+<style>
+:root { --bg: #f7f7f5; --card: #ffffff; --ink: #1c1d1f; --muted: #5d6168; --line: #dedfe2; --accent: #2f5bd3; --ok: #1d7a46; --okbg: #e6f4ec; --bad: #b3261e; --badbg: #fbe9e7; --code: #f0f1f3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #15171a; --card: #1d2024; --ink: #e8e9eb; --muted: #a2a7af; --line: #33373d; --accent: #8aa8ff; --ok: #6fd39a; --okbg: #183325; --bad: #ff8f86; --badbg: #3a1d1b; --code: #262a30; } }
+:root[data-theme="dark"] { --bg: #15171a; --card: #1d2024; --ink: #e8e9eb; --muted: #a2a7af; --line: #33373d; --accent: #8aa8ff; --ok: #6fd39a; --okbg: #183325; --bad: #ff8f86; --badbg: #3a1d1b; --code: #262a30; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+p { margin: 0 0 10px; }
+.lead { color: var(--muted); max-width: 64ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 16px 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+button, .file { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .55; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+input[type="number"] { font: inherit; width: 90px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+input[type="file"] { max-width: 100%; font-size: 13px; color: var(--muted); }
+.verdict { border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-weight: 600; }
+.verdict.ok { background: var(--okbg); color: var(--ok); }
+.verdict.bad { background: var(--badbg); color: var(--bad); }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td.y { color: var(--ok); font-weight: 600; } td.n { color: var(--bad); font-weight: 600; }
+ul { margin: 6px 0 0; padding-left: 20px; }
+li { overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+<meta name="ai-generated" content="false"><meta name="cg:ai-involvement" content="ai_assisted"><meta name="cg:ai-generator" content="Anthropic Claude"><meta name="cg:human-reviewed" content="unknown"><meta name="cg:digital-source-type" content="http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"><link rel="describedby" type="application/json" href="../ai-content.json" title="AI content disclosure"><script type="application/ld+json" id="cg-ai-label">{"@context":"https://schema.org","@type":"WebPage","name":"Ledger verifier","additionalProperty":[{"@type":"PropertyValue","name":"ai_generated","value":false},{"@type":"PropertyValue","name":"ai_involvement","value":"ai_assisted"},{"@type":"PropertyValue","name":"generator","value":"Anthropic Claude"},{"@type":"PropertyValue","name":"human_reviewed","value":null},{"@type":"PropertyValue","name":"digital_source_type","value":"http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"}],"subjectOf":{"@type":"DigitalDocument","name":"AI content disclosure","encodingFormat":"application/json","url":"../ai-content.json"}}</script></head>
+<body>
+<main>
+  <h1>Ledger verifier</h1>
+  <p class="lead">Check Cyber Genesis ledger logs and proof bundles yourself, in this browser tab. This is the open Go verifier compiled to WebAssembly. It needs no account, makes no network calls, and nothing you pick leaves your computer.</p>
+
+  <section class="card" aria-labelledby="st">
+    <h2 id="st">1. Check the verifier itself</h2>
+    <p class="small muted" id="st-note">Runs the conformance cases that ship with this page: valid inputs must pass and tampered ones must fail.</p>
+    <div class="row"><button class="primary" id="st-run" disabled>Loading verifier…</button><span class="small muted" id="st-status"></span></div>
+    <div id="st-out"></div>
+  </section>
+
+  <section class="card" aria-labelledby="mine">
+    <h2 id="mine">2. Verify your own files</h2>
+    <p class="small muted">Pick a log folder (it holds <code>log.json</code>, <code>checkpoint</code> and <code>tile/</code>), or one proof bundle file. Pin the log's public key so a different key holder cannot pass as the ledger.</p>
+    <div class="row">
+      <label>Log folder <input type="file" id="dir" webkitdirectory multiple></label>
+      <label>or proof bundle <input type="file" id="bundle" accept=".json,application/json"></label>
+    </div>
+    <div class="row">
+      <label>Pinned log key (JSON) <input type="file" id="key" accept=".json,application/json"></label>
+      <label>Witness keys (optional) <input type="file" id="wit" accept=".json,application/json"></label>
+      <label>Witness quorum <input type="number" id="quorum" min="0" value="0"></label>
+    </div>
+    <div class="row"><button class="primary" id="go" disabled>Verify</button><span class="small muted" id="go-status"></span></div>
+    <div id="go-out"></div>
+  </section>
+
+  <section class="card" aria-labelledby="how">
+    <h2 id="how">What this checks and why you can trust it</h2>
+    <ul class="small">
+      <li>Every checkpoint signature (Ed25519 and ML-DSA together), the Merkle tree from the tiles up to the signed root, consistency between checkpoints (no history rewritten), witness co-signatures, timestamp anchors, statement types per profile, and sealed-forecast reveal accounting.</li>
+      <li>There are two independent verifiers that share no code: the Go verifier (this page runs it, compiled for the browser) and a Python verifier. CI runs the Python verifier, the Go command line and this browser build on every conformance case and fails if any of them disagrees.</li>
+      <li>The file below is the exact WebAssembly this page runs. You can rebuild it from the public source and compare the hash.</li>
+    </ul>
+    <div class="small" id="prov"><span class="muted">Loading build manifest…</span></div>
+  </section>
+  <footer>Cyber Genesis · open ledger verifier (browser build)<aside id="cg-ai-disclosure" role="note" aria-label="AI content disclosure" data-ai-involvement="ai_assisted" style="margin:12px auto;max-width:1080px;padding:10px 14px;border-radius:8px;font:13.5px/1.5 system-ui,sans-serif;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;">AI disclosure: verification results here are computed by the open verifier code running in your browser, not by an AI model. The page text and the verifier code were written with AI assistance (Anthropic Claude). <a href="../ai-content.json" style="color:inherit">Machine-readable disclosure</a>.</aside></footer>
+</main>
+<script src="wasm_exec.js"></script>
+<script type="module">
+import { start, verify, fromFileList, guess } from "./verifier.js";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function report(el, r, what) {
+  const errs = r.errors ?? [], warns = r.warnings ?? [];
+  el.innerHTML = `<div class="verdict ${r.ok ? "ok" : "bad"}">${r.ok ? "Verified" : "Not verified"}: ${esc(what)}</div>`
+    + (r.size !== undefined ? `<p class="small">Log size <b>${r.size}</b>${r.root ? `, root <code>${esc(r.root)}</code>` : ""}</p>` : "")
+    + (errs.length ? `<p class="small"><b>Errors</b></p><ul class="small">${errs.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : "")
+    + (warns.length ? `<p class="small"><b>Warnings</b></p><ul class="small">${warns.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : "");
+}
+
+let selftest = null;
+try {
+  const [wasm, st, man] = await Promise.all([
+    fetch("verifier.wasm").then((r) => { if (!r.ok) throw new Error("verifier.wasm: " + r.status); return r.arrayBuffer(); }),
+    fetch("selftest.json").then((r) => r.ok ? r.json() : null),
+    fetch("manifest.json").then((r) => r.ok ? r.json() : null),
+  ]);
+  await start(wasm);
+  selftest = st;
+  if (st?.note) $("st-note").textContent = st.note.charAt(0).toUpperCase() + st.note.slice(1) + ". Valid inputs must pass and tampered ones must fail.";
+  $("st-run").disabled = !(st && st.cases && st.cases.length);
+  $("st-run").textContent = "Run self-test";
+  $("go").disabled = false;
+  if (man) {
+    const w = man.files["verifier.wasm"];
+    $("prov").innerHTML = `<p><b>verifier.wasm</b> ${(w.bytes / 1e6).toFixed(2)} MB, sha256 <code>${esc(w.sha256)}</code></p>`
+      + `<p class="muted">Built with ${esc(man.go)} from source commit <code>${esc(man.source_commit)}</code>. Rebuild: <code>${esc(man.rebuild)}</code></p>`;
+  }
+} catch (e) {
+  $("st-run").textContent = "Verifier failed to load";
+  $("st-status").textContent = String(e.message ?? e);
+}
+
+$("st-run").addEventListener("click", () => {
+  const t0 = performance.now();
+  const r = verify({ mode: "vectors", path: ".", files: selftest.files });
+  const ms = Math.round(performance.now() - t0);
+  $("st-status").textContent = `${r.cases.length} cases in ${ms} ms`;
+  $("st-out").innerHTML = `<div class="verdict ${r.ok ? "ok" : "bad"}">${r.ok ? "The verifier agrees with every expected verdict" : r.disagreements + " disagreement(s): do not rely on this build"}</div>`
+    + `<div class="wrap"><table><thead><tr><th>Case</th><th>Expected</th><th>Got</th><th>First error found</th></tr></thead><tbody>`
+    + r.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.expect ? "pass" : "fail"}</td><td class="${c.agree ? "y" : "n"}">${c.got ? "pass" : "fail"}</td><td class="muted">${esc(c.first_error ?? "")}</td></tr>`).join("")
+    + `</tbody></table></div>`;
+});
+
+$("dir").addEventListener("change", () => { if ($("dir").files.length) $("bundle").value = ""; });
+$("bundle").addEventListener("change", () => { if ($("bundle").files.length) $("dir").value = ""; });
+
+$("go").addEventListener("click", async () => {
+  const out = $("go-out");
+  out.innerHTML = "";
+  const dir = $("dir").files, bun = $("bundle").files, key = $("key").files, wit = $("wit").files;
+  if (!dir.length && !bun.length) { $("go-status").textContent = "Pick a log folder or a bundle first."; return; }
+  $("go-status").textContent = "Reading files…";
+  const files = await fromFileList(dir.length ? dir : bun);
+  let g = guess(files);
+  if (!g) { $("go-status").textContent = ""; out.innerHTML = `<div class="verdict bad">That does not look like a log folder (no log.json) or a single bundle file.</div>`; return; }
+  const req = { ...g, files, quorum: Number($("quorum").value || 0) };
+  if (key.length) { files["__pinned_key__.json"] = new Uint8Array(await key[0].arrayBuffer()); req.key = "__pinned_key__.json"; }
+  if (wit.length) { files["__witnesses__.json"] = new Uint8Array(await wit[0].arrayBuffer()); req.witnesses = "__witnesses__.json"; }
+  $("go-status").textContent = "Verifying…";
+  await new Promise((r) => setTimeout(r, 0));
+  const t0 = performance.now();
+  const r = verify(req);
+  $("go-status").textContent = `${Object.keys(files).length} files in ${Math.round(performance.now() - t0)} ms`;
+  report(out, r, g.mode === "vectors" ? "conformance vectors" : g.mode === "log" ? `log folder "${g.path}"` : `proof bundle "${g.path}"`);
+  if (r.cases) out.innerHTML += `<p class="small">${r.cases.length} cases, ${r.disagreements} disagreements.</p>`;
+  if (!req.key && g.mode !== "vectors") out.innerHTML += `<p class="small muted">No pinned key: the log was checked against the key it carries, which proves internal consistency but not who signed it.</p>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "go": "go1.24.13",
+ "source_commit": "d64bc0c",
+ "files": {
+  "verifier.wasm": {
+   "sha256": "454eb912b885ebd5f31a57cc82ff2ee6d72ccda4d3b2b0fd0540f90850a920a0",
+   "bytes": 4321204
+  },
+  "wasm_exec.js": {
+   "sha256": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14",
+   "bytes": 16992
+  },
+  "verifier.js": {
+   "sha256": "72340c1cd1338c80774517bdc4bc48512bb38be120a12585017bb0ca0b95ef65",
+   "bytes": 2983
+  },
+  "index.html": {
+   "sha256": "4ef93491561dc89f23e16a0bccfcd711f78295d801d3147af2ec64469c64df13",
+   "bytes": 10901
+  },
+  "selftest.json": {
+   "sha256": "05cf2eb3b92db6af6fd0aee44caf5801f6929b919a072154030c442023fb3575",
+   "bytes": 229478
+  }
+ },
+ "rebuild": "cd platform/go/verifier && GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o verifier.wasm ."
+}
