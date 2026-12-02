@@ -368,6 +368,18 @@ const safeUrl = u => /^https:\/\//.test(u || "") ? u : null;
 const CLOCK_START = Date.UTC(2026, 10, 28, 15, 38);
 const PUBLIC_REPO = "https://github.com/ilanelkayam-create/cyber-genesis-ledger";
 let D = null;            // the data document
+// Full view only, and not when this page is shown inside the new console: point to the new combined console,
+// which has the same pages plus a Home button and a menu that works on phones.
+const NEW_CONSOLE = "https://claude.ai/artifact/XVbh1dZFvfBbN1S1DAceGp";
+function newConsoleNotice() {
+  if (D.profile === "public" || document.documentElement.classList.contains("cg-embedded") || document.documentElement.classList.contains("cg-standalone") || document.getElementById("newConsole")) return;
+  const n = document.createElement("div");
+  n.id = "newConsole";
+  n.setAttribute("role", "note");
+  n.style.cssText = "background:#2f5bea;color:#fff;padding:.6rem max(16px,env(safe-area-inset-left,0px));font-size:.95rem;line-height:1.4";
+  n.innerHTML = `This is the old console. The <b>new console</b> has every page here plus Home and a phone menu: <a href="${NEW_CONSOLE}" target="_top" rel="noopener" style="color:#fff;font-weight:700;text-decoration:underline">open the new console</a>.`;
+  document.body.insertBefore(n, document.body.firstChild);
+}
 const state = {fam: "all", q: "", sel: null, kq: "", kr: false, gapD: "D2", covS: "all", lg: "all", lq: "", eq: "", ea: "all", bp: "all", br: "industry", bc: "attack", bd: "industry", bk: null, bf: "all", kai: false};
 try { const s = JSON.parse(localStorage.getItem("cg-console") || "{}"); Object.assign(state, {fam: s.fam || "all", gapD: s.gapD || "D2"}); } catch (e) {}
 function remember() { try { localStorage.setItem("cg-console", JSON.stringify({fam: state.fam, gapD: state.gapD})); } catch (e) {} }
@@ -3342,7 +3354,7 @@ function header() {
   if (D.source_commit) $("#fCommit").textContent = `Data built from source ${D.source_commit}.`;
 }
 icons(); bindOnce(); bindLegal(); bindSearch();
-fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; header(); render(); })
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; header(); newConsoleNotice(); render(); })
   .catch(e => { $("#pane").innerHTML = `<section><div class="empty"><b>The console data could not be loaded.</b><span>${esc(e.message)}. Reload the page; if it persists, the daily data refresh may not have run yet.</span></div></section>`; });
 </script>
 
