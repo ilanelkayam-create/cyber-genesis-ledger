@@ -1,36 +1,33 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-04T16:21:01Z",
+ "generated": "2026-12-04T18:14:21Z",
  "polled": [
   "arxiv",
   "ghsa",
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [
-  "eprint:2025/1895",
-  "eprint:2026/3150",
-  "eprint:2026/722",
-  "eprint:2026/3155",
-  "eprint:2026/3154",
-  "eprint:2026/3153",
-  "eprint:2026/3152",
-  "eprint:2026/3149",
-  "eprint:2026/3147",
-  "eprint:2026/3144",
-  "eprint:2026/3141",
-  "eprint:2026/3139"
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: HTTP 429",
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-mail: HTTP 429",
+  "arxiv-detect: TimeoutError"
  ],
- "new_count": 12,
+ "new": [
+  "eprint:2026/1752",
+  "eprint:2022/329",
+  "eprint:2026/1508"
+ ],
+ "new_count": 3,
  "by_engine": {
   "guard": 94,
   "dlp": 9,
-  "pqc": 94,
+  "pqc": 97,
   "mail": 40,
   "deepfake": 41,
   "detect": 52,
-  "supply": 396
+  "supply": 397
  },
  "signals": {
   "ai_advisories": [
@@ -7853,6 +7850,40 @@
   }
  },
  "items": [
+  {
+   "id": "eprint:2026/1752",
+   "source": "eprint",
+   "title": "Blind Adaptor Signatures from Lattices",
+   "url": "https://eprint.iacr.org/2026/1752",
+   "published": "Thu, 20 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T18:14:21Z"
+  },
+  {
+   "id": "eprint:2022/329",
+   "source": "eprint",
+   "title": "Rolling up some cryptography constants again",
+   "url": "https://eprint.iacr.org/2022/329",
+   "published": "Mon, 14 Mar 2022",
+   "engines": [
+    "pqc",
+    "supply"
+   ],
+   "first_seen": "2026-12-04T18:14:21Z"
+  },
+  {
+   "id": "eprint:2026/1508",
+   "source": "eprint",
+   "title": "ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets",
+   "url": "https://eprint.iacr.org/2026/1508",
+   "published": "Thu, 23 Jul 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T18:14:21Z"
+  },
   {
    "id": "eprint:2025/1895",
    "source": "eprint",
@@ -18199,5 +18230,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "72a9df1066e51a6feaa6b06f3bb047ac89765ed0d248f45be22be964ecb6952d"
+ "digest": "9092229cb776680a20d9adc33c5665de016df77096dbacf0e54e1c8e391c5ea5"
 }
