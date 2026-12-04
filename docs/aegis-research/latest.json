@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-04T14:34:05Z",
+ "generated": "2026-12-04T16:21:01Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,28 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2025/1193"
+  "eprint:2025/1895",
+  "eprint:2026/3150",
+  "eprint:2026/722",
+  "eprint:2026/3155",
+  "eprint:2026/3154",
+  "eprint:2026/3153",
+  "eprint:2026/3152",
+  "eprint:2026/3149",
+  "eprint:2026/3147",
+  "eprint:2026/3144",
+  "eprint:2026/3141",
+  "eprint:2026/3139"
  ],
- "new_count": 1,
+ "new_count": 12,
  "by_engine": {
   "guard": 94,
   "dlp": 9,
-  "pqc": 82,
+  "pqc": 94,
   "mail": 40,
   "deepfake": 41,
   "detect": 52,
-  "supply": 395
+  "supply": 396
  },
  "signals": {
   "ai_advisories": [
@@ -7842,6 +7853,139 @@
   }
  },
  "items": [
+  {
+   "id": "eprint:2025/1895",
+   "source": "eprint",
+   "title": "Differential Fault Attacks on MQOM, Breaking the Heart of Multivariate Evaluation",
+   "url": "https://eprint.iacr.org/2025/1895",
+   "published": "Fri, 10 Oct 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3150",
+   "source": "eprint",
+   "title": "On the Complexity of the F4 Algorithm for MQ Systems",
+   "url": "https://eprint.iacr.org/2026/3150",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/722",
+   "source": "eprint",
+   "title": "(Mis)using the Lattice Isomorphism Problem. Cryptanalysis of the double-LIP and Construction of LIP-Based Blind Signatures",
+   "url": "https://eprint.iacr.org/2026/722",
+   "published": "Mon, 13 Apr 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3155",
+   "source": "eprint",
+   "title": "On ZLIP: Combinatorial Structures\\\\and Reduction to $\\Theta(\\sqrt{n})$-ZSVP",
+   "url": "https://eprint.iacr.org/2026/3155",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3154",
+   "source": "eprint",
+   "title": "Karuta: Lattice-Based Re-Encryption Mix-Nets Without Noise Flooding",
+   "url": "https://eprint.iacr.org/2026/3154",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3153",
+   "source": "eprint",
+   "title": "An Intuitive Guide, Formal Complexity Audit, and $\\mathrm{rank}^4$ Upper-Bound Compression for Galactic Quantum Module-Lattice Algorithms",
+   "url": "https://eprint.iacr.org/2026/3153",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3152",
+   "source": "eprint",
+   "title": "So You Think PC Oracle Attacks Are Already Optimized? -- Reduced Queries and More Practical Template Attacks",
+   "url": "https://eprint.iacr.org/2026/3152",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3149",
+   "source": "eprint",
+   "title": "Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE",
+   "url": "https://eprint.iacr.org/2026/3149",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3147",
+   "source": "eprint",
+   "title": "Security Analysis of Badger Under the Verifier-Selectable Assurance",
+   "url": "https://eprint.iacr.org/2026/3147",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3144",
+   "source": "eprint",
+   "title": "Unsupervised Golden-Chip-Free Hardware Trojan Detection via Dual-Domain Autoencoder",
+   "url": "https://eprint.iacr.org/2026/3144",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc",
+    "supply"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3141",
+   "source": "eprint",
+   "title": "Post-AI Cryptography: Is Cryptographic Security Ready for AI-Driven Cryptanalysis?",
+   "url": "https://eprint.iacr.org/2026/3141",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
+  {
+   "id": "eprint:2026/3139",
+   "source": "eprint",
+   "title": "Improved Column Bounds for Solving ℓ∞-SIS",
+   "url": "https://eprint.iacr.org/2026/3139",
+   "published": "Tue, 01 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T16:21:01Z"
+  },
   {
    "id": "eprint:2025/1193",
    "source": "eprint",
@@ -18055,5 +18199,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c6b1d83ed41e954fa63a09de1061c4bb0555de18691aef44d65ada5a7fc0e5dc"
+ "digest": "72a9df1066e51a6feaa6b06f3bb047ac89765ed0d248f45be22be964ecb6952d"
 }
