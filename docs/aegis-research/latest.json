@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-04T12:25:41Z",
+ "generated": "2026-12-04T14:34:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,13 +9,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/472"
+  "eprint:2025/1193"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 94,
   "dlp": 9,
-  "pqc": 81,
+  "pqc": 82,
   "mail": 40,
   "deepfake": 41,
   "detect": 52,
@@ -7842,6 +7842,17 @@
   }
  },
  "items": [
+  {
+   "id": "eprint:2025/1193",
+   "source": "eprint",
+   "title": "Non-Homomorphic Key Blinding from Symmetric Primitives",
+   "url": "https://eprint.iacr.org/2025/1193",
+   "published": "Thu, 26 Jun 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-04T14:34:05Z"
+  },
   {
    "id": "eprint:2026/472",
    "source": "eprint",
@@ -18044,5 +18055,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "603a8449f67108acbf30c8d79da7ea84966ad42641712943bcac5baad7eda8c6"
+ "digest": "c6b1d83ed41e954fa63a09de1061c4bb0555de18691aef44d65ada5a7fc0e5dc"
 }
