@@ -284,6 +284,23 @@ table.ctx td{padding:.3rem .5rem}table.ctx tr.cur{background:var(--accent-soft);
 @media print{.lq .qrow,.seg,details.menu,.star,.rside,.dback,.drawer,.facets{display:none!important}.rwork{display:block}table.rt tfoot td{position:static}}
 @media print{.band,.rail,footer,.toolbar,.chips.tabs{display:none!important}.shell{display:block}.pane{padding:0}.tablebox.tall{max-height:none;overflow:visible}body{background:#fff}}
 @media (prefers-reduced-motion:no-preference){tr.click,.rail a,.chip{transition:background .12s}}
+/* info bubbles (cgiMark) */
+.cgi-btn{display:inline-grid;place-items:center;width:22px;height:22px;min-width:22px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid currentColor;background:var(--surface);font:italic 700 12px/1 Georgia,"Times New Roman",serif;cursor:pointer;vertical-align:middle;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-transform:none;letter-spacing:0}
+.cgi-btn::after{content:"";position:absolute;inset:-8px}
+.cgi-btn[aria-expanded="true"]{background:currentColor}.cgi-btn[aria-expanded="true"] span{color:var(--surface)}
+.k-real{color:var(--seal)}.k-demo{color:var(--warn)}.k-mixed{color:#7a4fe0}.k-reference{color:var(--accent)}.k-none{color:var(--muted)}
+.cgi-tag{display:inline-block;font:700 10.5px/1.5 var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:0 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;vertical-align:middle}
+.cgi-tag.k-real{background:var(--seal-soft)}.cgi-tag.k-demo{background:var(--warn-soft)}.cgi-tag.k-mixed{background:#f0e9ff}.cgi-tag.k-reference{background:var(--accent-soft)}.cgi-tag.k-none{background:var(--sunk)}
+.cgi-pop{margin:.4rem 0;padding:.6rem .75rem;border-radius:8px;border:1px solid currentColor;border-left-width:4px;background:var(--surface);font:400 13px/1.45 var(--f-body);text-transform:none;letter-spacing:0;text-align:left}
+.cgi-pop>*{color:var(--ink)}.cgi-pop p{margin:.25rem 0}.cgi-what{font-weight:600}.cgi-pop .cgi-kind{color:var(--muted)}
+.cgi-pop-h{display:flex;justify-content:space-between;align-items:center}
+.cgi-x{border:0;background:none;font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;color:var(--muted)}
+.cgi-src{margin:.35rem 0 0;padding:0;list-style:none;font-size:12.5px}.cgi-src li{margin:.25rem 0}.cgi-legend{border-top:1px solid var(--line);padding-top:.35rem}
+.tile{position:relative;padding-right:2.4rem}.tile>.cgi-btn{position:absolute;top:.55rem;right:.55rem;margin:0}
+.cgi-rel{position:relative}.cgi-float{position:absolute;top:.5rem;right:.5rem;z-index:1}
+.tiles+.cgi-pop{margin-top:.6rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-mixed{color:#b294ff}:root:not([data-theme="light"]) .cgi-tag.k-mixed{background:#261c3d}}
+:root[data-theme="dark"] .k-mixed{color:#b294ff}:root[data-theme="dark"] .cgi-tag.k-mixed{background:#261c3d}
 </style>
 
 <header class="band">
@@ -3221,6 +3238,159 @@ S.customers = () => {
     ${D.tenancy.tiers.map(t => `<tr><td><b class="small">${esc(t.title)}</b><div class="mono small muted">${esc(t.id)} · ${esc(t.subtype)}</div></td><td class="num">${(t.features || []).length}</td><td class="hide-sm small">${esc(Object.entries(t.quotas || {}).slice(0, 4).map(([k, q]) => `${k} ${q.limit ?? "∞"}`).join(", "))}</td><td class="num">${fmt(tier[t.id] || 0)}</td></tr>`).join("")}</tbody></table></div>` : '<div class="empty">No tiers defined.</div>'}</div>`;
 };
 
+/* Info bubbles (Neo, 4 Dec 2026): every page, paragraph, tile and section gets a tap-to-open "i" that says what it is
+   and whether its data is real or demo. Labels are worked out from D at view time, so they follow the data. The new
+   console (platform/web/apps/console/src/infodata.ts) uses the same five labels. */
+const CGI_K = {
+  real: ["Real data", "Collected from real public sources or from this platform's own real records (ledger, schedules, logs), refreshed by the daily jobs."],
+  demo: ["Demo data", "Synthetic or example data. The code is real; the content is not about a real organisation or event."],
+  mixed: ["Real + demo", "Part real, part demo. The note says which part is which."],
+  reference: ["Reference", "Written reference content: catalogues, laws register, specifications, role definitions. Real text, but not a live measurement."],
+  none: ["No data yet", "The feed exists but has no data yet (or it is not part of this view)."]
+};
+const cgiDays = iso => iso ? Math.floor((Date.parse(D.generated_at) - Date.parse(String(iso).length <= 10 ? iso + "T00:00:00Z" : iso)) / 864e5) : null;
+const cgiFresh = (iso, what, max = 3) => { const d = cgiDays(iso); return d == null || isNaN(d) ? ["none", what + ": no update recorded yet."] : ["real", `${what}. Last update ${String(iso).slice(0, 10)}${d > max ? ` (${d} days before this data export: stale)` : ""}.`]; };
+const CGI_SRC = {
+  ledger: ["Verifiable ledger", () => D.ledger?.events ? ["real", `${fmt(D.ledger.events)} hash-chained entries appended by the daily GitHub Action, signed checkpoints stamped externally.`] : ["none", "No ledger entries."]],
+  questions: ["Forecast questions", () => (D.questions || []).length ? ["real", `${D.questions.length} questions on public sources (FIRST EPSS, CISA KEV, NVD and others), each registered before it resolves. Forecasts come from statistical baselines run on real data.`] : ["none", "No questions."]],
+  scores: ["Scores and backtests", () => (D.scoreboard || []).length || (D.backtests || []).length ? ["real", "Proper scores of forecasts on questions that really resolved, and backtests on real history."] : ["none", "Nothing scored yet."]],
+  kev: ["CISA KEV", () => D.kev ? ["real", "CISA Known Exploited Vulnerabilities catalogue from hashed daily snapshots."] : ["none", "Not in this view."]],
+  series: ["Time series", () => D.series ? ["real", "Monthly series from CISA KEV, MITRE ATLAS, arXiv and other public sources."] : ["none", "Not in this view."]],
+  history: ["History", () => D.history ? cgiFresh(D.history.as_of, "Every measure in every year the public sources reach") : ["none", "Not in this view."]],
+  breakdowns: ["VCDB breakdowns", () => D.breakdowns ? ["real", "Publicly reported incidents coded in VCDB (CC BY-SA): reported incidents, not the true number of attacks."] : ["none", "Not in this view."]],
+  research: ["Research counts", () => D.research ? ["real", "Research works per topic and month from arXiv / OpenAlex."] : ["none", "Not in this view."]],
+  market: ["Market signals", () => D.market ? ["real", "GitHub search counts of new repositories and model-hub listings per topic and month."] : ["none", "Not in this view."]],
+  gaps: ["Gap map", () => D.gaps && Object.keys(D.gaps).length ? ["real", "Computed from MITRE ATT&CK / ATLAS and real research counts."] : ["none", "Internal in this view."]],
+  early: ["AI early warning", () => D.early_warning ? cgiFresh(D.early_warning.as_of || D.early_warning.generated_at || D.generated_at, "FIRST EPSS, CISA KEV and GitHub advisories on the AI stack, collected daily") : ["none", "Not in this view."]],
+  watch: ["Attack watch", () => D.watch ? cgiFresh(D.watch.checked_at || D.watch.generated_at, "Licensed public sources (agencies and security publishers) checked by the scheduled watcher", 1) : ["none", "Not in this view."]],
+  frontier: ["Frontier AI watch", () => D.frontier ? ((D.frontier.signals || []).length ? ["real", "Published evaluations of frontier AI systems."] : ["reference", "Scenario bands and weights are configuration; no evaluator signal is recorded yet."]) : ["none", "Not in this view."]],
+  whitespace: ["Defense white space", () => D.whitespace ? ["real", "Pressure and supply scores computed from real public signals."] : ["none", "Not in this view."]],
+  legal: ["Legal register", () => D.legal ? ["reference", "Real laws and standards summarised by analysts. Research notes, not legal advice."] : ["none", "Not in this view."]],
+  sources: ["Sources and licences", () => ["real", `${(D.sources || []).length} registered sources with real snapshot dates; ${(D.licences || []).length} licences.`]],
+  cri: ["Research intelligence (CRI)", () => D.cri ? ["real", "The CRI researcher registry with publication records from DBLP / OpenAlex and real feeds."] : ["none", "Internal in this view."]],
+  ai: ["AI gateway", () => D.ai ? ["real", "The real model-route manifest, evaluation gate and call log."] : ["none", "Internal in this view."]],
+  coverage: ["Build coverage", () => D.coverage ? ["real", "Status of each requirement in this build."] : ["none", "Internal in this view."]],
+  tasks: ["Scheduled tasks", () => D.tasks ? cgiFresh(D.tasks.collected_at, "Real GitHub Actions jobs and scheduled tasks with their last runs", 2) : ["none", "Internal in this view."]],
+  tenancy: ["Tenants", () => D.tenancy ? ((D.tenancy.tenants || []).length ? ["real", `${D.tenancy.tenants.length} tenants.`] : ["none", "No customer tenant exists yet; tiers are configuration."]) : ["none", "Internal in this view."]],
+  roles: ["Roles", () => D.system?.groups ? ["reference", "Role groups and permissions as configured (FR-TEN-03)."] : ["none", "Internal in this view."]],
+  customers: ["Customers", () => D.system ? ((D.system.customers || []).length ? ["real", `${D.system.customers.length} customers.`] : ["none", "No customer has signed yet."]) : ["none", "Internal in this view."]],
+  logs: ["Logs", () => D.system?.log || D.ledger ? ["real", "Signed chain entries, checkpoints, stamps and scheduled-task runs."] : ["none", "Not in this view."]],
+  reports: ["Reports", () => ["mixed", "Report results are computed in this browser from the real data above; the catalogue of specified reports is reference text."]],
+  copilot: ["Copilot", () => ["real", "Answers only from this console's data passages, each cited. Text written by an AI model is marked."]],
+};
+const CGI_PAGES = {
+  overview: ["The record so far: how many forecasts were made, scored and sealed, and how they did against the baselines.", ["ledger", "questions", "scores"]],
+  forecasts: ["Every forecast question with its rule, source, platform forecast and baseline.", ["questions", "scores"]],
+  scores: ["Proper scores and backtests: how good the forecasts are against baselines.", ["scores", "ledger"]],
+  verify: ["Re-checks the ledger's hash chain and external stamps inside your browser.", ["ledger"]],
+  analytics: ["Aggregated picture behind the forecasts: KEV over time, weaknesses, vendors, remediation windows and the forecast portfolio.", ["kev", "questions"]],
+  kev: ["The CISA KEV catalogue: what was added, when, which weaknesses and ransomware use.", ["kev", "series"]],
+  signals: ["The inputs behind the forecasts and gap map: exploitation pace, technique growth, research and code velocity.", ["series", "research", "market"]],
+  history: ["Each measure across the years the sources reach, for comparison with this year.", ["history"]],
+  breakdowns: ["Incident mix by country, US state, region, industry and attack kind, with the AI and quantum lens.", ["breakdowns"]],
+  atlas: ["Gap map: where attack evidence is strong and mapped defense is thin.", ["gaps", "research", "market"]],
+  early: ["AI early warning: signals that move before news reports (AI-infrastructure KEV, advisories, EPSS jumps).", ["early"]],
+  frontier: ["Frontier AI watch: what the most capable AI systems can do in security, and how fast it spreads.", ["frontier"]],
+  watch: ["AI and quantum attack watch: the automatic check for large attacks on an industry or country.", ["watch"]],
+  experts: ["The researchers the CRI registry tracks, with their publications.", ["cri"]],
+  whitespace: ["Defense white space: categories where attack pressure is high and defenses are thin.", ["whitespace"]],
+  library: ["Every source the platform reads or plans to read, with terms and connection status.", ["sources", "cri"]],
+  copilot: ["Ask the copilot: answers only from this console's data, with citations.", ["copilot"]],
+  legal: ["Legal overview: rules on AI, quantum and PQC, critical risk and privacy, by country.", ["legal"]],
+  "legal-check": ["Screening of the rules that may apply to you, with a combined mitigation plan. Your choices stay in this browser.", ["legal"]],
+  "legal-ai": ["AI regulations by jurisdiction.", ["legal"]],
+  "legal-quantum": ["Quantum and post-quantum cryptography rules.", ["legal"]],
+  "legal-risk": ["Critical and advanced cyber-risk rules.", ["legal"]],
+  "legal-privacy": ["Privacy and data-protection rules.", ["legal"]],
+  "legal-countries": ["Every covered jurisdiction with its instruments.", ["legal"]],
+  "legal-clocks": ["Incident, breach and ransom reporting deadlines and dated milestones.", ["legal"]],
+  "legal-controls": ["Control themes that satisfy the obligations, mapped to NIST CSF, ISO 27001 and others.", ["legal"]],
+  "legal-standards": ["Standards, guidance and treaties.", ["legal"]],
+  sources: ["Sources and their licences; the gate refuses any source without an approved, in-date licence.", ["sources"]],
+  tenants: ["Design-partner tenants: tier, onboarding, quotas and integrations.", ["tenancy"]],
+  scheduler: ["Every task that runs on its own, with times and last runs.", ["tasks"]],
+  admin: ["How the platform runs: AI gateway, evaluation gate, review queue, jobs and build coverage.", ["ai", "coverage"]],
+  reports: ["Reports computed in this browser from the platform's data, and the specified report catalogue.", ["reports"]],
+  logs: ["Every action on the platform in one searchable stream.", ["logs"]],
+  users: ["Everyone and everything that can act on the platform: staff, tenant users (masked) and service identities.", ["logs", "tasks"]],
+  groups: ["Role groups and their permissions.", ["roles"]],
+  customers: ["Customer organisations and their contracts.", ["customers"]],
+};
+// Sections whose title names another feed take that feed's label.
+const CGI_CARDS = [[/AI threat|early warning|EPSS|advisor/i, ["early"]], [/attack watch|mass.attack/i, ["watch"]], [/\bKEV\b|exploited/i, ["kev"]],
+  [/legal|regulat|deadline/i, ["legal"]], [/gap/i, ["gaps"]], [/research|paper|arXiv/i, ["research"]], [/what a customer can buy|tier/i, ["reference"]]];
+const CGI_DEMO = /\b(synthetic|demo|example|samples?|seeded|placeholders?|drills?|fictional)\b/i;
+function cgiCombine(ks) {
+  ks = ks.filter(k => k !== "none"); if (!ks.length) return "none";
+  if (ks.includes("mixed")) return "mixed";
+  const demo = ks.includes("demo"), other = ks.some(k => k !== "demo");
+  if (demo && other) return "mixed"; if (demo) return "demo";
+  return ks.includes("real") ? "real" : "reference";   // reference text next to real data is still real; "mixed" means some is demo
+}
+function cgiPage(r) {
+  const [what, src] = CGI_PAGES[r] || ["A page of Pythia, the strategic forecasting console.", []];
+  return {what, ...cgiPageOf(src)};
+}
+function cgiPageOf(src) {
+  const notes = src.filter(k => CGI_SRC[k]).map(k => { let v; try { v = CGI_SRC[k][1](); } catch (e) { v = ["none", "Not readable in this view."]; } return {name: CGI_SRC[k][0], kind: v[0], note: v[1]}; });
+  return {kind: cgiCombine(notes.map(n => n.kind)), notes};
+}
+const cgiTag = k => `<span class="cgi-tag k-${k}">${CGI_K[k][0]}</span>`;
+const cgiBtn = (k, label) => `<button type="button" class="cgi-btn k-${k}" aria-expanded="false" aria-label="About ${esc(label)}: ${CGI_K[k][0]}" title="${CGI_K[k][0]}. Tap for details"><span aria-hidden="true">i</span></button>`;
+function cgiPanel(info, legend) {
+  return `<div class="cgi-pop k-${info.kind}" role="note"><div class="cgi-pop-h">${cgiTag(info.kind)}<button type="button" class="cgi-x" aria-label="Close">×</button></div>
+    <p class="cgi-what">${esc(info.what)}</p><p class="cgi-kind">${CGI_K[info.kind][1]}</p>${info.reason ? `<p class="cgi-kind">${esc(info.reason)}</p>` : ""}
+    ${info.notes.length ? `<ul class="cgi-src">${info.notes.map(n => `<li>${cgiTag(n.kind)} <b>${esc(n.name)}.</b> ${esc(n.note)}</li>`).join("")}</ul>` : ""}
+    ${legend ? `<ul class="cgi-src cgi-legend">${Object.keys(CGI_K).map(k => `<li>${cgiTag(k)} ${CGI_K[k][1]}</li>`).join("")}</ul>` : ""}</div>`;
+}
+const cgiInfo = [];   // info per button, by data-cgi index
+function cgiMark(r) {
+  const pane = $("#pane"); if (!pane) return;
+  cgiInfo.length = 0;
+  const pg = cgiPage(r), title = pane.querySelector(".head h2")?.textContent || "this page";
+  const add = (el, info, where, legend) => { const i = cgiInfo.push({...info, where, legend}) - 1; el.insertAdjacentHTML("beforeend", cgiBtn(info.kind, info.label).replace("<button", `<button data-cgi="${i}"`)); };
+  const h2 = pane.querySelector(".head h2");
+  if (h2) { h2.insertAdjacentHTML("beforeend", " " + cgiTag(pg.kind)); add(h2, {...pg, label: "this page"}, "head", true); }
+  pane.querySelectorAll("p.lede").forEach(p => {
+    const demo = CGI_DEMO.test(p.textContent);
+    add(p, {kind: demo ? "demo" : pg.kind, notes: pg.notes, label: "this paragraph", what: `This paragraph explains what the page "${title}" shows and how to read it.`}, "after");
+  });
+  pane.querySelectorAll(".tile").forEach(t => {
+    const lbl = (t.querySelector("span")?.textContent || "").trim(), val = (t.querySelector("b")?.textContent || "").trim();
+    add(t, {kind: pg.kind, notes: pg.notes, label: lbl || "this number", what: `${val} ${lbl}: a headline number on "${title}".`}, "tiles");
+  });
+  pane.querySelectorAll(".card").forEach(c => {
+    const h = c.querySelector(":scope > h3, :scope > h4, :scope > .row > h3, :scope > div > h3");
+    const name = (h?.textContent || "").trim(), demo = CGI_DEMO.test(name);
+    const hit = name && CGI_CARDS.find(([re]) => re.test(name));
+    let kind = pg.kind, notes = pg.notes;
+    if (hit && hit[1][0] === "reference") { kind = "reference"; notes = []; }
+    else if (hit) { const sub = cgiPageOf(hit[1]); if (sub.kind !== "none") { kind = sub.kind; notes = sub.notes; } }
+    const info = {kind: demo ? "demo" : kind, notes, label: name || "this section",
+      what: name ? `"${name}": a section of "${title}". ${pg.what}` : `A section of "${title}". ${pg.what}`,
+      reason: demo && kind !== "demo" ? "The section title says it shows synthetic, sample or example content, so it is labelled demo." : ""};
+    if (h) add(h, info, "after"); else { c.classList.add("cgi-rel"); c.insertAdjacentHTML("afterbegin", `<span class="cgi-float"></span>`); add(c.firstElementChild, info, "card"); }
+  });
+}
+function cgiToggle(btn) {
+  const i = +btn.dataset.cgi, info = cgiInfo[i]; if (!info) return;
+  const open = btn.getAttribute("aria-expanded") === "true";
+  document.querySelectorAll(`.cgi-pop[data-for="${i}"]`).forEach(x => x.remove());
+  btn.setAttribute("aria-expanded", open ? "false" : "true");
+  if (open) return;
+  const html = cgiPanel(info, info.legend).replace('class="cgi-pop', `data-for="${i}" class="cgi-pop`);
+  const host = btn.parentElement;
+  if (info.where === "head") host.closest(".head").insertAdjacentHTML("beforeend", html);
+  else if (info.where === "tiles") host.closest(".tiles").insertAdjacentHTML("afterend", html);
+  else if (info.where === "card") host.closest(".card").firstElementChild.insertAdjacentHTML("afterend", html);
+  else host.insertAdjacentHTML("afterend", html);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".cgi-btn"), x = e.target.closest(".cgi-x");
+  if (b) { e.preventDefault(); e.stopPropagation(); cgiToggle(b); return; }
+  if (x) { e.preventDefault(); e.stopPropagation(); const pop = x.closest(".cgi-pop"); const i = pop.dataset.for; pop.remove(); document.querySelector(`.cgi-btn[data-cgi="${i}"]`)?.setAttribute("aria-expanded", "false"); }
+}, true);
+
 const ROUTES = Object.keys(S);
 function render() {
   if (!D) return;
@@ -3232,6 +3402,7 @@ function render() {
   state.wide = false;
   const html = S[r]();
   pane.innerHTML = `<section class="${state.wide ? "wide" : ""}">${html}</section>`;
+  try { cgiMark(r); } catch (e) { /* info bubbles never break a page */ }
   if (menus) { pane.querySelectorAll("details.menu").forEach((d, k) => { if (menus[k]) d.open = true; }); scrollTo({top: sy}); state.keepMenus = false; }
 }
 function bindOnce() {
