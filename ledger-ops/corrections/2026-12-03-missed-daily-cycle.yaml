@@ -1,0 +1,14 @@
+ref: ledger-checkpoints
+kind: other
+summary: The daily cycle of 3 Dec 2026 did not run, so there is no checkpoint for that day; checkpoint 9 (4 Dec) follows checkpoint 8 (2 Dec) after about 47 hours.
+detail: >-
+  GitHub did not start the scheduled daily-ledger job on 3 Dec 2026 (08:26 UTC): "The job was not started because
+  recent account payments have failed or your spending limit needs to be increased". No step ran, so nothing was
+  written, skipped or altered; the chain simply has no entry for that day. Billing was fixed later on 3 Dec and the
+  next scheduled cycle wrote checkpoint 9 on 4 Dec 2026 07:32 UTC. Checkpoint sequence numbers stay contiguous (8, 9).
+  Questions that closed on 3 Dec were resolved in the 4 Dec cycle with their own resolution sources; no forecast was
+  issued for 3 Dec, and none was back-dated. The moat scorecard counts this gap as explained, through the `gap` field
+  below, rather than as a broken floor.
+gap:
+  from: "2026-12-02T08:37:42Z"
+  to: "2026-12-04T07:32:28Z"

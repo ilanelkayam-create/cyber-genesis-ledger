@@ -35,6 +35,7 @@ jobs:
         id: run
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
         run: python tools/attack_watch.py --state .watch-state.json --out docs/watch --repo "${{ github.repository }}" --issues | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save the poll state
         if: always()
@@ -50,4 +51,7 @@ jobs:
           git add docs/watch
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -q -m "attack-watch: ${{ steps.run.outputs.commit }} $(date -u +%FT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          ok=0
+          for i in 1 2 3; do git pull -q --rebase --autostash origin main && git push -q origin HEAD:main && { ok=1; break; }; sleep 5; done
+          # fail the run (so it shows red) instead of losing the findings silently, as happened 1-4 Dec 2026
+          [ "$ok" = 1 ] || { echo "::error::could not publish the findings to main"; exit 1; }
