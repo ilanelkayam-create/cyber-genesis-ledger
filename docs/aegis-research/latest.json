@@ -1,29 +1,21 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-04T18:14:21Z",
+ "generated": "2026-12-05T03:18:47Z",
  "polled": [
   "arxiv",
   "ghsa",
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429",
-  "arxiv-deepfake: HTTP 429",
-  "arxiv-mail: HTTP 429",
-  "arxiv-detect: TimeoutError"
- ],
+ "errors": [],
  "new": [
-  "eprint:2026/1752",
-  "eprint:2022/329",
-  "eprint:2026/1508"
+  "eprint:2026/2275"
  ],
- "new_count": 3,
+ "new_count": 1,
  "by_engine": {
   "guard": 94,
   "dlp": 9,
-  "pqc": 97,
+  "pqc": 98,
   "mail": 40,
   "deepfake": 41,
   "detect": 52,
@@ -7850,6 +7842,17 @@
   }
  },
  "items": [
+  {
+   "id": "eprint:2026/2275",
+   "source": "eprint",
+   "title": "Defeating Time-Average Selfish Mining Across Epoch Boundaries in Nakamoto Consensus",
+   "url": "https://eprint.iacr.org/2026/2275",
+   "published": "Wed, 30 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-05T03:18:47Z"
+  },
   {
    "id": "eprint:2026/1752",
    "source": "eprint",
@@ -18230,5 +18233,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "9092229cb776680a20d9adc33c5665de016df77096dbacf0e54e1c8e391c5ea5"
+ "digest": "216602fa05e99e6d9089e610733f56603186779f452e2067f5d41b7efde88834"
 }
