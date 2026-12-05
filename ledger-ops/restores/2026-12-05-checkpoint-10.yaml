@@ -1,0 +1,9 @@
+# Restore of the exported ledger after PR #185 (5 Dec 2026) merged an older copy of ledger-public/ over the daily
+# cycle's export. The files are put back byte for byte from the daily-ledger bot's own commit; nothing is generated,
+# re-signed or re-stamped. tools/data_rewind.py lets a PR change ledger-public/ only with a file like this, only when
+# every changed file equals source_commit's copy, and only when the export does not get shorter than on main.
+# MERGE BEFORE THE NEXT daily-ledger RUN (6 Dec 2026, cron 06:05 UTC, usually about 07:05 UTC): after that run main
+# has its own newer export and this PR's copy would be older (CI would then refuse it; re-run CI before merging).
+source_commit: b16071896c05332114585b44a813168ea1997a73
+reason: PR #185 removed checkpoint 10, its external anchors (DigiCert, FreeTSA, OpenTimestamps) and 550 events
+files: ledger-public/public (7 files)

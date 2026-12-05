@@ -1,0 +1,14 @@
+# PROPOSAL, needs Neo's approval (merging this PR is the approval). Applied once by the next daily-ledger run.
+# Before that run, Neo should restore the export in a separate commit (this run may not touch ledger-public/):
+#   git checkout b160718 -- ledger-public && git commit -m "ledger: restore export of checkpoint 10 after #185"
+ref: site
+kind: other
+summary: On 5 Dec 2026 between 07:35 UTC and the restore, the public ledger site and mirror showed checkpoint 9 as the newest, although checkpoint 10 had been published at 07:24 UTC; the chain itself was not changed.
+detail: >-
+  The daily cycle of 5 Dec 2026 wrote checkpoint 10 (550 new events) and its external anchors, and the mirror
+  published them at 07:25 UTC. At 07:35 UTC an unrelated code change (#185) was merged with an older copy of the
+  exported files, so the repository and, through the mirror, the public site went back to checkpoint 9. The signed
+  ledger database, which the daily cycle restores from its saved state, kept checkpoint 10 throughout; no event was
+  deleted, edited or re-signed, and the exported files were restored byte for byte from the daily cycle's own commit,
+  including the original timestamp tokens of 5 Dec. CI now refuses any pull request that changes the exported ledger
+  or carries older console data than main (tools/data_rewind.py).
