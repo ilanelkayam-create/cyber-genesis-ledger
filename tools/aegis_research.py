@@ -17,6 +17,8 @@ Sources (each with its own minimum interval, conditional requests, organisationa
   eprint    IACR Cryptology ePrint Archive RSS (metadata only)
   openssh   OpenSSH release notes (latest version and its default key exchange; metadata only)
   atlas     MITRE ATLAS data (version and technique ids; Apache-2.0)
+  ghsa_crypto  GitHub Advisory Database, reviewed advisories for wallet, chain-client and web3 libraries (CC BY 4.0)
+            (the crypto channel, CG-FS-17-ACT C8; arXiv adds a blockchain-security query)
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -46,6 +48,16 @@ ARXIV_QUERIES = {
     "mail": '(abs:phishing OR abs:"business email compromise" OR abs:"social engineering") AND (abs:LLM OR abs:"large language model")',
     "detect": '(abs:"intrusion detection" OR abs:"malware detection" OR abs:"alert triage" OR abs:"threat hunting") AND (abs:LLM OR abs:agent)',
     "supply": '(abs:"model poisoning" OR abs:backdoor OR abs:"supply chain") AND (abs:LLM OR abs:"machine learning model")',
+    "crypto": '(abs:"smart contract" OR abs:DeFi OR abs:blockchain OR abs:"crypto wallet" OR abs:"cross-chain bridge") AND '
+              '(abs:attack OR abs:exploit OR abs:vulnerability OR abs:security)',
+}
+CRYPTO_PACKAGES = {
+    "npm": ["ethers", "web3", "viem", "wagmi", "@solana/web3.js", "@solana/spl-token", "@safe-global/protocol-kit",
+            "@safe-global/api-kit", "bitcoinjs-lib", "@walletconnect/sign-client", "@reown/appkit", "@coinbase/wallet-sdk",
+            "@metamask/sdk", "@ledgerhq/hw-app-eth", "@trezor/connect", "tronweb", "@ton/ton", "@tonconnect/sdk", "xrpl"],
+    "pip": ["web3", "eth-account", "eth-abi", "solana", "solders", "bitcoinlib", "python-bitcoinlib", "tronpy"],
+    "go": ["github.com/ethereum/go-ethereum", "github.com/btcsuite/btcd", "github.com/gagliardetto/solana-go"],
+    "rust": ["solana-sdk", "solana-program", "alloy", "ethers", "bitcoin", "anchor-lang"],
 }
 AI_PACKAGES = {
     "pip": ["langchain", "langchain-core", "langchain-community", "langgraph", "llama-index", "llama-index-core", "transformers",
@@ -70,6 +82,9 @@ ENGINES = {
     "deepfake": re.compile(r"(?i)deepfake|voice clon|synthetic (?:speech|voice|media)|face (?:swap|forgery)|liveness|anti-spoof"),
     "detect": re.compile(r"(?i)intrusion detection|malware|ransomware|anomaly detection|alert triage|threat hunting|SOC\b|EDR|XDR"),
     "supply": re.compile(r"(?i)model poisoning|backdoor|supply[- ]chain|pickle|malicious (?:model|package)|slopsquat|typosquat"),
+    "crypto": re.compile(r"(?i)smart contract|\bDeFi\b|blockchain|crypto(?:currency| wallet| exchange)|\bwallet\b|bridge (?:hack|exploit)|"
+                         r"cross-chain|flash[- ]loan|\bMEV\b|seed phrase|mnemonic|stablecoin|EIP-7702|account abstraction|multisig|"
+                         r"\b(?:Ethereum|Bitcoin|Solana|Tron|Sui|Aptos)\b|\bweb3\b|drainer|oracle manipulation|reentrancy"),
 }
 
 
@@ -187,6 +202,30 @@ def src_ghsa(state: dict) -> tuple[list[dict], list[dict]]:
     return items, advisories
 
 
+def src_ghsa_crypto(state: dict) -> tuple[list[dict], list[dict]]:
+    """Reviewed advisories for wallet, chain-client and web3 libraries (the crypto channel)."""
+    items, advisories = [], []
+    tok = os.environ.get("GITHUB_TOKEN")
+    hdr = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"} | ({"Authorization": f"Bearer {tok}"} if tok else {})
+    for eco, pkgs in CRYPTO_PACKAGES.items():
+        url = "https://api.github.com/advisories?" + urllib.parse.urlencode(
+            {"ecosystem": eco, "type": "reviewed", "per_page": 100, "sort": "published", "direction": "desc", "affects": ",".join(pkgs)})
+        body = fetch(url, state, f"ghsa-crypto-{eco}", hdr)
+        if not body:
+            continue
+        for a in json.loads(body):
+            vulns = [{"package": v.get("package", {}).get("name"), "ecosystem": eco, "range": v.get("vulnerable_version_range"),
+                      "patched": v.get("first_patched_version")} for v in a.get("vulnerabilities", [])]
+            adv = {"ghsa": a.get("ghsa_id"), "cve": a.get("cve_id"), "severity": a.get("severity"), "summary": a.get("summary", "")[:300],
+                   "published": (a.get("published_at") or "")[:10], "vulnerable": vulns, "url": a.get("html_url")}
+            advisories.append(adv)
+            it = item("ghsa", a.get("ghsa_id", ""), a.get("summary", ""), a.get("html_url", ""), adv["published"],
+                      {"severity": adv["severity"], "cve": adv["cve"], "packages": [v["package"] for v in vulns]}, hint="crypto wallet web3")
+            it["engines"] = sorted(set(it["engines"]) | {"crypto"})
+            items.append(it)
+    return items, advisories
+
+
 def src_kev(state: dict) -> list[dict]:
     body = fetch("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json", state, "kev")
     if not body:
@@ -242,7 +281,7 @@ def src_atlas(state: dict) -> dict | None:
     return {"version": ver.group(1).decode() if ver else "", "techniques": ids}
 
 
-SOURCES = [("arxiv", 60, src_arxiv), ("ghsa", 60, src_ghsa), ("kev", 60, src_kev), ("eprint", 60, src_eprint),
+SOURCES = [("arxiv", 60, src_arxiv), ("ghsa", 60, src_ghsa), ("ghsa_crypto", 60, src_ghsa_crypto), ("kev", 60, src_kev), ("eprint", 60, src_eprint),
            ("openssh", 720, src_openssh), ("atlas", 720, src_atlas)]
 
 
@@ -271,6 +310,12 @@ def run(state: dict, out_dir: str, now: datetime) -> dict:
                 byid = {a["ghsa"]: a for a in signals.get("ai_advisories", [])}
                 byid.update({a["ghsa"]: a for a in adv})
                 signals["ai_advisories"] = sorted(byid.values(), key=lambda a: a["published"], reverse=True)[:400]
+        if key == "ghsa_crypto":
+            res, adv = res
+            if adv:
+                byid = {a["ghsa"]: a for a in signals.get("crypto_advisories", [])}
+                byid.update({a["ghsa"]: a for a in adv})
+                signals["crypto_advisories"] = sorted(byid.values(), key=lambda a: a["published"], reverse=True)[:400]
         if key == "openssh" and res:
             signals["openssh"] = res
             continue
@@ -293,7 +338,7 @@ def run(state: dict, out_dir: str, now: datetime) -> dict:
     by_engine = {e: sum(e in i["engines"] for i in kept) for e in ENGINES}
     doc = {"schema": "cg-aegis-research-v1", "generated": now_iso(now), "polled": polled, "errors": state["errors"],
            "new": new[:300], "new_count": len(new), "by_engine": by_engine, "signals": signals, "items": kept,
-           "licences": {"arxiv": "metadata CC0", "ghsa": "CC BY 4.0", "kev": "U.S. Government work", "eprint": "metadata only",
+           "licences": {"arxiv": "metadata CC0", "ghsa": "CC BY 4.0", "ghsa_crypto": "CC BY 4.0", "kev": "U.S. Government work", "eprint": "metadata only",
                         "openssh": "metadata only", "atlas": "Apache-2.0"},
            "note": "Automatic keyword classification of research metadata; not verified analysis."}
     digest = hashlib.sha256(json.dumps([doc["items"], doc["signals"]], sort_keys=True).encode()).hexdigest()
