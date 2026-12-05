@@ -1,25 +1,104 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-05T07:32:34Z",
+ "generated": "2026-12-05T09:10:38Z",
  "polled": [
   "arxiv",
   "ghsa",
+  "ghsa_crypto",
   "kev",
   "eprint"
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2067"
+  "arxiv:2612.05445",
+  "arxiv:2612.04147",
+  "arxiv:2611.39610",
+  "arxiv:2611.38874",
+  "arxiv:2611.37105",
+  "arxiv:2611.36952",
+  "arxiv:2611.35553",
+  "arxiv:2611.24659",
+  "arxiv:2611.21932",
+  "arxiv:2611.21777",
+  "arxiv:2611.21480",
+  "arxiv:2611.20298",
+  "arxiv:2611.17703",
+  "arxiv:2611.16065",
+  "arxiv:2611.15847",
+  "arxiv:2611.14916",
+  "arxiv:2611.12636",
+  "arxiv:2611.12252",
+  "arxiv:2611.05816",
+  "arxiv:2611.04411",
+  "arxiv:2611.01587",
+  "arxiv:2611.00587",
+  "arxiv:2610.41032",
+  "arxiv:2610.39132",
+  "arxiv:2610.36866",
+  "arxiv:2610.34279",
+  "arxiv:2610.34121",
+  "arxiv:2610.32453",
+  "arxiv:2610.32210",
+  "arxiv:2610.31814",
+  "arxiv:2610.26713",
+  "arxiv:2610.26327",
+  "arxiv:2610.25714",
+  "arxiv:2610.24284",
+  "arxiv:2610.21526",
+  "arxiv:2610.20661",
+  "ghsa:GHSA-8vv3-6qpc-gpw6",
+  "ghsa:GHSA-qj3p-xc97-xw74",
+  "ghsa:GHSA-33qr-m49q-rxfx",
+  "ghsa:GHSA-8rgj-285w-qcq4",
+  "ghsa:GHSA-jcxm-7wvp-g6p5",
+  "ghsa:GHSA-8m45-2rjm-j347",
+  "ghsa:GHSA-27v7-qhfv-rqq8",
+  "ghsa:GHSA-5hr4-253g-cpx2",
+  "ghsa:GHSA-3qwc-47jf-5rf7",
+  "ghsa:GHSA-rqr8-pxh7-cq3g",
+  "ghsa:GHSA-v65g-f3cj-fjp4",
+  "ghsa:GHSA-m6j8-rg6r-7mv8",
+  "ghsa:GHSA-2gjw-fg97-vg3r",
+  "ghsa:GHSA-689v-6xwf-5jf3",
+  "ghsa:GHSA-mq3p-rrmp-79jg",
+  "ghsa:GHSA-mr7q-c9w9-wh4h",
+  "ghsa:GHSA-q26p-9cq4-7fc2",
+  "ghsa:GHSA-27vh-h6mc-q6g8",
+  "ghsa:GHSA-4xc9-8hmq-j652",
+  "ghsa:GHSA-3jgf-r68h-xfqm",
+  "ghsa:GHSA-v9jh-j8px-98vq",
+  "ghsa:GHSA-ppjg-v974-84cm",
+  "ghsa:GHSA-2chg-86hq-7w38",
+  "ghsa:GHSA-rqmg-hrg4-fm69",
+  "ghsa:GHSA-wjxw-gh3m-7pm5",
+  "ghsa:GHSA-p5gc-957x-gfw9",
+  "ghsa:GHSA-vrcc-g6vj-mh5w",
+  "ghsa:GHSA-pvx3-gm3c-gmpr",
+  "ghsa:GHSA-vmf7-hmh6-vv57",
+  "ghsa:GHSA-5m8f-chrv-7rw5",
+  "ghsa:GHSA-59hh-656j-3p7v",
+  "ghsa:GHSA-9856-9gg9-qcmq",
+  "ghsa:GHSA-9h4h-8w5p-f28w",
+  "ghsa:GHSA-xw37-57qp-9mm4",
+  "ghsa:GHSA-r33q-22hv-j29q",
+  "ghsa:GHSA-m6gx-rhvj-fh52",
+  "ghsa:GHSA-jm5c-rv3w-w83m",
+  "ghsa:GHSA-69v6-xc2j-r2jf",
+  "ghsa:GHSA-v592-xf75-856p",
+  "ghsa:GHSA-qr2j-wrhx-4829",
+  "ghsa:GHSA-429q-fhh4-r6hj",
+  "ghsa:GHSA-c6rc-8jpp-2fgc"
  ],
- "new_count": 1,
+ "new_count": 78,
  "by_engine": {
-  "guard": 94,
-  "dlp": 9,
-  "pqc": 99,
+  "guard": 95,
+  "dlp": 11,
+  "pqc": 100,
   "mail": 40,
-  "deepfake": 41,
-  "detect": 52,
-  "supply": 397
+  "deepfake": 42,
+  "detect": 54,
+  "supply": 398,
+  "crypto": 89
  },
  "signals": {
   "ai_advisories": [
@@ -7839,9 +7918,2488 @@
     "AML.T0112.000",
     "AML.T0112.001"
    ]
-  }
+  },
+  "crypto_advisories": [
+   {
+    "ghsa": "GHSA-8vv3-6qpc-gpw6",
+    "cve": "CVE-2026-107846",
+    "severity": "critical",
+    "summary": "bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list",
+    "published": "2026-11-10",
+    "vulnerable": [
+     {
+      "package": "bitcoinjs-lib",
+      "ecosystem": "npm",
+      "range": ">= 2.3.0, < 5.2.1",
+      "patched": "5.2.1"
+     },
+     {
+      "package": "bitcoinjs-lib",
+      "ecosystem": "npm",
+      "range": ">= 6.0.0, < 6.1.8",
+      "patched": "6.1.8"
+     },
+     {
+      "package": "bitcoinjs-lib",
+      "ecosystem": "npm",
+      "range": ">= 7.0.0-rc.0, < 7.0.2",
+      "patched": "7.0.2"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-8vv3-6qpc-gpw6"
+   },
+   {
+    "ghsa": "GHSA-429q-fhh4-r6hj",
+    "cve": null,
+    "severity": "high",
+    "summary": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
+    "published": "2026-05-13",
+    "vulnerable": [
+     {
+      "package": "anchor-lang",
+      "ecosystem": "rust",
+      "range": "= 1.0.0-rc.1",
+      "patched": "1.0.0-rc.2"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj"
+   },
+   {
+    "ghsa": "GHSA-c6rc-8jpp-2fgc",
+    "cve": "CVE-2026-45137",
+    "severity": "high",
+    "summary": "Anchor: Program<'info, System> is not properly validated",
+    "published": "2026-05-13",
+    "vulnerable": [
+     {
+      "package": "anchor-lang",
+      "ecosystem": "rust",
+      "range": ">= 1.0.0, < 1.0.2",
+      "patched": "1.0.2"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc"
+   },
+   {
+    "ghsa": "GHSA-5hr4-253g-cpx2",
+    "cve": "CVE-2026-40072",
+    "severity": "medium",
+    "summary": "web3.py: SSRF via CCIP Read (EIP-3668) OffchainLookup URL handling",
+    "published": "2026-04-04",
+    "vulnerable": [
+     {
+      "package": "web3",
+      "ecosystem": "pip",
+      "range": ">= 6.0.0b3, < 7.15.0",
+      "patched": "7.15.0"
+     },
+     {
+      "package": "web3",
+      "ecosystem": "pip",
+      "range": "= 8.0.0b1",
+      "patched": "8.0.0b2"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-5hr4-253g-cpx2"
+   },
+   {
+    "ghsa": "GHSA-m6j8-rg6r-7mv8",
+    "cve": "CVE-2026-26315",
+    "severity": "medium",
+    "summary": "Go Ethereum Improperly Validates the ECIES Public Key in RLPx Handshake",
+    "published": "2026-02-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.16.8",
+      "patched": "1.16.9"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-m6j8-rg6r-7mv8"
+   },
+   {
+    "ghsa": "GHSA-2gjw-fg97-vg3r",
+    "cve": "CVE-2026-26314",
+    "severity": "high",
+    "summary": "Go Ethereum affected by DoS via malicious p2p message",
+    "published": "2026-02-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.16.8",
+      "patched": "1.16.9"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-2gjw-fg97-vg3r"
+   },
+   {
+    "ghsa": "GHSA-689v-6xwf-5jf3",
+    "cve": "CVE-2026-26313",
+    "severity": "medium",
+    "summary": "Go Ethereum affected by DoS via malicious p2p message",
+    "published": "2026-02-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.17.0",
+      "patched": "1.17.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-689v-6xwf-5jf3"
+   },
+   {
+    "ghsa": "GHSA-mq3p-rrmp-79jg",
+    "cve": "CVE-2026-22868",
+    "severity": "high",
+    "summary": "go-ethereum is vulnerable to high CPU usage leading to DoS via malicious p2p message",
+    "published": "2026-01-13",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.16.7",
+      "patched": "1.16.8"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-mq3p-rrmp-79jg"
+   },
+   {
+    "ghsa": "GHSA-mr7q-c9w9-wh4h",
+    "cve": "CVE-2026-22862",
+    "severity": "high",
+    "summary": "go-ethereum is vulnerable to DoS via malicious p2p message affecting a vulnerable node",
+    "published": "2026-01-13",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.16.7",
+      "patched": "1.16.8"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-mr7q-c9w9-wh4h"
+   },
+   {
+    "ghsa": "GHSA-qj3p-xc97-xw74",
+    "cve": null,
+    "severity": "medium",
+    "summary": "MetaMask SDK indirectly exposed via malicious debug@4.4.2 dependency",
+    "published": "2025-09-15",
+    "vulnerable": [
+     {
+      "package": "@metamask/sdk",
+      "ecosystem": "npm",
+      "range": ">= 0.16.0, <= 0.33.0",
+      "patched": "0.33.1"
+     },
+     {
+      "package": "@metamask/sdk-react",
+      "ecosystem": "npm",
+      "range": ">= 0.16.0, <= 0.33.0",
+      "patched": "0.33.1"
+     },
+     {
+      "package": "@metamask/sdk-communication-layer",
+      "ecosystem": "npm",
+      "range": ">= 0.16.0, <= 0.33.0",
+      "patched": "0.33.1"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-qj3p-xc97-xw74"
+   },
+   {
+    "ghsa": "GHSA-33qr-m49q-rxfx",
+    "cve": "CVE-2025-32965",
+    "severity": "critical",
+    "summary": "Compromised xrpl.js versions 4.2.1, 4.2.2, 4.2.3, 4.2.4, and 2.14.2",
+    "published": "2025-04-22",
+    "vulnerable": [
+     {
+      "package": "xrpl",
+      "ecosystem": "npm",
+      "range": ">= 4.2.1, < 4.2.5",
+      "patched": "4.2.5"
+     },
+     {
+      "package": "xrpl",
+      "ecosystem": "npm",
+      "range": "= 2.14.2",
+      "patched": "2.14.3"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-33qr-m49q-rxfx"
+   },
+   {
+    "ghsa": "GHSA-8rgj-285w-qcq4",
+    "cve": null,
+    "severity": "high",
+    "summary": "Unknown vulnerability in Coinbase Wallet SDK",
+    "published": "2025-02-10",
+    "vulnerable": [
+     {
+      "package": "@coinbase/wallet-sdk",
+      "ecosystem": "npm",
+      "range": ">= 4.0.0-beta.0, < 4.3.0",
+      "patched": "4.3.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-8rgj-285w-qcq4"
+   },
+   {
+    "ghsa": "GHSA-q26p-9cq4-7fc2",
+    "cve": "CVE-2025-24883",
+    "severity": "medium",
+    "summary": "Go Ethereum vulnerable to DoS via malicious p2p message",
+    "published": "2025-01-30",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": ">= 1.14.0, < 1.14.13",
+      "patched": "1.14.13"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-q26p-9cq4-7fc2"
+   },
+   {
+    "ghsa": "GHSA-jcxm-7wvp-g6p5",
+    "cve": "CVE-2024-54134",
+    "severity": "high",
+    "summary": "Modified package published to npm, containing malware that exfiltrates private key material",
+    "published": "2024-12-04",
+    "vulnerable": [
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.95.6, < 1.95.8",
+      "patched": "1.95.8"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5"
+   },
+   {
+    "ghsa": "GHSA-27vh-h6mc-q6g8",
+    "cve": "CVE-2024-38365",
+    "severity": "high",
+    "summary": "btcd did not correctly re-implement Bitcoin Core's \"FindAndDelete()\" functionality",
+    "published": "2024-10-10",
+    "vulnerable": [
+     {
+      "package": "github.com/btcsuite/btcd",
+      "ecosystem": "go",
+      "range": "< 0.24.2-beta.rc1",
+      "patched": "0.24.2-beta.rc1"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-27vh-h6mc-q6g8"
+   },
+   {
+    "ghsa": "GHSA-4xc9-8hmq-j652",
+    "cve": "CVE-2024-32972",
+    "severity": "high",
+    "summary": "go-ethereum vulnerable to DoS via malicious p2p message",
+    "published": "2024-05-06",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.13.15",
+      "patched": "1.13.15"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-4xc9-8hmq-j652"
+   },
+   {
+    "ghsa": "GHSA-3jgf-r68h-xfqm",
+    "cve": "CVE-2024-34478",
+    "severity": "medium",
+    "summary": "btcd susceptible to consensus failures",
+    "published": "2024-05-05",
+    "vulnerable": [
+     {
+      "package": "github.com/btcsuite/btcd",
+      "ecosystem": "go",
+      "range": "< 0.24.0",
+      "patched": "0.24.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-3jgf-r68h-xfqm"
+   },
+   {
+    "ghsa": "GHSA-8m45-2rjm-j347",
+    "cve": "CVE-2024-30253",
+    "severity": "high",
+    "summary": "Handling untrusted input can result in a crash, leading to loss of availability / denial of service",
+    "published": "2024-04-17",
+    "vulnerable": [
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.91.0, < 1.91.3",
+      "patched": "1.91.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.90, < 1.90.2",
+      "patched": "1.90.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.89, < 1.89.2",
+      "patched": "1.89.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.88.0",
+      "patched": "1.88.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.87.0, < 1.87.7",
+      "patched": "1.87.7"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.86.0",
+      "patched": "1.86.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.85.0",
+      "patched": "1.85.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.84.0",
+      "patched": "1.84.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.83.0",
+      "patched": "1.83.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.82.0",
+      "patched": "1.82.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.81.0",
+      "patched": "1.81.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.80.0",
+      "patched": "1.80.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.79.0",
+      "patched": "1.79.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.78, < 1.78.8",
+      "patched": "1.78.8"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.77, < 1.77.4",
+      "patched": "1.77.4"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.76.0",
+      "patched": "1.76.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.75.0",
+      "patched": "1.75.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.74.0",
+      "patched": "1.74.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.73.0, < 1.73.5",
+      "patched": "1.73.5"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.72.0",
+      "patched": "1.72.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.71.0",
+      "patched": "1.71.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.70.0, < 1.70.4",
+      "patched": "1.70.4"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.69.0",
+      "patched": "1.69.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.68.0, < 1.68.2",
+      "patched": "1.68.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.67.0, < 1.67.3",
+      "patched": "1.67.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.66.0, < 1.66.6",
+      "patched": "1.66.6"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.65.0",
+      "patched": "1.65.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.64.0",
+      "patched": "1.64.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.63.0, < 1.63.2",
+      "patched": "1.63.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.62.0, < 1.62.2",
+      "patched": "1.62.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.61.0, < 1.61.2",
+      "patched": "1.61.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.60.0",
+      "patched": "1.60.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.59.0, < 1.59.2",
+      "patched": "1.59.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.58.0",
+      "patched": "1.58.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.57.0",
+      "patched": "1.57.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.56.0, < 1.56.3",
+      "patched": "1.56.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.55.0",
+      "patched": "1.55.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.54.0, < 1.54.2",
+      "patched": "1.54.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.53.0",
+      "patched": "1.53.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.52.0",
+      "patched": "1.52.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.51.0",
+      "patched": "1.51.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.50.0, < 1.50.2",
+      "patched": "1.50.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.49.0",
+      "patched": "1.49.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.48.0",
+      "patched": "1.48.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.47.0, < 1.47.5",
+      "patched": "1.47.5"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.46.0",
+      "patched": "1.46.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.45.0",
+      "patched": "1.45.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.44.0, < 1.44.4",
+      "patched": "1.44.4"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.43.0, < 1.43.7",
+      "patched": "1.43.7"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.42.0",
+      "patched": "1.42.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.41.0, < 1.41.11",
+      "patched": "1.41.11"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.40.0, < 1.40.2",
+      "patched": "1.40.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.39.0, < 1.39.2",
+      "patched": "1.39.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.38.0",
+      "patched": "1.38.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.37.0, < 1.37.3",
+      "patched": "1.37.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.36.0",
+      "patched": "1.36.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.35.0, < 1.35.2",
+      "patched": "1.35.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.34.0",
+      "patched": "1.34.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.33.0",
+      "patched": "1.33.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.32.0, < 1.32.2",
+      "patched": "1.32.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.31.0",
+      "patched": "1.31.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.30.0, < 1.30.3",
+      "patched": "1.30.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.29.0, < 1.29.4",
+      "patched": "1.29.4"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.28.0",
+      "patched": "1.28.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.27.0",
+      "patched": "1.27.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.26.0",
+      "patched": "1.26.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.25.0",
+      "patched": "1.25.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.24.0, < 1.24.3",
+      "patched": "1.24.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.23.0",
+      "patched": "1.23.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.22.0",
+      "patched": "1.22.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.21.0",
+      "patched": "1.21.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.20.0, < 1.20.3",
+      "patched": "1.20.3"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.19.0",
+      "patched": "1.19.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.18.0",
+      "patched": "1.18.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.17.0",
+      "patched": "1.17.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.16.0, < 1.16.2",
+      "patched": "1.16.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.15.0",
+      "patched": "1.15.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.14.0",
+      "patched": "1.14.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.13.0",
+      "patched": "1.13.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.12.0",
+      "patched": "1.12.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.11.0",
+      "patched": "1.11.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.10.0, < 1.10.2",
+      "patched": "1.10.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.9.0, < 1.9.2",
+      "patched": "1.9.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.8.0",
+      "patched": "1.8.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.7.0, < 1.7.2",
+      "patched": "1.7.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.6.0",
+      "patched": "1.6.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.5.0",
+      "patched": "1.5.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.4.0",
+      "patched": "1.4.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "= 1.3.0",
+      "patched": "1.3.1"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.2.0, < 1.2.8",
+      "patched": "1.2.8"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": ">= 1.1.0, < 1.1.2",
+      "patched": "1.1.2"
+     },
+     {
+      "package": "@solana/web3.js",
+      "ecosystem": "npm",
+      "range": "< 1.0.1",
+      "patched": "1.0.1"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-8m45-2rjm-j347"
+   },
+   {
+    "ghsa": "GHSA-3qwc-47jf-5rf7",
+    "cve": null,
+    "severity": "medium",
+    "summary": "eth-abi is vulnerable to recursive DoS",
+    "published": "2024-03-05",
+    "vulnerable": [
+     {
+      "package": "eth-abi",
+      "ecosystem": "pip",
+      "range": "<= 5.0.0",
+      "patched": "5.0.1"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-3qwc-47jf-5rf7"
+   },
+   {
+    "ghsa": "GHSA-rqr8-pxh7-cq3g",
+    "cve": null,
+    "severity": "medium",
+    "summary": "Ethereum ABI decoder DoS when parsing ZST",
+    "published": "2023-11-24",
+    "vulnerable": [
+     {
+      "package": "eth-abi",
+      "ecosystem": "pip",
+      "range": "< 4.2.0",
+      "patched": "4.2.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-rqr8-pxh7-cq3g"
+   },
+   {
+    "ghsa": "GHSA-v9jh-j8px-98vq",
+    "cve": "CVE-2023-42319",
+    "severity": "high",
+    "summary": "go-ethereum vulnerable to denial of service via crafted GraphQL query",
+    "published": "2023-10-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.13.4",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-v9jh-j8px-98vq"
+   },
+   {
+    "ghsa": "GHSA-ppjg-v974-84cm",
+    "cve": "CVE-2023-40591",
+    "severity": "high",
+    "summary": "Go-Ethereum vulnerable to denial of service via malicious p2p message",
+    "published": "2023-09-06",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.12.1-stable",
+      "patched": "1.12.1-stable"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-ppjg-v974-84cm"
+   },
+   {
+    "ghsa": "GHSA-2chg-86hq-7w38",
+    "cve": "CVE-2022-44797",
+    "severity": "critical",
+    "summary": "btcd mishandles witness size checking",
+    "published": "2022-11-07",
+    "vulnerable": [
+     {
+      "package": "github.com/lightningnetwork/lnd",
+      "ecosystem": "go",
+      "range": "< 0.15.2-beta",
+      "patched": "0.15.2-beta"
+     },
+     {
+      "package": "github.com/btcsuite/btcd",
+      "ecosystem": "go",
+      "range": "< 0.23.2",
+      "patched": "0.23.2"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-2chg-86hq-7w38"
+   },
+   {
+    "ghsa": "GHSA-v65g-f3cj-fjp4",
+    "cve": "CVE-2022-1930",
+    "severity": "medium",
+    "summary": "Regular expression denial of service in eth-account",
+    "published": "2022-08-23",
+    "vulnerable": [
+     {
+      "package": "eth-account",
+      "ecosystem": "pip",
+      "range": "< 0.5.9",
+      "patched": "0.5.9"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-v65g-f3cj-fjp4"
+   },
+   {
+    "ghsa": "GHSA-rqmg-hrg4-fm69",
+    "cve": "CVE-2022-37450",
+    "severity": "medium",
+    "summary": "Go Ethereum allows attackers to use manipulation of time-difference values to achieve replacement of main-chain blocks",
+    "published": "2022-08-06",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.10.21",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-rqmg-hrg4-fm69"
+   },
+   {
+    "ghsa": "GHSA-wjxw-gh3m-7pm5",
+    "cve": "CVE-2022-29177",
+    "severity": "medium",
+    "summary": "DoS via malicious p2p message in Go Ethereum",
+    "published": "2022-05-24",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.10.17",
+      "patched": "1.10.17"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-wjxw-gh3m-7pm5"
+   },
+   {
+    "ghsa": "GHSA-p5gc-957x-gfw9",
+    "cve": "CVE-2018-12018",
+    "severity": "high",
+    "summary": "Go Ethereum LES protocol implementation vulnerable to Denial of Service",
+    "published": "2022-05-14",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.8.11",
+      "patched": "1.8.11"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-p5gc-957x-gfw9"
+   },
+   {
+    "ghsa": "GHSA-vrcc-g6vj-mh5w",
+    "cve": "CVE-2021-42219",
+    "severity": "high",
+    "summary": "Denial of service in go-ethereum",
+    "published": "2022-03-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.10.9",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-vrcc-g6vj-mh5w"
+   },
+   {
+    "ghsa": "GHSA-pvx3-gm3c-gmpr",
+    "cve": "CVE-2022-23327",
+    "severity": "high",
+    "summary": "Denial of Service in Go-Ethereum",
+    "published": "2022-03-05",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.10.12",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-pvx3-gm3c-gmpr"
+   },
+   {
+    "ghsa": "GHSA-vmf7-hmh6-vv57",
+    "cve": "CVE-2022-23328",
+    "severity": "high",
+    "summary": "Denial of Service in Go-Ethereum",
+    "published": "2022-03-05",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.10.16",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-vmf7-hmh6-vv57"
+   },
+   {
+    "ghsa": "GHSA-5m8f-chrv-7rw5",
+    "cve": "CVE-2021-43668",
+    "severity": "medium",
+    "summary": "Denial of Service in Go-Ethereum",
+    "published": "2021-11-23",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "<= 1.10.9",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-5m8f-chrv-7rw5"
+   },
+   {
+    "ghsa": "GHSA-59hh-656j-3p7v",
+    "cve": "CVE-2021-41173",
+    "severity": "medium",
+    "summary": "Geth Node Vulnerable to DoS via maliciously crafted p2p message ",
+    "published": "2021-10-25",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.10.9",
+      "patched": "1.10.9"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-59hh-656j-3p7v"
+   },
+   {
+    "ghsa": "GHSA-9856-9gg9-qcmq",
+    "cve": "CVE-2021-39137",
+    "severity": "medium",
+    "summary": "Ethereum Contains Consensus Flaw During Block Processing",
+    "published": "2021-08-30",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": ">= 1.10.0, < 1.10.8",
+      "patched": "1.10.8"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-9856-9gg9-qcmq"
+   },
+   {
+    "ghsa": "GHSA-9h4h-8w5p-f28w",
+    "cve": "CVE-2018-19184",
+    "severity": "high",
+    "summary": "Go Ethereum Denial of Service",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.8.14",
+      "patched": "1.8.14"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-9h4h-8w5p-f28w"
+   },
+   {
+    "ghsa": "GHSA-xw37-57qp-9mm4",
+    "cve": "CVE-2020-26265",
+    "severity": "medium",
+    "summary": "Consensus flaw during block processing in github.com/ethereum/go-ethereum",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": ">= 1.9.4, < 1.9.20",
+      "patched": "1.9.20"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-xw37-57qp-9mm4"
+   },
+   {
+    "ghsa": "GHSA-r33q-22hv-j29q",
+    "cve": "CVE-2020-26264",
+    "severity": "medium",
+    "summary": "Denial of service in github.com/ethereum/go-ethereum",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.9.25",
+      "patched": "1.9.25"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-r33q-22hv-j29q"
+   },
+   {
+    "ghsa": "GHSA-m6gx-rhvj-fh52",
+    "cve": null,
+    "severity": "critical",
+    "summary": "Denial of service in go-ethereum due to CVE-2020-28362",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.9.24",
+      "patched": "1.9.24"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-m6gx-rhvj-fh52"
+   },
+   {
+    "ghsa": "GHSA-jm5c-rv3w-w83m",
+    "cve": "CVE-2020-26242",
+    "severity": "medium",
+    "summary": "Denial of service in geth",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": ">= 1.9.16, < 1.9.18",
+      "patched": "1.9.18"
+     },
+     {
+      "package": "github.com/holiman/uint256",
+      "ecosystem": "go",
+      "range": ">= 0.1.0, < 1.1.1",
+      "patched": "1.1.1"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-jm5c-rv3w-w83m"
+   },
+   {
+    "ghsa": "GHSA-69v6-xc2j-r2jf",
+    "cve": "CVE-2020-26241",
+    "severity": "medium",
+    "summary": "Shallow copy bug in geth",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": ">= 1.9.7, < 1.9.17",
+      "patched": "1.9.17"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-69v6-xc2j-r2jf"
+   },
+   {
+    "ghsa": "GHSA-v592-xf75-856p",
+    "cve": "CVE-2020-26240",
+    "severity": "medium",
+    "summary": "Erroneous Proof of Work calculation in geth",
+    "published": "2021-06-29",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.9.24",
+      "patched": "1.9.24"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-v592-xf75-856p"
+   },
+   {
+    "ghsa": "GHSA-qr2j-wrhx-4829",
+    "cve": "CVE-2018-16733",
+    "severity": "high",
+    "summary": "Go Ethereum Improper Input Validation",
+    "published": "2021-05-18",
+    "vulnerable": [
+     {
+      "package": "github.com/ethereum/go-ethereum",
+      "ecosystem": "go",
+      "range": "< 1.8.14",
+      "patched": "1.8.14"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829"
+   },
+   {
+    "ghsa": "GHSA-27v7-qhfv-rqq8",
+    "cve": null,
+    "severity": "low",
+    "summary": "Insecure Credential Storage in web3",
+    "published": "2019-05-30",
+    "vulnerable": [
+     {
+      "package": "web3",
+      "ecosystem": "npm",
+      "range": "<= 1.5.2",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-27v7-qhfv-rqq8"
+   }
+  ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.05445",
+   "source": "arxiv",
+   "title": "CrossDID: Privacy-preserving and Accountable Cross-chain Decentralized Identity Management with Proactive Committees",
+   "url": "https://arxiv.org/abs/2612.05445v1",
+   "published": "2026-12-03",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2612.04147",
+   "source": "arxiv",
+   "title": "Assessing the Robustness of LLM-Based Oracles for Blockchain-Based Services",
+   "url": "https://arxiv.org/abs/2612.04147v1",
+   "published": "2026-12-02",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.39610",
+   "source": "arxiv",
+   "title": "Sunk Slippage Is Not a General Cost: A Structural Census of 901 DeFi Exploit Proofs-of-Concept",
+   "url": "https://arxiv.org/abs/2611.39610v1",
+   "published": "2026-11-29",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.38874",
+   "source": "arxiv",
+   "title": "Confidential Model Sharing Protocol for Distributed Transfer Learning and Blockchain-Governed Access",
+   "url": "https://arxiv.org/abs/2611.38874v1",
+   "published": "2026-11-28",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.37105",
+   "source": "arxiv",
+   "title": "LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale",
+   "url": "https://arxiv.org/abs/2611.37105v1",
+   "published": "2026-11-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.36952",
+   "source": "arxiv",
+   "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
+   "url": "https://arxiv.org/abs/2611.36952v1",
+   "published": "2026-11-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.35553",
+   "source": "arxiv",
+   "title": "Incentive-Driven Access Control Framework with Smart Contracts for Secure P2P Networks",
+   "url": "https://arxiv.org/abs/2611.35553v1",
+   "published": "2026-11-26",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.24659",
+   "source": "arxiv",
+   "title": "ChainIT Transaction Truth: Stablecoins, Web3 Wallets, and Multi-Rail Commerce. A Zero-Trust Control Plane for Verified Identity, Organizational Authority, Runtime Compliance, Secure Wallet Execution, and Immutable Settlement Evidence",
+   "url": "https://arxiv.org/abs/2611.24659v1",
+   "published": "2026-11-18",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.21932",
+   "source": "arxiv",
+   "title": "V2V Communications Using Blockchain-Enabled 6G Technology and Federated Learning",
+   "url": "https://arxiv.org/abs/2611.21932v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.21777",
+   "source": "arxiv",
+   "title": "LLMs as Validators for Cross-Chain Bridges: Evaluating Source-Level and Transaction-Level Attack Detection on Solana",
+   "url": "https://arxiv.org/abs/2611.21777v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.21480",
+   "source": "arxiv",
+   "title": "RESILAGENT: A Three-Pillar Architecture for Cyber-Physical Resilience in Electrical Power and Energy Systems",
+   "url": "https://arxiv.org/abs/2611.21480v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto",
+    "supply"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.20298",
+   "source": "arxiv",
+   "title": "Type-Confusion Security",
+   "url": "https://arxiv.org/abs/2611.20298v1",
+   "published": "2026-11-15",
+   "engines": [
+    "crypto",
+    "guard"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.17703",
+   "source": "arxiv",
+   "title": "iGRAIL: Blockchain-Based Generative Federated Learning for Trustworthy Healthcare Intelligence",
+   "url": "https://arxiv.org/abs/2611.17703v1",
+   "published": "2026-11-13",
+   "engines": [
+    "crypto",
+    "dlp"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.16065",
+   "source": "arxiv",
+   "title": "Tokenized Reward Systems for Federated Learning: The Privacy vs. Fairness Tradeoff",
+   "url": "https://arxiv.org/abs/2611.16065v1",
+   "published": "2026-11-11",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.15847",
+   "source": "arxiv",
+   "title": "SoK: Design Choices in Tendermint BFT Consensus",
+   "url": "https://arxiv.org/abs/2611.15847v1",
+   "published": "2026-11-11",
+   "engines": [
+    "crypto",
+    "deepfake"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.14916",
+   "source": "arxiv",
+   "title": "CuEVM: Scaling Smart Contract Execution on GPUs",
+   "url": "https://arxiv.org/abs/2611.14916v1",
+   "published": "2026-11-11",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.12636",
+   "source": "arxiv",
+   "title": "BioBind: Binding Biometric Deduplication to Zero-Knowledge Authentication",
+   "url": "https://arxiv.org/abs/2611.12636v1",
+   "published": "2026-11-09",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.12252",
+   "source": "arxiv",
+   "title": "Lessons Not Learned: Why Cross-Chain Bridges Keep Losing Billions the Same Way",
+   "url": "https://arxiv.org/abs/2611.12252v1",
+   "published": "2026-11-09",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.05816",
+   "source": "arxiv",
+   "title": "GRIDSHIELD: Verifiable Grid Feasibility and Manipulation Resistance in Privacy-Preserving Peer-to-Peer Energy Trading",
+   "url": "https://arxiv.org/abs/2611.05816v1",
+   "published": "2026-11-04",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.04411",
+   "source": "arxiv",
+   "title": "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
+   "url": "https://arxiv.org/abs/2611.04411v2",
+   "published": "2026-11-03",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.01587",
+   "source": "arxiv",
+   "title": "Attack Patterns in Cross-chain Bridges: A Trust-based Empirical Analysis",
+   "url": "https://arxiv.org/abs/2611.01587v1",
+   "published": "2026-11-01",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2611.00587",
+   "source": "arxiv",
+   "title": "Price is Only the Symptom: Understanding and Analyzing Economic-State Manipulation Vulnerabilities in DeFi",
+   "url": "https://arxiv.org/abs/2611.00587v1",
+   "published": "2026-10-31",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.41032",
+   "source": "arxiv",
+   "title": "An Incentive-Aligned Trust-Centric Coordination Layer for Heterogeneous Blockchain Interoperability",
+   "url": "https://arxiv.org/abs/2610.41032v1",
+   "published": "2026-10-29",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.39132",
+   "source": "arxiv",
+   "title": "DICE: Decentralized Incentive-driven Federated Learning for Efficient & Scalable Customization of Pretrained Models in Web3",
+   "url": "https://arxiv.org/abs/2610.39132v1",
+   "published": "2026-10-29",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.36866",
+   "source": "arxiv",
+   "title": "UniPCH: A Unified Framework for Cross-Chain Payments via Payment Channel Hubs",
+   "url": "https://arxiv.org/abs/2610.36866v2",
+   "published": "2026-10-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.34279",
+   "source": "arxiv",
+   "title": "Decentralized Medical Data Sharing with Off-chain Storage and View-based Access Control",
+   "url": "https://arxiv.org/abs/2610.34279v1",
+   "published": "2026-10-25",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.34121",
+   "source": "arxiv",
+   "title": "BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics",
+   "url": "https://arxiv.org/abs/2610.34121v1",
+   "published": "2026-10-25",
+   "engines": [
+    "crypto",
+    "detect"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.32453",
+   "source": "arxiv",
+   "title": "Beyond Copying: Lifelong Smart Contract Security Task Construction via Protocol Mutation",
+   "url": "https://arxiv.org/abs/2610.32453v1",
+   "published": "2026-10-23",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.32210",
+   "source": "arxiv",
+   "title": "Tracing Money Laundering Across DeFi, Bridges, and Mixers on Ethereum",
+   "url": "https://arxiv.org/abs/2610.32210v1",
+   "published": "2026-10-23",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.31814",
+   "source": "arxiv",
+   "title": "SILMARILS-MV: Information-Theoretically Secure Multi-Verifier Signatures with Dealer-Free Key Issuance and Linear Aggregation for Permissioned Blockchains",
+   "url": "https://arxiv.org/abs/2610.31814v1",
+   "published": "2026-10-22",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.26713",
+   "source": "arxiv",
+   "title": "Proof-of-Machine-Learning-Inference: Mining Knowledge, Not Hashes",
+   "url": "https://arxiv.org/abs/2610.26713v1",
+   "published": "2026-10-19",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.26327",
+   "source": "arxiv",
+   "title": "Fortress: Fork Resistant Transparency logs Relying on Social graph Structure",
+   "url": "https://arxiv.org/abs/2610.26327v1",
+   "published": "2026-10-19",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.25714",
+   "source": "arxiv",
+   "title": "Peer-Relative Trust-Guided Update Screening for Robust Semi-Decentralized Federated Learning under Label-Flipping Attacks",
+   "url": "https://arxiv.org/abs/2610.25714v3",
+   "published": "2026-10-19",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.24284",
+   "source": "arxiv",
+   "title": "Empirical Analysis of TEE-Enabled Rollup Designs",
+   "url": "https://arxiv.org/abs/2610.24284v1",
+   "published": "2026-10-16",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.21526",
+   "source": "arxiv",
+   "title": "On the Robustness of Gossip Protocols in Modern Blockchains",
+   "url": "https://arxiv.org/abs/2610.21526v1",
+   "published": "2026-10-15",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "arxiv:2610.20661",
+   "source": "arxiv",
+   "title": "Hybrid DeepXAI Fusion Network for Interpretable Big Data Analytics and Secure Cloud Decision-Making Systems",
+   "url": "https://arxiv.org/abs/2610.20661v1",
+   "published": "2026-10-14",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-8vv3-6qpc-gpw6",
+   "source": "ghsa",
+   "title": "bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list",
+   "url": "https://github.com/advisories/GHSA-8vv3-6qpc-gpw6",
+   "published": "2026-11-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-107846",
+   "packages": [
+    "bitcoinjs-lib",
+    "bitcoinjs-lib",
+    "bitcoinjs-lib"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-qj3p-xc97-xw74",
+   "source": "ghsa",
+   "title": "MetaMask SDK indirectly exposed via malicious debug@4.4.2 dependency",
+   "url": "https://github.com/advisories/GHSA-qj3p-xc97-xw74",
+   "published": "2025-09-15",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "@metamask/sdk",
+    "@metamask/sdk-react",
+    "@metamask/sdk-communication-layer"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-33qr-m49q-rxfx",
+   "source": "ghsa",
+   "title": "Compromised xrpl.js versions 4.2.1, 4.2.2, 4.2.3, 4.2.4, and 2.14.2",
+   "url": "https://github.com/advisories/GHSA-33qr-m49q-rxfx",
+   "published": "2025-04-22",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-32965",
+   "packages": [
+    "xrpl",
+    "xrpl"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-8rgj-285w-qcq4",
+   "source": "ghsa",
+   "title": "Unknown vulnerability in Coinbase Wallet SDK",
+   "url": "https://github.com/advisories/GHSA-8rgj-285w-qcq4",
+   "published": "2025-02-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "@coinbase/wallet-sdk"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-jcxm-7wvp-g6p5",
+   "source": "ghsa",
+   "title": "Modified package published to npm, containing malware that exfiltrates private key material",
+   "url": "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5",
+   "published": "2024-12-04",
+   "engines": [
+    "crypto",
+    "detect",
+    "dlp"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-54134",
+   "packages": [
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-8m45-2rjm-j347",
+   "source": "ghsa",
+   "title": "Handling untrusted input can result in a crash, leading to loss of availability / denial of service",
+   "url": "https://github.com/advisories/GHSA-8m45-2rjm-j347",
+   "published": "2024-04-17",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-30253",
+   "packages": [
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-27v7-qhfv-rqq8",
+   "source": "ghsa",
+   "title": "Insecure Credential Storage in web3",
+   "url": "https://github.com/advisories/GHSA-27v7-qhfv-rqq8",
+   "published": "2019-05-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "low",
+   "cve": null,
+   "packages": [
+    "web3"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-5hr4-253g-cpx2",
+   "source": "ghsa",
+   "title": "web3.py: SSRF via CCIP Read (EIP-3668) OffchainLookup URL handling",
+   "url": "https://github.com/advisories/GHSA-5hr4-253g-cpx2",
+   "published": "2026-04-04",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-40072",
+   "packages": [
+    "web3",
+    "web3"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-3qwc-47jf-5rf7",
+   "source": "ghsa",
+   "title": "eth-abi is vulnerable to recursive DoS",
+   "url": "https://github.com/advisories/GHSA-3qwc-47jf-5rf7",
+   "published": "2024-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "eth-abi"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-rqr8-pxh7-cq3g",
+   "source": "ghsa",
+   "title": "Ethereum ABI decoder DoS when parsing ZST",
+   "url": "https://github.com/advisories/GHSA-rqr8-pxh7-cq3g",
+   "published": "2023-11-24",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "eth-abi"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-v65g-f3cj-fjp4",
+   "source": "ghsa",
+   "title": "Regular expression denial of service in eth-account",
+   "url": "https://github.com/advisories/GHSA-v65g-f3cj-fjp4",
+   "published": "2022-08-23",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-1930",
+   "packages": [
+    "eth-account"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-m6j8-rg6r-7mv8",
+   "source": "ghsa",
+   "title": "Go Ethereum Improperly Validates the ECIES Public Key in RLPx Handshake",
+   "url": "https://github.com/advisories/GHSA-m6j8-rg6r-7mv8",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-26315",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-2gjw-fg97-vg3r",
+   "source": "ghsa",
+   "title": "Go Ethereum affected by DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-2gjw-fg97-vg3r",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-26314",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-689v-6xwf-5jf3",
+   "source": "ghsa",
+   "title": "Go Ethereum affected by DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-689v-6xwf-5jf3",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-26313",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-mq3p-rrmp-79jg",
+   "source": "ghsa",
+   "title": "go-ethereum is vulnerable to high CPU usage leading to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-mq3p-rrmp-79jg",
+   "published": "2026-01-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-22868",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-mr7q-c9w9-wh4h",
+   "source": "ghsa",
+   "title": "go-ethereum is vulnerable to DoS via malicious p2p message affecting a vulnerable node",
+   "url": "https://github.com/advisories/GHSA-mr7q-c9w9-wh4h",
+   "published": "2026-01-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-22862",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-q26p-9cq4-7fc2",
+   "source": "ghsa",
+   "title": "Go Ethereum vulnerable to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-q26p-9cq4-7fc2",
+   "published": "2025-01-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-24883",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-27vh-h6mc-q6g8",
+   "source": "ghsa",
+   "title": "btcd did not correctly re-implement Bitcoin Core's \"FindAndDelete()\" functionality",
+   "url": "https://github.com/advisories/GHSA-27vh-h6mc-q6g8",
+   "published": "2024-10-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-38365",
+   "packages": [
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-4xc9-8hmq-j652",
+   "source": "ghsa",
+   "title": "go-ethereum vulnerable to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-4xc9-8hmq-j652",
+   "published": "2024-05-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-32972",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-3jgf-r68h-xfqm",
+   "source": "ghsa",
+   "title": "btcd susceptible to consensus failures",
+   "url": "https://github.com/advisories/GHSA-3jgf-r68h-xfqm",
+   "published": "2024-05-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2024-34478",
+   "packages": [
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-v9jh-j8px-98vq",
+   "source": "ghsa",
+   "title": "go-ethereum vulnerable to denial of service via crafted GraphQL query",
+   "url": "https://github.com/advisories/GHSA-v9jh-j8px-98vq",
+   "published": "2023-10-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2023-42319",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-ppjg-v974-84cm",
+   "source": "ghsa",
+   "title": "Go-Ethereum vulnerable to denial of service via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-ppjg-v974-84cm",
+   "published": "2023-09-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2023-40591",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-2chg-86hq-7w38",
+   "source": "ghsa",
+   "title": "btcd mishandles witness size checking",
+   "url": "https://github.com/advisories/GHSA-2chg-86hq-7w38",
+   "published": "2022-11-07",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2022-44797",
+   "packages": [
+    "github.com/lightningnetwork/lnd",
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-rqmg-hrg4-fm69",
+   "source": "ghsa",
+   "title": "Go Ethereum allows attackers to use manipulation of time-difference values to achieve replacement of main-chain blocks",
+   "url": "https://github.com/advisories/GHSA-rqmg-hrg4-fm69",
+   "published": "2022-08-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-37450",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-wjxw-gh3m-7pm5",
+   "source": "ghsa",
+   "title": "DoS via malicious p2p message in Go Ethereum",
+   "url": "https://github.com/advisories/GHSA-wjxw-gh3m-7pm5",
+   "published": "2022-05-24",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-29177",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-p5gc-957x-gfw9",
+   "source": "ghsa",
+   "title": "Go Ethereum LES protocol implementation vulnerable to Denial of Service",
+   "url": "https://github.com/advisories/GHSA-p5gc-957x-gfw9",
+   "published": "2022-05-14",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-12018",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-vrcc-g6vj-mh5w",
+   "source": "ghsa",
+   "title": "Denial of service in go-ethereum",
+   "url": "https://github.com/advisories/GHSA-vrcc-g6vj-mh5w",
+   "published": "2022-03-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2021-42219",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-pvx3-gm3c-gmpr",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-pvx3-gm3c-gmpr",
+   "published": "2022-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2022-23327",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmf7-hmh6-vv57",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-vmf7-hmh6-vv57",
+   "published": "2022-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2022-23328",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-5m8f-chrv-7rw5",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-5m8f-chrv-7rw5",
+   "published": "2021-11-23",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-43668",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-59hh-656j-3p7v",
+   "source": "ghsa",
+   "title": "Geth Node Vulnerable to DoS via maliciously crafted p2p message",
+   "url": "https://github.com/advisories/GHSA-59hh-656j-3p7v",
+   "published": "2021-10-25",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-41173",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-9856-9gg9-qcmq",
+   "source": "ghsa",
+   "title": "Ethereum Contains Consensus Flaw During Block Processing",
+   "url": "https://github.com/advisories/GHSA-9856-9gg9-qcmq",
+   "published": "2021-08-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-39137",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-9h4h-8w5p-f28w",
+   "source": "ghsa",
+   "title": "Go Ethereum Denial of Service",
+   "url": "https://github.com/advisories/GHSA-9h4h-8w5p-f28w",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-19184",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-xw37-57qp-9mm4",
+   "source": "ghsa",
+   "title": "Consensus flaw during block processing in github.com/ethereum/go-ethereum",
+   "url": "https://github.com/advisories/GHSA-xw37-57qp-9mm4",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26265",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-r33q-22hv-j29q",
+   "source": "ghsa",
+   "title": "Denial of service in github.com/ethereum/go-ethereum",
+   "url": "https://github.com/advisories/GHSA-r33q-22hv-j29q",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26264",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-m6gx-rhvj-fh52",
+   "source": "ghsa",
+   "title": "Denial of service in go-ethereum due to CVE-2020-28362",
+   "url": "https://github.com/advisories/GHSA-m6gx-rhvj-fh52",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": null,
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-jm5c-rv3w-w83m",
+   "source": "ghsa",
+   "title": "Denial of service in geth",
+   "url": "https://github.com/advisories/GHSA-jm5c-rv3w-w83m",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26242",
+   "packages": [
+    "github.com/ethereum/go-ethereum",
+    "github.com/holiman/uint256"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-69v6-xc2j-r2jf",
+   "source": "ghsa",
+   "title": "Shallow copy bug in geth",
+   "url": "https://github.com/advisories/GHSA-69v6-xc2j-r2jf",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26241",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-v592-xf75-856p",
+   "source": "ghsa",
+   "title": "Erroneous Proof of Work calculation in geth",
+   "url": "https://github.com/advisories/GHSA-v592-xf75-856p",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26240",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-qr2j-wrhx-4829",
+   "source": "ghsa",
+   "title": "Go Ethereum Improper Input Validation",
+   "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829",
+   "published": "2021-05-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-16733",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-429q-fhh4-r6hj",
+   "source": "ghsa",
+   "title": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
+   "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
+  {
+   "id": "ghsa:GHSA-c6rc-8jpp-2fgc",
+   "source": "ghsa",
+   "title": "Anchor: Program<'info, System> is not properly validated",
+   "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-45137",
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-05T09:10:38Z"
+  },
   {
    "id": "eprint:2026/2067",
    "source": "eprint",
@@ -7894,6 +10452,7 @@
    "url": "https://eprint.iacr.org/2026/1508",
    "published": "Thu, 23 Jul 2026",
    "engines": [
+    "crypto",
     "pqc"
    ],
    "first_seen": "2026-12-04T18:14:21Z"
@@ -8231,9 +10790,10 @@
    "url": "https://arxiv.org/abs/2612.02549v1",
    "published": "2026-12-01",
    "engines": [
+    "crypto",
     "guard"
    ],
-   "query": "guard",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -8691,6 +11251,7 @@
    "url": "https://arxiv.org/abs/2611.34417v1",
    "published": "2026-11-25",
    "engines": [
+    "crypto",
     "pqc"
    ],
    "query": "pqc",
@@ -8703,9 +11264,10 @@
    "url": "https://arxiv.org/abs/2611.34229v1",
    "published": "2026-11-25",
    "engines": [
+    "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -8727,9 +11289,10 @@
    "url": "https://arxiv.org/abs/2611.30453v1",
    "published": "2026-11-23",
    "engines": [
+    "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -8799,6 +11362,7 @@
    "url": "https://arxiv.org/abs/2611.27250v1",
    "published": "2026-11-20",
    "engines": [
+    "crypto",
     "pqc"
    ],
    "query": "pqc",
@@ -8811,6 +11375,7 @@
    "url": "https://arxiv.org/abs/2611.25663v2",
    "published": "2026-11-19",
    "engines": [
+    "crypto",
     "pqc"
    ],
    "query": "pqc",
@@ -8871,9 +11436,10 @@
    "url": "https://arxiv.org/abs/2611.20782v1",
    "published": "2026-11-16",
    "engines": [
+    "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -9659,6 +12225,7 @@
    "url": "https://arxiv.org/abs/2608.28124v1",
    "published": "2026-08-28",
    "engines": [
+    "crypto",
     "detect",
     "mail"
    ],
@@ -9936,6 +12503,7 @@
    "url": "https://arxiv.org/abs/2602.24223v1",
    "published": "2026-02-27",
    "engines": [
+    "crypto",
     "mail"
    ],
    "query": "mail",
@@ -10204,6 +12772,7 @@
    "url": "https://arxiv.org/abs/2610.01872v1",
    "published": "2026-10-01",
    "engines": [
+    "crypto",
     "detect",
     "pqc"
    ],
@@ -18238,11 +20807,12 @@
  "licences": {
   "arxiv": "metadata CC0",
   "ghsa": "CC BY 4.0",
+  "ghsa_crypto": "CC BY 4.0",
   "kev": "U.S. Government work",
   "eprint": "metadata only",
   "openssh": "metadata only",
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "584542dbf417d4105f35d12bb0be810dcac0a566ad0c745852f51f09ca931459"
+ "digest": "3caec3fd0e60f018b24e8d70a4c05ef6efb043fedae5f4204c36a6483a22d18f"
 }
