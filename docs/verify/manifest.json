@@ -1,9 +1,9 @@
 {
  "go": "go1.24.13",
- "source_commit": "eef7d8c",
+ "source_commit": "b160718",
  "files": {
   "verifier.wasm": {
-   "sha256": "0dafbc91a7ea05baaac2a55d510190c1074fa89487fcddbf00889363869239a2",
+   "sha256": "8b3ff59b166b16cbb16c229b8dd788a10b226883f75dc5ec44b8d0183ae8c563",
    "bytes": 4321204
   },
   "wasm_exec.js": {
@@ -19,7 +19,7 @@
    "bytes": 10901
   },
   "selftest.json": {
-   "sha256": "664d39e6b7ca64b4053c797d51272c88aba7a84146834df4e675720d6eff8cfa",
+   "sha256": "616d862ec77e913447f40327153af19aac26deed4543a01dcdb33fbb38b3e99c",
    "bytes": 229478
   }
  },
