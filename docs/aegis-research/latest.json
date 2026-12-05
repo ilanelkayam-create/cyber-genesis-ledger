@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-05T12:06:33Z",
+ "generated": "2026-12-05T16:00:23Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,13 +10,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2862"
+  "eprint:2026/2574"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 95,
   "dlp": 11,
-  "pqc": 101,
+  "pqc": 102,
   "mail": 40,
   "deepfake": 42,
   "detect": 54,
@@ -9112,6 +9112,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/2574",
+   "source": "eprint",
+   "title": "Optimal Traitor Tracing from Lattices: Collusion-Resistant and Publicly Traceable",
+   "url": "https://eprint.iacr.org/2026/2574",
+   "published": "Wed, 21 Oct 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-05T16:00:23Z"
+  },
   {
    "id": "eprint:2026/2862",
    "source": "eprint",
@@ -20748,5 +20759,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "aba597a362b0cfadfe651eba65515940bce0e6213d953582454acce06b3893bf"
+ "digest": "8a2a3f2f9243d5c614edf273d1f8925015b60a3d80a1d828121f4c43b05504fe"
 }
