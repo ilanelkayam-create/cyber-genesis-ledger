@@ -1,15 +1,17 @@
 {
   "archive": {
-    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
-    "status": "skipped"
+    "at": "2026-12-05T20:28:41Z",
+    "http": 404,
+    "status": "waiting"
   },
   "checkpoint_seq": 10,
   "first_anchored_at": "2026-12-05T07:24:07Z",
   "note_sha256": "ae33c3cd708dc8b91985beececa9a46333952b486638d179a6fe58bc45780487",
   "ots": {
-    "checked_at": "2026-12-05T07:24:12Z",
-    "ots_sha256": "2f3d512b613201a0d3468002569e58d1d036bf7a9360c252928e52ca0bb60d90",
-    "status": "pending",
+    "checked_at": "2026-12-05T20:28:44Z",
+    "completed_at": "2026-12-05T20:28:44Z",
+    "ots_sha256": "5c9fc8b7341286bc8a94b7fa9e8e4f914c097ec3b4e34cbd709add3e724daa6c",
+    "status": "complete",
     "submitted_at": "2026-12-05T07:24:09Z"
   },
   "root": "sha256:6385c2312e5bfaf00cf4977de2fc937e4d252cef43a26e91d51461414e33a6d1",
