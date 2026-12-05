@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-05T03:18:47Z",
+ "generated": "2026-12-05T07:32:34Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,13 +9,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2275"
+  "eprint:2026/2067"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 94,
   "dlp": 9,
-  "pqc": 98,
+  "pqc": 99,
   "mail": 40,
   "deepfake": 41,
   "detect": 52,
@@ -7842,6 +7842,17 @@
   }
  },
  "items": [
+  {
+   "id": "eprint:2026/2067",
+   "source": "eprint",
+   "title": "Maltese: Succinct Polynomial Commitment from Lattices",
+   "url": "https://eprint.iacr.org/2026/2067",
+   "published": "Thu, 17 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-05T07:32:34Z"
+  },
   {
    "id": "eprint:2026/2275",
    "source": "eprint",
@@ -18233,5 +18244,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "216602fa05e99e6d9089e610733f56603186779f452e2067f5d41b7efde88834"
+ "digest": "584542dbf417d4105f35d12bb0be810dcac0a566ad0c745852f51f09ca931459"
 }
