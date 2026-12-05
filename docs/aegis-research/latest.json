@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-05T16:00:23Z",
+ "generated": "2026-12-05T17:06:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,13 +10,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2574"
+  "eprint:2025/1902"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 95,
   "dlp": 11,
-  "pqc": 102,
+  "pqc": 103,
   "mail": 40,
   "deepfake": 42,
   "detect": 54,
@@ -9112,6 +9112,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2025/1902",
+   "source": "eprint",
+   "title": "Multi-Party Functional Encryption (MPFE): A tool in the distributed and decentralized world",
+   "url": "https://eprint.iacr.org/2025/1902",
+   "published": "Sat, 11 Oct 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-05T17:06:05Z"
+  },
   {
    "id": "eprint:2026/2574",
    "source": "eprint",
@@ -20759,5 +20770,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "8a2a3f2f9243d5c614edf273d1f8925015b60a3d80a1d828121f4c43b05504fe"
+ "digest": "c5c98593a0b7689800960dcd2b4a0b297fa245eaf3fb4dd37310865a7ed5a4b6"
 }
