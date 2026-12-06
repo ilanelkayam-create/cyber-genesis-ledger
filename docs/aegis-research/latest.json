@@ -1,22 +1,27 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-05T17:06:05Z",
+ "generated": "2026-12-06T15:01:51Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
  "new": [
-  "eprint:2025/1902"
+  "eprint:2026/847",
+  "eprint:2026/083",
+  "eprint:2026/106",
+  "eprint:2024/1615"
  ],
- "new_count": 1,
+ "new_count": 4,
  "by_engine": {
   "guard": 95,
   "dlp": 11,
-  "pqc": 103,
+  "pqc": 107,
   "mail": 40,
   "deepfake": 42,
   "detect": 54,
@@ -9112,6 +9117,50 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/847",
+   "source": "eprint",
+   "title": "Lattice Group Signatures, Revisited",
+   "url": "https://eprint.iacr.org/2026/847",
+   "published": "Thu, 30 Apr 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-06T15:01:51Z"
+  },
+  {
+   "id": "eprint:2026/083",
+   "source": "eprint",
+   "title": "Tag-Friendly Lattice Sampler and Applications",
+   "url": "https://eprint.iacr.org/2026/083",
+   "published": "Mon, 19 Jan 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-06T15:01:51Z"
+  },
+  {
+   "id": "eprint:2026/106",
+   "source": "eprint",
+   "title": "New Quantum Circuits for ECDLP: Breaking Prime Elliptic Curve Cryptography",
+   "url": "https://eprint.iacr.org/2026/106",
+   "published": "Fri, 23 Jan 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-06T15:01:51Z"
+  },
+  {
+   "id": "eprint:2024/1615",
+   "source": "eprint",
+   "title": "LeOPaRd: Towards Practical Post-Quantum Oblivious PRFs via 2HashDH Paradigm",
+   "url": "https://eprint.iacr.org/2024/1615",
+   "published": "Thu, 10 Oct 2024",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-06T15:01:51Z"
+  },
   {
    "id": "eprint:2025/1902",
    "source": "eprint",
@@ -20770,5 +20819,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c5c98593a0b7689800960dcd2b4a0b297fa245eaf3fb4dd37310865a7ed5a4b6"
+ "digest": "b6fac4b5ba6d4d63d22603b4a479d0fc393655f6a583af51367a90226924a2d7"
 }
