@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-06T16:19:34+00:00",
+ "checked_at": "2026-12-06T18:03:30+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -20,8 +20,10 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
-  "issues": []
+  "new_findings": 1,
+  "issues": [
+   "opened #3"
+  ]
  },
  "rules": {
   "alert": "AI-or-quantum attack + scale phrase + named industry or country",
@@ -40,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -54,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -68,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -82,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -96,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-06T15:24:34+00:00",
-   "last_attempt": "2026-12-06T15:24:34+00:00",
+   "last_ok": "2026-12-06T17:14:05+00:00",
+   "last_attempt": "2026-12-06T17:14:05+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -110,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-06T15:24:34+00:00",
-   "last_attempt": "2026-12-06T15:24:34+00:00",
+   "last_ok": "2026-12-06T17:14:05+00:00",
+   "last_attempt": "2026-12-06T17:14:05+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -138,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -152,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -166,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -180,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -194,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -209,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -222,9 +224,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -236,9 +238,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -250,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -264,19 +266,45 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-06T16:19:34+00:00",
-   "last_attempt": "2026-12-06T16:19:34+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-06T18:03:30+00:00",
+   "last_attempt": "2026-12-06T18:03:30+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
   "alerts": 10,
-  "confirmed_alerts": 0,
+  "confirmed_alerts": 1,
   "watch": 16,
-  "findings": 27
+  "findings": 28
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Government and public sector|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [],
+   "first": "2026-12-04T19:21:23+00:00",
+   "findings": [
+    "cyberscoop:5ee5af41ed32a4a9",
+    "bleepingcomputer:94f3bf2a7f05b04e"
+   ],
+   "publishers": [
+    "CyberScoop",
+    "BleepingComputer"
+   ],
+   "last": "2026-12-06T17:23:14+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": true,
+   "id": "1fa8aa0fc47e",
+   "title": "AI-enabled attack — Government and public sector",
+   "issue": 3
+  },
   {
    "key": "AI-enabled attack|Crypto and digital assets|Germany",
    "kinds": [
@@ -326,29 +354,6 @@
    "confirmed": false,
    "id": "c035979bcb73",
    "title": "AI-enabled attack — Crypto and digital assets, Canada"
-  },
-  {
-   "key": "AI-enabled attack|Government and public sector|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [],
-   "first": "2026-12-04T19:21:23+00:00",
-   "findings": [
-    "cyberscoop:5ee5af41ed32a4a9"
-   ],
-   "publishers": [
-    "CyberScoop"
-   ],
-   "last": "2026-12-04T19:21:23+00:00",
-   "level": "alert",
-   "official": false,
-   "confirmed": false,
-   "id": "1fa8aa0fc47e",
-   "title": "AI-enabled attack — Government and public sector"
   },
   {
    "key": "AI-enabled attack|any sector|Iran",
@@ -897,6 +902,38 @@
   }
  ],
  "findings": [
+  {
+   "id": "bleepingcomputer:94f3bf2a7f05b04e",
+   "source": "bleepingcomputer",
+   "source_name": "BleepingComputer",
+   "tier": "news",
+   "publisher": "BleepingComputer",
+   "publisher_country": null,
+   "language": null,
+   "title": "FBI urges automated defenses against AI-powered cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+   "published": "2026-12-06T17:23:14+00:00",
+   "retrieved": "2026-12-06T18:03:30+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered",
+    "using artificial intelligence"
+   ],
+   "scale": [
+    "worldwide"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
   {
    "id": "securityaffairs:933965fcc811484c",
    "source": "securityaffairs",
