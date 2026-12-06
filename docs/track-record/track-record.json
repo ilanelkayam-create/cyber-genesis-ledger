@@ -62,6 +62,11 @@
     "what": "explanatory text"
    },
    {
+    "how": "read from the published backtest record in ledger-ops/backtests (built by code; hashes on the chain)",
+    "level": "computed",
+    "what": "backtests and third-party scores"
+   },
+   {
     "how": "aggregates of AI-generated grades; see the Accountability Index page and its disclosure",
     "level": "ai_generated",
     "what": "Accountability Index totals"
@@ -70,6 +75,607 @@
  },
  "ambiguity_rate": 0.0,
  "as_of": "2026-12-06T07:27:55Z",
+ "backtests": [
+  {
+   "data_end": "2026-12-05",
+   "families": [
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 477.466301,
+     "family": "epss-daily-total",
+     "from": "2023-06-01",
+     "horizon": "last revision, files to 3 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 1078,
+     "platform_mean": 221.361962,
+     "rule": "CRPS",
+     "skill": 0.5364,
+     "skill_ci95": [
+      0.4575,
+      0.6074
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1232
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 1247.500585,
+     "family": "epss-daily-total",
+     "from": "2023-06-01",
+     "horizon": "first issue, files to 8 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 1137,
+     "platform_mean": 392.522215,
+     "rule": "CRPS",
+     "skill": 0.6854,
+     "skill_ci95": [
+      0.6111,
+      0.7483
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1212
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 159.674625,
+     "family": "epss-daily-ge-0p01",
+     "from": "2023-06-01",
+     "horizon": "last revision, files to 3 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 940,
+     "platform_mean": 118.705212,
+     "rule": "CRPS",
+     "skill": 0.2566,
+     "skill_ci95": [
+      0.1166,
+      0.4634
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1232
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 240.756406,
+     "family": "epss-daily-ge-0p01",
+     "from": "2023-06-01",
+     "horizon": "first issue, files to 8 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 942,
+     "platform_mean": 178.976176,
+     "rule": "CRPS",
+     "skill": 0.2566,
+     "skill_ci95": [
+      0.1861,
+      0.4068
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1212
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 50.701073,
+     "family": "epss-daily-ge-0p1",
+     "from": "2023-06-01",
+     "horizon": "last revision, files to 3 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 732,
+     "platform_mean": 42.23926,
+     "rule": "CRPS",
+     "skill": 0.1669,
+     "skill_ci95": [
+      0.0168,
+      0.3695
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1232
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 66.840576,
+     "family": "epss-daily-ge-0p1",
+     "from": "2023-06-01",
+     "horizon": "first issue, files to 8 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 725,
+     "platform_mean": 61.346562,
+     "rule": "CRPS",
+     "skill": 0.0822,
+     "skill_ci95": [
+      0.0287,
+      0.2062
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1212
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 16.318952,
+     "family": "epss-daily-ge-0p5",
+     "from": "2023-06-01",
+     "horizon": "last revision, files to 3 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 664,
+     "platform_mean": 14.632891,
+     "rule": "CRPS",
+     "skill": 0.1033,
+     "skill_ci95": [
+      0.0179,
+      0.2334
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1232
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 23.201662,
+     "family": "epss-daily-ge-0p5",
+     "from": "2023-06-01",
+     "horizon": "first issue, files to 8 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 688,
+     "platform_mean": 21.867756,
+     "rule": "CRPS",
+     "skill": 0.0575,
+     "skill_ci95": [
+      0.0274,
+      0.1507
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1212
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 9.728629,
+     "family": "epss-daily-ge-0p9",
+     "from": "2023-06-01",
+     "horizon": "last revision, files to 3 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 752,
+     "platform_mean": 8.499206,
+     "rule": "CRPS",
+     "skill": 0.1264,
+     "skill_ci95": [
+      0.0467,
+      0.2398
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1232
+    },
+    {
+     "baseline": "baseline.random_walk",
+     "baseline_mean": 15.097845,
+     "family": "epss-daily-ge-0p9",
+     "from": "2023-06-01",
+     "horizon": "first issue, files to 8 days before",
+     "model": "stat.rw_robust",
+     "platform_better": 767,
+     "platform_mean": 13.777053,
+     "rule": "CRPS",
+     "skill": 0.0875,
+     "skill_ci95": [
+      -0.0012,
+      0.2034
+     ],
+     "strong_reference": null,
+     "to": "2026-12-05",
+     "windows": 1212
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 90 days)",
+     "baseline_mean": 0.258954,
+     "family": "kev-any-day",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.negbin_trend (P at least one)",
+     "platform_better": 399,
+     "platform_mean": 0.238173,
+     "rule": "Brier",
+     "skill": 0.0802,
+     "skill_ci95": [
+      0.0316,
+      0.1287
+     ],
+     "strong_reference": {
+      "mean": 0.237566,
+      "name": "same-weekday frequency over 52 weeks (Laplace)",
+      "skill_vs_it": -0.0026
+     },
+     "to": "2026-12-02",
+     "windows": 763
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 90 days)",
+     "baseline_mean": 0.702187,
+     "family": "kev-day",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.negbin_trend (weekday)",
+     "platform_better": 393,
+     "platform_mean": 0.663946,
+     "rule": "CRPS",
+     "skill": 0.0545,
+     "skill_ci95": [
+      0.028,
+      0.0818
+     ],
+     "strong_reference": null,
+     "to": "2026-12-02",
+     "windows": 763
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 1.848453,
+     "family": "kev-week",
+     "from": "2024-01-01",
+     "horizon": "one week ahead",
+     "model": "stat.negbin_trend (13/52 weeks)",
+     "platform_better": 71,
+     "platform_mean": 1.761846,
+     "rule": "CRPS",
+     "skill": 0.0469,
+     "skill_ci95": [
+      0.0088,
+      0.0724
+     ],
+     "strong_reference": null,
+     "to": "2026-11-23",
+     "windows": 152
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 47.972417,
+     "family": "ghsa-week-all",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 81,
+     "platform_mean": 35.89325,
+     "rule": "CRPS",
+     "skill": 0.2518,
+     "skill_ci95": [
+      0.091,
+      0.3667
+     ],
+     "strong_reference": {
+      "mean": 44.136023,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.1868
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 5.679216,
+     "family": "ghsa-week-critical",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 69,
+     "platform_mean": 4.587789,
+     "rule": "CRPS",
+     "skill": 0.1922,
+     "skill_ci95": [
+      0.0083,
+      0.3054
+     ],
+     "strong_reference": {
+      "mean": 5.431659,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.1554
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 19.339901,
+     "family": "ghsa-week-high",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 78,
+     "platform_mean": 14.006551,
+     "rule": "CRPS",
+     "skill": 0.2758,
+     "skill_ci95": [
+      0.1305,
+      0.3743
+     ],
+     "strong_reference": {
+      "mean": 18.042386,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.2237
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 16.918696,
+     "family": "ghsa-week-npm",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 88,
+     "platform_mean": 12.491912,
+     "rule": "CRPS",
+     "skill": 0.2617,
+     "skill_ci95": [
+      0.1466,
+      0.3699
+     ],
+     "strong_reference": {
+      "mean": 15.141269,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.175
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 11.637688,
+     "family": "ghsa-week-pip",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 86,
+     "platform_mean": 9.374836,
+     "rule": "CRPS",
+     "skill": 0.1944,
+     "skill_ci95": [
+      0.0892,
+      0.268
+     ],
+     "strong_reference": {
+      "mean": 11.158914,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.1599
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 9.606344,
+     "family": "ghsa-week-go",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 73,
+     "platform_mean": 7.410714,
+     "rule": "CRPS",
+     "skill": 0.2286,
+     "skill_ci95": [
+      0.0711,
+      0.3347
+     ],
+     "strong_reference": {
+      "mean": 9.021296,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.1785
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 11.652155,
+     "family": "ghsa-week-composer",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 95,
+     "platform_mean": 9.469779,
+     "rule": "CRPS",
+     "skill": 0.1873,
+     "skill_ci95": [
+      0.0791,
+      0.2965
+     ],
+     "strong_reference": {
+      "mean": 10.216465,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.0731
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 5.932514,
+     "family": "ghsa-week-maven",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 80,
+     "platform_mean": 5.077497,
+     "rule": "CRPS",
+     "skill": 0.1441,
+     "skill_ci95": [
+      0.0602,
+      0.2108
+     ],
+     "strong_reference": {
+      "mean": 5.22116,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.0275
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 3.213912,
+     "family": "ghsa-week-rust",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 59,
+     "platform_mean": 3.057694,
+     "rule": "CRPS",
+     "skill": 0.0486,
+     "skill_ci95": [
+      -0.0914,
+      0.1333
+     ],
+     "strong_reference": {
+      "mean": 3.108755,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.0164
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 3.024374,
+     "family": "ghsa-week-nuget",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 74,
+     "platform_mean": 2.763392,
+     "rule": "CRPS",
+     "skill": 0.0863,
+     "skill_ci95": [
+      0.0188,
+      0.1402
+     ],
+     "strong_reference": {
+      "mean": 2.84868,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": 0.0299
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    },
+    {
+     "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+     "baseline_mean": 1.925302,
+     "family": "ghsa-week-rubygems",
+     "from": "2024-01-01",
+     "horizon": "last revision, 1 day before",
+     "model": "stat.ewma_negbin",
+     "platform_better": 59,
+     "platform_mean": 1.849454,
+     "rule": "CRPS",
+     "skill": 0.0394,
+     "skill_ci95": [
+      -0.0579,
+      0.1279
+     ],
+     "strong_reference": {
+      "mean": 1.80811,
+      "name": "negative binomial at the 52-week mean and variance",
+      "skill_vs_it": -0.0229
+     },
+     "to": "2026-11-16",
+     "windows": 151
+    }
+   ],
+   "file_sha256": "sha256:b355efb23585257bb49a9d666d6d27ec0f1249759edc45bbcc41c960a2551c64",
+   "files": {
+    "summary": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger-ops/backtests/2026-12-07-scale-families.json",
+    "windows": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger-ops/backtests/2026-12-07-scale-families.windows.jsonl"
+   },
+   "label": "BACKTEST (hindcast on archived public data). Not a ledger forecast: never scored in the live track record.",
+   "name": "2026-12-07-scale-families",
+   "third_party": {
+    "attribution": "EPSS scores: FIRST.org, Inc. (https://www.first.org/epss), via the empiricalsec/epss_scores mirror. KEV: CISA.",
+    "auc_median": 0.6443,
+    "blocks": 43,
+    "brier_climatology": 3.878e-05,
+    "brier_epss": 0.01548412,
+    "bss_vs_climatology": -398.248,
+    "events": 455,
+    "kev_additions_not_in_file": 427,
+    "label": "THIRD-PARTY FEED SCORING (FR-FOR-22 feed track). Scores FIRST EPSS, not the platform.",
+    "predictions": 11731412,
+    "recall_top10pct": 0.3692,
+    "recall_top1pct": 0.1473,
+    "reliability": [
+     {
+      "bin": [
+       0,
+       0.001
+      ],
+      "mean_forecast": 0.000553,
+      "n": 3505925,
+      "observed_kev_rate": 3.3e-05
+     },
+     {
+      "bin": [
+       0.001,
+       0.01
+      ],
+      "mean_forecast": 0.003553,
+      "n": 5545137,
+      "observed_kev_rate": 2.3e-05
+     },
+     {
+      "bin": [
+       0.01,
+       0.05
+      ],
+      "mean_forecast": 0.021554,
+      "n": 1676592,
+      "observed_kev_rate": 3.2e-05
+     },
+     {
+      "bin": [
+       0.05,
+       0.1
+      ],
+      "mean_forecast": 0.070517,
+      "n": 336461,
+      "observed_kev_rate": 3.6e-05
+     },
+     {
+      "bin": [
+       0.1,
+       0.2
+      ],
+      "mean_forecast": 0.141303,
+      "n": 226523,
+      "observed_kev_rate": 8.4e-05
+     },
+     {
+      "bin": [
+       0.2,
+       0.5
+      ],
+      "mean_forecast": 0.317197,
+      "n": 202933,
+      "observed_kev_rate": 0.000158
+     },
+     {
+      "bin": [
+       0.5,
+       1.0
+      ],
+      "mean_forecast": 0.785779,
+      "n": 237841,
+      "observed_kev_rate": 0.000395
+     }
+    ],
+    "target_mismatch": "EPSS forecasts exploitation activity seen by its data partners within 30 days; the public proxy scored here is a CISA KEV listing within 30 days, a far narrower event. EPSS is therefore expected to look over-confident against this proxy; the numbers say how well EPSS ranks and how its scale maps to KEV listings, not whether EPSS is wrong."
+   },
+   "windows": 15559,
+   "windows_hash_ok": true,
+   "windows_sha256": "sha256:9da857f1df20070df5650aa4c0b706a5a6d0d0cf44b118356f78e100bab5816d"
+  }
+ ],
  "chain": {
   "day": 9,
   "first_external_anchor": "2026-11-28T15:38:49Z",
@@ -571,6 +1177,48 @@
    "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-09?"
   }
  ],
+ "question_families": [
+  {
+   "baseline_mean": 1858.112916,
+   "family": "epss-daily-ge-0p1",
+   "median_lead_hours": 64.8,
+   "n": 5,
+   "platform_better": 0,
+   "platform_mean": 2328.86943,
+   "rule": "CRPS",
+   "skill": -0.2534
+  },
+  {
+   "baseline_mean": 2403.806062,
+   "family": "epss-ge-0p1 (dated file)",
+   "median_lead_hours": 8.3,
+   "n": 1,
+   "platform_better": 0,
+   "platform_mean": 2482.95471,
+   "rule": "CRPS",
+   "skill": -0.0329
+  },
+  {
+   "baseline_mean": 2266.123677,
+   "family": "epss-scored-total (dated file)",
+   "median_lead_hours": 8.3,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 297.660425,
+   "rule": "CRPS",
+   "skill": 0.8686
+  },
+  {
+   "baseline_mean": 0.739659,
+   "family": "kev-additions-day",
+   "median_lead_hours": 52.8,
+   "n": 4,
+   "platform_better": 2,
+   "platform_mean": 0.770839,
+   "rule": "CRPS",
+   "skill": -0.0422
+  }
+ ],
  "repository": "ilanelkayam-create/cyber-genesis-ledger",
  "resolved_questions": [
   {
@@ -585,14 +1233,18 @@
     "baseline": {
      "anchored_at": "2026-11-28T15:49:38Z",
      "crps": 2266.123677,
+     "lead_hours": 8.3,
      "log": 10.441433,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-28T15:49:38Z",
      "crps": 297.660425,
+     "lead_hours": 8.3,
      "log": 7.921102,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-scored-total-2026-11-30",
@@ -611,14 +1263,18 @@
     "baseline": {
      "anchored_at": "2026-11-28T15:49:38Z",
      "crps": 2403.806062,
+     "lead_hours": 8.3,
      "log": 1276.67344,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-28T15:49:38Z",
      "crps": 2482.95471,
+     "lead_hours": 8.3,
      "log": 1317.41225,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-ge-0p1-2026-11-30",
@@ -649,14 +1305,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1991.230512,
+     "lead_hours": 16.8,
      "log": 10.275481,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 2200.413803,
+     "lead_hours": 16.8,
      "log": 10.493529,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-daily-ge-0p1-2026-12-01",
@@ -675,14 +1335,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 0.321371,
+     "lead_hours": 16.8,
      "log": 1.313092,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 0.931286,
+     "lead_hours": 16.8,
      "log": 2.298044,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     }
    },
    "slug": "d1-kev-additions-day-2026-11-30",
@@ -701,14 +1365,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1906.450886,
+     "lead_hours": 40.8,
      "log": 9.875519,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 2258.271683,
+     "lead_hours": 40.8,
      "log": 10.124344,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-daily-ge-0p1-2026-12-02",
@@ -727,14 +1395,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1.107193,
+     "lead_hours": 40.8,
      "log": 1.846153,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1.131295,
+     "lead_hours": 40.8,
      "log": 1.66205,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     }
    },
    "slug": "d1-kev-additions-day-2026-12-01",
@@ -753,14 +1425,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1843.943486,
+     "lead_hours": 64.8,
      "log": 9.661884,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 2322.163478,
+     "lead_hours": 64.8,
      "log": 9.934509,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-daily-ge-0p1-2026-12-03",
@@ -779,14 +1455,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1.107193,
+     "lead_hours": 64.8,
      "log": 1.846153,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 0.704886,
+     "lead_hours": 64.8,
      "log": 1.053311,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     }
    },
    "slug": "d1-kev-additions-day-2026-12-02",
@@ -805,14 +1485,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1793.910294,
+     "lead_hours": 88.8,
      "log": 9.533824,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 2392.199056,
+     "lead_hours": 88.8,
      "log": 9.842306,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-daily-ge-0p1-2026-12-04",
@@ -831,14 +1515,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 0.422879,
+     "lead_hours": 88.8,
      "log": 1.233049,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 0.31589,
+     "lead_hours": 88.8,
      "log": 1.327572,
-     "value_kind": "count_pmf"
+     "value_kind": "count_pmf",
+     "version": 1
     }
    },
    "slug": "d1-kev-additions-day-2026-12-03",
@@ -857,14 +1545,18 @@
     "baseline": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 1755.029402,
+     "lead_hours": 112.8,
      "log": 9.45427,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     },
     "platform": {
      "anchored_at": "2026-11-29T07:20:23Z",
      "crps": 2471.299128,
+     "lead_hours": 112.8,
      "log": 9.806546,
-     "value_kind": "normal"
+     "value_kind": "normal",
+     "version": 1
     }
    },
    "slug": "d1-epss-daily-ge-0p1-2026-12-05",

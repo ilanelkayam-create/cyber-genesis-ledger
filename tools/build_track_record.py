@@ -19,6 +19,7 @@ import argparse
 import html
 import json
 import math
+import re
 import statistics
 import sys
 from datetime import UTC, datetime, timedelta
@@ -34,6 +35,25 @@ FAMILIES = {  # value_kind -> (family label, primary rule, secondary rule)
     "normal": ("Quantity", "crps", "log"),
     "beta": ("Share", "crps", None),
 }
+
+
+# question family from the slug: the prefix before the period, plus the period kind (day, week, month, quarter),
+# plus "-ge" for threshold binaries. Stable across days, so skill can be reported per family.
+_PERIOD = [(re.compile(r"^(.*?)-(\d{4}-\d{2}-\d{2})(-ge-\d+)?$"), "day"),
+           (re.compile(r"^(.*?)-(\d{4}-w\d{2})(-ge-\d+)?$"), "week"),
+           (re.compile(r"^(.*?)-(\d{4}-q\d)(-ge-\d+)?$"), "quarter"),
+           (re.compile(r"^(.*?)-(\d{4}-\d{2})(-ge-\d+)?$"), "month")]
+
+
+def family_id(slug: str) -> str:
+    for rx, kind in _PERIOD:
+        m = rx.match(slug)
+        if m:
+            base = re.sub(r"^d\d-", "", m.group(1))
+            if kind == "day":
+                kind = "" if re.search(r"(-day$|daily)", base) else "dated file"
+            return base + (f" ({kind})" if kind else "") + (" ≥ threshold" if m.group(3) else "")
+    return slug
 
 
 # ---------------------------------------------------------------- scoring (pure Python twins of cg.forecast.scoring)
@@ -166,7 +186,8 @@ def rnd(x, n=4):
 
 
 # ---------------------------------------------------------------- build the data
-def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam-create/cyber-genesis-ledger") -> dict:
+def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam-create/cyber-genesis-ledger",
+          backtests_dir: Path | None = None) -> dict:
     chain = json.loads((ledger / "chain.json").read_text())
     events = [json.loads(line) for line in (ledger / "events.jsonl").read_text().splitlines() if line.strip()]
     cps = [json.loads(p.read_text()) for p in sorted((ledger / "checkpoints").glob("*.json"))]
@@ -276,7 +297,7 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
             late += 1
 
     # scoring
-    per_question, fam = [], {}
+    per_question, fam, qfam = [], {}, {}
     annulled = 0
     for slug, res in sorted(resolutions.items(), key=lambda kv: kv[1]["at"]):
         q = questions.get(slug)
@@ -301,8 +322,11 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
         for s, f in latest.items():
             vk = f["record"].get("value_kind")
             sc = score(vk, f["record"]["value"], float(res["value"]))
+            issued = ts(f["record"].get("issued_at")) or f["logged_at"]
             row["series"][s] = {"value_kind": vk, **{k: rnd(v, 6) for k, v in sc.items()},
-                                "anchored_at": iso(f["anchored_at"])}
+                                "anchored_at": iso(f["anchored_at"]), "version": f["version"],
+                                "lead_hours": rnd((q["closes_at"] - issued).total_seconds() / 3600, 1)
+                                if q["closes_at"] and issued else None}
         if not latest:
             row["winner"] = "not scored"
             row["note"] = "no forecast was issued before the question closed"
@@ -318,6 +342,14 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
                 fd["wins"] += int(pl[rule] < bl[rule])
                 row["family"], row["rule"] = label, rule
                 row["winner"] = "platform" if pl[rule] < bl[rule] else ("tie" if pl[rule] == bl[rule] else "baseline")
+                qf = qfam.setdefault(family_id(slug), {"family": family_id(slug), "rule": fd["rule"], "n": 0,
+                                                       "platform": [], "baseline": [], "wins": 0, "leads": []})
+                qf["n"] += 1
+                qf["platform"].append(pl[rule])
+                qf["baseline"].append(bl[rule])
+                qf["wins"] += int(pl[rule] < bl[rule])
+                if pl.get("lead_hours") is not None:
+                    qf["leads"].append(pl["lead_hours"])
         per_question.append(row)
 
     families = []
@@ -329,6 +361,16 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
         families.append({"family": label, "rule": fd["rule"], "n": fd["n"], "platform_mean": rnd(mp, 6),
                          "baseline_mean": rnd(mb, 6), "skill": rnd(1 - mp / mb, 4) if mb else None,
                          "platform_better": fd["wins"], "ready_for_E1": fd["n"] >= 5})
+
+    question_families = []
+    for k in sorted(qfam):
+        f = qfam[k]
+        mp, mb = statistics.fmean(f["platform"]), statistics.fmean(f["baseline"])
+        question_families.append({"family": k, "rule": f["rule"], "n": f["n"], "platform_mean": rnd(mp, 6),
+                                  "baseline_mean": rnd(mb, 6), "skill": rnd(1 - mp / mb, 4) if mb else None,
+                                  "platform_better": f["wins"],
+                                  "median_lead_hours": rnd(statistics.median(f["leads"]), 1) if f["leads"] else None})
+    backtests = load_backtests(backtests_dir, repo) if backtests_dir else []
 
     now = max([ts(c["signed_at"]) for c in checkpoints if c["signed_at"]] + [ts(e["envelope"]["occurred_at"]) for e in events[-1:]])
     first_anchor = min((ts(c["anchored_at"]) for c in checkpoints if c["anchored_at"]), default=None)
@@ -393,6 +435,8 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
                     "max_lead_days": rnd(max(leads), 1) if leads else None},
         "ambiguity_rate": rnd(annulled / len(resolutions), 4) if resolutions else None,
         "families": families,
+        "question_families": question_families,
+        "backtests": backtests,
         "resolved_questions": per_question,
         "next_resolutions": [{"slug": q["slug"], "title": q["title"], "resolves_at": iso(q["resolves_at"]),
                               "closes_at": iso(q["closes_at"]), "source": q["source"]} for q in upcoming[:10]],
@@ -402,6 +446,37 @@ def build(ledger: Path, index_path: Path | None = None, repo: str = "ilanelkayam
         "timeline": days,
         "accountability_index": index,
     }
+
+
+def load_backtests(d: Path, repo: str) -> list[dict]:
+    """Published backtest records (ledger-ops/backtests/*.json, cg-backtest@1). Hindcasts: shown apart, never scored
+    with the live record. The summary's and the windows file's SHA-256 are recomputed here and must match."""
+    import hashlib  # noqa: PLC0415
+    out = []
+    if not d.is_dir():
+        return out
+    for p in sorted(d.glob("*.json")):
+        b = json.loads(p.read_text())
+        if b.get("format") != "cg-backtest@1":
+            continue
+        w = d / b["windows_file"]
+        wh = "sha256:" + hashlib.sha256(w.read_bytes()).hexdigest() if w.exists() else None
+        tp = b.get("third_party") or {}
+        out.append({
+            "name": b["name"], "label": b["label"], "data_end": b["data_end"], "windows": b["windows"],
+            "file_sha256": "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest(),
+            "windows_sha256": b["windows_sha256"], "windows_hash_ok": wh == b["windows_sha256"],
+            "files": {"summary": f"https://github.com/{repo}/blob/main/ledger-ops/backtests/{p.name}",
+                      "windows": f"https://github.com/{repo}/blob/main/ledger-ops/backtests/{b['windows_file']}"},
+            "families": [{k: f.get(k) for k in ("family", "rule", "model", "baseline", "horizon", "windows", "from", "to",
+                                                "platform_mean", "baseline_mean", "skill", "skill_ci95",
+                                                "platform_better", "strong_reference")} for f in b["families"]],
+            "third_party": {k: tp.get(k) for k in ("label", "target_mismatch", "attribution", "predictions", "blocks",
+                                                   "events", "kev_additions_not_in_file", "brier_epss",
+                                                   "brier_climatology", "bss_vs_climatology", "auc_median",
+                                                   "recall_top1pct", "recall_top10pct", "reliability")} if tp else None,
+        })
+    return out
 
 
 # ---------------------------------------------------------------- render
@@ -452,6 +527,14 @@ def small_multiple(days: list[dict], key: str, title: str) -> str:
             f'<polygon points="{area}" class="area"/><polyline points="{pts}" class="ln"/>{xl}{dots}</svg></figure>')
 
 
+def _lead(h) -> str:
+    return "—" if h is None else f"{h:g} h"
+
+
+def _strong(ref) -> str:
+    return "—" if not ref or ref.get("skill_vs_it") is None else f"{ref['skill_vs_it'] * 100:+.1f}%"
+
+
 def render(d: dict) -> str:
     c, li, ch = d["counts"], d["lock_in"], d["chain"]
     repo = d["repository"]
@@ -486,6 +569,61 @@ def render(d: dict) -> str:
         scores_html = (f'<div class="empty"><b>No question has resolved yet.</b> The first one is due '
                        f'{fmt_dt(due)}. Scores appear here automatically the morning after, recomputed from the chain. '
                        f'Every forecast that will be scored is already locked in the checkpoints below.</div>')
+
+    if d.get("question_families"):
+        qrows = "".join(
+            f'<tr><td>{esc(f["family"])}</td><td>{esc(f["rule"])}</td><td class="n">{f["n"]}</td>'
+            f'<td class="n {"pos" if (f["skill"] or 0) > 0 else "neg"}">{"+" if (f["skill"] or 0) > 0 else ""}{(f["skill"] or 0) * 100:.1f}%</td>'
+            f'<td class="n">{f["platform_better"]} of {f["n"]}</td>'
+            f'<td class="n">{_lead(f["median_lead_hours"])}</td></tr>'
+            for f in d["question_families"])
+        scores_html += (f'<h3>By question family</h3><div class="tw"><table><thead><tr><th>Family</th><th>Rule</th>'
+                        f'<th class="n">Scored</th><th class="n">Skill</th><th class="n">Platform better</th>'
+                        f'<th class="n">Median lead</th></tr></thead><tbody>{qrows}</tbody></table></div>'
+                        f'<p class="fine">Lead = time from the scored (latest) platform version to the question close. '
+                        f'Short-horizon families opened from 8 Dec 2026 are revised daily (pre-registration 2026-12-07); '
+                        f'every earlier version stays on the chain.</p>')
+
+    bt_html = ""
+    for b in d.get("backtests") or []:
+        def ci(x):
+            return "—" if not x or x[0] is None else f"{x[0] * 100:+.0f}% to {x[1] * 100:+.0f}%"
+        brows = "".join(
+            f'<tr><td>{esc(f["family"])}<div class="sub">{esc(f["rule"])} · {esc(f["horizon"])}</div></td>'
+            f'<td class="n">{num(f["windows"])}</td>'
+            f'<td class="n {"pos" if (f["skill"] or 0) > 0 else "neg"}">{(f["skill"] or 0) * 100:+.1f}%</td>'
+            f'<td class="n">{ci(f["skill_ci95"])}</td>'
+            f'<td class="n">{_strong(f.get("strong_reference"))}</td></tr>'
+            for f in b["families"])
+        tp = b.get("third_party")
+        tp_html = ""
+        if tp:
+            rel = "".join(f'<tr><td>{r["bin"][0]:g} to {r["bin"][1]:g}</td><td class="n">{num(r["n"])}</td>'
+                          f'<td class="n">{r["mean_forecast"]:.4f}</td><td class="n">{r["observed_kev_rate"]:.6f}</td></tr>'
+                          for r in tp["reliability"])
+            tp_html = (f'<h3>Scoring others: FIRST EPSS against KEV listings</h3>'
+                       f'<p class="note"><b>{esc(tp["label"])}</b> {esc(tp["target_mismatch"])}</p>'
+                       f'<div class="tiles t4">'
+                       f'<div class="tile"><div class="k">Predictions scored</div><div class="v">{num(tp["predictions"])}</div><div class="s">{num(tp["blocks"])} monthly 30-day blocks</div></div>'
+                       f'<div class="tile"><div class="k">KEV listings in blocks</div><div class="v">{num(tp["events"])}</div><div class="s">+{num(tp["kev_additions_not_in_file"])} CVEs not yet scored by EPSS at block start</div></div>'
+                       f'<div class="tile"><div class="k">Median AUC</div><div class="v">{tp["auc_median"]:.2f}</div><div class="s">ranking of listed vs not listed</div></div>'
+                       f'<div class="tile"><div class="k">Listed CVEs in EPSS top 10%</div><div class="v">{tp["recall_top10pct"] * 100:.0f}%</div><div class="s">top 1%: {tp["recall_top1pct"] * 100:.0f}%</div></div></div>'
+                       f'<details><summary>Reliability against the KEV proxy</summary><div class="tw"><table><thead><tr><th>EPSS bin</th>'
+                       f'<th class="n">CVEs</th><th class="n">Mean EPSS</th><th class="n">Listed in KEV within 30 days</th></tr></thead>'
+                       f'<tbody>{rel}</tbody></table></div></details>'
+                       f'<p class="fine">Brier against the proxy: EPSS {tp["brier_epss"]:.5f}, climatology {tp["brier_climatology"]:.6f}. '
+                       f'{esc(tp["attribution"])}</p>')
+        bt_html += (f'<section><h2>Backtests</h2><p class="note"><b>{esc(b["label"])}</b></p>'
+                    f'<p>Walk-forward replays of the live models on archived public data up to {esc(b["data_end"])}, with as-of '
+                    f'data only, under section 4 of the 28 Nov 2026 rules. {num(b["windows"])} windows, every one published. '
+                    f'Skill is against the same baseline the live questions publish; the last column is against a stronger '
+                    f'reference where one was run.</p>'
+                    f'<div class="tw"><table><thead><tr><th>Family</th><th class="n">Windows</th><th class="n">Skill</th>'
+                    f'<th class="n">95% interval</th><th class="n">vs stronger ref.</th></tr></thead><tbody>{brows}</tbody></table></div>'
+                    f'<p class="fine">Files: <a href="{esc(b["files"]["summary"])}">summary</a> ({esc(b["file_sha256"][:19])}…) · '
+                    f'<a href="{esc(b["files"]["windows"])}">every window</a> ({esc(b["windows_sha256"][:19])}…, '
+                    f'{"hash checked" if b["windows_hash_ok"] else "HASH MISMATCH"}). Both hashes are on the chain. '
+                    f'Intervals: moving-block bootstrap.</p>{tp_html}</section>')
 
     resolved_rows = ""
     for r in d["resolved_questions"][-40:][::-1]:
@@ -591,6 +729,8 @@ skill is shown as it is. Ambiguity rate: {"—" if d["ambiguity_rate"] is None e
 <div class="tw"><table><thead><tr><th>Question</th><th>Closes</th><th>Resolves</th><th>Source</th></tr></thead><tbody>{upcoming}</tbody></table></div>
 </section>
 
+{bt_html}
+
 <section><h2>Growth</h2><p class="fine">Cumulative totals by UTC day. Hover a point for its value.</p>
 <div class="grid">{charts}</div>
 <details><summary>Table view</summary><div class="tw"><table><thead><tr><th>Date</th><th class="n">Questions</th><th class="n">Forecasts</th>
@@ -681,6 +821,8 @@ td.pos{color:var(--seal);font-weight:600}td.neg{color:var(--bad);font-weight:600
 .t-ok,.t-platform{background:var(--seal-soft);color:var(--seal)}.t-pend{background:var(--warn-soft);color:var(--warn)}
 .t-baseline{background:var(--bad-soft);color:var(--bad)}
 .empty{background:var(--accent-soft);border-radius:10px;padding:14px 16px;max-width:760px}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;max-width:820px}
 details{margin:10px 0;max-width:100%;overflow:hidden}.tw{max-width:100%}summary{cursor:pointer;color:var(--accent);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
 .sm{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 12px 4px}
@@ -703,8 +845,9 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--index", type=Path, default=None, help="public Accountability Index index.json")
     ap.add_argument("--repo", default="ilanelkayam-create/cyber-genesis-ledger")
+    ap.add_argument("--backtests", type=Path, default=None, help="ledger-ops/backtests (published hindcasts)")
     a = ap.parse_args()
-    d = build(a.ledger, a.index, a.repo)
+    d = build(a.ledger, a.index, a.repo, a.backtests)
     a.out.mkdir(parents=True, exist_ok=True)
     d["ai_content"] = ai_labels.record("track-record", "track-record/index.html")
     (a.out / "track-record.json").write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")

@@ -61,6 +61,11 @@
      "how": "drafted with an AI model while the tool was written, fixed in the tool source"
     },
     {
+     "what": "backtests and third-party scores",
+     "level": "computed",
+     "how": "read from the published backtest record in ledger-ops/backtests (built by code; hashes on the chain)"
+    },
+    {
      "what": "Accountability Index totals",
      "level": "ai_generated",
      "how": "aggregates of AI-generated grades; see the Accountability Index page and its disclosure"

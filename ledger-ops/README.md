@@ -7,6 +7,7 @@ Nobody writes to the live ledger directly. A change is proposed as a file here, 
 | `corrections/<id>.yaml` | Adds an entry to the public corrections log (FR-PUB-11). See the format below. |
 | `licence-reviews/<id>.yaml` | A periodic licence review (FR-ADM-04). Fields: `licence_id`, `reviewer`, `evidence_refreshed: true`, `changes_found`, `outcome` (confirmed, new_version_required, suspend, revoke), `next_review_at` and `quotes`. Each quote must be found word for word in a file under `licence-evidence/`. The same pull request must update `manifests/licences.yaml`, setting `review_due` for confirmed or `status` for suspend or revoke. The review limit is 365 days, or 90 days when the licence notes carry [U] or [A]. |
 | `preregistrations/<name>.md` | Puts the document's SHA-256 on the chain. It is then anchored with the next checkpoint, so a later change to the rules shows. |
+| `backtests/<name>.json` + `<name>.windows.jsonl` | A published backtest record (`cg-backtest@1`). The SHA-256 of both files goes on the chain. Backtests are labelled hindcasts: the Track Record page shows them in their own section and never adds them to the live scores. See below. |
 
 Correction format:
 
@@ -38,3 +39,23 @@ lists what is missing, including the questions that still need a post-mortem.
 
 The numbers in the report are generated and cannot be edited. A resolution correction in the quarter makes the next
 run publish a new version; the old one stays available as superseded.
+
+## backtests/
+
+Walk-forward backtests of the live models on archived public data, built by `src/cg/forecast/hindcast.py` with the
+same model functions the daily job uses. Every window is in the `.windows.jsonl` file. The summary records the
+SHA-256 of each input, the model selection, and a third-party section that scores FIRST EPSS against KEV listings
+(FR-FOR-22 feed track, with its target mismatch stated). To rebuild:
+
+```bash
+curl -sSfO https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json
+python -m cg.forecast.hindcast reduce-epss epss_daily.csv --start 2023-03-07 --end 2026-12-06
+git clone --depth 1 --filter=blob:none --sparse https://github.com/github/advisory-database ghsa \
+  && git -C ghsa sparse-checkout set advisories/github-reviewed
+python -m cg.forecast.hindcast reduce-ghsa ghsa ghsa.csv
+python -m cg.forecast.hindcast run --kev known_exploited_vulnerabilities.json --epss-daily epss_daily.csv \
+  --ghsa ghsa.csv --epss-month <EPSS files dated the 1st> --out ledger-ops/backtests --name <name> --end <date>
+```
+
+The advisory database and the KEV catalogue change over time, so a rebuild on a later date gives slightly different
+inputs. The input hashes in the summary identify the exact files used.

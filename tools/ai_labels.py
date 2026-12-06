@@ -64,11 +64,13 @@ POLICY: dict[str, dict] = {
              "how": "recomputed by tools/build_track_record.py from the public ledger alone"},
             {"what": "explanatory text", "level": "ai_assisted",
              "how": "drafted with an AI model while the tool was written, fixed in the tool source"},
+            {"what": "backtests and third-party scores", "level": "computed",
+             "how": "read from the published backtest record in ledger-ops/backtests (built by code; hashes on the chain)"},
             {"what": "Accountability Index totals", "level": "ai_generated",
              "how": "aggregates of AI-generated grades; see the Accountability Index page and its disclosure"},
         ],
-        "notice": "AI disclosure: every number on this page is recomputed by code from the public ledger, not written "
-                  "by an AI model. The explanatory text was drafted with AI assistance (Anthropic Claude). The "
+        "notice": "AI disclosure: every number on this page is recomputed by code from the public ledger or read from "
+                  "the published backtest record, not written by an AI model. The explanatory text was drafted with AI assistance (Anthropic Claude). The "
                   "Accountability Index totals summarise grades an AI model produced; see that page's disclosure.",
     },
     "accountability-index": {

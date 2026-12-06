@@ -1,0 +1,13 @@
+ref: methodology
+kind: method_change
+summary: From 8 Dec 2026, new EPSS daily-file questions (family epss-daily-ge-0p1) open with the stat.rw_robust model instead of stat.linear_trend, and short-horizon questions get daily revisions of both series.
+detail: >-
+  Pre-registration 2026-12-07-scale-families.md. The live epss-daily-ge-0p1 family lost all five scored questions to
+  its random-walk baseline (29 Nov - 5 Dec 2026). The replacement model (last value plus the median h-day change over
+  60 same-model files, spread matched to the 10-90 percentile span of those changes) was chosen on a walk-forward
+  backtest over Jun 2023 - Jun 2025 and checked out of sample on Jul 2025 - Dec 2026; the full backtest is published in
+  ledger-ops/backtests/2026-12-07-scale-families.json. Questions opened before 8 Dec 2026 keep stat.linear_trend and
+  are scored as issued; nothing already on the chain changes. From the same date, questions of the families in that
+  pre-registration and of kev-day receive a new version of both the platform and the baseline series whenever the
+  daily job recomputes a different forecast from newer data; scoring still counts the latest version of each series
+  issued before close, as pre-registered on 28 Nov 2026.

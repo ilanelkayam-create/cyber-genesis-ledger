@@ -1,0 +1,1469 @@
+{
+ "code": "src/cg/forecast/hindcast.py (same model functions as forecast.scale and forecast.rolling)",
+ "data_end": "2026-12-05",
+ "families": [
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 477.466301,
+   "bootstrap_block": 7,
+   "family": "epss-daily-total",
+   "from": "2023-06-01",
+   "horizon": "last revision, files to 3 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 1078,
+   "platform_mean": 221.361962,
+   "rule": "CRPS",
+   "skill": 0.5364,
+   "skill_ci95": [
+    0.4575,
+    0.6074
+   ],
+   "to": "2026-12-05",
+   "windows": 1232
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 1247.500585,
+   "bootstrap_block": 7,
+   "family": "epss-daily-total",
+   "from": "2023-06-01",
+   "horizon": "first issue, files to 8 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 1137,
+   "platform_mean": 392.522215,
+   "rule": "CRPS",
+   "skill": 0.6854,
+   "skill_ci95": [
+    0.6111,
+    0.7483
+   ],
+   "to": "2026-12-05",
+   "windows": 1212
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 159.674625,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p01",
+   "from": "2023-06-01",
+   "horizon": "last revision, files to 3 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 940,
+   "platform_mean": 118.705212,
+   "rule": "CRPS",
+   "skill": 0.2566,
+   "skill_ci95": [
+    0.1166,
+    0.4634
+   ],
+   "to": "2026-12-05",
+   "windows": 1232
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 240.756406,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p01",
+   "from": "2023-06-01",
+   "horizon": "first issue, files to 8 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 942,
+   "platform_mean": 178.976176,
+   "rule": "CRPS",
+   "skill": 0.2566,
+   "skill_ci95": [
+    0.1861,
+    0.4068
+   ],
+   "to": "2026-12-05",
+   "windows": 1212
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 50.701073,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p1",
+   "from": "2023-06-01",
+   "horizon": "last revision, files to 3 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 732,
+   "platform_mean": 42.23926,
+   "rule": "CRPS",
+   "skill": 0.1669,
+   "skill_ci95": [
+    0.0168,
+    0.3695
+   ],
+   "to": "2026-12-05",
+   "windows": 1232
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 66.840576,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p1",
+   "from": "2023-06-01",
+   "horizon": "first issue, files to 8 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 725,
+   "platform_mean": 61.346562,
+   "rule": "CRPS",
+   "skill": 0.0822,
+   "skill_ci95": [
+    0.0287,
+    0.2062
+   ],
+   "to": "2026-12-05",
+   "windows": 1212
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 16.318952,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p5",
+   "from": "2023-06-01",
+   "horizon": "last revision, files to 3 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 664,
+   "platform_mean": 14.632891,
+   "rule": "CRPS",
+   "skill": 0.1033,
+   "skill_ci95": [
+    0.0179,
+    0.2334
+   ],
+   "to": "2026-12-05",
+   "windows": 1232
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 23.201662,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p5",
+   "from": "2023-06-01",
+   "horizon": "first issue, files to 8 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 688,
+   "platform_mean": 21.867756,
+   "rule": "CRPS",
+   "skill": 0.0575,
+   "skill_ci95": [
+    0.0274,
+    0.1507
+   ],
+   "to": "2026-12-05",
+   "windows": 1212
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 9.728629,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p9",
+   "from": "2023-06-01",
+   "horizon": "last revision, files to 3 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 752,
+   "platform_mean": 8.499206,
+   "rule": "CRPS",
+   "skill": 0.1264,
+   "skill_ci95": [
+    0.0467,
+    0.2398
+   ],
+   "to": "2026-12-05",
+   "windows": 1232
+  },
+  {
+   "baseline": "baseline.random_walk",
+   "baseline_mean": 15.097845,
+   "bootstrap_block": 7,
+   "family": "epss-daily-ge-0p9",
+   "from": "2023-06-01",
+   "horizon": "first issue, files to 8 days before",
+   "model": "stat.rw_robust",
+   "note": "annulled windows (EPSS model change between issue and target) are left out",
+   "platform_better": 767,
+   "platform_mean": 13.777053,
+   "rule": "CRPS",
+   "skill": 0.0875,
+   "skill_ci95": [
+    -0.0012,
+    0.2034
+   ],
+   "to": "2026-12-05",
+   "windows": 1212
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 90 days)",
+   "baseline_log": 0.7135,
+   "baseline_mean": 0.258954,
+   "bootstrap_block": 5,
+   "family": "kev-any-day",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.negbin_trend (P at least one)",
+   "note": "",
+   "platform_better": 399,
+   "platform_log": 0.6683,
+   "platform_mean": 0.238173,
+   "rule": "Brier",
+   "skill": 0.0802,
+   "skill_ci95": [
+    0.0316,
+    0.1287
+   ],
+   "strong_reference": {
+    "mean": 0.237566,
+    "name": "same-weekday frequency over 52 weeks (Laplace)",
+    "skill_vs_it": -0.0026
+   },
+   "to": "2026-12-02",
+   "windows": 763
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 90 days)",
+   "baseline_mean": 0.702187,
+   "bootstrap_block": 5,
+   "family": "kev-day",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.negbin_trend (weekday)",
+   "note": "",
+   "platform_better": 393,
+   "platform_mean": 0.663946,
+   "rule": "CRPS",
+   "skill": 0.0545,
+   "skill_ci95": [
+    0.028,
+    0.0818
+   ],
+   "to": "2026-12-02",
+   "windows": 763
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 1.848453,
+   "bootstrap_block": 4,
+   "family": "kev-week",
+   "from": "2024-01-01",
+   "horizon": "one week ahead",
+   "model": "stat.negbin_trend (13/52 weeks)",
+   "note": "",
+   "platform_better": 71,
+   "platform_mean": 1.761846,
+   "rule": "CRPS",
+   "skill": 0.0469,
+   "skill_ci95": [
+    0.0088,
+    0.0724
+   ],
+   "to": "2026-11-23",
+   "windows": 152
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 47.972417,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-all",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 81,
+   "platform_mean": 35.89325,
+   "rule": "CRPS",
+   "skill": 0.2518,
+   "skill_ci95": [
+    0.091,
+    0.3667
+   ],
+   "strong_reference": {
+    "mean": 44.136023,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.1868
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 5.679216,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-critical",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 69,
+   "platform_mean": 4.587789,
+   "rule": "CRPS",
+   "skill": 0.1922,
+   "skill_ci95": [
+    0.0083,
+    0.3054
+   ],
+   "strong_reference": {
+    "mean": 5.431659,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.1554
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 19.339901,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-high",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 78,
+   "platform_mean": 14.006551,
+   "rule": "CRPS",
+   "skill": 0.2758,
+   "skill_ci95": [
+    0.1305,
+    0.3743
+   ],
+   "strong_reference": {
+    "mean": 18.042386,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.2237
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 16.918696,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-npm",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 88,
+   "platform_mean": 12.491912,
+   "rule": "CRPS",
+   "skill": 0.2617,
+   "skill_ci95": [
+    0.1466,
+    0.3699
+   ],
+   "strong_reference": {
+    "mean": 15.141269,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.175
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 11.637688,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-pip",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 86,
+   "platform_mean": 9.374836,
+   "rule": "CRPS",
+   "skill": 0.1944,
+   "skill_ci95": [
+    0.0892,
+    0.268
+   ],
+   "strong_reference": {
+    "mean": 11.158914,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.1599
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 9.606344,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-go",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 73,
+   "platform_mean": 7.410714,
+   "rule": "CRPS",
+   "skill": 0.2286,
+   "skill_ci95": [
+    0.0711,
+    0.3347
+   ],
+   "strong_reference": {
+    "mean": 9.021296,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.1785
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 11.652155,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-composer",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 95,
+   "platform_mean": 9.469779,
+   "rule": "CRPS",
+   "skill": 0.1873,
+   "skill_ci95": [
+    0.0791,
+    0.2965
+   ],
+   "strong_reference": {
+    "mean": 10.216465,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.0731
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 5.932514,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-maven",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 80,
+   "platform_mean": 5.077497,
+   "rule": "CRPS",
+   "skill": 0.1441,
+   "skill_ci95": [
+    0.0602,
+    0.2108
+   ],
+   "strong_reference": {
+    "mean": 5.22116,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.0275
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 3.213912,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-rust",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 59,
+   "platform_mean": 3.057694,
+   "rule": "CRPS",
+   "skill": 0.0486,
+   "skill_ci95": [
+    -0.0914,
+    0.1333
+   ],
+   "strong_reference": {
+    "mean": 3.108755,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.0164
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 3.024374,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-nuget",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 74,
+   "platform_mean": 2.763392,
+   "rule": "CRPS",
+   "skill": 0.0863,
+   "skill_ci95": [
+    0.0188,
+    0.1402
+   ],
+   "strong_reference": {
+    "mean": 2.84868,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": 0.0299
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  },
+  {
+   "baseline": "baseline.base_rate (Poisson, 52 weeks)",
+   "baseline_mean": 1.925302,
+   "bootstrap_block": 4,
+   "family": "ghsa-week-rubygems",
+   "from": "2024-01-01",
+   "horizon": "last revision, 1 day before",
+   "model": "stat.ewma_negbin",
+   "note": "history from the current advisory database: review times are as recorded now; advisories withdrawn without a date stay counted",
+   "platform_better": 59,
+   "platform_mean": 1.849454,
+   "rule": "CRPS",
+   "skill": 0.0394,
+   "skill_ci95": [
+    -0.0579,
+    0.1279
+   ],
+   "strong_reference": {
+    "mean": 1.80811,
+    "name": "negative binomial at the 52-week mean and variance",
+    "skill_vs_it": -0.0229
+   },
+   "to": "2026-11-16",
+   "windows": 151
+  }
+ ],
+ "format": "cg-backtest@1",
+ "generated_at": "2026-12-06T20:13:41Z",
+ "inputs": [
+  {
+   "catalog_version": "2026.12.04",
+   "file": "kev.json",
+   "sha256": "sha256:ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
+   "source": "cisa-kev"
+  },
+  {
+   "file": "epss_daily.csv",
+   "files": 1368,
+   "sha256": "sha256:3a3b7d20e65e9d24f90698a597f3cc247f88939a6b720c249fd59f5ce9e08786",
+   "source": "first-epss (empiricalsec/epss_scores mirror), per-file counts"
+  },
+  {
+   "advisories": 38337,
+   "file": "ghsa.csv",
+   "sha256": "sha256:ae1a684917ad6eb265022a60e1773937a25583f6b7772de690a21ca059d69a6a",
+   "source": "github/advisory-database (github-reviewed, CC BY 4.0)"
+  }
+ ],
+ "label": "BACKTEST (hindcast on archived public data). Not a ledger forecast: never scored in the live track record.",
+ "model_selection": {
+  "candidates": {
+   "mad_sd": "sigma = 0.5 * 1.4826 * MAD + 0.5 * SD of the 60 h-day changes",
+   "no_drift": "mad_sd sigma, mean = last value",
+   "q1090": "sigma = (q90 - q10) / 2.5631 of the 60 h-day changes (chosen)",
+   "rms_blend": "sigma = root mean square of the mad_sd and random-walk sigmas",
+   "sd": "sigma = SD of the 60 h-day changes",
+   "shrink": "mean = last + half the median change; sigma = mean of the mad_sd and random-walk sigmas",
+   "w30": "mad_sd on the last 30 changes"
+  },
+  "chosen": "q1090",
+  "family": "epss-daily-*",
+  "note": "q1090 was best in the selection period for every series and not worse than the best other candidate by more than 0.02 in the check period. Only the check period is out of sample for the choice.",
+  "skill_selection_check": {
+   "ge-0p01": {
+    "mad_sd": [
+     -0.115,
+     0.132
+    ],
+    "no_drift": [
+     -0.183,
+     0.054
+    ],
+    "q1090": [
+     0.458,
+     0.166
+    ],
+    "rms_blend": [
+     -0.135,
+     0.108
+    ],
+    "sd": [
+     -0.879,
+     0.045
+    ],
+    "shrink": [
+     -0.002,
+     0.101
+    ],
+    "w30": [
+     0.197,
+     0.146
+    ]
+   },
+   "ge-0p1": {
+    "mad_sd": [
+     -0.152,
+     0.063
+    ],
+    "no_drift": [
+     -0.16,
+     0.042
+    ],
+    "q1090": [
+     0.325,
+     0.089
+    ],
+    "rms_blend": [
+     -0.17,
+     0.037
+    ],
+    "sd": [
+     -0.853,
+     -0.022
+    ],
+    "shrink": [
+     -0.032,
+     0.048
+    ],
+    "w30": [
+     0.132,
+     0.069
+    ]
+   },
+   "ge-0p5": {
+    "mad_sd": [
+     -0.082,
+     0.08
+    ],
+    "no_drift": [
+     -0.078,
+     0.075
+    ],
+    "q1090": [
+     0.204,
+     0.066
+    ],
+    "rms_blend": [
+     -0.11,
+     0.041
+    ],
+    "sd": [
+     -0.546,
+     0.038
+    ],
+    "shrink": [
+     -0.008,
+     0.052
+    ],
+    "w30": [
+     0.071,
+     0.083
+    ]
+   },
+   "ge-0p9": {
+    "mad_sd": [
+     0.108,
+     0.04
+    ],
+    "no_drift": [
+     0.071,
+     0.036
+    ],
+    "q1090": [
+     0.183,
+     0.092
+    ],
+    "rms_blend": [
+     0.06,
+     0.013
+    ],
+    "sd": [
+     -0.043,
+     -0.079
+    ],
+    "shrink": [
+     0.082,
+     0.032
+    ],
+    "w30": [
+     0.125,
+     0.055
+    ]
+   },
+   "total": {
+    "mad_sd": [
+     0.369,
+     0.618
+    ],
+    "no_drift": [
+     0.086,
+     0.008
+    ],
+    "q1090": [
+     0.449,
+     0.619
+    ],
+    "rms_blend": [
+     0.328,
+     0.616
+    ],
+    "sd": [
+     0.264,
+     0.619
+    ],
+    "shrink": [
+     0.277,
+     0.404
+    ],
+    "w30": [
+     0.373,
+     0.62
+    ]
+   }
+  }
+ },
+ "name": "2026-12-07-scale-families",
+ "rules": "ledger-ops/preregistrations/2026-11-28-scoring-and-backtest-rules.md section 4",
+ "third_party": {
+  "attribution": "EPSS scores: FIRST.org, Inc. (https://www.first.org/epss), via the empiricalsec/epss_scores mirror. KEV: CISA.",
+  "auc_median": 0.6443,
+  "blocks": 43,
+  "brier_climatology": 3.878e-05,
+  "brier_epss": 0.01548412,
+  "bss_vs_climatology": -398.248,
+  "events": 455,
+  "kev_additions_not_in_file": 427,
+  "label": "THIRD-PARTY FEED SCORING (FR-FOR-22 feed track). Scores FIRST EPSS, not the platform.",
+  "per_block": [
+   {
+    "auc": 0.4482,
+    "block_start": "2023-04-01",
+    "brier_climatology": 4.54e-05,
+    "brier_epss": 0.02344102,
+    "bss_vs_climatology": -515.2833,
+    "event_rate": 4.5e-05,
+    "events": 9,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.081382,
+    "mean_epss": 0.03655,
+    "n": 198214,
+    "recall_top10pct": 0.0,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.6927,
+    "block_start": "2023-05-01",
+    "brier_climatology": 5.985e-05,
+    "brier_epss": 0.02311367,
+    "bss_vs_climatology": -385.2031,
+    "event_rate": 6e-05,
+    "events": 12,
+    "kev_additions_not_in_file": 6,
+    "log_epss": 0.080073,
+    "mean_epss": 0.036183,
+    "n": 200495,
+    "recall_top10pct": 0.4167,
+    "recall_top1pct": 0.1667
+   },
+   {
+    "auc": 0.4804,
+    "block_start": "2023-06-01",
+    "brier_climatology": 7.391e-05,
+    "brier_epss": 0.02285365,
+    "bss_vs_climatology": -308.2095,
+    "event_rate": 7.4e-05,
+    "events": 15,
+    "kev_additions_not_in_file": 9,
+    "log_epss": 0.079133,
+    "mean_epss": 0.035929,
+    "n": 202936,
+    "recall_top10pct": 0.1333,
+    "recall_top1pct": 0.1333
+   },
+   {
+    "auc": 0.6443,
+    "block_start": "2023-07-01",
+    "brier_climatology": 1.461e-05,
+    "brier_epss": 0.02251125,
+    "bss_vs_climatology": -1539.5001,
+    "event_rate": 1.5e-05,
+    "events": 3,
+    "kev_additions_not_in_file": 12,
+    "log_epss": 0.077644,
+    "mean_epss": 0.035567,
+    "n": 205323,
+    "recall_top10pct": 0.3333,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.802,
+    "block_start": "2023-08-01",
+    "brier_climatology": 2.409e-05,
+    "brier_epss": 0.02230016,
+    "bss_vs_climatology": -924.8752,
+    "event_rate": 2.4e-05,
+    "events": 5,
+    "kev_additions_not_in_file": 3,
+    "log_epss": 0.076765,
+    "mean_epss": 0.035312,
+    "n": 207594,
+    "recall_top10pct": 0.6,
+    "recall_top1pct": 0.2
+   },
+   {
+    "auc": 0.7781,
+    "block_start": "2023-09-01",
+    "brier_climatology": 3.332e-05,
+    "brier_epss": 0.02202308,
+    "bss_vs_climatology": -659.9797,
+    "event_rate": 3.3e-05,
+    "events": 7,
+    "kev_additions_not_in_file": 12,
+    "log_epss": 0.075673,
+    "mean_epss": 0.035011,
+    "n": 210085,
+    "recall_top10pct": 0.7143,
+    "recall_top1pct": 0.5714
+   },
+   {
+    "auc": 0.5464,
+    "block_start": "2023-10-01",
+    "brier_climatology": 2.818e-05,
+    "brier_epss": 0.02170638,
+    "bss_vs_climatology": -769.188,
+    "event_rate": 2.8e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 10,
+    "log_epss": 0.074485,
+    "mean_epss": 0.034613,
+    "n": 212888,
+    "recall_top10pct": 0.1667,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.4704,
+    "block_start": "2023-11-01",
+    "brier_climatology": 5.565e-05,
+    "brier_epss": 0.02137401,
+    "bss_vs_climatology": -383.059,
+    "event_rate": 5.6e-05,
+    "events": 12,
+    "kev_additions_not_in_file": 6,
+    "log_epss": 0.073401,
+    "mean_epss": 0.034177,
+    "n": 215611,
+    "recall_top10pct": 0.25,
+    "recall_top1pct": 0.0833
+   },
+   {
+    "auc": 0.2579,
+    "block_start": "2023-12-01",
+    "brier_climatology": 2.302e-05,
+    "brier_epss": 0.02097769,
+    "bss_vs_climatology": -910.1894,
+    "event_rate": 2.3e-05,
+    "events": 5,
+    "kev_additions_not_in_file": 6,
+    "log_epss": 0.071955,
+    "mean_epss": 0.033819,
+    "n": 217179,
+    "recall_top10pct": 0.0,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.7197,
+    "block_start": "2024-01-01",
+    "brier_climatology": 5.458e-05,
+    "brier_epss": 0.02068917,
+    "bss_vs_climatology": -378.0585,
+    "event_rate": 5.5e-05,
+    "events": 12,
+    "kev_additions_not_in_file": 7,
+    "log_epss": 0.070856,
+    "mean_epss": 0.033444,
+    "n": 219848,
+    "recall_top10pct": 0.5,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.6821,
+    "block_start": "2024-02-01",
+    "brier_climatology": 1.8e-05,
+    "brier_epss": 0.0204508,
+    "bss_vs_climatology": -1135.2279,
+    "event_rate": 1.8e-05,
+    "events": 4,
+    "kev_additions_not_in_file": 5,
+    "log_epss": 0.069884,
+    "mean_epss": 0.03317,
+    "n": 222239,
+    "recall_top10pct": 0.0,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.6953,
+    "block_start": "2024-03-01",
+    "brier_climatology": 2.539e-05,
+    "brier_epss": 0.01880508,
+    "bss_vs_climatology": -739.6324,
+    "event_rate": 2.5e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 4,
+    "log_epss": 0.064225,
+    "mean_epss": 0.030854,
+    "n": 236304,
+    "recall_top10pct": 0.6667,
+    "recall_top1pct": 0.5
+   },
+   {
+    "auc": 0.07,
+    "block_start": "2024-04-01",
+    "brier_climatology": 4.17e-06,
+    "brier_epss": 0.0185411,
+    "bss_vs_climatology": -4440.6188,
+    "event_rate": 4e-06,
+    "events": 1,
+    "kev_additions_not_in_file": 9,
+    "log_epss": 0.063273,
+    "mean_epss": 0.030509,
+    "n": 239620,
+    "recall_top10pct": 0.0,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.7589,
+    "block_start": "2024-05-01",
+    "brier_climatology": 2.465e-05,
+    "brier_epss": 0.01821097,
+    "bss_vs_climatology": -737.7677,
+    "event_rate": 2.5e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.06215,
+    "mean_epss": 0.030071,
+    "n": 243398,
+    "recall_top10pct": 0.6667,
+    "recall_top1pct": 0.1667
+   },
+   {
+    "auc": 0.4942,
+    "block_start": "2024-06-01",
+    "brier_climatology": 2.42e-05,
+    "brier_epss": 0.01786972,
+    "bss_vs_climatology": -737.3305,
+    "event_rate": 2.4e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 3,
+    "log_epss": 0.060996,
+    "mean_epss": 0.029606,
+    "n": 247899,
+    "recall_top10pct": 0.3333,
+    "recall_top1pct": 0.1667
+   },
+   {
+    "auc": 0.7351,
+    "block_start": "2024-07-01",
+    "brier_climatology": 2.391e-05,
+    "brier_epss": 0.01765495,
+    "bss_vs_climatology": -737.371,
+    "event_rate": 2.4e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.060137,
+    "mean_epss": 0.029319,
+    "n": 250928,
+    "recall_top10pct": 0.5,
+    "recall_top1pct": 0.1667
+   },
+   {
+    "auc": 0.7468,
+    "block_start": "2024-08-01",
+    "brier_climatology": 3.148e-05,
+    "brier_epss": 0.01740172,
+    "bss_vs_climatology": -551.7001,
+    "event_rate": 3.1e-05,
+    "events": 8,
+    "kev_additions_not_in_file": 11,
+    "log_epss": 0.05928,
+    "mean_epss": 0.028993,
+    "n": 254082,
+    "recall_top10pct": 0.625,
+    "recall_top1pct": 0.125
+   },
+   {
+    "auc": 0.704,
+    "block_start": "2024-09-01",
+    "brier_climatology": 7.394e-05,
+    "brier_epss": 0.01726702,
+    "bss_vs_climatology": -232.5164,
+    "event_rate": 7.4e-05,
+    "events": 19,
+    "kev_additions_not_in_file": 6,
+    "log_epss": 0.058839,
+    "mean_epss": 0.028768,
+    "n": 256941,
+    "recall_top10pct": 0.3684,
+    "recall_top1pct": 0.1579
+   },
+   {
+    "auc": 0.3443,
+    "block_start": "2024-10-01",
+    "brier_climatology": 2.698e-05,
+    "brier_epss": 0.01729098,
+    "bss_vs_climatology": -639.9858,
+    "event_rate": 2.7e-05,
+    "events": 7,
+    "kev_additions_not_in_file": 10,
+    "log_epss": 0.058836,
+    "mean_epss": 0.028827,
+    "n": 259487,
+    "recall_top10pct": 0.1429,
+    "recall_top1pct": 0.1429
+   },
+   {
+    "auc": 0.6747,
+    "block_start": "2024-11-01",
+    "brier_climatology": 5.322e-05,
+    "brier_epss": 0.01701011,
+    "bss_vs_climatology": -318.6415,
+    "event_rate": 5.3e-05,
+    "events": 14,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.057844,
+    "mean_epss": 0.02847,
+    "n": 263066,
+    "recall_top10pct": 0.3571,
+    "recall_top1pct": 0.2143
+   },
+   {
+    "auc": 0.4735,
+    "block_start": "2025-01-01",
+    "brier_climatology": 2.218e-05,
+    "brier_epss": 0.01641723,
+    "bss_vs_climatology": -739.2279,
+    "event_rate": 2.2e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.055315,
+    "mean_epss": 0.028649,
+    "n": 270526,
+    "recall_top10pct": 0.3333,
+    "recall_top1pct": 0.1667
+   },
+   {
+    "auc": 0.5526,
+    "block_start": "2025-02-01",
+    "brier_climatology": 6.549e-05,
+    "brier_epss": 0.01618888,
+    "bss_vs_climatology": -246.1838,
+    "event_rate": 6.5e-05,
+    "events": 18,
+    "kev_additions_not_in_file": 9,
+    "log_epss": 0.054704,
+    "mean_epss": 0.02827,
+    "n": 274824,
+    "recall_top10pct": 0.2222,
+    "recall_top1pct": 0.0556
+   },
+   {
+    "auc": 0.4828,
+    "block_start": "2025-03-01",
+    "brier_climatology": 5.375e-05,
+    "brier_epss": 0.01590453,
+    "bss_vs_climatology": -294.8801,
+    "event_rate": 5.4e-05,
+    "events": 15,
+    "kev_additions_not_in_file": 16,
+    "log_epss": 0.053732,
+    "mean_epss": 0.027864,
+    "n": 279040,
+    "recall_top10pct": 0.3333,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.4571,
+    "block_start": "2025-04-01",
+    "brier_climatology": 1.841e-05,
+    "brier_epss": 0.01513468,
+    "bss_vs_climatology": -820.9811,
+    "event_rate": 1.8e-05,
+    "events": 5,
+    "kev_additions_not_in_file": 10,
+    "log_epss": 0.052446,
+    "mean_epss": 0.034849,
+    "n": 271555,
+    "recall_top10pct": 0.2,
+    "recall_top1pct": 0.2
+   },
+   {
+    "auc": 0.6706,
+    "block_start": "2025-05-01",
+    "brier_climatology": 4.356e-05,
+    "brier_epss": 0.01485712,
+    "bss_vs_climatology": -340.1053,
+    "event_rate": 4.4e-05,
+    "events": 12,
+    "kev_additions_not_in_file": 12,
+    "log_epss": 0.051299,
+    "mean_epss": 0.033769,
+    "n": 275497,
+    "recall_top10pct": 0.3333,
+    "recall_top1pct": 0.0833
+   },
+   {
+    "auc": 0.8512,
+    "block_start": "2025-06-01",
+    "brier_climatology": 4.652e-05,
+    "brier_epss": 0.01471006,
+    "bss_vs_climatology": -315.1798,
+    "event_rate": 4.7e-05,
+    "events": 13,
+    "kev_additions_not_in_file": 7,
+    "log_epss": 0.050798,
+    "mean_epss": 0.03354,
+    "n": 279411,
+    "recall_top10pct": 0.6923,
+    "recall_top1pct": 0.3077
+   },
+   {
+    "auc": 0.5544,
+    "block_start": "2025-07-01",
+    "brier_climatology": 4.239e-05,
+    "brier_epss": 0.014614,
+    "bss_vs_climatology": -343.7626,
+    "event_rate": 4.2e-05,
+    "events": 12,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.050575,
+    "mean_epss": 0.033323,
+    "n": 283083,
+    "recall_top10pct": 0.4167,
+    "recall_top1pct": 0.25
+   },
+   {
+    "auc": 0.7589,
+    "block_start": "2025-08-01",
+    "brier_climatology": 2.789e-05,
+    "brier_epss": 0.01435542,
+    "bss_vs_climatology": -513.7117,
+    "event_rate": 2.8e-05,
+    "events": 8,
+    "kev_additions_not_in_file": 7,
+    "log_epss": 0.049791,
+    "mean_epss": 0.032954,
+    "n": 286833,
+    "recall_top10pct": 0.625,
+    "recall_top1pct": 0.125
+   },
+   {
+    "auc": 0.5635,
+    "block_start": "2025-09-01",
+    "brier_climatology": 2.754e-05,
+    "brier_epss": 0.01423358,
+    "bss_vs_climatology": -515.803,
+    "event_rate": 2.8e-05,
+    "events": 8,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.049523,
+    "mean_epss": 0.032796,
+    "n": 290464,
+    "recall_top10pct": 0.375,
+    "recall_top1pct": 0.125
+   },
+   {
+    "auc": 0.7393,
+    "block_start": "2025-10-01",
+    "brier_climatology": 8.477e-05,
+    "brier_epss": 0.01427484,
+    "bss_vs_climatology": -167.4029,
+    "event_rate": 8.5e-05,
+    "events": 25,
+    "kev_additions_not_in_file": 6,
+    "log_epss": 0.049694,
+    "mean_epss": 0.032843,
+    "n": 294911,
+    "recall_top10pct": 0.52,
+    "recall_top1pct": 0.4
+   },
+   {
+    "auc": 0.672,
+    "block_start": "2025-11-01",
+    "brier_climatology": 2.007e-05,
+    "brier_epss": 0.01450676,
+    "bss_vs_climatology": -721.9234,
+    "event_rate": 2e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 5,
+    "log_epss": 0.050164,
+    "mean_epss": 0.033128,
+    "n": 299003,
+    "recall_top10pct": 0.1667,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.7185,
+    "block_start": "2025-12-01",
+    "brier_climatology": 1.987e-05,
+    "brier_epss": 0.01448294,
+    "bss_vs_climatology": -728.0216,
+    "event_rate": 2e-05,
+    "events": 6,
+    "kev_additions_not_in_file": 14,
+    "log_epss": 0.050065,
+    "mean_epss": 0.033025,
+    "n": 302021,
+    "recall_top10pct": 0.5,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.7118,
+    "block_start": "2026-01-01",
+    "brier_climatology": 3.252e-05,
+    "brier_epss": 0.01431929,
+    "bss_vs_climatology": -439.2602,
+    "event_rate": 3.3e-05,
+    "events": 10,
+    "kev_additions_not_in_file": 7,
+    "log_epss": 0.049591,
+    "mean_epss": 0.032728,
+    "n": 307450,
+    "recall_top10pct": 0.5,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.715,
+    "block_start": "2026-02-01",
+    "brier_climatology": 4.812e-05,
+    "brier_epss": 0.01419795,
+    "bss_vs_climatology": -294.0784,
+    "event_rate": 4.8e-05,
+    "events": 15,
+    "kev_additions_not_in_file": 13,
+    "log_epss": 0.049284,
+    "mean_epss": 0.03254,
+    "n": 311733,
+    "recall_top10pct": 0.4,
+    "recall_top1pct": 0.2667
+   },
+   {
+    "auc": 0.5954,
+    "block_start": "2026-03-01",
+    "brier_climatology": 6.006e-05,
+    "brier_epss": 0.01406759,
+    "bss_vs_climatology": -233.2222,
+    "event_rate": 6e-05,
+    "events": 19,
+    "kev_additions_not_in_file": 7,
+    "log_epss": 0.048955,
+    "mean_epss": 0.032288,
+    "n": 316329,
+    "recall_top10pct": 0.3684,
+    "recall_top1pct": 0.2105
+   },
+   {
+    "auc": 0.6164,
+    "block_start": "2026-04-01",
+    "brier_climatology": 7.129e-05,
+    "brier_epss": 0.01393005,
+    "bss_vs_climatology": -194.4061,
+    "event_rate": 7.1e-05,
+    "events": 23,
+    "kev_additions_not_in_file": 8,
+    "log_epss": 0.048555,
+    "mean_epss": 0.031973,
+    "n": 322618,
+    "recall_top10pct": 0.3913,
+    "recall_top1pct": 0.0435
+   },
+   {
+    "auc": 0.9696,
+    "block_start": "2026-05-01",
+    "brier_climatology": 2.132e-05,
+    "brier_epss": 0.01363838,
+    "bss_vs_climatology": -638.7323,
+    "event_rate": 2.1e-05,
+    "events": 7,
+    "kev_additions_not_in_file": 14,
+    "log_epss": 0.047547,
+    "mean_epss": 0.031592,
+    "n": 328348,
+    "recall_top10pct": 0.8571,
+    "recall_top1pct": 0.5714
+   },
+   {
+    "auc": 0.3566,
+    "block_start": "2026-06-01",
+    "brier_climatology": 2.386e-05,
+    "brier_epss": 0.01344782,
+    "bss_vs_climatology": -562.703,
+    "event_rate": 2.4e-05,
+    "events": 8,
+    "kev_additions_not_in_file": 15,
+    "log_epss": 0.046992,
+    "mean_epss": 0.031127,
+    "n": 335339,
+    "recall_top10pct": 0.25,
+    "recall_top1pct": 0.125
+   },
+   {
+    "auc": 0.6008,
+    "block_start": "2026-07-01",
+    "brier_climatology": 3.787e-05,
+    "brier_epss": 0.00767765,
+    "bss_vs_climatology": -201.7106,
+    "event_rate": 3.8e-05,
+    "events": 13,
+    "kev_additions_not_in_file": 13,
+    "log_epss": 0.035755,
+    "mean_epss": 0.026803,
+    "n": 343222,
+    "recall_top10pct": 0.3077,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.7743,
+    "block_start": "2026-08-01",
+    "brier_climatology": 4.817e-05,
+    "brier_epss": 0.00748257,
+    "bss_vs_climatology": -154.3525,
+    "event_rate": 4.8e-05,
+    "events": 17,
+    "kev_additions_not_in_file": 12,
+    "log_epss": 0.03497,
+    "mean_epss": 0.026271,
+    "n": 352936,
+    "recall_top10pct": 0.5294,
+    "recall_top1pct": 0.1765
+   },
+   {
+    "auc": 0.4634,
+    "block_start": "2026-09-01",
+    "brier_climatology": 4.655e-05,
+    "brier_epss": 0.00728852,
+    "bss_vs_climatology": -155.565,
+    "event_rate": 4.7e-05,
+    "events": 17,
+    "kev_additions_not_in_file": 26,
+    "log_epss": 0.034224,
+    "mean_epss": 0.025653,
+    "n": 365161,
+    "recall_top10pct": 0.1176,
+    "recall_top1pct": 0.0
+   },
+   {
+    "auc": 0.5461,
+    "block_start": "2026-10-01",
+    "brier_climatology": 3.948e-05,
+    "brier_epss": 0.00697806,
+    "bss_vs_climatology": -175.7622,
+    "event_rate": 3.9e-05,
+    "events": 15,
+    "kev_additions_not_in_file": 21,
+    "log_epss": 0.033077,
+    "mean_epss": 0.02492,
+    "n": 379952,
+    "recall_top10pct": 0.2667,
+    "recall_top1pct": 0.2
+   },
+   {
+    "auc": 0.5546,
+    "block_start": "2026-11-01",
+    "brier_climatology": 3.526e-05,
+    "brier_epss": 0.00673889,
+    "bss_vs_climatology": -190.1114,
+    "event_rate": 3.5e-05,
+    "events": 14,
+    "kev_additions_not_in_file": 30,
+    "log_epss": 0.032024,
+    "mean_epss": 0.024122,
+    "n": 397019,
+    "recall_top10pct": 0.1429,
+    "recall_top1pct": 0.0
+   }
+  ],
+  "predictions": 11731412,
+  "recall_top10pct": 0.3692,
+  "recall_top1pct": 0.1473,
+  "reliability": [
+   {
+    "bin": [
+     0,
+     0.001
+    ],
+    "mean_forecast": 0.000553,
+    "n": 3505925,
+    "observed_kev_rate": 3.3e-05
+   },
+   {
+    "bin": [
+     0.001,
+     0.01
+    ],
+    "mean_forecast": 0.003553,
+    "n": 5545137,
+    "observed_kev_rate": 2.3e-05
+   },
+   {
+    "bin": [
+     0.01,
+     0.05
+    ],
+    "mean_forecast": 0.021554,
+    "n": 1676592,
+    "observed_kev_rate": 3.2e-05
+   },
+   {
+    "bin": [
+     0.05,
+     0.1
+    ],
+    "mean_forecast": 0.070517,
+    "n": 336461,
+    "observed_kev_rate": 3.6e-05
+   },
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "mean_forecast": 0.141303,
+    "n": 226523,
+    "observed_kev_rate": 8.4e-05
+   },
+   {
+    "bin": [
+     0.2,
+     0.5
+    ],
+    "mean_forecast": 0.317197,
+    "n": 202933,
+    "observed_kev_rate": 0.000158
+   },
+   {
+    "bin": [
+     0.5,
+     1.0
+    ],
+    "mean_forecast": 0.785779,
+    "n": 237841,
+    "observed_kev_rate": 0.000395
+   }
+  ],
+  "target_mismatch": "EPSS forecasts exploitation activity seen by its data partners within 30 days; the public proxy scored here is a CISA KEV listing within 30 days, a far narrower event. EPSS is therefore expected to look over-confident against this proxy; the numbers say how well EPSS ranks and how its scale maps to KEV listings, not whether EPSS is wrong."
+ },
+ "windows": 15559,
+ "windows_file": "2026-12-07-scale-families.windows.jsonl",
+ "windows_sha256": "sha256:9da857f1df20070df5650aa4c0b706a5a6d0d0cf44b118356f78e100bab5816d"
+}
