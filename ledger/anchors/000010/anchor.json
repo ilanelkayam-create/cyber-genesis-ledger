@@ -1,8 +1,9 @@
 {
   "archive": {
-    "at": "2026-12-05T20:28:41Z",
-    "http": 404,
-    "status": "waiting"
+    "at": "2026-12-06T19:00:35Z",
+    "http": 200,
+    "snapshot": "https://web.archive.org/web/20261206190026/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000010.json",
+    "status": "complete"
   },
   "checkpoint_seq": 10,
   "first_anchored_at": "2026-12-05T07:24:07Z",
