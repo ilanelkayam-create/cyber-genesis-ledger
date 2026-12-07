@@ -1044,8 +1044,8 @@
   {
    "anchored_at": "2026-12-07T07:58:01Z",
    "archive": null,
-   "bitcoin": "pending",
-   "bitcoin_completed_at": null,
+   "bitcoin": "complete",
+   "bitcoin_completed_at": "2026-12-07T10:57:37Z",
    "files": {
     "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000012.json",
     "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000012/digicert.tsr",
@@ -1067,7 +1067,7 @@
     },
     "freetsa": {
      "gen_time": null,
-     "status": "unverified"
+     "status": "rejected"
     }
    }
   }
@@ -1075,7 +1075,7 @@
  "counts": {
   "annulled": 0,
   "checkpoints": 12,
-  "checkpoints_bitcoin_confirmed": 11,
+  "checkpoints_bitcoin_confirmed": 12,
   "commitment_batches": 0,
   "committed_unrevealed": 1,
   "corrections": 0,

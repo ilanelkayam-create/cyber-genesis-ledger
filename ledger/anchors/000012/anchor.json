@@ -1,15 +1,17 @@
 {
   "archive": {
-    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
-    "status": "skipped"
+    "at": "2026-12-07T10:57:34Z",
+    "http": 404,
+    "status": "waiting"
   },
   "checkpoint_seq": 12,
   "first_anchored_at": "2026-12-07T07:58:01Z",
   "note_sha256": "b556b467395191be8ea4f80d910f2504901fa389d32d203c21d1fe6c6a1044f8",
   "ots": {
-    "checked_at": "2026-12-07T07:58:06Z",
-    "ots_sha256": "15769247f3751d26d53cadc434a05f8f3e58338fc45660c5cfc4509f84dd3a94",
-    "status": "pending",
+    "checked_at": "2026-12-07T10:57:37Z",
+    "completed_at": "2026-12-07T10:57:37Z",
+    "ots_sha256": "3162d7cbf941885c6433adc55d295b1ee851b9eba1550a3cb794089d3ff5cd95",
+    "status": "complete",
     "submitted_at": "2026-12-07T07:58:03Z"
   },
   "root": "sha256:a85f68ea66e2b5241e006e23ec96c3f9c016264a5e6767e721b5b44bc490f159",
@@ -24,11 +26,20 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "gen_time": null,
-      "status": "unverified",
-      "tsr_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
-      "url": "https://freetsa.org/tsr",
-      "verify": "4067D28AC77B0000:error:1780006B:time stamp routines:ts_check_status_info:no time stamp token:../crypto/ts/ts_rsp_verify.c:389:status code: rejection, status text: Error during serial number generation., failure codes: addInfoNotAvailable"
+      "at": "2026-12-07T10:57:34Z",
+      "attempts": 2,
+      "earlier_rejections": [
+        {
+          "reply": "rejected/freetsa-2026-12-07T075801Z.tsr",
+          "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b"
+        }
+      ],
+      "pki_status": "Rejected",
+      "reply": "rejected/freetsa-2026-12-07T105734Z.tsr",
+      "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
+      "status": "rejected",
+      "status_text": "Error during serial number generation.",
+      "url": "https://freetsa.org/tsr"
     }
   }
 }
