@@ -1,27 +1,27 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-06T15:01:51Z",
+ "generated": "2026-12-07T01:38:14Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [
-  "eprint:2026/847",
-  "eprint:2026/083",
-  "eprint:2026/106",
-  "eprint:2024/1615"
+  "eprint:2026/3177",
+  "eprint:2026/3175",
+  "eprint:2026/3174",
+  "eprint:2026/3172",
+  "eprint:2026/3166",
+  "eprint:2026/3163"
  ],
- "new_count": 4,
+ "new_count": 6,
  "by_engine": {
   "guard": 95,
   "dlp": 11,
-  "pqc": 107,
+  "pqc": 113,
   "mail": 40,
   "deepfake": 42,
   "detect": 54,
@@ -9117,6 +9117,72 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3177",
+   "source": "eprint",
+   "title": "A New Algebraic Attack on a Family of RSA-type Systems",
+   "url": "https://eprint.iacr.org/2026/3177",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
+  {
+   "id": "eprint:2026/3175",
+   "source": "eprint",
+   "title": "Accountable Threshold Signatures with Proactive Refresh featuring Constant Size Public Keys",
+   "url": "https://eprint.iacr.org/2026/3175",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
+  {
+   "id": "eprint:2026/3174",
+   "source": "eprint",
+   "title": "Improved Dixon Resultants: Applications to Poseidon",
+   "url": "https://eprint.iacr.org/2026/3174",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
+  {
+   "id": "eprint:2026/3172",
+   "source": "eprint",
+   "title": "Group-based generalizations of the Learning with Errors problem",
+   "url": "https://eprint.iacr.org/2026/3172",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
+  {
+   "id": "eprint:2026/3166",
+   "source": "eprint",
+   "title": "One for One: Single-Trace ML-KEM Key Recovery from a Known Answer Test",
+   "url": "https://eprint.iacr.org/2026/3166",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
+  {
+   "id": "eprint:2026/3163",
+   "source": "eprint",
+   "title": "On Projective Module Lattices, Computable Pseudo-Bases, Order-MLWE, and Secure Rings",
+   "url": "https://eprint.iacr.org/2026/3163",
+   "published": "Wed, 02 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T01:38:14Z"
+  },
   {
    "id": "eprint:2026/847",
    "source": "eprint",
@@ -20819,5 +20885,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "b6fac4b5ba6d4d63d22603b4a479d0fc393655f6a583af51367a90226924a2d7"
+ "digest": "1df9ac47b2f44056c8c0191b953a619d119b3eadd7fd195fd5e68f5c40edb045"
 }
