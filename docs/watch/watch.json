@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-07T18:45:04+00:00",
+ "checked_at": "2026-12-07T20:18:25+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -22,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 3,
   "issues": []
  },
  "rules": {
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,9 +56,9 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
-   "last_status": "ok, 46 items",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,9 +224,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -238,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,17 +266,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-07T18:45:04+00:00",
-   "last_attempt": "2026-12-07T18:45:04+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-07T20:18:25+00:00",
+   "last_attempt": "2026-12-07T20:18:25+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
   "alerts": 10,
   "confirmed_alerts": 1,
-  "watch": 18,
-  "findings": 31
+  "watch": 19,
+  "findings": 34
  },
  "events": [
   {
@@ -303,6 +303,31 @@
    "confirmed": false,
    "id": "40a29785b2a2",
    "title": "AI-enabled attack — Finance and banking, China"
+  },
+  {
+   "key": "AI-enabled attack|Crypto and digital assets|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Crypto and digital assets"
+   ],
+   "countries": [],
+   "first": "2026-12-07T00:00:00+00:00",
+   "findings": [
+    "aiid:850e22c2b1cac72d",
+    "aiid:16faa737cfb7c528",
+    "aiid:f28333356d9ba3e8"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-07T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "051311bfd870",
+   "title": "AI-enabled attack — Crypto and digital assets"
   },
   {
    "key": "AI-enabled attack|Government and public sector|any country",
@@ -987,6 +1012,93 @@
     "CN",
     "TR"
    ],
+   "actors": []
+  },
+  {
+   "id": "aiid:850e22c2b1cac72d",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Chainstack Hit by AI-Driven ARTEX Breach Exposing Customer Data and Password Hashes",
+   "url": "https://www.cryptotimes.io/2026/11/12/chainstack-hit-by-ai-driven-artex-breach-exposing-customer-data-and-password-hashes/",
+   "published": "2026-12-07T00:00:00+00:00",
+   "retrieved": "2026-12-07T20:18:25+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-Driven"
+   ],
+   "scale": [],
+   "industries": [
+    "Crypto and digital assets"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:16faa737cfb7c528",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Cryptohack Roundup: Chainstack and Luxor's AI Breaches",
+   "url": "https://www.bankinfosecurity.com/cryptohack-roundup-chainstack-luxors-ai-breaches-a-33445",
+   "published": "2026-12-07T00:00:00+00:00",
+   "retrieved": "2026-12-07T20:18:25+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-Powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Crypto and digital assets"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:f28333356d9ba3e8",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Chainstack says AI-powered security breach exposed customer data; threat now contained",
+   "url": "https://www.theblock.co/news/ecosystems/2026-11-12-chainstack-security-breach-438509",
+   "published": "2026-12-07T00:00:00+00:00",
+   "retrieved": "2026-12-07T20:18:25+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Crypto and digital assets"
+   ],
+   "countries": [],
+   "country_codes": [],
    "actors": []
   },
   {
