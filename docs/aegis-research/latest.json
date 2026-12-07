@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-07T05:32:55Z",
+ "generated": "2026-12-07T09:42:41Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,14 +10,14 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.07696",
-  "arxiv:2612.07544"
+  "eprint:2026/1854",
+  "eprint:2026/1720"
  ],
  "new_count": 2,
  "by_engine": {
   "guard": 98,
   "dlp": 11,
-  "pqc": 119,
+  "pqc": 121,
   "mail": 40,
   "deepfake": 43,
   "detect": 56,
@@ -9113,6 +9113,28 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/1854",
+   "source": "eprint",
+   "title": "Distributed Key Generation for NTRU",
+   "url": "https://eprint.iacr.org/2026/1854",
+   "published": "Tue, 01 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T09:42:41Z"
+  },
+  {
+   "id": "eprint:2026/1720",
+   "source": "eprint",
+   "title": "Improved Polynomial-Memory Algorithms via Nested Collision Search: Applications to Small Max-Norm LWE and Subset-Sum",
+   "url": "https://eprint.iacr.org/2026/1720",
+   "published": "Tue, 18 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-07T09:42:41Z"
+  },
   {
    "id": "arxiv:2612.07696",
    "source": "arxiv",
@@ -21027,5 +21049,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "eae616ede91b18d8c3bc02f71e565ee1f15f5f8353583f20ec2a5e454ab84a77"
+ "digest": "d99f7648f5e3ce0a047f8a3dae34de15234ba24393af757a73e26288940c7df9"
 }
