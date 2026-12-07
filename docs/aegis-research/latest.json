@@ -1,38 +1,28 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-07T03:17:44Z",
+ "generated": "2026-12-07T05:32:55Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.07401",
-  "arxiv:2612.07106",
-  "arxiv:2612.06948",
-  "arxiv:2612.06728",
-  "arxiv:2612.06716",
-  "arxiv:2612.06526",
-  "arxiv:2612.06380",
-  "arxiv:2612.06349",
-  "arxiv:2612.06885",
-  "arxiv:2612.06898"
+  "arxiv:2612.07696",
+  "arxiv:2612.07544"
  ],
- "new_count": 10,
+ "new_count": 2,
  "by_engine": {
   "guard": 98,
   "dlp": 11,
-  "pqc": 117,
+  "pqc": 119,
   "mail": 40,
   "deepfake": 43,
   "detect": 56,
   "supply": 398,
-  "crypto": 90
+  "crypto": 91
  },
  "signals": {
   "ai_advisories": [
@@ -9123,6 +9113,31 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.07696",
+   "source": "arxiv",
+   "title": "Short Signature-Free Transactions in Byzantine Consensus",
+   "url": "https://arxiv.org/abs/2612.07696v1",
+   "published": "2026-12-04",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-07T05:32:55Z"
+  },
+  {
+   "id": "arxiv:2612.07544",
+   "source": "arxiv",
+   "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.07544v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-07T05:32:55Z"
+  },
   {
    "id": "arxiv:2612.07401",
    "source": "arxiv",
@@ -21012,5 +21027,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "b6d1c0dd1dd5ed1b5015eaaf0ff88857b2b2d4c77230bf6904caed9aa770fb6b"
+ "digest": "eae616ede91b18d8c3bc02f71e565ee1f15f5f8353583f20ec2a5e454ab84a77"
 }
