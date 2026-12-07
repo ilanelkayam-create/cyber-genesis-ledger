@@ -1,0 +1,34 @@
+{
+  "archive": {
+    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
+    "status": "skipped"
+  },
+  "checkpoint_seq": 12,
+  "first_anchored_at": "2026-12-07T07:58:01Z",
+  "note_sha256": "b556b467395191be8ea4f80d910f2504901fa389d32d203c21d1fe6c6a1044f8",
+  "ots": {
+    "checked_at": "2026-12-07T07:58:06Z",
+    "ots_sha256": "15769247f3751d26d53cadc434a05f8f3e58338fc45660c5cfc4509f84dd3a94",
+    "status": "pending",
+    "submitted_at": "2026-12-07T07:58:03Z"
+  },
+  "root": "sha256:a85f68ea66e2b5241e006e23ec96c3f9c016264a5e6767e721b5b44bc490f159",
+  "stamped_object": "note.txt = signed_note of checkpoints/000012.json",
+  "tree_size": 22004,
+  "tsa": {
+    "digicert": {
+      "gen_time": "Dec  7 07:58:04 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "8552caa665cae2ce8b83c922787b2fddd5038f23b1efe5edf3be8e1d52e79686",
+      "url": "http://timestamp.digicert.com",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
+    },
+    "freetsa": {
+      "gen_time": null,
+      "status": "unverified",
+      "tsr_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
+      "url": "https://freetsa.org/tsr",
+      "verify": "4067D28AC77B0000:error:1780006B:time stamp routines:ts_check_status_info:no time stamp token:../crypto/ts/ts_rsp_verify.c:389:status code: rejection, status text: Error during serial number generation., failure codes: addInfoNotAvailable"
+    }
+  }
+}

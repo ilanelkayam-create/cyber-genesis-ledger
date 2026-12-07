@@ -15,6 +15,14 @@ The checkpoint format is not changed; proofs sit next to it in `anchors/<seq>/`:
   anchors/000002/note.txt.ots      OpenTimestamps proof
   anchors/000002/freetsa.tsr       RFC 3161 TimeStampResp
   anchors/000002/anchor.json       what was done, when, and each proof's status
+  anchors/000002/rejected/         TSA replies that carried no time-stamp token (e.g. FreeTSA "rejection"),
+                                   kept byte for byte as a record of the failed attempt; the TSA is asked again
+
+A TSA can refuse a request (PKIStatus rejection/waiting, no token inside). That is an outage of the TSA, not a
+problem with the ledger: the attempt is recorded as `rejected`, the reply is moved to rejected/, and the next
+`stamp` run asks again. The verifier treats a refused reply as "pending retry", never as a valid stamp, and
+still fails on any token that does not verify, on a proof whose hash differs from anchor.json, and on a proof
+that anchor.json records as complete but that is missing.
 
 Commands (run in CI on a schedule, see .github/workflows/anchor.yml; needs network):
   python tools/anchor_checkpoints.py stamp   ledger-public/public    # anchor checkpoints not yet anchored
@@ -99,7 +107,20 @@ def tsa_ca_file(d: Path, name: str) -> Path | None:
 def tsr_info(tsr: Path) -> dict:
     out = run(["openssl", "ts", "-reply", "-in", str(tsr), "-text"]).stdout
     m = re.search(r"Time stamp: (.+)", out)
-    return {"gen_time": m.group(1).strip() if m else None}
+    st = re.search(r"^Status: (.+?)\.?$", out, re.MULTILINE)
+    desc = re.search(r"^Status description: (.+)$", out, re.MULTILINE)
+    return {"gen_time": m.group(1).strip() if m else None,
+            "pki_status": st.group(1).strip() if st else None,
+            "status_text": desc.group(1).strip() if desc else None,
+            "has_token": bool(re.search(r"^TST info:\s*\n(?!Not included)", out, re.MULTILINE))}
+
+
+def tsr_refused(tsr: Path) -> bool:
+    """True only for a well-formed TimeStampResp whose status is not granted and that holds no token
+    (RFC 3161 section 2.4.2: rejection, waiting, revocationWarning without token...). Anything else that fails
+    to verify is a real error."""
+    i = tsr_info(tsr)
+    return i["pki_status"] is not None and not i["pki_status"].startswith("Granted") and not i["has_token"]
 
 
 def tsa_verify(d: Path, name: str, note: Path, tsr: Path) -> tuple[bool, str]:
@@ -124,9 +145,20 @@ def tsa_stamp(d: Path, name: str, note: Path, a: Path) -> dict:
         resp = requests.post(TSAS[name]["url"], data=tsq.read_bytes(), timeout=60,
                              headers={"Content-Type": "application/timestamp-query", "User-Agent": UA})
         if resp.status_code != 200 or not resp.content:
-            return {"status": "error", "error": f"HTTP {resp.status_code}"}
+            return {"status": "error", "error": f"HTTP {resp.status_code}", "at": now()}
+        got = Path(t) / "resp.tsr"
+        got.write_bytes(resp.content)
+        if tsr_refused(got):  # the TSA said no: keep its reply as a record, never as a proof, and retry later
+            info = tsr_info(got)
+            when = now()
+            rej = a / "rejected" / f"{name}-{when.replace(':', '')}.tsr"
+            rej.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(got, rej)
+            return {"status": "rejected", "url": TSAS[name]["url"], "at": when, "pki_status": info["pki_status"],
+                    "status_text": info["status_text"], "reply": f"rejected/{rej.name}",
+                    "reply_sha256": sha256_file(rej)}
         out = a / f"{name}.tsr"
-        out.write_bytes(resp.content)
+        shutil.copy(got, out)
     if TSAS[name]["ca"]:
         tsa_ca_file(d, name)
     ok, msg = tsa_verify(d, name, note, out)
@@ -206,9 +238,25 @@ def cmd_stamp(d: Path) -> int:
             done += 1
         tsa = meta.setdefault("tsa", {})
         for name in TSAS:
-            if tsa.get(name, {}).get("status") not in ("complete", "unverified"):
-                tsa[name] = tsa_stamp(d, name, note, a)
-                done += 1
+            prev = tsa.get(name, {})
+            if prev.get("status") == "complete":
+                continue
+            if prev.get("status") == "unverified" and not tsr_refused(a / f"{name}.tsr"):
+                continue  # a token that does not verify is left in place for a human to look at; verify fails on it
+            old = a / f"{name}.tsr"
+            if old.exists():  # an earlier refused reply: move it aside, byte for byte, before asking again
+                rej = a / "rejected" / f"{name}-{(prev.get('at') or meta['first_anchored_at']).replace(':', '')}.tsr"
+                rej.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(old), rej)
+                prev = {**prev, "status": "rejected", "reply": f"rejected/{rej.name}", "reply_sha256": sha256_file(rej)}
+                prev.pop("tsr_sha256", None)
+            res = tsa_stamp(d, name, note, a)
+            res["attempts"] = prev.get("attempts", 1 if prev else 0) + 1
+            if prev.get("status") == "rejected":
+                res["earlier_rejections"] = prev.get("earlier_rejections", []) + [
+                    {k: prev[k] for k in ("at", "status_text", "reply", "reply_sha256") if k in prev}]
+            tsa[name] = res
+            done += 1
         url = os.environ.get("CG_PUBLIC_LEDGER_URL")
         if url and "{seq" in url:  # per-checkpoint page, e.g. .../ledger/checkpoints/{seq:06d}.json
             url = url.format(seq=c["checkpoint_seq"])
@@ -258,13 +306,30 @@ def verify_anchors(d: Path, use_openssl: bool = True) -> tuple[list[dict], list[
             if ots_digest(ots) != h:
                 errors.append(f"anchor {seq}: OpenTimestamps proof is for a different digest")
             row["ots"] = meta.get("ots", {}).get("status", "present")
+        tsa_meta = meta.get("tsa", {})
+        for name, m in sorted(tsa_meta.items()):  # a proof recorded as complete must still be there, unchanged
+            tsr = a / f"{name}.tsr"
+            if m.get("status") == "complete":
+                if not tsr.exists():
+                    errors.append(f"anchor {seq}: {name} time-stamp recorded as complete but {tsr.name} is missing")
+                elif m.get("tsr_sha256") and sha256_file(tsr) != m["tsr_sha256"]:
+                    errors.append(f"anchor {seq}: {name} time-stamp differs from the hash in anchor.json")
         for tsr in sorted(a.glob("*.tsr")):
             name = tsr.stem
             if have_ssl:
                 ok, msg = tsa_verify(d, name, note, tsr)
-                if not ok:
+                if ok:
+                    row[name] = tsr_info(tsr)["gen_time"]
+                elif tsr_refused(tsr) and tsa_meta.get(name, {}).get("status") != "complete":
+                    row[name] = "refused by TSA, retry pending"  # no token, so it proves nothing and claims nothing
+                else:
                     errors.append(f"anchor {seq}: {name} time-stamp does not verify ({msg})")
-            row[name] = tsr_info(tsr)["gen_time"] if have_ssl else "present"
+                    row[name] = None
+            else:
+                row[name] = "present"
+        for name, m in sorted(tsa_meta.items()):
+            if m.get("status") in ("rejected", "error") and name not in row:
+                row[name] = f"{m['status']}, retry pending"
         rows.append(row)
     return rows, errors
 
