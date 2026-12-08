@@ -1,0 +1,38 @@
+{
+  "archive": {
+    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
+    "status": "skipped"
+  },
+  "checkpoint_seq": 13,
+  "first_anchored_at": "2026-12-08T07:27:27Z",
+  "note_sha256": "133e0c07ded9efebdeb6bd357e9415d2ac3c24b4f01dc1d59b032d23e66cf4f3",
+  "ots": {
+    "checked_at": "2026-12-08T07:27:31Z",
+    "ots_sha256": "92ce44960f67fe39989d869b6e5508190a3974d3cf18c055037d9929e2842286",
+    "status": "pending",
+    "submitted_at": "2026-12-08T07:27:29Z"
+  },
+  "root": "sha256:a7289b0536782ed6e0636c85730f8775b6529744965c7b94221aae7acc6b9a24",
+  "stamped_object": "note.txt = signed_note of checkpoints/000013.json",
+  "tree_size": 22448,
+  "tsa": {
+    "digicert": {
+      "attempts": 1,
+      "gen_time": "Dec  8 07:27:29 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "5f88df5e2b5f94908f107abc14870de9988d73f0788e80e2a8c6e16eca108dcc",
+      "url": "http://timestamp.digicert.com",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
+    },
+    "freetsa": {
+      "at": "2026-12-08T07:27:29Z",
+      "attempts": 1,
+      "pki_status": "Rejected",
+      "reply": "rejected/freetsa-2026-12-08T072729Z.tsr",
+      "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
+      "status": "rejected",
+      "status_text": "Error during serial number generation.",
+      "url": "https://freetsa.org/tsr"
+    }
+  }
+}
