@@ -1,42 +1,35 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T05:22:10Z",
+ "generated": "2026-12-08T07:40:06Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.10316",
-  "arxiv:2612.09713",
-  "arxiv:2612.09322",
-  "arxiv:2612.09306",
-  "arxiv:2612.10319",
-  "arxiv:2612.09780",
-  "arxiv:2612.09285",
-  "arxiv:2612.09245",
-  "arxiv:2611.33413",
-  "arxiv:2612.10275",
-  "arxiv:2612.09263",
-  "arxiv:2612.10049",
-  "eprint:2026/1689",
-  "eprint:2026/575"
+  "arxiv:2612.11370",
+  "arxiv:2612.11264",
+  "arxiv:2612.11013",
+  "arxiv:2612.10967",
+  "arxiv:2612.11354",
+  "arxiv:2612.11211",
+  "arxiv:2612.10400",
+  "arxiv:2612.10455",
+  "arxiv:2612.10624"
  ],
- "new_count": 14,
+ "new_count": 9,
  "by_engine": {
-  "guard": 103,
+  "guard": 107,
   "dlp": 12,
-  "pqc": 132,
+  "pqc": 135,
   "mail": 41,
-  "deepfake": 46,
+  "deepfake": 47,
   "detect": 57,
   "supply": 399,
-  "crypto": 92
+  "crypto": 93
  },
  "signals": {
   "ai_advisories": [
@@ -9127,6 +9120,114 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.11370",
+   "source": "arxiv",
+   "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+   "url": "https://arxiv.org/abs/2612.11370v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.11264",
+   "source": "arxiv",
+   "title": "Unguided Automatic Jailbreaking",
+   "url": "https://arxiv.org/abs/2612.11264v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.11013",
+   "source": "arxiv",
+   "title": "NXDirection: Bringing the NX-bit to the Residual Stream",
+   "url": "https://arxiv.org/abs/2612.11013v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.10967",
+   "source": "arxiv",
+   "title": "HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation",
+   "url": "https://arxiv.org/abs/2612.10967v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.11354",
+   "source": "arxiv",
+   "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
+   "url": "https://arxiv.org/abs/2612.11354v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.11211",
+   "source": "arxiv",
+   "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
+   "url": "https://arxiv.org/abs/2612.11211v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.10400",
+   "source": "arxiv",
+   "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
+   "url": "https://arxiv.org/abs/2612.10400v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.10455",
+   "source": "arxiv",
+   "title": "Who Is AI Singing As? Singer-Timbre Misuse Detection in AI Music",
+   "url": "https://arxiv.org/abs/2612.10455v1",
+   "published": "2026-12-07",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
+  {
+   "id": "arxiv:2612.10624",
+   "source": "arxiv",
+   "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
+   "url": "https://arxiv.org/abs/2612.10624v1",
+   "published": "2026-12-07",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-08T07:40:06Z"
+  },
   {
    "id": "arxiv:2612.10316",
    "source": "arxiv",
@@ -21293,5 +21394,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "aacafccc1c2cca4a4c9c8dc195825d7f32199784ac8ac6548e6cac45708176bf"
+ "digest": "54d7fa29526d4072ae500f8c166ea0e41931e3ed362bee7ac374238c7c015650"
 }
