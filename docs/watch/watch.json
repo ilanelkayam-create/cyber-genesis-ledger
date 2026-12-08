@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-08T17:00:19+00:00",
+ "checked_at": "2026-12-08T17:57:22+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,8 +9,6 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "aiid",
-   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -22,7 +20,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 1,
   "issues": []
  },
  "rules": {
@@ -42,8 +40,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,9 +54,9 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
+   "last_status": "ok, 46 items",
    "errors": 0
   },
   {
@@ -70,8 +68,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +82,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -140,8 +138,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +152,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +166,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,9 +180,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -196,8 +194,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +209,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +222,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +236,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -252,8 +250,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,19 +264,42 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-08T17:00:19+00:00",
-   "last_attempt": "2026-12-08T17:00:19+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-08T17:57:22+00:00",
+   "last_attempt": "2026-12-08T17:57:22+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 10,
+  "alerts": 11,
   "confirmed_alerts": 1,
   "watch": 20,
-  "findings": 36
+  "findings": 37
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Finance and banking|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [],
+   "first": "2026-12-08T17:06:14+00:00",
+   "findings": [
+    "securityaffairs:038ecedfb93d8c48"
+   ],
+   "publishers": [
+    "Security Affairs"
+   ],
+   "last": "2026-12-08T17:06:14+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "559c08b2f563",
+   "title": "AI-enabled attack — Finance and banking"
+  },
   {
    "key": "AI-enabled attack|Technology and SaaS|any country",
    "kinds": [
@@ -1001,6 +1022,41 @@
   }
  ],
  "findings": [
+  {
+   "id": "securityaffairs:038ecedfb93d8c48",
+   "source": "securityaffairs",
+   "source_name": "Security Affairs",
+   "tier": "news",
+   "publisher": "Security Affairs",
+   "publisher_country": null,
+   "language": null,
+   "title": "DoorDash data breach exposes information on over 273 million customers",
+   "url": "https://securityaffairs.com/204968/data-breach/doordash-data-breach-exposes-information-on-over-273-million-customers.html",
+   "published": "2026-12-08T17:06:14+00:00",
+   "retrieved": "2026-12-08T17:57:22+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted",
+    "used AI tools"
+   ],
+   "scale": [
+    "273 million customers",
+    "300 million records",
+    "4.9 million records"
+   ],
+   "industries": [
+    "Finance and banking",
+    "Transport and logistics"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
   {
    "id": "infosecurity-magazine:6b4fb8bd94d7e986",
    "source": "infosecurity-magazine",
