@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T01:37:40Z",
+ "generated": "2026-12-08T03:18:32Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,16 +10,19 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3182"
+  "arxiv:2612.09027",
+  "arxiv:2612.09172",
+  "arxiv:2612.08803",
+  "arxiv:2612.08243"
  ],
- "new_count": 1,
+ "new_count": 4,
  "by_engine": {
-  "guard": 98,
+  "guard": 99,
   "dlp": 11,
-  "pqc": 122,
+  "pqc": 124,
   "mail": 40,
   "deepfake": 43,
-  "detect": 56,
+  "detect": 57,
   "supply": 398,
   "crypto": 91
  },
@@ -9112,6 +9115,54 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.09027",
+   "source": "arxiv",
+   "title": "Sentinel: Vetting Agent Skills at the NLIP Tool Boundary",
+   "url": "https://arxiv.org/abs/2612.09027v1",
+   "published": "2026-12-05",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T03:18:32Z"
+  },
+  {
+   "id": "arxiv:2612.09172",
+   "source": "arxiv",
+   "title": "Estimating Incremental Data Center Power Demand from Cryptographic Transitions",
+   "url": "https://arxiv.org/abs/2612.09172v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T03:18:32Z"
+  },
+  {
+   "id": "arxiv:2612.08803",
+   "source": "arxiv",
+   "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
+   "url": "https://arxiv.org/abs/2612.08803v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T03:18:32Z"
+  },
+  {
+   "id": "arxiv:2612.08243",
+   "source": "arxiv",
+   "title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+   "url": "https://arxiv.org/abs/2612.08243v1",
+   "published": "2026-12-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-08T03:18:32Z"
+  },
   {
    "id": "eprint:2026/3182",
    "source": "eprint",
@@ -21059,5 +21110,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "1f62cbfe2c2bafd4f0031d4d60d86790b1afeb2bd17d1cfe2b33c8f5ecf7316d"
+ "digest": "e2a1941dd5ed67990306e43d3df92fc649981c332a20c4f5af367d7594b1f585"
 }
