@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-07T09:42:41Z",
+ "generated": "2026-12-08T01:37:40Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,14 +10,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/1854",
-  "eprint:2026/1720"
+  "eprint:2026/3182"
  ],
- "new_count": 2,
+ "new_count": 1,
  "by_engine": {
   "guard": 98,
   "dlp": 11,
-  "pqc": 121,
+  "pqc": 122,
   "mail": 40,
   "deepfake": 43,
   "detect": 56,
@@ -9113,6 +9112,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3182",
+   "source": "eprint",
+   "title": "Combining Securely Is Hard: Understanding Security Risks in Hybrid Post-Quantum KEM Implementations",
+   "url": "https://eprint.iacr.org/2026/3182",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-08T01:37:40Z"
+  },
   {
    "id": "eprint:2026/1854",
    "source": "eprint",
@@ -21049,5 +21059,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d99f7648f5e3ce0a047f8a3dae34de15234ba24393af757a73e26288940c7df9"
+ "digest": "1f62cbfe2c2bafd4f0031d4d60d86790b1afeb2bd17d1cfe2b33c8f5ecf7316d"
 }
