@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T07:40:06Z",
+ "generated": "2026-12-08T11:15:48Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,24 +10,17 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.11370",
-  "arxiv:2612.11264",
-  "arxiv:2612.11013",
-  "arxiv:2612.10967",
-  "arxiv:2612.11354",
-  "arxiv:2612.11211",
-  "arxiv:2612.10400",
-  "arxiv:2612.10455",
-  "arxiv:2612.10624"
+  "arxiv:2612.11588",
+  "eprint:2025/436"
  ],
- "new_count": 9,
+ "new_count": 2,
  "by_engine": {
-  "guard": 107,
-  "dlp": 12,
-  "pqc": 135,
+  "guard": 108,
+  "dlp": 13,
+  "pqc": 136,
   "mail": 41,
   "deepfake": 47,
-  "detect": 57,
+  "detect": 58,
   "supply": 399,
   "crypto": 93
  },
@@ -9120,6 +9113,31 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.11588",
+   "source": "arxiv",
+   "title": "Obfuscation as the Next Stage of Prompt Injections",
+   "url": "https://arxiv.org/abs/2612.11588v1",
+   "published": "2026-12-07",
+   "engines": [
+    "detect",
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T11:15:48Z"
+  },
+  {
+   "id": "eprint:2025/436",
+   "source": "eprint",
+   "title": "The Algebraic One-More MISIS Problem and Applications to Threshold Signatures",
+   "url": "https://eprint.iacr.org/2025/436",
+   "published": "Thu, 06 Mar 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-08T11:15:48Z"
+  },
   {
    "id": "arxiv:2612.11370",
    "source": "arxiv",
@@ -21394,5 +21412,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "54d7fa29526d4072ae500f8c166ea0e41931e3ed362bee7ac374238c7c015650"
+ "digest": "d4ad3a0844a04771b630fbf115e9fc04431375ab3b105205444f15586ab99c63"
 }
