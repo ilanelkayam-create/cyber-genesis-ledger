@@ -1,8 +1,9 @@
 {
   "archive": {
-    "at": "2026-12-07T10:57:34Z",
-    "http": 404,
-    "status": "waiting"
+    "at": "2026-12-08T19:11:06Z",
+    "http": 200,
+    "snapshot": "https://web.archive.org/web/20261208191047/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000012.json",
+    "status": "complete"
   },
   "checkpoint_seq": 12,
   "first_anchored_at": "2026-12-07T07:58:01Z",
@@ -26,8 +27,8 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "at": "2026-12-08T07:27:27Z",
-      "attempts": 3,
+      "at": "2026-12-08T19:10:45Z",
+      "attempts": 4,
       "earlier_rejections": [
         {
           "reply": "rejected/freetsa-2026-12-07T075801Z.tsr",
@@ -38,10 +39,16 @@
           "reply": "rejected/freetsa-2026-12-07T105734Z.tsr",
           "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
           "status_text": "Error during serial number generation."
+        },
+        {
+          "at": "2026-12-08T07:27:27Z",
+          "reply": "rejected/freetsa-2026-12-08T072727Z.tsr",
+          "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
+          "status_text": "Error during serial number generation."
         }
       ],
       "pki_status": "Rejected",
-      "reply": "rejected/freetsa-2026-12-08T072727Z.tsr",
+      "reply": "rejected/freetsa-2026-12-08T191045Z.tsr",
       "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
       "status": "rejected",
       "status_text": "Error during serial number generation.",
