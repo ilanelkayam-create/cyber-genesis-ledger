@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T16:24:44Z",
+ "generated": "2026-12-08T21:08:03Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,12 +9,14 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3185"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 108,
   "dlp": 13,
-  "pqc": 136,
+  "pqc": 137,
   "mail": 41,
   "deepfake": 47,
   "detect": 58,
@@ -9110,6 +9112,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3185",
+   "source": "eprint",
+   "title": "Security of a Repaired SDitH v3 Family in the Quantum Random-Oracle and Ideal-Cipher Models",
+   "url": "https://eprint.iacr.org/2026/3185",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-08T21:08:03Z"
+  },
   {
    "id": "arxiv:2612.11588",
    "source": "arxiv",
@@ -21409,5 +21422,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "eb7161da170f312a1491506dbbdf34ef60c1f956072738ed4dfc82e5de00a2e0"
+ "digest": "62edda7091df46f7ccf09831bdbb46e7a43ada6cba251681bacd0ac4e49be6af"
 }
