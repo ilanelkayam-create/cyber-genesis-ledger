@@ -1,30 +1,42 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T03:18:32Z",
+ "generated": "2026-12-08T05:22:10Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.09027",
-  "arxiv:2612.09172",
-  "arxiv:2612.08803",
-  "arxiv:2612.08243"
+  "arxiv:2612.10316",
+  "arxiv:2612.09713",
+  "arxiv:2612.09322",
+  "arxiv:2612.09306",
+  "arxiv:2612.10319",
+  "arxiv:2612.09780",
+  "arxiv:2612.09285",
+  "arxiv:2612.09245",
+  "arxiv:2611.33413",
+  "arxiv:2612.10275",
+  "arxiv:2612.09263",
+  "arxiv:2612.10049",
+  "eprint:2026/1689",
+  "eprint:2026/575"
  ],
- "new_count": 4,
+ "new_count": 14,
  "by_engine": {
-  "guard": 99,
-  "dlp": 11,
-  "pqc": 124,
-  "mail": 40,
-  "deepfake": 43,
+  "guard": 103,
+  "dlp": 12,
+  "pqc": 132,
+  "mail": 41,
+  "deepfake": 46,
   "detect": 57,
-  "supply": 398,
-  "crypto": 91
+  "supply": 399,
+  "crypto": 92
  },
  "signals": {
   "ai_advisories": [
@@ -9116,6 +9128,177 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.10316",
+   "source": "arxiv",
+   "title": "Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models",
+   "url": "https://arxiv.org/abs/2612.10316v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09713",
+   "source": "arxiv",
+   "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
+   "url": "https://arxiv.org/abs/2612.09713v1",
+   "published": "2026-12-06",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09322",
+   "source": "arxiv",
+   "title": "Hardening Single Sign-On for a Multi-Tenant, Multi-Product Financial Platform: Proof-Bound Grants, Tenant-Scoped Handoff, and Step-Up Access for AI Agents",
+   "url": "https://arxiv.org/abs/2612.09322v1",
+   "published": "2026-12-06",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09306",
+   "source": "arxiv",
+   "title": "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
+   "url": "https://arxiv.org/abs/2612.09306v1",
+   "published": "2026-12-06",
+   "engines": [
+    "deepfake",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.10319",
+   "source": "arxiv",
+   "title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
+   "url": "https://arxiv.org/abs/2612.10319v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09780",
+   "source": "arxiv",
+   "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.09780v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09285",
+   "source": "arxiv",
+   "title": "Post-Quantum Encrypted Databases: The Case for Horizon-Partitioned Secure Data Management",
+   "url": "https://arxiv.org/abs/2612.09285v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09245",
+   "source": "arxiv",
+   "title": "AdaptivePQC: Human-centered adaptive cryptographic discovery for trustworthy post-quantum readiness assessment in cyber-physical systems",
+   "url": "https://arxiv.org/abs/2612.09245v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2611.33413",
+   "source": "arxiv",
+   "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
+   "url": "https://arxiv.org/abs/2611.33413v1",
+   "published": "2026-11-24",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.10275",
+   "source": "arxiv",
+   "title": "One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning",
+   "url": "https://arxiv.org/abs/2612.10275v1",
+   "published": "2026-12-07",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.09263",
+   "source": "arxiv",
+   "title": "SoK: The Practical Robustness Frontier: Cost-Aware Vulnerability Analysis for Deepfake Detectors",
+   "url": "https://arxiv.org/abs/2612.09263v1",
+   "published": "2026-12-06",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "arxiv:2612.10049",
+   "source": "arxiv",
+   "title": "Self-Activating LLM Backdoors",
+   "url": "https://arxiv.org/abs/2612.10049v1",
+   "published": "2026-12-06",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "eprint:2026/1689",
+   "source": "eprint",
+   "title": "A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection",
+   "url": "https://eprint.iacr.org/2026/1689",
+   "published": "Fri, 14 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
+   "id": "eprint:2026/575",
+   "source": "eprint",
+   "title": "RoKoko: Lattice-based Succinct Arguments, a Committed Refinement",
+   "url": "https://eprint.iacr.org/2026/575",
+   "published": "Mon, 23 Mar 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-08T05:22:10Z"
+  },
+  {
    "id": "arxiv:2612.09027",
    "source": "arxiv",
    "title": "Sentinel: Vetting Agent Skills at the NLIP Tool Boundary",
@@ -11010,7 +11193,7 @@
    "id": "arxiv:2612.04826",
    "source": "arxiv",
    "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
-   "url": "https://arxiv.org/abs/2612.04826v1",
+   "url": "https://arxiv.org/abs/2612.04826v2",
    "published": "2026-12-03",
    "engines": [
     "guard"
@@ -21110,5 +21293,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e2a1941dd5ed67990306e43d3df92fc649981c332a20c4f5af367d7594b1f585"
+ "digest": "aacafccc1c2cca4a4c9c8dc195825d7f32199784ac8ac6548e6cac45708176bf"
 }
