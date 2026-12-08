@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T11:15:48Z",
+ "generated": "2026-12-08T16:24:44Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,11 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.11588",
-  "eprint:2025/436"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 108,
   "dlp": 13,
@@ -3131,7 +3128,7 @@
    {
     "ghsa": "GHSA-7gwp-5pfp-969j",
     "cve": "CVE-2026-64849",
-    "severity": "critical",
+    "severity": "high",
     "summary": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
     "published": "2026-08-17",
     "cwes": [
@@ -3141,7 +3138,7 @@
      {
       "package": "mlflow",
       "ecosystem": "pip",
-      "range": ">= 3.3.0, < 3.15.0",
+      "range": ">= 3.10.0, < 3.15.0",
       "patched": "3.15.0"
      }
     ],
@@ -15466,7 +15463,7 @@
    "engines": [
     "supply"
    ],
-   "severity": "critical",
+   "severity": "high",
    "cve": "CVE-2026-64849",
    "cwes": [
     "CWE-918"
@@ -21412,5 +21409,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d4ad3a0844a04771b630fbf115e9fc04431375ab3b105205444f15586ab99c63"
+ "digest": "eb7161da170f312a1491506dbbdf34ef60c1f956072738ed4dfc82e5de00a2e0"
 }
