@@ -28,22 +28,8 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "at": "2026-12-09T08:01:20Z",
-      "attempts": 3,
-      "earlier_rejections": [
-        {
-          "at": "2026-12-08T07:27:29Z",
-          "reply": "rejected/freetsa-2026-12-08T072729Z.tsr",
-          "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
-          "status_text": "Error during serial number generation."
-        },
-        {
-          "at": "2026-12-08T19:11:06Z",
-          "reply": "rejected/freetsa-2026-12-08T191106Z.tsr",
-          "reply_sha256": "4a7f78e0ab4664c20d721d3c2eedef9b471c42ee18a5da34ddc1ce0e03338e0b",
-          "status_text": "Error during serial number generation."
-        }
-      ],
+      "at": "2026-12-09T19:12:50Z",
+      "attempts": 4,
       "error": "HTTP 500",
       "status": "error"
     }
