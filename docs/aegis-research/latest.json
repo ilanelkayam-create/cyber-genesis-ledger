@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T01:38:52Z",
+ "generated": "2026-12-09T03:36:43Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,32 +10,26 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3223",
-  "eprint:2026/3220",
-  "eprint:2026/3219",
-  "eprint:2026/3215",
-  "eprint:2026/3212",
-  "eprint:2026/3211",
-  "eprint:2026/3209",
-  "eprint:2026/3208",
-  "eprint:2026/3207",
-  "eprint:2026/3201",
-  "eprint:2026/3200",
-  "eprint:2026/3199",
-  "eprint:2026/3195",
-  "eprint:2026/3194",
-  "eprint:2026/3192"
+  "arxiv:2612.12681",
+  "arxiv:2612.12436",
+  "arxiv:2612.12274",
+  "arxiv:2612.12600",
+  "arxiv:2612.12393",
+  "arxiv:2612.12587",
+  "arxiv:2612.12181",
+  "arxiv:2612.12784",
+  "arxiv:2612.11956"
  ],
- "new_count": 15,
+ "new_count": 9,
  "by_engine": {
-  "guard": 108,
+  "guard": 111,
   "dlp": 13,
-  "pqc": 152,
+  "pqc": 154,
   "mail": 41,
-  "deepfake": 47,
-  "detect": 58,
+  "deepfake": 48,
+  "detect": 59,
   "supply": 399,
-  "crypto": 93
+  "crypto": 95
  },
  "signals": {
   "ai_advisories": [
@@ -9126,6 +9120,114 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.12681",
+   "source": "arxiv",
+   "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+   "url": "https://arxiv.org/abs/2612.12681v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12436",
+   "source": "arxiv",
+   "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
+   "url": "https://arxiv.org/abs/2612.12436v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12274",
+   "source": "arxiv",
+   "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.12274v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12600",
+   "source": "arxiv",
+   "title": "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes",
+   "url": "https://arxiv.org/abs/2612.12600v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12393",
+   "source": "arxiv",
+   "title": "Topology-Induced Equilibrium-SAT-Based Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.12393v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12587",
+   "source": "arxiv",
+   "title": "Evaluating ImageNet Xception and Radial Fourier Features alongside Frozen CLIP for Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.12587v1",
+   "published": "2026-12-08",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12181",
+   "source": "arxiv",
+   "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.12181v1",
+   "published": "2026-12-07",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.12784",
+   "source": "arxiv",
+   "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
+   "url": "https://arxiv.org/abs/2612.12784v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
+  {
+   "id": "arxiv:2612.11956",
+   "source": "arxiv",
+   "title": "Briber's Paradise: Bribing Digital Identities With Digital Currencies",
+   "url": "https://arxiv.org/abs/2612.11956v1",
+   "published": "2026-12-07",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-09T03:36:43Z"
+  },
   {
    "id": "eprint:2026/3223",
    "source": "eprint",
@@ -21601,5 +21703,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "90b01ad80121e6d5eb914fc1930b1de29c2c21e5b3ecc1f47e09c5a8f2e3a00a"
+ "digest": "6ae5f14c97c46dcc9450c0b165163412ae4c36ffeab5f248aceea4a0d947b4d5"
 }
