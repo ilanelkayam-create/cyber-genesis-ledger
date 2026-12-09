@@ -1,30 +1,49 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T21:24:57Z",
+ "generated": "2026-12-09T23:25:36Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "ghsa:GHSA-3pfc-79r8-p8r7"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 112,
   "dlp": 13,
-  "pqc": 154,
+  "pqc": 153,
   "mail": 42,
   "deepfake": 48,
   "detect": 59,
-  "supply": 400,
+  "supply": 401,
   "crypto": 97
  },
  "signals": {
   "ai_advisories": [
+   {
+    "ghsa": "GHSA-3pfc-79r8-p8r7",
+    "cve": "CVE-2026-126195",
+    "severity": "high",
+    "summary": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+    "published": "2026-12-09",
+    "cwes": [
+     "CWE-502"
+    ],
+    "vulnerable": [
+     {
+      "package": "ray",
+      "ecosystem": "pip",
+      "range": "< 2.57.0",
+      "patched": "2.57.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7"
+   },
    {
     "ghsa": "GHSA-xhqj-2fcc-8vf7",
     "cve": "CVE-2026-141554",
@@ -9112,6 +9131,25 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-3pfc-79r8-p8r7",
+   "source": "ghsa",
+   "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+   "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7",
+   "published": "2026-12-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-126195",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "ray"
+   ],
+   "first_seen": "2026-12-09T23:25:36Z"
+  },
   {
    "id": "eprint:2026/3112",
    "source": "eprint",
@@ -21702,17 +21740,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/2902",
-   "source": "eprint",
-   "title": "Bounds of Falcon's Fast Fourier Sampler with Fixed-Point Arithmetic",
-   "url": "https://eprint.iacr.org/2026/2902",
-   "published": "Sun, 15 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21725,5 +21752,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "802e30414d75598cde7e631724b77f0752c563e652e86586c861100fdd6079ca"
+ "digest": "9d915ed264452940aa7d9dedb0848b819fbe284b1f52b83a3bae185aebef129e"
 }
