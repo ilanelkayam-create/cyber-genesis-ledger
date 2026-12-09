@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T05:54:53Z",
+ "generated": "2026-12-09T14:00:14Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,9 +10,9 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.13109",
-  "arxiv:2612.13187",
-  "eprint:2026/3226"
+  "eprint:2026/122",
+  "eprint:2025/445",
+  "eprint:2026/123"
  ],
  "new_count": 3,
  "by_engine": {
@@ -9114,6 +9114,39 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/122",
+   "source": "eprint",
+   "title": "The Motte-and-Bailey Framework for Leakage-Resilient Accordion Modes: Featuring Qaitbay and Alicante",
+   "url": "https://eprint.iacr.org/2026/122",
+   "published": "Mon, 26 Jan 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T14:00:14Z"
+  },
+  {
+   "id": "eprint:2025/445",
+   "source": "eprint",
+   "title": "A proof of P≠NP (New symmetric encryption algorithm against any linear attacks and differential attacks)",
+   "url": "https://eprint.iacr.org/2025/445",
+   "published": "Sat, 08 Mar 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T14:00:14Z"
+  },
+  {
+   "id": "eprint:2026/123",
+   "source": "eprint",
+   "title": "Masking Out of Order: Side-Channel Leaks from Software-Masked Cryptography on Out-of-Order Processors",
+   "url": "https://eprint.iacr.org/2026/123",
+   "published": "Mon, 26 Jan 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T14:00:14Z"
+  },
   {
    "id": "arxiv:2612.13109",
    "source": "arxiv",
@@ -21678,39 +21711,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/2997",
-   "source": "eprint",
-   "title": "One Type Fits All: A General Analysis of Representation Trees for Subset Sum, LWE and Decoding",
-   "url": "https://eprint.iacr.org/2026/2997",
-   "published": "Mon, 23 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3112",
-   "source": "eprint",
-   "title": "Fixed-Point Antrag Signatures and Their Application to Compact Identity-Based Signatures",
-   "url": "https://eprint.iacr.org/2026/3112",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3111",
-   "source": "eprint",
-   "title": "Breaking the Fukuoka MQ Challenge Type III (n=39, m=78) Record on Commodity GPUs",
-   "url": "https://eprint.iacr.org/2026/3111",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21723,5 +21723,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e4525e5653972dbb6ea350d50258aed2ec414eec51797b61a7315f71a81bda2e"
+ "digest": "8f5ce9678864eb58acf94f65fc0fa2b35a7656c9e7001f5fe9806f534ad29201"
 }
