@@ -1,0 +1,7 @@
+cybergenesis.example/log/public
+tree_size 23012
+root sha256:fde395d48658e184cc166e2c86db3f5cb77d325b1333312abe8b71dc25a655c5
+prev_size 22448
+checkpoint_seq 14
+time 2026-12-09T08:01:04.324840Z
+keys sha256:fbaf2a45c406cfbc03b757a0f76f7b7da610211f5b98c21f38959b898cde22f5
