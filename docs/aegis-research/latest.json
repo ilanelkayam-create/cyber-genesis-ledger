@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-08T21:08:03Z",
+ "generated": "2026-12-09T01:38:52Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,13 +10,27 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3185"
+  "eprint:2026/3223",
+  "eprint:2026/3220",
+  "eprint:2026/3219",
+  "eprint:2026/3215",
+  "eprint:2026/3212",
+  "eprint:2026/3211",
+  "eprint:2026/3209",
+  "eprint:2026/3208",
+  "eprint:2026/3207",
+  "eprint:2026/3201",
+  "eprint:2026/3200",
+  "eprint:2026/3199",
+  "eprint:2026/3195",
+  "eprint:2026/3194",
+  "eprint:2026/3192"
  ],
- "new_count": 1,
+ "new_count": 15,
  "by_engine": {
   "guard": 108,
   "dlp": 13,
-  "pqc": 137,
+  "pqc": 152,
   "mail": 41,
   "deepfake": 47,
   "detect": 58,
@@ -9112,6 +9126,171 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3223",
+   "source": "eprint",
+   "title": "AESOP: Post-Quantum Oblivious PRFs from NIST Assumptions",
+   "url": "https://eprint.iacr.org/2026/3223",
+   "published": "Sat, 05 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3220",
+   "source": "eprint",
+   "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
+   "url": "https://eprint.iacr.org/2026/3220",
+   "published": "Sat, 05 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3219",
+   "source": "eprint",
+   "title": "Don’t Prove ML-DSA, Rerandomize It: Device Binding for Post-Quantum Anonymous Credentials",
+   "url": "https://eprint.iacr.org/2026/3219",
+   "published": "Sat, 05 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3215",
+   "source": "eprint",
+   "title": "SRD-HIBE: Hierarchical Identity-Based Encryption from Single NTRU Relations",
+   "url": "https://eprint.iacr.org/2026/3215",
+   "published": "Sat, 05 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3212",
+   "source": "eprint",
+   "title": "On the Computational Feasibility of Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices: A Reproducibility and Resource Analysis",
+   "url": "https://eprint.iacr.org/2026/3212",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3211",
+   "source": "eprint",
+   "title": "CALLA: Confidential Assets from Lattice Lookup Arguments",
+   "url": "https://eprint.iacr.org/2026/3211",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3209",
+   "source": "eprint",
+   "title": "Updatable Signatures from Ordinary Signatures",
+   "url": "https://eprint.iacr.org/2026/3209",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3208",
+   "source": "eprint",
+   "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
+   "url": "https://eprint.iacr.org/2026/3208",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3207",
+   "source": "eprint",
+   "title": "Low-memory and Faster SNOVA on ARM Cortex-M4",
+   "url": "https://eprint.iacr.org/2026/3207",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3201",
+   "source": "eprint",
+   "title": "A Generalized Lattice Attack Against Some RSA Variants",
+   "url": "https://eprint.iacr.org/2026/3201",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3200",
+   "source": "eprint",
+   "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
+   "url": "https://eprint.iacr.org/2026/3200",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3199",
+   "source": "eprint",
+   "title": "Aggregate Hash-Based Signatures via Deterministic QUASI",
+   "url": "https://eprint.iacr.org/2026/3199",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3195",
+   "source": "eprint",
+   "title": "Enriching Standardized Lattice Signatures, Generically",
+   "url": "https://eprint.iacr.org/2026/3195",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3194",
+   "source": "eprint",
+   "title": "Cryptanalysis for Adaptive Learning with Errors Problem",
+   "url": "https://eprint.iacr.org/2026/3194",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
+  {
+   "id": "eprint:2026/3192",
+   "source": "eprint",
+   "title": "Peregrine: Practical MPC-Friendly Post-Quantum Signatures with Falcon Verification",
+   "url": "https://eprint.iacr.org/2026/3192",
+   "published": "Thu, 03 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T01:38:52Z"
+  },
   {
    "id": "eprint:2026/3185",
    "source": "eprint",
@@ -21422,5 +21601,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "62edda7091df46f7ccf09831bdbb46e7a43ada6cba251681bacd0ac4e49be6af"
+ "digest": "90b01ad80121e6d5eb914fc1930b1de29c2c21e5b3ecc1f47e09c5a8f2e3a00a"
 }
