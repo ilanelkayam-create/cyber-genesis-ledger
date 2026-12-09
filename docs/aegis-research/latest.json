@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T14:00:14Z",
+ "generated": "2026-12-09T17:47:45Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,19 +10,17 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/122",
-  "eprint:2025/445",
-  "eprint:2026/123"
+  "kev:CVE-2026-144435"
  ],
- "new_count": 3,
+ "new_count": 1,
  "by_engine": {
-  "guard": 111,
+  "guard": 112,
   "dlp": 13,
-  "pqc": 155,
+  "pqc": 154,
   "mail": 42,
   "deepfake": 48,
   "detect": 59,
-  "supply": 399,
+  "supply": 400,
   "crypto": 97
  },
  "signals": {
@@ -9114,6 +9112,21 @@
   ]
  },
  "items": [
+  {
+   "id": "kev:CVE-2026-144435",
+   "source": "kev",
+   "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+   "published": "2026-12-09",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-09T17:47:45Z"
+  },
   {
    "id": "eprint:2026/122",
    "source": "eprint",
@@ -21700,17 +21713,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3113",
-   "source": "eprint",
-   "title": "It Works in Practice, But Does It Work in Theory? An Audit of Lattice-Based Signatures",
-   "url": "https://eprint.iacr.org/2026/3113",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21723,5 +21725,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "8f5ce9678864eb58acf94f65fc0fa2b35a7656c9e7001f5fe9806f534ad29201"
+ "digest": "6ad82e09d4ebe8fcae5a405ece96455bc7115d6fbc44ac309d539e41fdd9db45"
 }
