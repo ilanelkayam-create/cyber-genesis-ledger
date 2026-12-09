@@ -1,18 +1,18 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T17:47:45Z",
+ "generated": "2026-12-09T21:24:57Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [
-  "kev:CVE-2026-144435"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 112,
   "dlp": 13,
@@ -9112,6 +9112,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3112",
+   "source": "eprint",
+   "title": "Fixed-Point Antrag Signatures and Their Application to Compact Identity-Based Signatures",
+   "url": "https://eprint.iacr.org/2026/3112",
+   "published": "Sun, 29 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T21:24:57Z"
+  },
   {
    "id": "kev:CVE-2026-144435",
    "source": "kev",
@@ -21702,17 +21713,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3090",
-   "source": "eprint",
-   "title": "The planted vector is almost never shortest above the critical density: the \"almost no\" half of the Lagarias–Odlyzko sharpness conjecture",
-   "url": "https://eprint.iacr.org/2026/3090",
-   "published": "Sat, 28 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21725,5 +21725,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6ad82e09d4ebe8fcae5a405ece96455bc7115d6fbc44ac309d539e41fdd9db45"
+ "digest": "802e30414d75598cde7e631724b77f0752c563e652e86586c861100fdd6079ca"
 }
