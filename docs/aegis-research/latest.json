@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T03:36:43Z",
+ "generated": "2026-12-09T05:54:53Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,26 +10,20 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.12681",
-  "arxiv:2612.12436",
-  "arxiv:2612.12274",
-  "arxiv:2612.12600",
-  "arxiv:2612.12393",
-  "arxiv:2612.12587",
-  "arxiv:2612.12181",
-  "arxiv:2612.12784",
-  "arxiv:2612.11956"
+  "arxiv:2612.13109",
+  "arxiv:2612.13187",
+  "eprint:2026/3226"
  ],
- "new_count": 9,
+ "new_count": 3,
  "by_engine": {
   "guard": 111,
   "dlp": 13,
-  "pqc": 154,
-  "mail": 41,
+  "pqc": 155,
+  "mail": 42,
   "deepfake": 48,
   "detect": 59,
   "supply": 399,
-  "crypto": 95
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9121,6 +9115,43 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.13109",
+   "source": "arxiv",
+   "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
+   "url": "https://arxiv.org/abs/2612.13109v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-09T05:54:53Z"
+  },
+  {
+   "id": "arxiv:2612.13187",
+   "source": "arxiv",
+   "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+   "url": "https://arxiv.org/abs/2612.13187v1",
+   "published": "2026-12-08",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-09T05:54:53Z"
+  },
+  {
+   "id": "eprint:2026/3226",
+   "source": "eprint",
+   "title": "Hotwire: Linking zkVM Tables without Fingerprints",
+   "url": "https://eprint.iacr.org/2026/3226",
+   "published": "Sun, 06 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-09T05:54:53Z"
+  },
+  {
    "id": "arxiv:2612.12681",
    "source": "arxiv",
    "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
@@ -9481,7 +9512,7 @@
    "id": "arxiv:2612.11354",
    "source": "arxiv",
    "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
-   "url": "https://arxiv.org/abs/2612.11354v1",
+   "url": "https://arxiv.org/abs/2612.11354v2",
    "published": "2026-12-07",
    "engines": [
     "pqc"
@@ -9553,7 +9584,7 @@
    "id": "arxiv:2612.09713",
    "source": "arxiv",
    "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
-   "url": "https://arxiv.org/abs/2612.09713v1",
+   "url": "https://arxiv.org/abs/2612.09713v2",
    "published": "2026-12-06",
    "engines": [
     "dlp",
@@ -9993,7 +10024,7 @@
   {
    "id": "eprint:2026/3163",
    "source": "eprint",
-   "title": "On Projective Module Lattices, Computable Pseudo-Bases, Order-MLWE, and Secure Rings",
+   "title": "Order-MLWE: Effective Pairings and Direct Worst-Case Foundations",
    "url": "https://eprint.iacr.org/2026/3163",
    "published": "Wed, 02 Dec 2026",
    "engines": [
@@ -21680,17 +21711,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2025/788",
-   "source": "eprint",
-   "title": "Identity-Based Ring Signature from Quantum Token",
-   "url": "https://eprint.iacr.org/2025/788",
-   "published": "Sat, 03 May 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21703,5 +21723,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6ae5f14c97c46dcc9450c0b165163412ae4c36ffeab5f248aceea4a0d947b4d5"
+ "digest": "e4525e5653972dbb6ea350d50258aed2ec414eec51797b61a7315f71a81bda2e"
 }
