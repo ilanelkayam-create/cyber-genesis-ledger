@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T15:05:09Z",
+ "generated": "2026-12-10T16:54:17Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,8 +9,10 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1690"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 118,
   "dlp": 14,
@@ -9148,6 +9150,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/1690",
+   "source": "eprint",
+   "title": "Concurrently Secure Compact Blind Signatures from Standard Lattice Assumptions",
+   "url": "https://eprint.iacr.org/2026/1690",
+   "published": "Fri, 14 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-10T16:54:17Z"
+  },
   {
    "id": "eprint:2025/978",
    "source": "eprint",
@@ -21767,17 +21780,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2019/1035",
-   "source": "eprint",
-   "title": "An LLL Algorithm for Module Lattices",
-   "url": "https://eprint.iacr.org/2019/1035",
-   "published": "Mon, 16 Sep 2019",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21790,5 +21792,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c9db1168ca498dca603e219b02deb3d2479518e2acc492564a46d72921e1f60e"
+ "digest": "16e67555996780c301fe1a0219ae603da1f788fb449b2ea707b632078aabc798"
 }
