@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-09T23:25:36Z",
+ "generated": "2026-12-10T02:00:50Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,23 +8,48 @@
   "kev",
   "eprint"
  ],
- "errors": [],
+ "errors": [
+  "arxiv-pqc: HTTP 429",
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-detect: HTTP 429",
+  "arxiv-supply: TimeoutError",
+  "arxiv-crypto: HTTP 429"
+ ],
  "new": [
-  "ghsa:GHSA-3pfc-79r8-p8r7"
+  "ghsa:GHSA-vmv4-587g-282m"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 112,
   "dlp": 13,
-  "pqc": 153,
+  "pqc": 152,
   "mail": 42,
   "deepfake": 48,
   "detect": 59,
-  "supply": 401,
+  "supply": 402,
   "crypto": 97
  },
  "signals": {
   "ai_advisories": [
+   {
+    "ghsa": "GHSA-vmv4-587g-282m",
+    "cve": "CVE-2026-140117",
+    "severity": "medium",
+    "summary": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+    "published": "2026-12-10",
+    "cwes": [
+     "CWE-352"
+    ],
+    "vulnerable": [
+     {
+      "package": "open-webui",
+      "ecosystem": "pip",
+      "range": ">= 0.1.124, < 0.12.0",
+      "patched": "0.12.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-vmv4-587g-282m"
+   },
    {
     "ghsa": "GHSA-3pfc-79r8-p8r7",
     "cve": "CVE-2026-126195",
@@ -9132,6 +9157,25 @@
  },
  "items": [
   {
+   "id": "ghsa:GHSA-vmv4-587g-282m",
+   "source": "ghsa",
+   "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+   "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
+   "published": "2026-12-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-140117",
+   "cwes": [
+    "CWE-352"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-10T02:00:50Z"
+  },
+  {
    "id": "ghsa:GHSA-3pfc-79r8-p8r7",
    "source": "ghsa",
    "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
@@ -11698,7 +11742,7 @@
     "guard",
     "supply"
    ],
-   "query": "supply",
+   "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -11808,7 +11852,7 @@
     "crypto",
     "guard"
    ],
-   "query": "crypto",
+   "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -13193,7 +13237,7 @@
     "mail",
     "supply"
    ],
-   "query": "supply",
+   "query": "mail",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21729,17 +21773,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/1031",
-   "source": "eprint",
-   "title": "SQIsign with Fixed-Precision Integer Arithmetic and Compact Quaternion Algorithms",
-   "url": "https://eprint.iacr.org/2026/1031",
-   "published": "Fri, 22 May 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21752,5 +21785,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "9d915ed264452940aa7d9dedb0848b819fbe284b1f52b83a3bae185aebef129e"
+ "digest": "34130be5954a60b15990ba2c747a8d0cee1ac574a8f5f5660957598ca45878b9"
 }
