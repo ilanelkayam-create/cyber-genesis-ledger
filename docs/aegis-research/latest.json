@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T05:59:38Z",
+ "generated": "2026-12-10T08:21:58Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,14 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.15274",
-  "arxiv:2612.15167",
-  "arxiv:2612.10582",
-  "arxiv:2612.15196",
-  "arxiv:2612.15364"
- ],
- "new_count": 5,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 118,
   "dlp": 14,
@@ -9154,6 +9148,28 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/2894",
+   "source": "eprint",
+   "title": "BMuSig-L: Blind Multi-Signature from Lattice",
+   "url": "https://eprint.iacr.org/2026/2894",
+   "published": "Sat, 14 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-10T08:21:58Z"
+  },
+  {
+   "id": "eprint:2026/1098",
+   "source": "eprint",
+   "title": "A gentle introduction to lattice-based cryptography",
+   "url": "https://eprint.iacr.org/2026/1098",
+   "published": "Fri, 29 May 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-10T08:21:58Z"
+  },
   {
    "id": "arxiv:2612.15274",
    "source": "arxiv",
@@ -21762,28 +21778,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3108",
-   "source": "eprint",
-   "title": "qt-KLPT^2: Shorter Isogeny Chains in Dimension Two from Qlapoti-type Norm Equations",
-   "url": "https://eprint.iacr.org/2026/3108",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3117",
-   "source": "eprint",
-   "title": "The planted vector of the improved low-density lattice is almost never shortest above density $1/c_0'$: the converse of the Coster–Joux–LaMacchia–Odlyzko–Schnorr–Stern theorem",
-   "url": "https://eprint.iacr.org/2026/3117",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21796,5 +21790,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "fe1a60eeb84501a32c9a53752b790cdcd3f0acfde22fb804792ffd46c35ec841"
+ "digest": "33ba510bc1a9721695b89062f04b878e8303bd2cb42ce28d855730df6d73ccb5"
 }
