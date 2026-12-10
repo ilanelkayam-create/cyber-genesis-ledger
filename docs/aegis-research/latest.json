@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T12:49:46Z",
+ "generated": "2026-12-10T15:05:09Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,10 +8,7 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-mail: HTTP 429",
-  "arxiv-crypto: HTTP 429"
- ],
+ "errors": [],
  "new": [],
  "new_count": 0,
  "by_engine": {
@@ -9436,7 +9433,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-09T05:54:53Z"
   },
   {
@@ -9989,7 +9986,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-08T05:22:10Z"
   },
   {
@@ -10142,7 +10139,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-07T05:32:55Z"
   },
   {
@@ -12025,7 +12022,7 @@
     "crypto",
     "guard"
    ],
-   "query": "guard",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -12499,7 +12496,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -12524,7 +12521,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21793,5 +21790,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c9fded21f8d2d04a927f10e47ad7170e8661857e875d438fc16628143ed10003"
+ "digest": "c9db1168ca498dca603e219b02deb3d2479518e2acc492564a46d72921e1f60e"
 }
