@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T02:00:50Z",
+ "generated": "2026-12-10T03:57:46Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,26 +8,26 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-pqc: HTTP 429",
-  "arxiv-deepfake: HTTP 429",
-  "arxiv-detect: HTTP 429",
-  "arxiv-supply: TimeoutError",
-  "arxiv-crypto: HTTP 429"
- ],
+ "errors": [],
  "new": [
-  "ghsa:GHSA-vmv4-587g-282m"
+  "arxiv:2612.14330",
+  "arxiv:2612.14289",
+  "arxiv:2612.14080",
+  "arxiv:2612.14665",
+  "arxiv:2612.14013",
+  "arxiv:2612.13805",
+  "eprint:2026/688"
  ],
- "new_count": 1,
+ "new_count": 7,
  "by_engine": {
-  "guard": 112,
-  "dlp": 13,
-  "pqc": 152,
+  "guard": 115,
+  "dlp": 14,
+  "pqc": 148,
   "mail": 42,
   "deepfake": 48,
-  "detect": 59,
+  "detect": 60,
   "supply": 402,
-  "crypto": 97
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9157,6 +9157,91 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.14330",
+   "source": "arxiv",
+   "title": "Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing",
+   "url": "https://arxiv.org/abs/2612.14330v1",
+   "published": "2026-12-09",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "arxiv:2612.14289",
+   "source": "arxiv",
+   "title": "Agentic AI Systems as Digital Insiders: The MA-STITM Framework for Multi-Agent Insider Threat Detection and Control",
+   "url": "https://arxiv.org/abs/2612.14289v1",
+   "published": "2026-12-09",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "arxiv:2612.14080",
+   "source": "arxiv",
+   "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
+   "url": "https://arxiv.org/abs/2612.14080v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "arxiv:2612.14665",
+   "source": "arxiv",
+   "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
+   "url": "https://arxiv.org/abs/2612.14665v1",
+   "published": "2026-12-09",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "arxiv:2612.14013",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+   "url": "https://arxiv.org/abs/2612.14013v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "arxiv:2612.13805",
+   "source": "arxiv",
+   "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+   "url": "https://arxiv.org/abs/2612.13805v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
+   "id": "eprint:2026/688",
+   "source": "eprint",
+   "title": "A Dual-Enhanced Two-Stage Algebraic Algorithm for LWE: New Polynomial Construction and Resultant-Based Solving",
+   "url": "https://eprint.iacr.org/2026/688",
+   "published": "Wed, 08 Apr 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-10T03:57:46Z"
+  },
+  {
    "id": "ghsa:GHSA-vmv4-587g-282m",
    "source": "ghsa",
    "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
@@ -11742,7 +11827,7 @@
     "guard",
     "supply"
    ],
-   "query": "guard",
+   "query": "supply",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -11773,7 +11858,7 @@
    "id": "arxiv:2612.04826",
    "source": "arxiv",
    "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
-   "url": "https://arxiv.org/abs/2612.04826v2",
+   "url": "https://arxiv.org/abs/2612.04826v3",
    "published": "2026-12-03",
    "engines": [
     "guard"
@@ -11852,7 +11937,7 @@
     "crypto",
     "guard"
    ],
-   "query": "guard",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -13237,7 +13322,7 @@
     "mail",
     "supply"
    ],
-   "query": "mail",
+   "query": "supply",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21696,83 +21781,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3103",
-   "source": "eprint",
-   "title": "Generic Post-Quantum Anamorphic Signatures: Private, Broadcast, and Threshold Channels from Multi-Round Proofs",
-   "url": "https://eprint.iacr.org/2026/3103",
-   "published": "Sat, 28 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/1711",
-   "source": "eprint",
-   "title": "A Descent to Hades: Attacks on PKP and PEP over Extension Fields",
-   "url": "https://eprint.iacr.org/2026/1711",
-   "published": "Mon, 17 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3134",
-   "source": "eprint",
-   "title": "On Some Computational Problems in Function Fields",
-   "url": "https://eprint.iacr.org/2026/3134",
-   "published": "Tue, 01 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/404",
-   "source": "eprint",
-   "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
-   "url": "https://eprint.iacr.org/2026/404",
-   "published": "Fri, 27 Feb 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2024/094",
-   "source": "eprint",
-   "title": "Chosen-Ciphertext Secure Dual-Receiver Encryption in the Standard Model Based on Post-Quantum Assumptions",
-   "url": "https://eprint.iacr.org/2024/094",
-   "published": "Sun, 21 Jan 2024",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3130",
-   "source": "eprint",
-   "title": "A Finite-Width Threshold for Sampling Shifted Lattice Gaussians",
-   "url": "https://eprint.iacr.org/2026/3130",
-   "published": "Mon, 30 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/3129",
-   "source": "eprint",
-   "title": "Quantum Algorithms for Orthogonal Lattice Decomposition",
-   "url": "https://eprint.iacr.org/2026/3129",
-   "published": "Mon, 30 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21785,5 +21793,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "34130be5954a60b15990ba2c747a8d0cee1ac574a8f5f5660957598ca45878b9"
+ "digest": "1c3304f51f7cafd3b462796f939c7f90664364087913b1e6c17b0edcbcfa0594"
 }
