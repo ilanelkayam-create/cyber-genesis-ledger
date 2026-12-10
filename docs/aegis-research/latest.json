@@ -1,16 +1,20 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T08:21:58Z",
+ "generated": "2026-12-10T10:57:41Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2025/978"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 118,
   "dlp": 14,
@@ -9148,6 +9152,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2025/978",
+   "source": "eprint",
+   "title": "Multi-Party Distributed Point Functions with Polylogarithmic Key Size from Invariants of Matrices",
+   "url": "https://eprint.iacr.org/2025/978",
+   "published": "Wed, 28 May 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-10T10:57:41Z"
+  },
   {
    "id": "eprint:2026/2894",
    "source": "eprint",
@@ -21767,17 +21782,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/930",
-   "source": "eprint",
-   "title": "Improved Quantum Attacks on Iterated Even-Mansour Ciphers with Classical Queries",
-   "url": "https://eprint.iacr.org/2026/930",
-   "published": "Mon, 11 May 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21790,5 +21794,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "33ba510bc1a9721695b89062f04b878e8303bd2cb42ce28d855730df6d73ccb5"
+ "digest": "c9db1168ca498dca603e219b02deb3d2479518e2acc492564a46d72921e1f60e"
 }
