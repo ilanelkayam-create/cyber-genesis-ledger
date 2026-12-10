@@ -1,15 +1,18 @@
 {
   "archive": {
-    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
-    "status": "skipped"
+    "at": "2026-12-10T19:37:16Z",
+    "http": 200,
+    "snapshot": "https://web.archive.org/web/20261210193706/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000015.json",
+    "status": "complete"
   },
   "checkpoint_seq": 15,
   "first_anchored_at": "2026-12-10T08:08:59Z",
   "note_sha256": "1dc223e02ce44d518dc8cc13ad7a5fb5c54f71efeab61951a5b472ec371ec1e8",
   "ots": {
-    "checked_at": "2026-12-10T08:09:04Z",
-    "ots_sha256": "8b96738010d200fd5d990740b63d4d8db86db82d9e3b90c909b319974e8c0f94",
-    "status": "pending",
+    "checked_at": "2026-12-10T19:37:19Z",
+    "completed_at": "2026-12-10T19:37:19Z",
+    "ots_sha256": "feb3526e2583d359e431c2f313c1a849a26359bf9db79bed9210b42ba5279916",
+    "status": "complete",
     "submitted_at": "2026-12-10T08:09:01Z"
   },
   "root": "sha256:b1c7b2c4be27ae3b0fcf272cc72c449f11a9b4940d7037274880c7989cec8468",
@@ -25,8 +28,8 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "at": "2026-12-10T08:09:01Z",
-      "attempts": 1,
+      "at": "2026-12-10T19:37:03Z",
+      "attempts": 2,
       "error": "HTTP 500",
       "status": "error"
     }
