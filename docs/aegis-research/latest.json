@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T06:54:01Z",
+ "generated": "2026-12-11T10:55:52Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,17 +10,22 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3076"
+  "eprint:2026/3244",
+  "eprint:2026/3242",
+  "eprint:2026/3241",
+  "eprint:2026/3238",
+  "eprint:2026/3233",
+  "eprint:2026/3232"
  ],
- "new_count": 1,
+ "new_count": 6,
  "by_engine": {
   "guard": 121,
   "dlp": 15,
-  "pqc": 145,
+  "pqc": 152,
   "mail": 43,
   "deepfake": 52,
   "detect": 61,
-  "supply": 393,
+  "supply": 386,
   "crypto": 100
  },
  "signals": {
@@ -9150,6 +9155,83 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/404",
+   "source": "eprint",
+   "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
+   "url": "https://eprint.iacr.org/2026/404",
+   "published": "Fri, 27 Feb 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3244",
+   "source": "eprint",
+   "title": "Verified but Vacuous: Lessons from Formalizing the XOR-then-MAC Combiner with an LLM",
+   "url": "https://eprint.iacr.org/2026/3244",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3242",
+   "source": "eprint",
+   "title": "If Lattices Weaken: A Cryptographic-Engineering View of FHE and Advanced Cryptography",
+   "url": "https://eprint.iacr.org/2026/3242",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3241",
+   "source": "eprint",
+   "title": "E$\\ell\\ell$Poly: On $\\ell-$Polynomials for Isogeny-based Cryptography and zk-SNARKs",
+   "url": "https://eprint.iacr.org/2026/3241",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3238",
+   "source": "eprint",
+   "title": "Space-Efficient Quantum Algorithm for the CSIDH Group Action",
+   "url": "https://eprint.iacr.org/2026/3238",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3233",
+   "source": "eprint",
+   "title": "MatNova: Asymptotically Efficient Matrix Triple PCGs with GPU Acceleration",
+   "url": "https://eprint.iacr.org/2026/3233",
+   "published": "Sun, 06 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
+  {
+   "id": "eprint:2026/3232",
+   "source": "eprint",
+   "title": "LDLWE: An LWE-Based PKE/KEM Using Low-Density Lattice Codes",
+   "url": "https://eprint.iacr.org/2026/3232",
+   "published": "Sun, 06 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T10:55:52Z"
+  },
   {
    "id": "eprint:2026/3076",
    "source": "eprint",
@@ -21639,129 +21721,6 @@
     "github.com/ollama/ollama"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-89qx-m49c-8crf",
-   "source": "ghsa",
-   "title": "Ollama Allows Out-of-Bounds Read",
-   "url": "https://github.com/advisories/GHSA-89qx-m49c-8crf",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12055",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-95j2-w8x7-hm88",
-   "source": "ghsa",
-   "title": "Ollama Out-of-bounds Read",
-   "url": "https://github.com/advisories/GHSA-95j2-w8x7-hm88",
-   "published": "2024-10-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-39720",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-846m-99qv-67mg",
-   "source": "ghsa",
-   "title": "Ollama can extract members of a ZIP archive outside of the parent directory",
-   "url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
-   "published": "2024-08-29",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-45436",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8hqg-whrw-pv92",
-   "source": "ghsa",
-   "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)",
-   "url": "https://github.com/advisories/GHSA-8hqg-whrw-pv92",
-   "published": "2024-05-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2024-37032",
-   "cwes": [],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-5jx5-hqx5-2vrj",
-   "source": "ghsa",
-   "title": "Ollama DNS rebinding vulnerability",
-   "url": "https://github.com/advisories/GHSA-5jx5-hqx5-2vrj",
-   "published": "2024-04-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-28224",
-   "cwes": [
-    "CWE-290",
-    "CWE-346",
-    "CWE-350"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-40217",
-   "source": "kev",
-   "title": "CVE-2026-40217: BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
-   "published": "2026-11-18",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "BerriAI",
-   "product": "LiteLLM",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-59822",
-   "source": "kev",
-   "title": "CVE-2026-59822: BerriAI LiteLLM Improper Authentication Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59822",
-   "published": "2026-09-02",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "BerriAI",
-   "product": "LiteLLM",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21774,5 +21733,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2238af21ae418817c770b8714067c113a2db63a36fa2fbebb70c2181f7850c63"
+ "digest": "8bc693fb82e37568d3e74c44be95e7a82067b087ce6a904de33c43032a20b16d"
 }
