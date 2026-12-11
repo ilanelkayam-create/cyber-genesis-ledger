@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T04:56:57Z",
+ "generated": "2026-12-11T06:54:01Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,28 +10,17 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.16868",
-  "arxiv:2612.16134",
-  "arxiv:2612.16808",
-  "arxiv:2612.16781",
-  "arxiv:2612.16739",
-  "arxiv:2612.17114",
-  "arxiv:2612.17016",
-  "arxiv:2612.16817",
-  "arxiv:2612.16558",
-  "arxiv:2610.24784",
-  "eprint:2026/1942",
-  "eprint:2026/3230"
+  "eprint:2026/3076"
  ],
- "new_count": 12,
+ "new_count": 1,
  "by_engine": {
   "guard": 121,
   "dlp": 15,
-  "pqc": 143,
+  "pqc": 145,
   "mail": 43,
   "deepfake": 52,
   "detect": 61,
-  "supply": 395,
+  "supply": 393,
   "crypto": 100
  },
  "signals": {
@@ -9161,6 +9150,28 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3076",
+   "source": "eprint",
+   "title": "Exact Post-Quantum Security Analysis of Ascon Authenticated Encryption under Nonce Misuse",
+   "url": "https://eprint.iacr.org/2026/3076",
+   "published": "Fri, 27 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T06:54:01Z"
+  },
+  {
+   "id": "eprint:2025/377",
+   "source": "eprint",
+   "title": "HiAE: A New Performance Record for AES-Based Authenticated Encryption",
+   "url": "https://eprint.iacr.org/2025/377",
+   "published": "Thu, 27 Feb 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T06:54:01Z"
+  },
   {
    "id": "arxiv:2612.16868",
    "source": "arxiv",
@@ -21751,34 +21762,6 @@
    "product": "LiteLLM",
    "ransomware": "Unknown",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-64849",
-   "source": "kev",
-   "title": "CVE-2026-64849: MLflow Server-Side Request Forgery Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64849",
-   "published": "2026-08-19",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "MLflow",
-   "product": "MLflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2025-62593",
-   "source": "kev",
-   "title": "CVE-2025-62593: Ray-Project Ray Code Injection Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62593",
-   "published": "2026-08-17",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Ray-Project",
-   "product": "Ray",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21791,5 +21774,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "625142e477bcf9fa01b7ec2fd38ace56af4ead77c54161e525171ddaf61f3b86"
+ "digest": "2238af21ae418817c770b8714067c113a2db63a36fa2fbebb70c2181f7850c63"
 }
