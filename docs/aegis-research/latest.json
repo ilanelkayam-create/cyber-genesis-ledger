@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T02:59:33Z",
+ "generated": "2026-12-11T04:56:57Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,19 +10,29 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.15592",
-  "arxiv:2612.15993"
+  "arxiv:2612.16868",
+  "arxiv:2612.16134",
+  "arxiv:2612.16808",
+  "arxiv:2612.16781",
+  "arxiv:2612.16739",
+  "arxiv:2612.17114",
+  "arxiv:2612.17016",
+  "arxiv:2612.16817",
+  "arxiv:2612.16558",
+  "arxiv:2610.24784",
+  "eprint:2026/1942",
+  "eprint:2026/3230"
  ],
- "new_count": 2,
+ "new_count": 12,
  "by_engine": {
-  "guard": 119,
-  "dlp": 14,
-  "pqc": 141,
-  "mail": 42,
-  "deepfake": 49,
+  "guard": 121,
+  "dlp": 15,
+  "pqc": 143,
+  "mail": 43,
+  "deepfake": 52,
   "detect": 61,
-  "supply": 403,
-  "crypto": 98
+  "supply": 395,
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9152,6 +9162,151 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.16868",
+   "source": "arxiv",
+   "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
+   "url": "https://arxiv.org/abs/2612.16868v1",
+   "published": "2026-12-10",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16134",
+   "source": "arxiv",
+   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.16134v1",
+   "published": "2026-12-10",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16808",
+   "source": "arxiv",
+   "title": "QuHash: A Hash-Based Incremental Set Commitment",
+   "url": "https://arxiv.org/abs/2612.16808v1",
+   "published": "2026-12-10",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16781",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
+   "url": "https://arxiv.org/abs/2612.16781v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16739",
+   "source": "arxiv",
+   "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
+   "url": "https://arxiv.org/abs/2612.16739v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.17114",
+   "source": "arxiv",
+   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
+   "url": "https://arxiv.org/abs/2612.17114v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.17016",
+   "source": "arxiv",
+   "title": "SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.17016v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16817",
+   "source": "arxiv",
+   "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
+   "url": "https://arxiv.org/abs/2612.16817v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2612.16558",
+   "source": "arxiv",
+   "title": "Efficient Phishing Website Detection with Typed Decision Models",
+   "url": "https://arxiv.org/abs/2612.16558v1",
+   "published": "2026-12-10",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "arxiv:2610.24784",
+   "source": "arxiv",
+   "title": "LLM Trojans that Increase Response Lengths and Cost",
+   "url": "https://arxiv.org/abs/2610.24784v2",
+   "published": "2026-10-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "eprint:2026/1942",
+   "source": "eprint",
+   "title": "Improved Multi-Party Distributed Point Functions from Oblivious Tensor Evaluation",
+   "url": "https://eprint.iacr.org/2026/1942",
+   "published": "Wed, 09 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
+   "id": "eprint:2026/3230",
+   "source": "eprint",
+   "title": "Blockchain Security before Full Post-Quantum Migration under Weakened ECDLP Assumptions",
+   "url": "https://eprint.iacr.org/2026/3230",
+   "published": "Sun, 06 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T04:56:57Z"
+  },
+  {
    "id": "arxiv:2612.15592",
    "source": "arxiv",
    "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection",
@@ -9247,7 +9402,7 @@
    "id": "arxiv:2612.10582",
    "source": "arxiv",
    "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
-   "url": "https://arxiv.org/abs/2612.10582v3",
+   "url": "https://arxiv.org/abs/2612.10582v4",
    "published": "2026-12-07",
    "engines": [
     "guard"
@@ -9309,7 +9464,7 @@
    "id": "arxiv:2612.14080",
    "source": "arxiv",
    "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
-   "url": "https://arxiv.org/abs/2612.14080v1",
+   "url": "https://arxiv.org/abs/2612.14080v2",
    "published": "2026-12-08",
    "engines": [
     "guard"
@@ -12869,7 +13024,7 @@
    "id": "arxiv:2612.04027",
    "source": "arxiv",
    "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
-   "url": "https://arxiv.org/abs/2612.04027v2",
+   "url": "https://arxiv.org/abs/2612.04027v3",
    "published": "2026-12-02",
    "engines": [
     "deepfake"
@@ -21624,165 +21779,6 @@
    "product": "Ray",
    "ransomware": "Unknown",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-9198",
-   "source": "kev",
-   "title": "CVE-2026-9198: IBM Langflow Code Injection Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9198",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "IBM",
-   "product": "Langflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-0770",
-   "source": "kev",
-   "title": "CVE-2026-0770: Langflow Inclusion of Functionality from Untrusted Control Sphere Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0770",
-   "published": "2026-07-21",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Langflow",
-   "product": "Langflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-55255",
-   "source": "kev",
-   "title": "CVE-2026-55255: Langflow Authorization Bypass Through User-Controlled Key Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55255",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Langflow",
-   "product": "Langflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-42271",
-   "source": "kev",
-   "title": "CVE-2026-42271: BerriAI LiteLLM Command Injection Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42271",
-   "published": "2026-06-08",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "BerriAI",
-   "product": "LiteLLM",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2025-34291",
-   "source": "kev",
-   "title": "CVE-2025-34291: Langflow Origin Validation Error Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
-   "published": "2026-05-21",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Langflow",
-   "product": "Langflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-42208",
-   "source": "kev",
-   "title": "CVE-2026-42208: BerriAI LiteLLM SQL Injection Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208",
-   "published": "2026-05-08",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "BerriAI",
-   "product": "LiteLLM",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2026-33017",
-   "source": "kev",
-   "title": "CVE-2026-33017: Langflow Code Injection Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017",
-   "published": "2026-03-25",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Langflow",
-   "product": "Langflow",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2025-68613",
-   "source": "kev",
-   "title": "CVE-2025-68613: n8n Improper Control of Dynamically-Managed Code Resources Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68613",
-   "published": "2026-03-11",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "n8n",
-   "product": "n8n",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "kev:CVE-2025-3248",
-   "source": "kev",
-   "title": "CVE-2025-3248: Langflow Missing Authentication Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248",
-   "published": "2025-05-05",
-   "engines": [
-    "supply"
-   ],
-   "vendor": "Langflow",
-   "product": "Langflow",
-   "ransomware": "Known",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2025/377",
-   "source": "eprint",
-   "title": "HiAE: A New Performance Record for AES-Based Authenticated Encryption",
-   "url": "https://eprint.iacr.org/2025/377",
-   "published": "Thu, 27 Feb 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2025/1912",
-   "source": "eprint",
-   "title": "Syzygy: Single Multilinear Commitment Merging in Recursive Accumulation",
-   "url": "https://eprint.iacr.org/2025/1912",
-   "published": "Mon, 13 Oct 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2025/612",
-   "source": "eprint",
-   "title": "More NTRU+Sign Signatures from Cyclotomic Trinomials",
-   "url": "https://eprint.iacr.org/2025/612",
-   "published": "Fri, 04 Apr 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21795,5 +21791,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "fbd1ad6d53318e12a31e25e99e7a49d2f76b9113a5c2158205c4efa630930c42"
+ "digest": "625142e477bcf9fa01b7ec2fd38ace56af4ead77c54161e525171ddaf61f3b86"
 }
