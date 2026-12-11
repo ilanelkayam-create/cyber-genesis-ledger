@@ -1,32 +1,32 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T10:55:52Z",
+ "generated": "2026-12-11T12:42:13Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3244",
-  "eprint:2026/3242",
-  "eprint:2026/3241",
-  "eprint:2026/3238",
-  "eprint:2026/3233",
-  "eprint:2026/3232"
+  "eprint:2026/1317",
+  "eprint:2026/3250",
+  "eprint:2026/3249",
+  "eprint:2026/3247"
  ],
- "new_count": 6,
+ "new_count": 4,
  "by_engine": {
   "guard": 121,
   "dlp": 15,
-  "pqc": 152,
+  "pqc": 156,
   "mail": 43,
   "deepfake": 52,
   "detect": 61,
-  "supply": 386,
-  "crypto": 100
+  "supply": 382,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9155,6 +9155,146 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-89qx-m49c-8crf",
+   "source": "ghsa",
+   "title": "Ollama Allows Out-of-Bounds Read",
+   "url": "https://github.com/advisories/GHSA-89qx-m49c-8crf",
+   "published": "2025-03-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-12055",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "ghsa:GHSA-95j2-w8x7-hm88",
+   "source": "ghsa",
+   "title": "Ollama Out-of-bounds Read",
+   "url": "https://github.com/advisories/GHSA-95j2-w8x7-hm88",
+   "published": "2024-10-31",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-39720",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "ghsa:GHSA-846m-99qv-67mg",
+   "source": "ghsa",
+   "title": "Ollama can extract members of a ZIP archive outside of the parent directory",
+   "url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
+   "published": "2024-08-29",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-45436",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "ghsa:GHSA-8hqg-whrw-pv92",
+   "source": "ghsa",
+   "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)",
+   "url": "https://github.com/advisories/GHSA-8hqg-whrw-pv92",
+   "published": "2024-05-31",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2024-37032",
+   "cwes": [],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "ghsa:GHSA-5jx5-hqx5-2vrj",
+   "source": "ghsa",
+   "title": "Ollama DNS rebinding vulnerability",
+   "url": "https://github.com/advisories/GHSA-5jx5-hqx5-2vrj",
+   "published": "2024-04-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-28224",
+   "cwes": [
+    "CWE-290",
+    "CWE-346",
+    "CWE-350"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "eprint:2026/1317",
+   "source": "eprint",
+   "title": "ProtogaLattice: Lattice-based Algebraic Folding",
+   "url": "https://eprint.iacr.org/2026/1317",
+   "published": "Thu, 25 Jun 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "eprint:2026/3250",
+   "source": "eprint",
+   "title": "Groth’s Lower Bound Is Tight: Two-Group-Element zk-SNARKs for NP Without Random Oracles",
+   "url": "https://eprint.iacr.org/2026/3250",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "eprint:2026/3249",
+   "source": "eprint",
+   "title": "Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality",
+   "url": "https://eprint.iacr.org/2026/3249",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
+  {
+   "id": "eprint:2026/3247",
+   "source": "eprint",
+   "title": "Amortizing SDitH Proofs: Direct Sums and Joint Signatures",
+   "url": "https://eprint.iacr.org/2026/3247",
+   "published": "Mon, 07 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-11T12:42:13Z"
+  },
   {
    "id": "eprint:2026/404",
    "source": "eprint",
@@ -21548,179 +21688,6 @@
     "github.com/modelcontextprotocol/go-sdk"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-f6mr-38g8-39rg",
-   "source": "ghsa",
-   "title": "Ollama Platform has missing authentication enabling attackers to perform model management operations",
-   "url": "https://github.com/advisories/GHSA-f6mr-38g8-39rg",
-   "published": "2025-12-18",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2025-63389",
-   "cwes": [
-    "CWE-284",
-    "CWE-306"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-93jv-pvg8-hf3v",
-   "source": "ghsa",
-   "title": "Ollama allows deletion of arbitrary files",
-   "url": "https://github.com/advisories/GHSA-93jv-pvg8-hf3v",
-   "published": "2025-08-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-44779",
-   "cwes": [
-    "CWE-20"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x9hg-5q6g-q3jr",
-   "source": "ghsa",
-   "title": "Ollama vulnerable to Cross-Domain Token Exposure",
-   "url": "https://github.com/advisories/GHSA-x9hg-5q6g-q3jr",
-   "published": "2025-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-51471",
-   "cwes": [
-    "CWE-345"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wrh5-cmwx-q2qr",
-   "source": "ghsa",
-   "title": "Ollama Server Vulnerable to Denial of Service (DoS) Attack",
-   "url": "https://github.com/advisories/GHSA-wrh5-cmwx-q2qr",
-   "published": "2025-05-16",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-1975",
-   "cwes": [
-    "CWE-129"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p2wh-w96x-w232",
-   "source": "ghsa",
-   "title": "Ollama Denial of Service (DoS) via Null Pointer Dereference",
-   "url": "https://github.com/advisories/GHSA-p2wh-w96x-w232",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0312",
-   "cwes": [
-    "CWE-476"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-fccc-8m69-8r78",
-   "source": "ghsa",
-   "title": "Ollama Allocation of Resources Without Limits or Throttling vulnerability",
-   "url": "https://github.com/advisories/GHSA-fccc-8m69-8r78",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0315",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9gcr-28rp-cc24",
-   "source": "ghsa",
-   "title": "Ollama Divide By Zero vulnerability",
-   "url": "https://github.com/advisories/GHSA-9gcr-28rp-cc24",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0317",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2xf2-gjm6-g2c6",
-   "source": "ghsa",
-   "title": "Ollama Divide by Zero Vulnerability",
-   "url": "https://github.com/advisories/GHSA-2xf2-gjm6-g2c6",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-8063",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v464-r2r9-www7",
-   "source": "ghsa",
-   "title": "Ollama Vulnerable to Denial of Service (DoS) via Crafted GZIP",
-   "url": "https://github.com/advisories/GHSA-v464-r2r9-www7",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12886",
-   "cwes": [
-    "CWE-400",
-    "CWE-409"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21733,5 +21700,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "8bc693fb82e37568d3e74c44be95e7a82067b087ce6a904de33c43032a20b16d"
+ "digest": "a454ec48af903e6961b81044d3cb4a3ce8018b12cbe8fe14001b87ad7247a109"
 }
