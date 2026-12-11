@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-10T16:54:17Z",
+ "generated": "2026-12-11T02:59:33Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,15 +10,16 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/1690"
+  "arxiv:2612.15592",
+  "arxiv:2612.15993"
  ],
- "new_count": 1,
+ "new_count": 2,
  "by_engine": {
-  "guard": 118,
+  "guard": 119,
   "dlp": 14,
-  "pqc": 143,
+  "pqc": 141,
   "mail": 42,
-  "deepfake": 48,
+  "deepfake": 49,
   "detect": 61,
   "supply": 403,
   "crypto": 98
@@ -9150,6 +9151,30 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.15592",
+   "source": "arxiv",
+   "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.15592v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-11T02:59:33Z"
+  },
+  {
+   "id": "arxiv:2612.15993",
+   "source": "arxiv",
+   "title": "A Geometric Lens on Cross-Corpus Transferability for Speech Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.15993v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-11T02:59:33Z"
+  },
   {
    "id": "eprint:2026/1690",
    "source": "eprint",
@@ -21758,28 +21783,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2026/2615",
-   "source": "eprint",
-   "title": "Faster and Smaller Anonymous Credentials from Standardized Signatures",
-   "url": "https://eprint.iacr.org/2026/2615",
-   "published": "Fri, 23 Oct 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "eprint:2025/923",
-   "source": "eprint",
-   "title": "SPECK: Signatures from Permutation Equivalence of Codes and Kernels",
-   "url": "https://eprint.iacr.org/2025/923",
-   "published": "Thu, 22 May 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21792,5 +21795,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "16e67555996780c301fe1a0219ae603da1f788fb449b2ea707b632078aabc798"
+ "digest": "fbd1ad6d53318e12a31e25e99e7a49d2f76b9113a5c2158205c4efa630930c42"
 }
