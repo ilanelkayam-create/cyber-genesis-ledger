@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T20:39:23Z",
+ "generated": "2026-12-11T22:24:50Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,7 +12,7 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 121,
+  "guard": 119,
   "dlp": 14,
   "pqc": 158,
   "mail": 43,
@@ -9148,6 +9148,415 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-w867-jm58-p9pv",
+   "source": "ghsa",
+   "title": "n8n: Authenticated Users Can Exhaust Temporary Disk Storage via Data-Table File Uploads",
+   "url": "https://github.com/advisories/GHSA-w867-jm58-p9pv",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-58661",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-2xgm-wc4g-5jvg",
+   "source": "ghsa",
+   "title": "n8n: Improper Authorization Allows Authenticated Users to Assign Workflows to Folders in Other Projects",
+   "url": "https://github.com/advisories/GHSA-2xgm-wc4g-5jvg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59253",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-2434-3x6q-8r99",
+   "source": "ghsa",
+   "title": "n8n: External Secrets Accessible via Workflow Expressions Outside Credentials",
+   "url": "https://github.com/advisories/GHSA-2434-3x6q-8r99",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59254",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-hwmj-qg4v-cvg9",
+   "source": "ghsa",
+   "title": "n8n: MySQL v1 Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
+   "url": "https://github.com/advisories/GHSA-hwmj-qg4v-cvg9",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59257",
+   "cwes": [
+    "CWE-89"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-jp7m-xcgx-57qm",
+   "source": "ghsa",
+   "title": "n8n: External Secrets Permission Bypass via Expression Parser Mismatch",
+   "url": "https://github.com/advisories/GHSA-jp7m-xcgx-57qm",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59259",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-pf2q-pxhf-hgmw",
+   "source": "ghsa",
+   "title": "n8n: Path-Confinement Bypass in computer-use search_files Allows Reading Files Outside the Base Directory",
+   "url": "https://github.com/advisories/GHSA-pf2q-pxhf-hgmw",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-hx4h-vr3m-45vh",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via VM Expression Engine Sandbox Escape Leads to Denial of Service",
+   "url": "https://github.com/advisories/GHSA-hx4h-vr3m-45vh",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
+   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
+   "source": "ghsa",
+   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
+   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-73"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
+   "source": "ghsa",
+   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
+   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
+   "published": "2026-07-22",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
+   "source": "ghsa",
+   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
+   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-40217",
+   "source": "kev",
+   "title": "CVE-2026-40217: BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
+   "published": "2026-11-18",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-59822",
+   "source": "kev",
+   "title": "CVE-2026-59822: BerriAI LiteLLM Improper Authentication Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59822",
+   "published": "2026-09-02",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-64849",
+   "source": "kev",
+   "title": "CVE-2026-64849: MLflow Server-Side Request Forgery Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64849",
+   "published": "2026-08-19",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "MLflow",
+   "product": "MLflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2025-62593",
+   "source": "kev",
+   "title": "CVE-2025-62593: Ray-Project Ray Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62593",
+   "published": "2026-08-17",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Ray-Project",
+   "product": "Ray",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-9198",
+   "source": "kev",
+   "title": "CVE-2026-9198: IBM Langflow Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9198",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "IBM",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-0770",
+   "source": "kev",
+   "title": "CVE-2026-0770: Langflow Inclusion of Functionality from Untrusted Control Sphere Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0770",
+   "published": "2026-07-21",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-55255",
+   "source": "kev",
+   "title": "CVE-2026-55255: Langflow Authorization Bypass Through User-Controlled Key Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55255",
+   "published": "2026-07-07",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-42271",
+   "source": "kev",
+   "title": "CVE-2026-42271: BerriAI LiteLLM Command Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42271",
+   "published": "2026-06-08",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2025-34291",
+   "source": "kev",
+   "title": "CVE-2025-34291: Langflow Origin Validation Error Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
+   "published": "2026-05-21",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-42208",
+   "source": "kev",
+   "title": "CVE-2026-42208: BerriAI LiteLLM SQL Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208",
+   "published": "2026-05-08",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2026-33017",
+   "source": "kev",
+   "title": "CVE-2026-33017: Langflow Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017",
+   "published": "2026-03-25",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2025-68613",
+   "source": "kev",
+   "title": "CVE-2025-68613: n8n Improper Control of Dynamically-Managed Code Resources Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68613",
+   "published": "2026-03-11",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "n8n",
+   "product": "n8n",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
+  {
+   "id": "kev:CVE-2025-3248",
+   "source": "kev",
+   "title": "CVE-2025-3248: Langflow Missing Authentication Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248",
+   "published": "2025-05-05",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Known",
+   "first_seen": "2026-12-11T22:24:50Z"
+  },
   {
    "id": "ghsa:GHSA-gv7g-jm28-cr3m",
    "source": "ghsa",
@@ -21166,489 +21575,6 @@
     "flowise"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8r8h-6vcc-xhrv",
-   "source": "ghsa",
-   "title": "Flowise: RBAC Bypass Leading to Unauthorized Workspace Variables Disclosure",
-   "url": "https://github.com/advisories/GHSA-8r8h-6vcc-xhrv",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70471",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-52fh-8v99-63c2",
-   "source": "ghsa",
-   "title": "Flowise: Pyodide validator Unicode homoglyph bypass leads to RCE",
-   "url": "https://github.com/advisories/GHSA-52fh-8v99-63c2",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-70470",
-   "cwes": [
-    "CWE-184"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-xc48-889x-5qmw",
-   "source": "ghsa",
-   "title": "Flowise: CVE-2025-8943 Patch Bypass: npm_config_yes bypasses MCP environment variable blocklist (Unauthenticated RCE)",
-   "url": "https://github.com/advisories/GHSA-xc48-889x-5qmw",
-   "published": "2026-08-04",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69263",
-   "cwes": [
-    "CWE-184"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p5w8-m249-4r4v",
-   "source": "ghsa",
-   "title": "Flowise: `DELETE /api/v1/chatflows/:id` does not validate resource type, allowing `agentflows:delete` and `chatflows:delete` to delete each other’s flow type",
-   "url": "https://github.com/advisories/GHSA-p5w8-m249-4r4v",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69262",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x3hf-7cj6-3r4m",
-   "source": "ghsa",
-   "title": "Flowise RCE via SQLite Record Manager Node",
-   "url": "https://github.com/advisories/GHSA-x3hf-7cj6-3r4m",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69259",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6vh2-wg4h-4vwj",
-   "source": "ghsa",
-   "title": "Flowise: Unauthenticated Property Injection into Flow Execution Context via Ungated `overrideConfig` Spread in Prediction API",
-   "url": "https://github.com/advisories/GHSA-6vh2-wg4h-4vwj",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69258",
-   "cwes": [
-    "CWE-639",
-    "CWE-915"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-c6xh-wv4j-ppv5",
-   "source": "ghsa",
-   "title": "Flowise: SSRF Protection Bypass via IPv4-Mapped IPv6 Addresses",
-   "url": "https://github.com/advisories/GHSA-c6xh-wv4j-ppv5",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69257",
-   "cwes": [
-    "CWE-918",
-    "CWE-1389"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x6vm-w76m-8j7g",
-   "source": "ghsa",
-   "title": "Flowise: Remote Code Execution Vulnerability in CSVAgent",
-   "url": "https://github.com/advisories/GHSA-x6vm-w76m-8j7g",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69256",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise-components",
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vmv7-4m6c-3cg5",
-   "source": "ghsa",
-   "title": "Flowise: CSV Agent Remote Code Execution via Pyodide Code Injection — Root Shell Verified",
-   "url": "https://github.com/advisories/GHSA-vmv7-4m6c-3cg5",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69255",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3769-jgqc-cxm7",
-   "source": "ghsa",
-   "title": "Flowise: RCE via NodeVM Sandbox Escape in executeJavaScriptCode() nodeVMOptions Override",
-   "url": "https://github.com/advisories/GHSA-3769-jgqc-cxm7",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69254",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wg86-r78f-74mp",
-   "source": "ghsa",
-   "title": "Flowise Sandbox Escape to RCE",
-   "url": "https://github.com/advisories/GHSA-wg86-r78f-74mp",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69253",
-   "cwes": [
-    "CWE-95"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wp74-f5hh-5f3r",
-   "source": "ghsa",
-   "title": "Flowise: Missing authorization on `/api/v1/files` allows low-privileged API keys to list and delete files across workspaces within the same organization",
-   "url": "https://github.com/advisories/GHSA-wp74-f5hh-5f3r",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69252",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-g32j-mmxr-gfq5",
-   "source": "ghsa",
-   "title": "Flowise RCE via TypeORM DataSource",
-   "url": "https://github.com/advisories/GHSA-g32j-mmxr-gfq5",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69251",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-r745-8hwv-h473",
-   "source": "ghsa",
-   "title": "Flowise: Unauthenticated OAuth2 Refresh Enables Non-Blind SSRF and Secret Exfiltration",
-   "url": "https://github.com/advisories/GHSA-r745-8hwv-h473",
-   "published": "2026-08-04",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69250",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2364-jh4q-m9vm",
-   "source": "ghsa",
-   "title": "Flowise: IDOR vulnerability exists at the GET /api/v1/organization/customer-default-source endpoint",
-   "url": "https://github.com/advisories/GHSA-2364-jh4q-m9vm",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-7835-87q9-rgvv",
-   "source": "ghsa",
-   "title": "Claude Code: Sandbox Escape via Git Worktree Path Confusion Allows Unsandboxed Code Execution",
-   "url": "https://github.com/advisories/GHSA-7835-87q9-rgvv",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-55607",
-   "cwes": [
-    "CWE-22",
-    "CWE-59",
-    "CWE-78"
-   ],
-   "packages": [
-    "@anthropic-ai/claude-code"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-652q-gvq3-74qv",
-   "source": "ghsa",
-   "title": "n8n: Snowflake Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
-   "url": "https://github.com/advisories/GHSA-652q-gvq3-74qv",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-89"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jqwr-vx3p-r266",
-   "source": "ghsa",
-   "title": "n8n: PostgresTrigger Node SQL Injection Allows Authenticated Users to Execute Arbitrary SQL on Connected PostgreSQL Instances",
-   "url": "https://github.com/advisories/GHSA-jqwr-vx3p-r266",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-89"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9cmh-xcqm-5hqr",
-   "source": "ghsa",
-   "title": "n8n: Cross-Tenant Module-Cache Poisoning in the JS Task Runner",
-   "url": "https://github.com/advisories/GHSA-9cmh-xcqm-5hqr",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-20"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-89gh-3pgc-v5h2",
-   "source": "ghsa",
-   "title": "n8n: Custom Header Credential Values Leaked in Plaintext into LLM Node Execution Data",
-   "url": "https://github.com/advisories/GHSA-89gh-3pgc-v5h2",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65589",
-   "cwes": [
-    "CWE-532"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-33q9-f52j-gc75",
-   "source": "ghsa",
-   "title": "n8n: Unauthenticated Endpoint Allows Cancellation of Any User's Active Test Webhook",
-   "url": "https://github.com/advisories/GHSA-33q9-f52j-gc75",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65014",
-   "cwes": [
-    "CWE-306"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-gq66-9cw5-j5jm",
-   "source": "ghsa",
-   "title": "n8n: GraphQL Node Bypasses \"Allowed HTTP Request Domains\" Restriction",
-   "url": "https://github.com/advisories/GHSA-gq66-9cw5-j5jm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65596",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-q5xf-xhwf-cwqf",
-   "source": "ghsa",
-   "title": "n8n: Member-Level Users Can Execute Other Users' MCP Server Trigger Workflows via Missing OAuth Authorization Check",
-   "url": "https://github.com/advisories/GHSA-q5xf-xhwf-cwqf",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65594",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-fpg6-x68q-5793",
-   "source": "ghsa",
-   "title": "n8n: computer-use Shell Sandbox Not Enforced on Linux and Windows",
-   "url": "https://github.com/advisories/GHSA-fpg6-x68q-5793",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65590",
-   "cwes": [
-    "CWE-78"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21661,5 +21587,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c8f4864e8532c5aeab54e1b3f1e12063548847427c96f1f1cca512ce67dee432"
+ "digest": "7d754bb2fb268b708aa287588df3851b4a618510c60566b64748d5e5891df80d"
 }
