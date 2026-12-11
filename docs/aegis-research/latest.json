@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T16:49:05Z",
+ "generated": "2026-12-11T18:36:03Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,18 +9,15 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3255",
-  "eprint:2026/3252"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 120,
   "dlp": 15,
   "pqc": 158,
   "mail": 43,
   "deepfake": 52,
-  "detect": 60,
+  "detect": 61,
   "supply": 380,
   "crypto": 101
  },
@@ -9151,6 +9148,233 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-mq3m-f8x3-579w",
+   "source": "ghsa",
+   "title": "n8n: Cross-Issuer Token Exchange Account Binding via Subject-Only Identity Resolution",
+   "url": "https://github.com/advisories/GHSA-mq3m-f8x3-579w",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59208",
+   "cwes": [
+    "CWE-287",
+    "CWE-346"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-h44j-f5r5-ph73",
+   "source": "ghsa",
+   "title": "n8n: \"Allowed HTTP Request Domains\" Restriction Bypass via AI Agents MCP Connector",
+   "url": "https://github.com/advisories/GHSA-h44j-f5r5-ph73",
+   "published": "2026-07-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59207",
+   "cwes": [
+    "CWE-693"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-75qm-gp28-rcq9",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via Workflow Credentials Leads to Unauthenticated User and Project Enumeration",
+   "url": "https://github.com/advisories/GHSA-75qm-gp28-rcq9",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59206",
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-q3j5-8vrg-4p9q",
+   "source": "ghsa",
+   "title": "n8n: Shared Credential Header Leak via HTTP Request Pagination Expression",
+   "url": "https://github.com/advisories/GHSA-q3j5-8vrg-4p9q",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59209",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-9r8p-h6cc-6qhm",
+   "source": "ghsa",
+   "title": "n8n: Google Service Account Private Key Exposed in JWT Header",
+   "url": "https://github.com/advisories/GHSA-9r8p-h6cc-6qhm",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-65599",
+   "cwes": [
+    "CWE-312"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-9wcp-9r3j-383q",
+   "source": "ghsa",
+   "title": "n8n: Stored DOM XSS via Resource Locator `cachedResultUrl`",
+   "url": "https://github.com/advisories/GHSA-9wcp-9r3j-383q",
+   "published": "2026-07-22",
+   "engines": [
+    "detect",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65592",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-p3rg-hrf9-w9gj",
+   "source": "ghsa",
+   "title": "n8n: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
+   "url": "https://github.com/advisories/GHSA-p3rg-hrf9-w9gj",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65597",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-g3r5-9h93-4j2c",
+   "source": "ghsa",
+   "title": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+   "url": "https://github.com/advisories/GHSA-g3r5-9h93-4j2c",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65598",
+   "cwes": [
+    "CWE-367"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-x5vx-c2c8-m3w9",
+   "source": "ghsa",
+   "title": "n8n: AI Agents Project Viewer Privilege Escalation via run_node_tool",
+   "url": "https://github.com/advisories/GHSA-x5vx-c2c8-m3w9",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65015",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-mhvh-gwhr-76pw",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Google Service Account Private Key Exposed in JWT Header",
+   "url": "https://github.com/advisories/GHSA-mhvh-gwhr-76pw",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-312"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
+  {
+   "id": "ghsa:GHSA-725q-c4vp-q4cg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+   "url": "https://github.com/advisories/GHSA-725q-c4vp-q4cg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-367"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T18:36:03Z"
+  },
   {
    "id": "ghsa:GHSA-vhcw-f978-xjjg",
    "source": "ghsa",
@@ -21422,236 +21646,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-gv7g-jm28-cr3m",
-   "source": "ghsa",
-   "title": "n8n: Expression sandbox escape via arrow-function bodies enabling command execution",
-   "url": "https://github.com/advisories/GHSA-gv7g-jm28-cr3m",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2x35-3fw4-9jr4",
-   "source": "ghsa",
-   "title": "n8n: Send Email Node Arbitrary File Read and SSRF via Nodemailer Content-Object Type Confusion",
-   "url": "https://github.com/advisories/GHSA-2x35-3fw4-9jr4",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-200",
-    "CWE-843",
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-rcv6-pvrj-4xcg",
-   "source": "ghsa",
-   "title": "n8n: Authenticated code execution in the n8n Git node",
-   "url": "https://github.com/advisories/GHSA-rcv6-pvrj-4xcg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-78"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vhf8-cg2h-cg3p",
-   "source": "ghsa",
-   "title": "n8n: SSRF Protection Bypass via MCP Client Node",
-   "url": "https://github.com/advisories/GHSA-vhf8-cg2h-cg3p",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-gf29-4f56-r2jf",
-   "source": "ghsa",
-   "title": "n8n: Git Node fetch/pull/pushTags Operations Bypass Sandbox Path Restriction",
-   "url": "https://github.com/advisories/GHSA-gf29-4f56-r2jf",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-64xh-79j6-r5v8",
-   "source": "ghsa",
-   "title": "n8n: Bypass \"Allowed HTTP Request Domains\" Credential Restriction in Multiple AI and LLM Nodes",
-   "url": "https://github.com/advisories/GHSA-64xh-79j6-r5v8",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8342-988q-86cr",
-   "source": "ghsa",
-   "title": "n8n: Account Takeover via Unverified Email Claim in Token Exchange Embed Login",
-   "url": "https://github.com/advisories/GHSA-8342-988q-86cr",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-345",
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-35q8-9mj6-wjmf",
-   "source": "ghsa",
-   "title": "n8n: SSO Instance-Role Provisioning Allows Privilege Escalation to Instance Owner",
-   "url": "https://github.com/advisories/GHSA-35q8-9mj6-wjmf",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65016",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-pm35-fqvh-cq5g",
-   "source": "ghsa",
-   "title": "n8n: Legacy Expression Evaluator Sanitizer Bypass Leads to Authenticated Code Execution",
-   "url": "https://github.com/advisories/GHSA-pm35-fqvh-cq5g",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65591",
-   "cwes": [
-    "CWE-917"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9w78-79q7-r4fp",
-   "source": "ghsa",
-   "title": "n8n: Authenticated SSRF via Dynamic Node Parameters Endpoints Allows Internal Network Access",
-   "url": "https://github.com/advisories/GHSA-9w78-79q7-r4fp",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65593",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-777w-rpr6-c52h",
-   "source": "ghsa",
-   "title": "n8n: Privilege Escalation and Code Execution via Full Public API Key Scope Assignment to Token Exchange JWTs",
-   "url": "https://github.com/advisories/GHSA-777w-rpr6-c52h",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65595",
-   "cwes": [
-    "CWE-269"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21664,5 +21658,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "887e0c54b6ebc05bc4f25cdcf1a62ea8b40b6e00a9b4d1af47ba42ea8cafb6d2"
+ "digest": "a39c09a2fe1cdeb553894b5620d085506e5c00608ed2f82123a29d69dba40243"
 }
