@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-11T18:36:03Z",
+ "generated": "2026-12-11T20:39:23Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,8 +12,8 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 120,
-  "dlp": 15,
+  "guard": 121,
+  "dlp": 14,
   "pqc": 158,
   "mail": 43,
   "deepfake": 52,
@@ -9148,6 +9148,236 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-gv7g-jm28-cr3m",
+   "source": "ghsa",
+   "title": "n8n: Expression sandbox escape via arrow-function bodies enabling command execution",
+   "url": "https://github.com/advisories/GHSA-gv7g-jm28-cr3m",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-2x35-3fw4-9jr4",
+   "source": "ghsa",
+   "title": "n8n: Send Email Node Arbitrary File Read and SSRF via Nodemailer Content-Object Type Confusion",
+   "url": "https://github.com/advisories/GHSA-2x35-3fw4-9jr4",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-200",
+    "CWE-843",
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-rcv6-pvrj-4xcg",
+   "source": "ghsa",
+   "title": "n8n: Authenticated code execution in the n8n Git node",
+   "url": "https://github.com/advisories/GHSA-rcv6-pvrj-4xcg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-78"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-vhf8-cg2h-cg3p",
+   "source": "ghsa",
+   "title": "n8n: SSRF Protection Bypass via MCP Client Node",
+   "url": "https://github.com/advisories/GHSA-vhf8-cg2h-cg3p",
+   "published": "2026-07-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-gf29-4f56-r2jf",
+   "source": "ghsa",
+   "title": "n8n: Git Node fetch/pull/pushTags Operations Bypass Sandbox Path Restriction",
+   "url": "https://github.com/advisories/GHSA-gf29-4f56-r2jf",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-64xh-79j6-r5v8",
+   "source": "ghsa",
+   "title": "n8n: Bypass \"Allowed HTTP Request Domains\" Credential Restriction in Multiple AI and LLM Nodes",
+   "url": "https://github.com/advisories/GHSA-64xh-79j6-r5v8",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-8342-988q-86cr",
+   "source": "ghsa",
+   "title": "n8n: Account Takeover via Unverified Email Claim in Token Exchange Embed Login",
+   "url": "https://github.com/advisories/GHSA-8342-988q-86cr",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-345",
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-35q8-9mj6-wjmf",
+   "source": "ghsa",
+   "title": "n8n: SSO Instance-Role Provisioning Allows Privilege Escalation to Instance Owner",
+   "url": "https://github.com/advisories/GHSA-35q8-9mj6-wjmf",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65016",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-pm35-fqvh-cq5g",
+   "source": "ghsa",
+   "title": "n8n: Legacy Expression Evaluator Sanitizer Bypass Leads to Authenticated Code Execution",
+   "url": "https://github.com/advisories/GHSA-pm35-fqvh-cq5g",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65591",
+   "cwes": [
+    "CWE-917"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-9w78-79q7-r4fp",
+   "source": "ghsa",
+   "title": "n8n: Authenticated SSRF via Dynamic Node Parameters Endpoints Allows Internal Network Access",
+   "url": "https://github.com/advisories/GHSA-9w78-79q7-r4fp",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-65593",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-777w-rpr6-c52h",
+   "source": "ghsa",
+   "title": "n8n: Privilege Escalation and Code Execution via Full Public API Key Scope Assignment to Token Exchange JWTs",
+   "url": "https://github.com/advisories/GHSA-777w-rpr6-c52h",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65595",
+   "cwes": [
+    "CWE-269"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-11T20:39:23Z"
+  },
   {
    "id": "ghsa:GHSA-mq3m-f8x3-579w",
    "source": "ghsa",
@@ -21419,233 +21649,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-w867-jm58-p9pv",
-   "source": "ghsa",
-   "title": "n8n: Authenticated Users Can Exhaust Temporary Disk Storage via Data-Table File Uploads",
-   "url": "https://github.com/advisories/GHSA-w867-jm58-p9pv",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-58661",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2xgm-wc4g-5jvg",
-   "source": "ghsa",
-   "title": "n8n: Improper Authorization Allows Authenticated Users to Assign Workflows to Folders in Other Projects",
-   "url": "https://github.com/advisories/GHSA-2xgm-wc4g-5jvg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59253",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2434-3x6q-8r99",
-   "source": "ghsa",
-   "title": "n8n: External Secrets Accessible via Workflow Expressions Outside Credentials",
-   "url": "https://github.com/advisories/GHSA-2434-3x6q-8r99",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59254",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwmj-qg4v-cvg9",
-   "source": "ghsa",
-   "title": "n8n: MySQL v1 Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
-   "url": "https://github.com/advisories/GHSA-hwmj-qg4v-cvg9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59257",
-   "cwes": [
-    "CWE-89"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jp7m-xcgx-57qm",
-   "source": "ghsa",
-   "title": "n8n: External Secrets Permission Bypass via Expression Parser Mismatch",
-   "url": "https://github.com/advisories/GHSA-jp7m-xcgx-57qm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59259",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-pf2q-pxhf-hgmw",
-   "source": "ghsa",
-   "title": "n8n: Path-Confinement Bypass in computer-use search_files Allows Reading Files Outside the Base Directory",
-   "url": "https://github.com/advisories/GHSA-pf2q-pxhf-hgmw",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hx4h-vr3m-45vh",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via VM Expression Engine Sandbox Escape Leads to Denial of Service",
-   "url": "https://github.com/advisories/GHSA-hx4h-vr3m-45vh",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
-   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
-   "source": "ghsa",
-   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
-   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
-   "source": "ghsa",
-   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
-   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
-   "published": "2026-07-22",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
-   "source": "ghsa",
-   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
-   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21658,5 +21661,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a39c09a2fe1cdeb553894b5620d085506e5c00608ed2f82123a29d69dba40243"
+ "digest": "c8f4864e8532c5aeab54e1b3f1e12063548847427c96f1f1cca512ce67dee432"
 }
