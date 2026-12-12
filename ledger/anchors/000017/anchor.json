@@ -1,0 +1,34 @@
+{
+  "archive": {
+    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
+    "status": "skipped"
+  },
+  "checkpoint_seq": 17,
+  "first_anchored_at": "2026-12-12T07:44:01Z",
+  "note_sha256": "46037dbdda70ae8de0f4a8268b00a2b097dbac7f623925061b78c90457342263",
+  "ots": {
+    "checked_at": "2026-12-12T07:44:05Z",
+    "ots_sha256": "a76364d1abe6fc540e9b104877bf21f11764a721ba7a355f6673be6639881821",
+    "status": "pending",
+    "submitted_at": "2026-12-12T07:44:02Z"
+  },
+  "root": "sha256:0d5d4aa7efedfca41d0f2ade5b089e2bf9fc6860a2b5c18376b91c767b566edd",
+  "stamped_object": "note.txt = signed_note of checkpoints/000017.json",
+  "tree_size": 24714,
+  "tsa": {
+    "digicert": {
+      "attempts": 1,
+      "gen_time": "Dec 12 07:44:03 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "8cc9ce5680d3ad8b520a17f5d6c0f5cb4e192d8e30358386058e6f8dfc312a66",
+      "url": "http://timestamp.digicert.com",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
+    },
+    "freetsa": {
+      "at": "2026-12-12T07:44:03Z",
+      "attempts": 1,
+      "error": "HTTP 500",
+      "status": "error"
+    }
+  }
+}
