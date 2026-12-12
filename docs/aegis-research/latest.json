@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T11:24:34Z",
+ "generated": "2026-12-12T13:40:54Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,13 +9,11 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3044"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 113,
-  "dlp": 15,
+  "guard": 120,
+  "dlp": 13,
   "pqc": 167,
   "mail": 43,
   "deepfake": 52,
@@ -9150,6 +9148,609 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-h7x2-h6g9-p789",
+   "source": "ghsa",
+   "title": "MLflow AI Gateway permits SSRF through an unvalidated api_base",
+   "url": "https://github.com/advisories/GHSA-h7x2-h6g9-p789",
+   "published": "2026-08-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-71211",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-xrqw-3rrv-vx5w",
+   "source": "ghsa",
+   "title": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+   "url": "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w",
+   "published": "2026-08-02",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-9856",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "transformers"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-hhrp-gw25-jr43",
+   "source": "ghsa",
+   "title": "Ray: Arbitrary code execution via ray.data.read_webdataset default decoder: pickle.loads(value) and torch.load(weights_only=False)",
+   "url": "https://github.com/advisories/GHSA-hhrp-gw25-jr43",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-57516",
+   "cwes": [
+    "CWE-94",
+    "CWE-502"
+   ],
+   "packages": [
+    "ray"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-72m8-9m7m-h278",
+   "source": "ghsa",
+   "title": "LiteLLM: Custom Code Guardrails production endpoints bypass code safety checks",
+   "url": "https://github.com/advisories/GHSA-72m8-9m7m-h278",
+   "published": "2026-07-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-59821",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-7488-6r32-c95q",
+   "source": "ghsa",
+   "title": "LiteLLM: MCP Authentication Bypass via OAuth2 Passthrough Fallback",
+   "url": "https://github.com/advisories/GHSA-7488-6r32-c95q",
+   "published": "2026-07-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59822",
+   "cwes": [
+    "CWE-287"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-4g5m-c9r5-49xf",
+   "source": "ghsa",
+   "title": "LiteLLM: Local file read via request-supplied OIDC file references",
+   "url": "https://github.com/advisories/GHSA-4g5m-c9r5-49xf",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-59819",
+   "cwes": [
+    "CWE-73"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-5jmr-gcrj-2c9q",
+   "source": "ghsa",
+   "title": "LiteLLM: Arbitrary file write via path traversal in Skills archive extraction",
+   "url": "https://github.com/advisories/GHSA-5jmr-gcrj-2c9q",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59820",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-33cg-gxv8-3p8g",
+   "source": "ghsa",
+   "title": "vLLM denial of service via prompt embeds on M-RoPE models",
+   "url": "https://github.com/advisories/GHSA-33cg-gxv8-3p8g",
+   "published": "2026-07-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-55514",
+   "cwes": [
+    "CWE-617"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-9cc5-j3qq-69gv",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Unauthenticated Flow Execution via Webhook Authentication Bypass",
+   "url": "https://github.com/advisories/GHSA-9cc5-j3qq-69gv",
+   "published": "2026-07-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": null,
+   "cwes": [
+    "CWE-306"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-v82g-2437-67m2",
+   "source": "ghsa",
+   "title": "vLLM: Speech-to-text upload size limit is enforced after full UploadFile read",
+   "url": "https://github.com/advisories/GHSA-v82g-2437-67m2",
+   "published": "2026-07-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-55646",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-rwxx-mrjm-wc2m",
+   "source": "ghsa",
+   "title": "vLLM: ReDoS via structured_outputs.regex compiled without timeout in xgrammar and outlines backends",
+   "url": "https://github.com/advisories/GHSA-rwxx-mrjm-wc2m",
+   "published": "2026-07-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-55574",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-8wr5-jm2h-8r4f",
+   "source": "ghsa",
+   "title": "vLLM has Remote DoS via Invalid Recovered Token Reinjection",
+   "url": "https://github.com/advisories/GHSA-8wr5-jm2h-8r4f",
+   "published": "2026-07-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54234",
+   "cwes": [
+    "CWE-20"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-6c4r-fmh3-7rh8",
+   "source": "ghsa",
+   "title": "vLLM: Processing differential in multi-channel audio downmixing enables hidden-input/moderation bypass for audio models",
+   "url": "https://github.com/advisories/GHSA-6c4r-fmh3-7rh8",
+   "published": "2026-07-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-34760",
+   "cwes": [
+    "CWE-20"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-vj7q-gjh5-988w",
+   "source": "ghsa",
+   "title": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
+   "url": "https://github.com/advisories/GHSA-vj7q-gjh5-988w",
+   "published": "2026-07-16",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59950",
+   "cwes": [
+    "CWE-346",
+    "CWE-1385"
+   ],
+   "packages": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-jpw9-pfvf-9f58",
+   "source": "ghsa",
+   "title": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
+   "url": "https://github.com/advisories/GHSA-jpw9-pfvf-9f58",
+   "published": "2026-07-16",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-52869",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-hvrp-rf83-w775",
+   "source": "ghsa",
+   "title": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks",
+   "url": "https://github.com/advisories/GHSA-hvrp-rf83-w775",
+   "published": "2026-07-16",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-52870",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "mcp"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-2cm6-r77w-6g96",
+   "source": "ghsa",
+   "title": "MLflow: trace API endpoints lack proper authorization validators",
+   "url": "https://github.com/advisories/GHSA-2cm6-r77w-6g96",
+   "published": "2026-07-02",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-8147",
+   "cwes": [
+    "CWE-284"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-j36p-7w88-g82j",
+   "source": "ghsa",
+   "title": "Gradio FileExplorer preprocess path traversal allows files outside root_dir to reach callbacks",
+   "url": "https://github.com/advisories/GHSA-j36p-7w88-g82j",
+   "published": "2026-07-01",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-49119",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "gradio"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-v798-mcc6-2m3m",
+   "source": "ghsa",
+   "title": "Langflow: Code Injection Vulnerability in Code Validation Endpoint",
+   "url": "https://github.com/advisories/GHSA-v798-mcc6-2m3m",
+   "published": "2026-06-30",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-7873",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-m2v5-74w2-qhcj",
+   "source": "ghsa",
+   "title": "BerriAI litellm: UI User Enumeration leads to System-Wide Information Disclosure",
+   "url": "https://github.com/advisories/GHSA-m2v5-74w2-qhcj",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12799",
+   "cwes": [
+    "CWE-266"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-c693-x898-5g4h",
+   "source": "ghsa",
+   "title": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
+   "url": "https://github.com/advisories/GHSA-c693-x898-5g4h",
+   "published": "2026-06-21",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12798",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-p897-vf7j-f5h8",
+   "source": "ghsa",
+   "title": "BerriAI litellm has Security Feature Bypass in BannedKeywords and AzureContentSafety Guardrails via call_type Mismatch on Async Endpoints",
+   "url": "https://github.com/advisories/GHSA-p897-vf7j-f5h8",
+   "published": "2026-06-21",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12797",
+   "cwes": [
+    "CWE-285"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-w2mh-qq9q-453x",
+   "source": "ghsa",
+   "title": "BerriAI litellm: SSO Login Does Not Invalidate Previous UI Session Tokens",
+   "url": "https://github.com/advisories/GHSA-w2mh-qq9q-453x",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12796",
+   "cwes": [
+    "CWE-613"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-j37q-q7p9-vpwm",
+   "source": "ghsa",
+   "title": "LiteLLM: SSO Debug Flow Has Improper Authentication",
+   "url": "https://github.com/advisories/GHSA-j37q-q7p9-vpwm",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-12795",
+   "cwes": [
+    "CWE-287"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-4jcj-7x88-m979",
+   "source": "ghsa",
+   "title": "LiteLLM: MCP Proxy Has Improper Authentication",
+   "url": "https://github.com/advisories/GHSA-4jcj-7x88-m979",
+   "published": "2026-06-21",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-12773",
+   "cwes": [
+    "CWE-287",
+    "CWE-303"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-6qr3-3g89-m4jj",
+   "source": "ghsa",
+   "title": "LiteLLM: Admin Key Handler Has Improper Authorization",
+   "url": "https://github.com/advisories/GHSA-6qr3-3g89-m4jj",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12770",
+   "cwes": [
+    "CWE-266"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-qmf3-4767-5fg3",
+   "source": "ghsa",
+   "title": "LiteLLM: M2M JWT Handler Has Improper Authorization",
+   "url": "https://github.com/advisories/GHSA-qmf3-4767-5fg3",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12771",
+   "cwes": [
+    "CWE-266",
+    "CWE-285"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-mf52-j94g-746m",
+   "source": "ghsa",
+   "title": "LiteLLM: PROXY_ADMIN database API Key Generator Has Insufficient Session Expiration",
+   "url": "https://github.com/advisories/GHSA-mf52-j94g-746m",
+   "published": "2026-06-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-12772",
+   "cwes": [
+    "CWE-613"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-vfm7-4h43-gp6m",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: vLLM Vulnerable to Regular Expression Denial of Service",
+   "url": "https://github.com/advisories/GHSA-vfm7-4h43-gp6m",
+   "published": "2026-06-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-1333"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-78fp-cf4h-g36p",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: vLLM introduced enhanced protection for CVE-2025-62164",
+   "url": "https://github.com/advisories/GHSA-78fp-cf4h-g36p",
+   "published": "2026-06-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-20",
+    "CWE-787"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-6pwm-x34p-fvj2",
+   "source": "ghsa",
+   "title": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
+   "url": "https://github.com/advisories/GHSA-6pwm-x34p-fvj2",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115920",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "onnx"
+   ],
+   "first_seen": "2026-12-12T13:40:54Z"
+  },
   {
    "id": "ghsa:GHSA-q69g-f4f5-v8m7",
    "source": "ghsa",
@@ -20905,618 +21506,6 @@
     "lfx-docling"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8qpj-27x8-pwpq",
-   "source": "ghsa",
-   "title": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation",
-   "url": "https://github.com/advisories/GHSA-8qpj-27x8-pwpq",
-   "published": "2026-10-06",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-10561",
-   "cwes": [
-    "CWE-94",
-    "CWE-95",
-    "CWE-266"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-ph3r-5jfg-f84f",
-   "source": "ghsa",
-   "title": "vLLM: Mirrored multimodal IPC caches desync after a rejected request — a later request reusing the same media hash trips a receiver assertion in the engine core",
-   "url": "https://github.com/advisories/GHSA-ph3r-5jfg-f84f",
-   "published": "2026-10-06",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105753",
-   "cwes": [
-    "CWE-617"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-935w-9g4m-p28p",
-   "source": "ghsa",
-   "title": "vLLM: Harmony tool continuations drop `cache_salt` — restoring a cross-tenant prefix-cache membership oracle",
-   "url": "https://github.com/advisories/GHSA-935w-9g4m-p28p",
-   "published": "2026-10-06",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-105752",
-   "cwes": [
-    "CWE-200",
-    "CWE-524"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x6mc-67gf-chw4",
-   "source": "ghsa",
-   "title": "vLLM: Qwen2-VL / Qwen3-VL video samplers bound on request-controlled max_frames, which the num_frames ceiling does not reach",
-   "url": "https://github.com/advisories/GHSA-x6mc-67gf-chw4",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105758",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-58v5-2m8f-94pr",
-   "source": "ghsa",
-   "title": "vLLM: GLMGA video sampling permits request-driven CPU and memory exhaustion",
-   "url": "https://github.com/advisories/GHSA-58v5-2m8f-94pr",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105760",
-   "cwes": [
-    "CWE-400"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-ph72-cqr5-qpp7",
-   "source": "ghsa",
-   "title": "vLLM: Scale-out disaggregated multimodal transport trusts caller-supplied features",
-   "url": "https://github.com/advisories/GHSA-ph72-cqr5-qpp7",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105754",
-   "cwes": [
-    "CWE-20",
-    "CWE-617",
-    "CWE-639",
-    "CWE-668",
-    "CWE-704",
-    "CWE-1284"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-85xf-c7hm-whqw",
-   "source": "ghsa",
-   "title": "vLLM: Structured-output request errors escape the request boundary and terminate the shared EngineCore — engine-fatal denial of service (3 sites)",
-   "url": "https://github.com/advisories/GHSA-85xf-c7hm-whqw",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105757",
-   "cwes": [
-    "CWE-20",
-    "CWE-248",
-    "CWE-755"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2phq-3phc-84px",
-   "source": "ghsa",
-   "title": "vLLM: Flash late-interaction scoring caches query embeddings under a caller-controlled request id — cross-request integrity break and induced errors on `/score` and `/rerank`",
-   "url": "https://github.com/advisories/GHSA-2phq-3phc-84px",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105755",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2823-qmq8-rwvj",
-   "source": "ghsa",
-   "title": "vLLM: Loose `cache_salt` validation lets a single request kill EngineCore on LMCache-MP deployments — uncaught downstream `ValueError` denial of service",
-   "url": "https://github.com/advisories/GHSA-2823-qmq8-rwvj",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-105756",
-   "cwes": [
-    "CWE-20",
-    "CWE-248"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jxw3-mjmx-3pqm",
-   "source": "ghsa",
-   "title": "Langflow: Weak Fernet Key via random.seed()",
-   "url": "https://github.com/advisories/GHSA-jxw3-mjmx-3pqm",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-9205",
-   "cwes": [
-    "CWE-228"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-cf6m-vc3m-7cgm",
-   "source": "ghsa",
-   "title": "Langflow: Unauthenticated Flow Execution via Webhook Authentication Bypass",
-   "url": "https://github.com/advisories/GHSA-cf6m-vc3m-7cgm",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-8505",
-   "cwes": [
-    "CWE-306"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-w584-2h2r-2hvf",
-   "source": "ghsa",
-   "title": "Langflow: Title Authenticated Remote Code Execution in validate_code via Malicious Decorators Description",
-   "url": "https://github.com/advisories/GHSA-w584-2h2r-2hvf",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-51886",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9fpm-3445-2vx4",
-   "source": "ghsa",
-   "title": "Langflow: Prompt injection in Langflow Smart Transform can lead to code execution",
-   "url": "https://github.com/advisories/GHSA-9fpm-3445-2vx4",
-   "published": "2026-10-05",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-7700",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-qqw9-2vj9-hx7r",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Title Authenticated Remote Code Execution in validate_code via Malicious Decorators Description",
-   "url": "https://github.com/advisories/GHSA-qqw9-2vj9-hx7r",
-   "published": "2026-10-02",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3cv6-jpf6-8222",
-   "source": "ghsa",
-   "title": "LiteLLM: Authenticated SSRF and provider-credential exfiltration via unvalidated request-body routing parameters",
-   "url": "https://github.com/advisories/GHSA-3cv6-jpf6-8222",
-   "published": "2026-09-30",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-84377",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm",
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8qpc-6rxx-4pxf",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: vllm p2p never connected zmq_exhaustion",
-   "url": "https://github.com/advisories/GHSA-8qpc-6rxx-4pxf",
-   "published": "2026-09-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8pw2-6jv3-mj5j",
-   "source": "ghsa",
-   "title": "vLLM: Request-selected PyNvVideoCodec GPU decode bypasses static VRAM reservation",
-   "url": "https://github.com/advisories/GHSA-8pw2-6jv3-mj5j",
-   "published": "2026-09-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-69147",
-   "cwes": [
-    "CWE-400",
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hx8v-g79f-8w5f",
-   "source": "ghsa",
-   "title": "LiteLLM Proxy has server-side request forgery via the `user_config` request parameter",
-   "url": "https://github.com/advisories/GHSA-hx8v-g79f-8w5f",
-   "published": "2026-09-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59823",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hcwq-8wjf-3gcr",
-   "source": "ghsa",
-   "title": "vLLM: Unauthenticated audio decompression-bomb DoS in /v1/chat/completions",
-   "url": "https://github.com/advisories/GHSA-hcwq-8wjf-3gcr",
-   "published": "2026-09-16",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-57173",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4hhp-h66f-j5j7",
-   "source": "ghsa",
-   "title": "vLLM: SSRF + arbitrary local file read in MiMoV2OmniMultiModalProcessor `_fetch_image` and audio loader bypass MediaConnector protections",
-   "url": "https://github.com/advisories/GHSA-4hhp-h66f-j5j7",
-   "published": "2026-09-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73560",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-7m6h-x95x-82q5",
-   "source": "ghsa",
-   "title": "vLLM: Cross-User Data Leak Vulnerability",
-   "url": "https://github.com/advisories/GHSA-7m6h-x95x-82q5",
-   "published": "2026-09-08",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73558",
-   "cwes": [
-    "CWE-190"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-pr7f-p5mw-fc87",
-   "source": "ghsa",
-   "title": "vLLM: Incomplete CVE-2025-62164 remediation can be bypassed by concurrent prompt parts",
-   "url": "https://github.com/advisories/GHSA-pr7f-p5mw-fc87",
-   "published": "2026-09-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73557",
-   "cwes": [
-    "CWE-362"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-48jh-3gj7-fg8v",
-   "source": "ghsa",
-   "title": "vLLM: ReDoS via structured_outputs.regex in the lm-format-enforcer backend (no compile timeout) — missed sibling of GHSA-rwxx-mrjm-wc2m",
-   "url": "https://github.com/advisories/GHSA-48jh-3gj7-fg8v",
-   "published": "2026-09-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73556",
-   "cwes": [
-    "CWE-400",
-    "CWE-1333"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwrm-c4cx-rf4j",
-   "source": "ghsa",
-   "title": "vLLM: Unauthenticated Internal Path and Username Disclosure via Validation Error Messages",
-   "url": "https://github.com/advisories/GHSA-hwrm-c4cx-rf4j",
-   "published": "2026-09-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73555",
-   "cwes": [
-    "CWE-209"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8737-qx52-hjff",
-   "source": "ghsa",
-   "title": "vLLM: Derender endpoints decode caller-supplied GenerateResponse token IDs without output bounds",
-   "url": "https://github.com/advisories/GHSA-8737-qx52-hjff",
-   "published": "2026-09-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-71486",
-   "cwes": [
-    "CWE-400",
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-gqvg-gmmx-x4hm",
-   "source": "ghsa",
-   "title": "MLFLOW_ALLOW_PICKLE_DESERIALIZATION=False safety control bypassed by mlflow.statsmodels flavor — RCE via crafted model artifact",
-   "url": "https://github.com/advisories/GHSA-gqvg-gmmx-x4hm",
-   "published": "2026-09-01",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x9r9-c232-4q39",
-   "source": "ghsa",
-   "title": "Hugging Face Transformers downloads custom generation code before trust consent",
-   "url": "https://github.com/advisories/GHSA-x9r9-c232-4q39",
-   "published": "2026-09-01",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-80047",
-   "cwes": [
-    "CWE-273"
-   ],
-   "packages": [
-    "transformers"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6wvf-77m9-58rm",
-   "source": "ghsa",
-   "title": "LiteLLM vulnerable to server-side template injection in the /prompts/test endpoint",
-   "url": "https://github.com/advisories/GHSA-6wvf-77m9-58rm",
-   "published": "2026-08-27",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-37004",
-   "cwes": [
-    "CWE-1336"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-7gwp-5pfp-969j",
-   "source": "ghsa",
-   "title": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
-   "url": "https://github.com/advisories/GHSA-7gwp-5pfp-969j",
-   "published": "2026-08-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-64849",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-87x5-vmc3-756j",
-   "source": "ghsa",
-   "title": "vLLM: Completion prompt lists fan out into unbounded engine requests",
-   "url": "https://github.com/advisories/GHSA-87x5-vmc3-756j",
-   "published": "2026-08-13",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-73559",
-   "cwes": [
-    "CWE-400"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9pw3-x84f-xcwf",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Langflow: Weak Fernet Key via random.seed()",
-   "url": "https://github.com/advisories/GHSA-9pw3-x84f-xcwf",
-   "published": "2026-08-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-338"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21529,5 +21518,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "908c63b2732db622d80754fd8f4911db8d1de4b45da4783e85ef9752c092bdb7"
+ "digest": "aa19b7c158f5382d91632cd6d4c348423575e5a22578238b47a74fe75b1508e8"
 }
