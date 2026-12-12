@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T03:47:05Z",
+ "generated": "2026-12-12T05:49:40Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,10 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3257"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 121,
   "dlp": 15,
@@ -9150,6 +9148,506 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-vjqm-6gcc-62cr",
+   "source": "ghsa",
+   "title": "Open WebUI: Forged model meta.knowledge allows cross-user file read and deletion",
+   "url": "https://github.com/advisories/GHSA-vjqm-6gcc-62cr",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54012",
+   "cwes": [
+    "CWE-284",
+    "CWE-285",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-v8qj-hxv7-mgvv",
+   "source": "ghsa",
+   "title": "Open WebUI: Stored XSS in Mermaid Markdown Preview",
+   "url": "https://github.com/advisories/GHSA-v8qj-hxv7-mgvv",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54011",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-vrhc-3fr6-pc3c",
+   "source": "ghsa",
+   "title": "Open WebUI: Forged chat-file link allows cross-user file read and deletion",
+   "url": "https://github.com/advisories/GHSA-vrhc-3fr6-pc3c",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54010",
+   "cwes": [
+    "CWE-284",
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-wch8-mhj5-9frg",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-user file disclosure via /api/chat/completions image_url field",
+   "url": "https://github.com/advisories/GHSA-wch8-mhj5-9frg",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54009",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-226f-f24g-524w",
+   "source": "ghsa",
+   "title": "Open WebUI: Redirect-Bypass SSRF in OAuth `_process_picture_url` (incomplete-fix sibling of CVE-2026-45401)",
+   "url": "https://github.com/advisories/GHSA-226f-f24g-524w",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54008",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-3vv5-8xxp-4f55",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-origin postMessage confirmation bypass via action:submit",
+   "url": "https://github.com/advisories/GHSA-3vv5-8xxp-4f55",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54007",
+   "cwes": [
+    "CWE-346"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-f3g7-59qc-pqg6",
+   "source": "ghsa",
+   "title": "Open WebUI IDOR: Calendar event re-parenting allows writing events into another user's calendar",
+   "url": "https://github.com/advisories/GHSA-f3g7-59qc-pqg6",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54006",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-36p7-vc44-83pf",
+   "source": "ghsa",
+   "title": "ChromaDB has a code injection vulnerability",
+   "url": "https://github.com/advisories/GHSA-36p7-vc44-83pf",
+   "published": "2026-06-12",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-45833",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "chromadb"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-xph7-9rjv-w5fr",
+   "source": "ghsa",
+   "title": "ChromaDB's SimpleRBACAuthorizationProvider doesn't check which tenant, database, or collection a permission applies to",
+   "url": "https://github.com/advisories/GHSA-xph7-9rjv-w5fr",
+   "published": "2026-06-12",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-45831",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "chromadb"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-2wm9-hf6c-p5cr",
+   "source": "ghsa",
+   "title": "ChromaDB allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection",
+   "url": "https://github.com/advisories/GHSA-2wm9-hf6c-p5cr",
+   "published": "2026-06-12",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-45830",
+   "cwes": [
+    "CWE-266",
+    "CWE-639"
+   ],
+   "packages": [
+    "chromadb"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-hqp4-2352-xf5r",
+   "source": "ghsa",
+   "title": "Keras archive extraction utilities allow path traversal and arbitrary file writes",
+   "url": "https://github.com/advisories/GHSA-hqp4-2352-xf5r",
+   "published": "2026-06-11",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-11816",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "keras"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-jrcc-j37m-v8fg",
+   "source": "ghsa",
+   "title": "SGLang is Vulnerable to DoS via the data_hash Function",
+   "url": "https://github.com/advisories/GHSA-jrcc-j37m-v8fg",
+   "published": "2026-06-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-10775",
+   "cwes": [
+    "CWE-404"
+   ],
+   "packages": [
+    "sglang"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-m2jr-x4gq-5rmj",
+   "source": "ghsa",
+   "title": "SGLang: Reachable Assertion via lora_path in LoRAManager enables remote Denial of Dervice",
+   "url": "https://github.com/advisories/GHSA-m2jr-x4gq-5rmj",
+   "published": "2026-06-02",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-10300",
+   "cwes": [
+    "CWE-617"
+   ],
+   "packages": [
+    "sglang"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-6fqq-452j-qhrp",
+   "source": "ghsa",
+   "title": "Pydantic AI: Concurrency-limited models can keep their slot when a streamed request ends early",
+   "url": "https://github.com/advisories/GHSA-6fqq-452j-qhrp",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-107286",
+   "cwes": [
+    "CWE-772"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-v36g-jcw9-x7cw",
+   "source": "ghsa",
+   "title": "Pydantic AI: Excessive resource use when local web fetching converts nested HTML",
+   "url": "https://github.com/advisories/GHSA-v36g-jcw9-x7cw",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-107287",
+   "cwes": [
+    "CWE-400",
+    "CWE-407"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-q2xc-rrxj-58x9",
+   "source": "ghsa",
+   "title": "Pydantic AI Web chat UI (`Agent.to_web()`, `clai web`): the local chat endpoint does not validate the `Host` header",
+   "url": "https://github.com/advisories/GHSA-q2xc-rrxj-58x9",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-107292",
+   "cwes": [
+    "CWE-346",
+    "CWE-350"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-h4xc-3qfq-jf93",
+   "source": "ghsa",
+   "title": "Pydantic AI Web chat UI (`Agent.to_web()`, `clai web`): a website visited by the developer can trigger agent runs and server-side tool execution on the local chat endpoint",
+   "url": "https://github.com/advisories/GHSA-h4xc-3qfq-jf93",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-107295",
+   "cwes": [
+    "CWE-346",
+    "CWE-352"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-3gh4-cghq-f8v4",
+   "source": "ghsa",
+   "title": "Pydantic AI OpenTelemetry instrumentation: retry prompt content is not redacted when `include_content=False`",
+   "url": "https://github.com/advisories/GHSA-3gh4-cghq-f8v4",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-107293",
+   "cwes": [
+    "CWE-212",
+    "CWE-532"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-v2xh-2vp8-57h8",
+   "source": "ghsa",
+   "title": "Pydantic AI: Unbounded memory use when downloading remote content via web_fetch or FileUrl",
+   "url": "https://github.com/advisories/GHSA-v2xh-2vp8-57h8",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-107294",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-fpf4-vwcp-v4hp",
+   "source": "ghsa",
+   "title": "Pydantic AI: Event loop blocked by quadratic title extraction in `web_fetch`",
+   "url": "https://github.com/advisories/GHSA-fpf4-vwcp-v4hp",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-107290",
+   "cwes": [
+    "CWE-407",
+    "CWE-1333"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-4x9p-g9wm-8q7f",
+   "source": "ghsa",
+   "title": "Pydantic AI OpenTelemetry instrumentation: exception events on tool and agent run spans include content when `include_content=False`",
+   "url": "https://github.com/advisories/GHSA-4x9p-g9wm-8q7f",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-107291",
+   "cwes": [
+    "CWE-212",
+    "CWE-532"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmxc-h2x2-jmf3",
+   "source": "ghsa",
+   "title": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv6 zone identifiers",
+   "url": "https://github.com/advisories/GHSA-vmxc-h2x2-jmf3",
+   "published": "2026-10-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-107289",
+   "cwes": [
+    "CWE-918",
+    "CWE-1289"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-h7p7-w5gc-xj3w",
+   "source": "ghsa",
+   "title": "Pydantic AI: Unvalidated UploadedFile references in UI adapters allow server-side file access using the application's credentials",
+   "url": "https://github.com/advisories/GHSA-h7p7-w5gc-xj3w",
+   "published": "2026-08-13",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54249",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "pydantic-ai-slim",
+    "pydantic-ai-slim",
+    "pydantic-ai",
+    "pydantic-ai"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-cg7w-rg45-pc59",
+   "source": "ghsa",
+   "title": "pydantic-ai: SSRF blocklist bypass via IPv4-compatible, SIIT/IVI, and local NAT64 IPv6 addresses (incomplete fix of CVE-2026-46678)",
+   "url": "https://github.com/advisories/GHSA-cg7w-rg45-pc59",
+   "published": "2026-06-26",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-48782",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "pydantic-ai-slim",
+    "pydantic-ai",
+    "pydantic-ai",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-12T05:49:40Z"
+  },
   {
    "id": "ghsa:GHSA-cqp8-fcvh-x7r3",
    "source": "ghsa",
@@ -21081,477 +21579,6 @@
     "open-webui"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-mvx4-532p-xfm9",
-   "source": "ghsa",
-   "title": "Open WebUI: Scheduled automations continue after pending-user deactivation and stored model ACL revocation",
-   "url": "https://github.com/advisories/GHSA-mvx4-532p-xfm9",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-59226",
-   "cwes": [
-    "CWE-285",
-    "CWE-862",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-7rw5-9f7q-xj36",
-   "source": "ghsa",
-   "title": "Open WebUI: Account enumeration via observable login timing discrepancy",
-   "url": "https://github.com/advisories/GHSA-7rw5-9f7q-xj36",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59218",
-   "cwes": [
-    "CWE-208"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4r2p-27mh-5m22",
-   "source": "ghsa",
-   "title": "Open WebUI: Stored web worker XSS via Pyodide",
-   "url": "https://github.com/advisories/GHSA-4r2p-27mh-5m22",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59214",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p893-rvq9-2xf9",
-   "source": "ghsa",
-   "title": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
-   "url": "https://github.com/advisories/GHSA-p893-rvq9-2xf9",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-63632",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v2w2-w228-c444",
-   "source": "ghsa",
-   "title": "Keras: TorchModuleWrapper can deserialize unsafe PyTorch pickle data",
-   "url": "https://github.com/advisories/GHSA-v2w2-w228-c444",
-   "published": "2026-07-19",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-12484",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-58hv-7753-xmfq",
-   "source": "ghsa",
-   "title": "Keras: tar extraction permits symlink-based path traversal",
-   "url": "https://github.com/advisories/GHSA-58hv-7753-xmfq",
-   "published": "2026-07-14",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12482",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jgx9-jr5x-mvpv",
-   "source": "ghsa",
-   "title": "Open WebUI has Blind Server Side Request Forgery in its Image Edit Functionality",
-   "url": "https://github.com/advisories/GHSA-jgx9-jr5x-mvpv",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-34225",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vjm7-m4xh-7wrc",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to Stored XSS via iFrame embeds in response messages",
-   "url": "https://github.com/advisories/GHSA-vjm7-m4xh-7wrc",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-26193",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-xc8p-9rr6-97r2",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to Stored XSS via iFrame in citations model",
-   "url": "https://github.com/advisories/GHSA-xc8p-9rr6-97r2",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-26192",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9f4f-jv96-8766",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to stored XSS via unescaped markdown token in MarkdownTokens.svelte leading to full account takeover and RCE via functions",
-   "url": "https://github.com/advisories/GHSA-9f4f-jv96-8766",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-46719",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8gh5-qqh8-hq3x",
-   "source": "ghsa",
-   "title": "Open WebUI allows limited stored XSS vila uploaded html file",
-   "url": "https://github.com/advisories/GHSA-8gh5-qqh8-hq3x",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-46571",
-   "cwes": [
-    "CWE-79",
-    "CWE-87"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwpq-hmq9-wj77",
-   "source": "ghsa",
-   "title": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
-   "url": "https://github.com/advisories/GHSA-hwpq-hmq9-wj77",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-44512",
-   "cwes": [
-    "CWE-476"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-5gwj-m78q-7pq3",
-   "source": "ghsa",
-   "title": "Keras: Lambda deserialization can bypass safe mode and execute code",
-   "url": "https://github.com/advisories/GHSA-5gwj-m78q-7pq3",
-   "published": "2026-07-03",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-12481",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-26c4-7vv6-867j",
-   "source": "ghsa",
-   "title": "Keras: HDF5 virtual datasets can disclose local files",
-   "url": "https://github.com/advisories/GHSA-26c4-7vv6-867j",
-   "published": "2026-07-01",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12480",
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-gh82-f9x8-5frx",
-   "source": "ghsa",
-   "title": "Keras: DiskIOStore permits path traversal through crafted layer names",
-   "url": "https://github.com/advisories/GHSA-gh82-f9x8-5frx",
-   "published": "2026-06-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12479",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8788-j68r-3cgh",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can read other users' private notes via Socket.IO",
-   "url": "https://github.com/advisories/GHSA-8788-j68r-3cgh",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54022",
-   "cwes": [
-    "CWE-706",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9rpj-v7hf-vv2w",
-   "source": "ghsa",
-   "title": "Open WebUI: Authenticated users can target arbitrary configured Ollama backends via unguarded url_idx path parameter",
-   "url": "https://github.com/advisories/GHSA-9rpj-v7hf-vv2w",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54021",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p5cp-r7rg-qpxc",
-   "source": "ghsa",
-   "title": "Open WebUI: RAG ACL Bypass in Milvus Multitenancy Mode",
-   "url": "https://github.com/advisories/GHSA-p5cp-r7rg-qpxc",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54019",
-   "cwes": [
-    "CWE-862",
-    "CWE-943"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jrfp-m64g-pcwv",
-   "source": "ghsa",
-   "title": "Open WebUI: SSRF Protection Bypass in Playwright Web Loader via HTTP Redirects",
-   "url": "https://github.com/advisories/GHSA-jrfp-m64g-pcwv",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54018",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-r2wg-2mcr-66rv",
-   "source": "ghsa",
-   "title": "Open WebUI: Path traversal / SSRF in terminal server proxy via encoded path traversal",
-   "url": "https://github.com/advisories/GHSA-r2wg-2mcr-66rv",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54017",
-   "cwes": [
-    "CWE-22",
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-cx9v-4qj2-jrw6",
-   "source": "ghsa",
-   "title": "Open WebUI BOLA: `search_knowledge_files` Allows Unauthorized Knowledge Base File Enumeration",
-   "url": "https://github.com/advisories/GHSA-cx9v-4qj2-jrw6",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54016",
-   "cwes": [
-    "CWE-639",
-    "CWE-862"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4r4w-2wgp-w7cj",
-   "source": "ghsa",
-   "title": "Open WebUI Prompt history IDOR: unbound history_id allows cross-prompt read and deletion",
-   "url": "https://github.com/advisories/GHSA-4r4w-2wgp-w7cj",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54015",
-   "cwes": [
-    "CWE-284",
-    "CWE-639"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-j2c8-v969-8r5c",
-   "source": "ghsa",
-   "title": "Open WebUI: Sibling-Prefix Path Traversal via /cache/{path}",
-   "url": "https://github.com/advisories/GHSA-j2c8-v969-8r5c",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54014",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v2qm-5wxj-qhj7",
-   "source": "ghsa",
-   "title": "Open WebUI: Stored XSS to Account Takeover via Model Profile Images",
-   "url": "https://github.com/advisories/GHSA-v2qm-5wxj-qhj7",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54013",
-   "cwes": [
-    "CWE-79",
-    "CWE-116",
-    "CWE-693"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21564,5 +21591,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "66c78823eefa469889fdeb241c012a1290c3c2ffc38ac14334ae9d974f678861"
+ "digest": "6bb8f084eb08b520e9f57b715a560581efee36a6031d79cea85da3699f340f06"
 }
