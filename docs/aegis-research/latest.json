@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T07:56:09Z",
+ "generated": "2026-12-12T09:42:21Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,22 +10,17 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3274",
-  "eprint:2026/3270",
-  "eprint:2026/3269",
-  "eprint:2026/3265",
-  "eprint:2026/3259",
-  "eprint:2026/3258"
+  "eprint:2026/632"
  ],
- "new_count": 6,
+ "new_count": 1,
  "by_engine": {
   "guard": 121,
   "dlp": 15,
-  "pqc": 165,
+  "pqc": 166,
   "mail": 43,
   "deepfake": 52,
   "detect": 61,
-  "supply": 373,
+  "supply": 372,
   "crypto": 101
  },
  "signals": {
@@ -9155,6 +9150,601 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-3r7g-q6cg-q2vx",
+   "source": "ghsa",
+   "title": "Open WebUI: Tool source code disclosed to read-only users via the tool list and get endpoints",
+   "url": "https://github.com/advisories/GHSA-3r7g-q6cg-q2vx",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70491",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-5gpj-vj23-vhhv",
+   "source": "ghsa",
+   "title": "Open WebUI: Unapproved accounts can open terminal sessions via a WebSocket auth path missing the role check",
+   "url": "https://github.com/advisories/GHSA-5gpj-vj23-vhhv",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70490",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-73cq-mcgh-379c",
+   "source": "ghsa",
+   "title": "Open WebUI: Instance-wide stall via automation recurrence rules that force multi-second parsing",
+   "url": "https://github.com/advisories/GHSA-73cq-mcgh-379c",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70489",
+   "cwes": [
+    "CWE-400",
+    "CWE-1333"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-h6x2-583h-x99r",
+   "source": "ghsa",
+   "title": "Open WebUI: DNS Rebinding SSRF Bypass",
+   "url": "https://github.com/advisories/GHSA-h6x2-583h-x99r",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54020",
+   "cwes": [
+    "CWE-367",
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-6xhv-rxhv-pwm4",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-user file content disclosure via request-scoped direct model knowledge metadata",
+   "url": "https://github.com/advisories/GHSA-6xhv-rxhv-pwm4",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70487",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-jxc9-xmc4-gr23",
+   "source": "ghsa",
+   "title": "Open WebUI: Deletion of directories and file embeddings in other knowledge bases via sync cleanup",
+   "url": "https://github.com/advisories/GHSA-jxc9-xmc4-gr23",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70488",
+   "cwes": [
+    "CWE-639",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-3xpf-xq7r-v8c5",
+   "source": "ghsa",
+   "title": "Open WebUI: Same-origin XSS to account takeover via terminal file-preview iframe hardcoding allow-same-origin",
+   "url": "https://github.com/advisories/GHSA-3xpf-xq7r-v8c5",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70486",
+   "cwes": [
+    "CWE-79",
+    "CWE-1021"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-8x5v-cpv7-8jjp",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can reach internal services and cloud metadata via NAT64-encoded URLs",
+   "url": "https://github.com/advisories/GHSA-8x5v-cpv7-8jjp",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70485",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-g423-grf7-98rv",
+   "source": "ghsa",
+   "title": "Open WebUI: Users denied the image-generation permission can still generate images via chat completions",
+   "url": "https://github.com/advisories/GHSA-g423-grf7-98rv",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70484",
+   "cwes": [
+    "CWE-862",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-rffm-9q57-q649",
+   "source": "ghsa",
+   "title": "Open WebUI: Client-side SSRF via unrestricted external resource loading in Vega/Vega-Lite chart rendering",
+   "url": "https://github.com/advisories/GHSA-rffm-9q57-q649",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70480",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-3vf6-64vr-3g56",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can cancel another user's chat generation via the chat delete endpoint",
+   "url": "https://github.com/advisories/GHSA-3vf6-64vr-3g56",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-70483",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-rq84-p6rr-vf89",
+   "source": "ghsa",
+   "title": "Open WebUI: Account takeover via OAuth token exchange accepting tokens issued to any client",
+   "url": "https://github.com/advisories/GHSA-rq84-p6rr-vf89",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70482",
+   "cwes": [
+    "CWE-287"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-mj5r-jf49-m3w7",
+   "source": "ghsa",
+   "title": "Open WebUI: Any member with write access to a standard channel can edit or delete other members' messages",
+   "url": "https://github.com/advisories/GHSA-mj5r-jf49-m3w7",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70481",
+   "cwes": [
+    "CWE-284",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-w2rx-84hp-gg95",
+   "source": "ghsa",
+   "title": "Open WebUI: SSRF into internal services via unvalidated sub-resource requests in the Playwright web loader",
+   "url": "https://github.com/advisories/GHSA-w2rx-84hp-gg95",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70479",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-m8wh-29wm-52mv",
+   "source": "ghsa",
+   "title": "Keras: HDF5 links can disclose local file contents",
+   "url": "https://github.com/advisories/GHSA-m8wh-29wm-52mv",
+   "published": "2026-08-02",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-9335",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "keras",
+    "keras"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-frvj-c5qp-xj4w",
+   "source": "ghsa",
+   "title": "open-webui terminal proxy path traversal guard bypass via 9x encoded traversal",
+   "url": "https://github.com/advisories/GHSA-frvj-c5qp-xj4w",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59221",
+   "cwes": [
+    "CWE-22",
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-m3qf-58wf-w979",
+   "source": "ghsa",
+   "title": "Open WebUI: Arena task endpoints can bypass underlying model access controls",
+   "url": "https://github.com/advisories/GHSA-m3qf-58wf-w979",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59225",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-2xwm-4h2q-ggfx",
+   "source": "ghsa",
+   "title": "Open WebUI: Model meta.knowledge read-only file access can be upgraded to file write/delete",
+   "url": "https://github.com/advisories/GHSA-2xwm-4h2q-ggfx",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59212",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-j657-m4c4-24jq",
+   "source": "ghsa",
+   "title": "Open WebUI: Terminal proxy forwards a spoofable, integrity-unbound user identity to the upstream (X-User-Id header and ws_terminal session_id query injection)",
+   "url": "https://github.com/advisories/GHSA-j657-m4c4-24jq",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59224",
+   "cwes": [
+    "CWE-287",
+    "CWE-290"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-qg3f-8x3j-ggf2",
+   "source": "ghsa",
+   "title": "Open WebUI: `WEB_FETCH_FILTER_LIST` host allow/block filter bypassable via URL path and non-label-boundary matching",
+   "url": "https://github.com/advisories/GHSA-qg3f-8x3j-ggf2",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59223",
+   "cwes": [
+    "CWE-693"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-gh7p-78x6-jw6m",
+   "source": "ghsa",
+   "title": "Open WebUI: /api/v1/channels/{id}/members exposes full user model including sensitive credentials",
+   "url": "https://github.com/advisories/GHSA-gh7p-78x6-jw6m",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59222",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-73x5-h92w-xc2j",
+   "source": "ghsa",
+   "title": "Open WebUI: Private channel messages can be disclosed through cross-channel thread parent_id binding",
+   "url": "https://github.com/advisories/GHSA-73x5-h92w-xc2j",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-59215",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-3wp3-xxj9-5jqq",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-user model-list exposure via static cache key in get_all_models (aiocache key= vs key_builder= misuse)",
+   "url": "https://github.com/advisories/GHSA-3wp3-xxj9-5jqq",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-59213",
+   "cwes": [
+    "CWE-524"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-7r7x-gjvr-448g",
+   "source": "ghsa",
+   "title": "Open WebUI: Upload `metadata.knowledge_id` bypasses the knowledge-base write-access check (read-only users can add files to KB)",
+   "url": "https://github.com/advisories/GHSA-7r7x-gjvr-448g",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59217",
+   "cwes": [
+    "CWE-862",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-74h3-cxq7-vc5q",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-user code-interpreter and tool execution via unvalidated Socket.IO event-caller session_id",
+   "url": "https://github.com/advisories/GHSA-74h3-cxq7-vc5q",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59216",
+   "cwes": [
+    "CWE-94",
+    "CWE-200",
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-x2ff-v5v8-m75m",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-channel message overwrite via chat completion API (single-model and multimodel message_ids)",
+   "url": "https://github.com/advisories/GHSA-x2ff-v5v8-m75m",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59714",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-855v-hq7w-jmjw",
+   "source": "ghsa",
+   "title": "Open WebUI: Realtime endpoints accept Redis-revoked JWTs after signout/backchannel logout",
+   "url": "https://github.com/advisories/GHSA-855v-hq7w-jmjw",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59219",
+   "cwes": [
+    "CWE-613"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-gmfw-g93r-vg53",
+   "source": "ghsa",
+   "title": "Open WebUI: Unauthenticated WebSocket Access to Collaborative Document Handlers (ydoc:awareness:update, ydoc:document:leave)",
+   "url": "https://github.com/advisories/GHSA-gmfw-g93r-vg53",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-59715",
+   "cwes": [
+    "CWE-306"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-rqj7-6wrp-6g2g",
+   "source": "ghsa",
+   "title": "Open WebUI: POST /api/v1/images/edit bypasses the global image-edit switch and the per-user image-generation permission",
+   "url": "https://github.com/advisories/GHSA-rqj7-6wrp-6g2g",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59227",
+   "cwes": [
+    "CWE-862",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "ghsa:GHSA-ffpj-xv5c-p3gw",
+   "source": "ghsa",
+   "title": "Open WebUI: ReDoS in skill-mention regexes causes whole-instance DoS on default config",
+   "url": "https://github.com/advisories/GHSA-ffpj-xv5c-p3gw",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59220",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
+  {
+   "id": "eprint:2026/632",
+   "source": "eprint",
+   "title": "A tight security analysis of the FIPS-205 standard (SLH-DSA)",
+   "url": "https://eprint.iacr.org/2026/632",
+   "published": "Wed, 01 Apr 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-12T09:42:21Z"
+  },
   {
    "id": "ghsa:GHSA-mvx4-532p-xfm9",
    "source": "ghsa",
@@ -20937,608 +21527,6 @@
     "onnx"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-q69g-f4f5-v8m7",
-   "source": "ghsa",
-   "title": "ONNX: Denial of service via unchecked expansion of packed sub-byte tensors in ONNX Python APIs",
-   "url": "https://github.com/advisories/GHSA-q69g-f4f5-v8m7",
-   "published": "2026-10-28",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-115922",
-   "cwes": [
-    "CWE-789"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-m4pr-6v3c-6fgr",
-   "source": "ghsa",
-   "title": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
-   "url": "https://github.com/advisories/GHSA-m4pr-6v3c-6fgr",
-   "published": "2026-10-28",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-115921",
-   "cwes": [
-    "CWE-195",
-    "CWE-476"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-48m4-24cq-37qf",
-   "source": "ghsa",
-   "title": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
-   "url": "https://github.com/advisories/GHSA-48m4-24cq-37qf",
-   "published": "2026-10-28",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-115919",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-m4w4-3r8h-jw98",
-   "source": "ghsa",
-   "title": "Agno: Arbitrary code execution via `eval()` on `field_type` in `FunctionCall`",
-   "url": "https://github.com/advisories/GHSA-m4w4-3r8h-jw98",
-   "published": "2026-10-27",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-35002",
-   "cwes": [
-    "CWE-95"
-   ],
-   "packages": [
-    "agno"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-39wr-7q6h-cf68",
-   "source": "ghsa",
-   "title": "LMDeploy has an SSRF bypass",
-   "url": "https://github.com/advisories/GHSA-39wr-7q6h-cf68",
-   "published": "2026-09-18",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-123818",
-   "cwes": [
-    "CWE-436",
-    "CWE-918"
-   ],
-   "packages": [
-    "lmdeploy"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3hmm-rh5q-gwwr",
-   "source": "ghsa",
-   "title": "LMDeploy vulnerable to arbitrary code execution via eval() of untrusted quant_dtype in model config loading",
-   "url": "https://github.com/advisories/GHSA-3hmm-rh5q-gwwr",
-   "published": "2026-09-18",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-33625",
-   "cwes": [
-    "CWE-400"
-   ],
-   "packages": [
-    "lmdeploy"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2vh9-42vm-xmv2",
-   "source": "ghsa",
-   "title": "LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py",
-   "url": "https://github.com/advisories/GHSA-2vh9-42vm-xmv2",
-   "published": "2026-09-18",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2025-66455",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "lmdeploy"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-5h8j-6crg-7rmw",
-   "source": "ghsa",
-   "title": "LMdeploy has Remote Code Execution by Pickle Deserialization via zmq_rpc.call_and_response() in InterLM/lmdeploy",
-   "url": "https://github.com/advisories/GHSA-5h8j-6crg-7rmw",
-   "published": "2026-09-16",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2025-59953",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "lmdeploy"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wvm9-9g5j-623f",
-   "source": "ghsa",
-   "title": "Open WebUI: Users denied by the OAuth role policy can still sign in via token exchange",
-   "url": "https://github.com/advisories/GHSA-wvm9-9g5j-623f",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-88006",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3g9q-v48f-hh9w",
-   "source": "ghsa",
-   "title": "Open WebUI: Unauthenticated requests can stall the server via uncached OIDC fetches in back-channel logout",
-   "url": "https://github.com/advisories/GHSA-3g9q-v48f-hh9w",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87011",
-   "cwes": [
-    "CWE-405",
-    "CWE-770"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v39v-59xw-j98g",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can suppress calendar alerts instance-wide via a non-numeric alert value",
-   "url": "https://github.com/advisories/GHSA-v39v-59xw-j98g",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87012",
-   "cwes": [
-    "CWE-754",
-    "CWE-1287"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8r35-5x5r-hv74",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can start a non-terminating request via a folder parent cycle",
-   "url": "https://github.com/advisories/GHSA-8r35-5x5r-hv74",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87013",
-   "cwes": [
-    "CWE-835"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wjwr-xfp9-r66p",
-   "source": "ghsa",
-   "title": "Open WebUI: Admin demoted through SSO role sync keeps read and write access to all users' notes",
-   "url": "https://github.com/advisories/GHSA-wjwr-xfp9-r66p",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87014",
-   "cwes": [
-    "CWE-613",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p78m-89r6-pgf7",
-   "source": "ghsa",
-   "title": "Open WebUI: A user's session cookies are sent to tool servers configured for bearer authentication",
-   "url": "https://github.com/advisories/GHSA-p78m-89r6-pgf7",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87015",
-   "cwes": [
-    "CWE-201"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-wpmr-8h3q-fwj7",
-   "source": "ghsa",
-   "title": "Open WebUI: Sign-in as another user via wildcard characters in the OAuth subject claim on SQLite",
-   "url": "https://github.com/advisories/GHSA-wpmr-8h3q-fwj7",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87016",
-   "cwes": [
-    "CWE-155",
-    "CWE-287"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-pcvc-8vrv-8q6w",
-   "source": "ghsa",
-   "title": "Open WebUI: Inaccessible knowledge bases are exposed through the built-in knowledge tool on most vector backends",
-   "url": "https://github.com/advisories/GHSA-pcvc-8vrv-8q6w",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87017",
-   "cwes": [
-    "CWE-200",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-fmqh-xp37-5hr8",
-   "source": "ghsa",
-   "title": "Open WebUI: Channel members can overwrite another member's message via the chat completions endpoint",
-   "url": "https://github.com/advisories/GHSA-fmqh-xp37-5hr8",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87994",
-   "cwes": [
-    "CWE-639",
-    "CWE-862"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jmc6-2wr8-h3wj",
-   "source": "ghsa",
-   "title": "Open WebUI: Same-origin XSS to account takeover via terminal port-preview iframe hardcoding allow-same-origin",
-   "url": "https://github.com/advisories/GHSA-jmc6-2wr8-h3wj",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87995",
-   "cwes": [
-    "CWE-79",
-    "CWE-1021"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4v28-j6q3-5m4r",
-   "source": "ghsa",
-   "title": "Open WebUI: SSRF into internal services via DNS rebinding in the Playwright web loader",
-   "url": "https://github.com/advisories/GHSA-4v28-j6q3-5m4r",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87996",
-   "cwes": [
-    "CWE-367",
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3pf7-q2g3-wj28",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can inject chats into another user's folder via chat completions",
-   "url": "https://github.com/advisories/GHSA-3pf7-q2g3-wj28",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-87997",
-   "cwes": [
-    "CWE-639",
-    "CWE-862"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2724-6cpj-gf3v",
-   "source": "ghsa",
-   "title": "Open WebUI: Non-admin users can delete admin-owned external knowledge connections via knowledge base deletion",
-   "url": "https://github.com/advisories/GHSA-2724-6cpj-gf3v",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87998",
-   "cwes": [
-    "CWE-269",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-34r3-9m95-vq73",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can reach the Azure platform channel via server-side web fetch",
-   "url": "https://github.com/advisories/GHSA-34r3-9m95-vq73",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-87999",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4qg5-cxx4-g927",
-   "source": "ghsa",
-   "title": "Open WebUI: Users denied by the OAuth domain allowlist or role policy can still sign in via token exchange",
-   "url": "https://github.com/advisories/GHSA-4qg5-cxx4-g927",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-88005",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3cgp-3cqx-j8w2",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can hang the server via message deletion in a cyclic chat tree",
-   "url": "https://github.com/advisories/GHSA-3cgp-3cqx-j8w2",
-   "published": "2026-09-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-88000",
-   "cwes": [
-    "CWE-835"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-5x7x-4c3c-qf5w",
-   "source": "ghsa",
-   "title": "Open WebUI: Server-side fetches reach blocked and internal hosts via unvalidated HTTP redirect targets",
-   "url": "https://github.com/advisories/GHSA-5x7x-4c3c-qf5w",
-   "published": "2026-09-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-88001",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jqhh-cjmq-vmv6",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can hang the server via a cyclic chat message history",
-   "url": "https://github.com/advisories/GHSA-jqhh-cjmq-vmv6",
-   "published": "2026-09-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-88002",
-   "cwes": [
-    "CWE-835"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-486p-g8x4-77mg",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: ONNX: TOCTOU arbitrary file read/write in save_external_dat",
-   "url": "https://github.com/advisories/GHSA-486p-g8x4-77mg",
-   "published": "2026-08-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-74m6-m3xx-3vmj",
-   "source": "ghsa",
-   "title": "Keras model loading is vulnerable to denial of service through HDF5 shape bombs",
-   "url": "https://github.com/advisories/GHSA-74m6-m3xx-3vmj",
-   "published": "2026-08-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12570",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "keras"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-3cg5-48j3-v4gv",
-   "source": "ghsa",
-   "title": "Open WebUI: A folder write-collaborator can permanently delete the owner's chats by deleting a shared subfolder",
-   "url": "https://github.com/advisories/GHSA-3cg5-48j3-v4gv",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70494",
-   "cwes": [
-    "CWE-862",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2f54-p244-32q6",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can stall a worker via a knowledge-search pattern that backtracks catastrophically",
-   "url": "https://github.com/advisories/GHSA-2f54-p244-32q6",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-70493",
-   "cwes": [
-    "CWE-1333"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-pwxh-7358-jq2x",
-   "source": "ghsa",
-   "title": "Open WebUI: Stored XSS via unescaped KaTeX render-error fallback in rendered messages",
-   "url": "https://github.com/advisories/GHSA-pwxh-7358-jq2x",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70492",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21551,5 +21539,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "1dbf66298ad78e77e6b1a1da7afa858e4fe986d473524ae5e33988775aae5adb"
+ "digest": "87f1fafe42f3b2d8c03c366f0b6ddc82d485f4bf201fcd98bbf36b11e6510521"
 }
