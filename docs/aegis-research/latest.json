@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T19:31:10Z",
+ "generated": "2026-12-12T21:26:20Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,20 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1915",
+  "eprint:2026/3277"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 114,
-  "dlp": 13,
-  "pqc": 165,
+  "dlp": 14,
+  "pqc": 167,
   "mail": 43,
   "deepfake": 52,
-  "detect": 46,
-  "supply": 385,
-  "crypto": 101
+  "detect": 32,
+  "supply": 399,
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9148,6 +9151,325 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2608.26844",
+   "source": "arxiv",
+   "title": "Are We Shooting Flies with Cannons? Trade-off Analysis for AI-based 5G Intrusion Detection",
+   "url": "https://arxiv.org/abs/2608.26844v1",
+   "published": "2026-08-27",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.22889",
+   "source": "arxiv",
+   "title": "Verification-Guided Specification Synthesis with Large Language Models for Intrusion Detection Rules",
+   "url": "https://arxiv.org/abs/2608.22889v1",
+   "published": "2026-08-24",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2609.27856",
+   "source": "arxiv",
+   "title": "Agentic AI Cybersecurity Framework",
+   "url": "https://arxiv.org/abs/2609.27856v1",
+   "published": "2026-08-20",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.19135",
+   "source": "arxiv",
+   "title": "Autonomous Cyber Defense in Connected Vehicles: A Multi-Agent Approach to V2X Security",
+   "url": "https://arxiv.org/abs/2608.19135v1",
+   "published": "2026-08-19",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.12444",
+   "source": "arxiv",
+   "title": "Non-Degenerate Risk Certification for Automated Security Decisions: A Decision-Contract Theory with ATT\\&CK-Aligned Triage as a Worked Instance",
+   "url": "https://arxiv.org/abs/2608.12444v1",
+   "published": "2026-08-12",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.08100",
+   "source": "arxiv",
+   "title": "Defending Retrieval-Augmented Intrusion Detection Against Knowledge Poisoning and Prompt Injection",
+   "url": "https://arxiv.org/abs/2608.08100v1",
+   "published": "2026-08-08",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2609.26115",
+   "source": "arxiv",
+   "title": "A Cross-Dataset based Zero-Day Intrusion Detection System by Integrating Siamese Network and Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2609.26115v1",
+   "published": "2026-08-06",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.05199",
+   "source": "arxiv",
+   "title": "Post-Hoc Trajectory-Risk Certification for Modular LLM-Based Security Agents",
+   "url": "https://arxiv.org/abs/2608.05199v1",
+   "published": "2026-08-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2608.00895",
+   "source": "arxiv",
+   "title": "Multi-LLM Consensus Framework for Evaluating Banking-Sector NIDS Dataset Coverage of MITRE ATT&CK Techniques",
+   "url": "https://arxiv.org/abs/2608.00895v1",
+   "published": "2026-08-01",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2607.17586",
+   "source": "arxiv",
+   "title": "Detection, Attribution, Narration: An End-to-End Pipeline for Explainable Money Mule Identification",
+   "url": "https://arxiv.org/abs/2607.17586v1",
+   "published": "2026-07-20",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2612.00810",
+   "source": "arxiv",
+   "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.00810v1",
+   "published": "2026-12-01",
+   "engines": [
+    "detect",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.40062",
+   "source": "arxiv",
+   "title": "How to Backdoor LLMs via Hardware Model Co-Attack?",
+   "url": "https://arxiv.org/abs/2611.40062v1",
+   "published": "2026-11-29",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.35561",
+   "source": "arxiv",
+   "title": "Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change",
+   "url": "https://arxiv.org/abs/2611.35561v1",
+   "published": "2026-11-26",
+   "engines": [
+    "pqc",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.35190",
+   "source": "arxiv",
+   "title": "Benign Reinforcement Learning Can Amplify Latent Backdoors",
+   "url": "https://arxiv.org/abs/2611.35190v1",
+   "published": "2026-11-25",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.33370",
+   "source": "arxiv",
+   "title": "RegionAlign: Manipulating Parameter Layouts for Localized Fault Injection on LLMs and VLMs",
+   "url": "https://arxiv.org/abs/2611.33370v1",
+   "published": "2026-11-24",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.32755",
+   "source": "arxiv",
+   "title": "ReQOR: Operator-Discrepancy Subspace Repair for Quantization-Conditioned Backdoors in Large Language Models",
+   "url": "https://arxiv.org/abs/2611.32755v1",
+   "published": "2026-11-24",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.30932",
+   "source": "arxiv",
+   "title": "Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills",
+   "url": "https://arxiv.org/abs/2611.30932v1",
+   "published": "2026-11-23",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.30621",
+   "source": "arxiv",
+   "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation",
+   "url": "https://arxiv.org/abs/2611.30621v1",
+   "published": "2026-11-23",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.29217",
+   "source": "arxiv",
+   "title": "Persistent Jailbreak Backdoor Attack",
+   "url": "https://arxiv.org/abs/2611.29217v1",
+   "published": "2026-11-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.27425",
+   "source": "arxiv",
+   "title": "TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming",
+   "url": "https://arxiv.org/abs/2611.27425v1",
+   "published": "2026-11-20",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.26131",
+   "source": "arxiv",
+   "title": "SCARVA: Interpretable Agentic Reasoning in Software Supply-Chain Analysis",
+   "url": "https://arxiv.org/abs/2611.26131v1",
+   "published": "2026-11-19",
+   "engines": [
+    "pqc",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.23507",
+   "source": "arxiv",
+   "title": "ACaM: Automated Capability Modeling for Agentic AI Security",
+   "url": "https://arxiv.org/abs/2611.23507v1",
+   "published": "2026-11-17",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.17395",
+   "source": "arxiv",
+   "title": "Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming",
+   "url": "https://arxiv.org/abs/2611.17395v1",
+   "published": "2026-11-12",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "arxiv:2611.15013",
+   "source": "arxiv",
+   "title": "Protecting Sensitive Knowledge Under LLM Unlearning: The Proxy Threat and a Superposition-Aware Defense",
+   "url": "https://arxiv.org/abs/2611.15013v1",
+   "published": "2026-11-11",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "eprint:2026/1915",
+   "source": "eprint",
+   "title": "A RAM-Efficient Implementation of Falcon",
+   "url": "https://eprint.iacr.org/2026/1915",
+   "published": "Mon, 07 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
+  {
+   "id": "eprint:2026/3277",
+   "source": "eprint",
+   "title": "A High-Performance HW/SW Co-Design for ML-KEM and ML-DSA on Cortex-M0 SoC FPGA",
+   "url": "https://eprint.iacr.org/2026/3277",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "detect",
+    "pqc"
+   ],
+   "first_seen": "2026-12-12T21:26:20Z"
+  },
   {
    "id": "arxiv:2611.14970",
    "source": "arxiv",
@@ -21415,325 +21737,6 @@
    ],
    "query": "mail",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.33470",
-   "source": "arxiv",
-   "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
-   "url": "https://arxiv.org/abs/2611.33470v2",
-   "published": "2026-11-24",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.28312",
-   "source": "arxiv",
-   "title": "An LLM-Assisted Multi-Objective AutoML Framework for Efficient Network Intrusion Detection",
-   "url": "https://arxiv.org/abs/2611.28312v1",
-   "published": "2026-11-20",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21331",
-   "source": "arxiv",
-   "title": "TRIAGE-CPG: A Cross-Model Study of Budgeted Static Malware Triage with Large Language Models",
-   "url": "https://arxiv.org/abs/2611.21331v1",
-   "published": "2026-11-16",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.20699",
-   "source": "arxiv",
-   "title": "A First Look at System One Decision Models for Malware Detection",
-   "url": "https://arxiv.org/abs/2611.20699v1",
-   "published": "2026-11-16",
-   "engines": [
-    "detect",
-    "pqc"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.17534",
-   "source": "arxiv",
-   "title": "I2C-GRPO: Insight Importance Checklist for Reinforcement Learning in a Multi-Agent DDoS Alert Triage Workflow",
-   "url": "https://arxiv.org/abs/2611.17534v2",
-   "published": "2026-11-12",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.07853",
-   "source": "arxiv",
-   "title": "CANMentor: A Large-Small Model Collaboration Framework for CAN Bus Intrusion Detection",
-   "url": "https://arxiv.org/abs/2611.07853v1",
-   "published": "2026-11-05",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.03774",
-   "source": "arxiv",
-   "title": "What Malware Actually Does: An Empirical Analysis of Post-Infection Behavior Across Malware Families",
-   "url": "https://arxiv.org/abs/2611.03774v1",
-   "published": "2026-11-02",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.02605",
-   "source": "arxiv",
-   "title": "StateFence: Task-State Protection Against Evidence-Chain Contamination in Blue-Team LLM Agents",
-   "url": "https://arxiv.org/abs/2611.02605v1",
-   "published": "2026-11-02",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.29379",
-   "source": "arxiv",
-   "title": "Where AI Vulnerability Discovery Harnesses Go Quiet: Structural False Negatives and Hidden Vulnerabilities",
-   "url": "https://arxiv.org/abs/2610.29379v1",
-   "published": "2026-10-21",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.22702",
-   "source": "arxiv",
-   "title": "ACE: An AI-Orchestrated Intrusion Detection and Compliance Mapping Engine",
-   "url": "https://arxiv.org/abs/2610.22702v1",
-   "published": "2026-10-15",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.18594",
-   "source": "arxiv",
-   "title": "Autonomous Cyber Operations Gym for Training and Evaluating AI Models for Defence",
-   "url": "https://arxiv.org/abs/2610.18594v2",
-   "published": "2026-10-13",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.09007",
-   "source": "arxiv",
-   "title": "Sigma-Hunter: A Domain-Specific Language Model for Threat Hunting and Detection Engineering",
-   "url": "https://arxiv.org/abs/2610.09007v1",
-   "published": "2026-10-06",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.08864",
-   "source": "arxiv",
-   "title": "Adversarial RL for Port-Scan Evasion: Attacker Feature Visibility in Edge-Deployed IDS",
-   "url": "https://arxiv.org/abs/2610.08864v1",
-   "published": "2026-10-05",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.07386",
-   "source": "arxiv",
-   "title": "NetAgent: Multi-Task Agentic Network Traffic Analysis Made Practical",
-   "url": "https://arxiv.org/abs/2610.07386v1",
-   "published": "2026-10-05",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.05369",
-   "source": "arxiv",
-   "title": "AutoDP-LLM: Automating Data Pre-processing for Intrusion Detection Systems using Large Language Models",
-   "url": "https://arxiv.org/abs/2610.05369v1",
-   "published": "2026-10-04",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.03999",
-   "source": "arxiv",
-   "title": "SERA-IDS: Structured Experience Retrieval-Augmented Intrusion Detection with Small Language Models",
-   "url": "https://arxiv.org/abs/2610.03999v2",
-   "published": "2026-10-02",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.01872",
-   "source": "arxiv",
-   "title": "From Network Intrusion Detection to Blockchain-Backed Endpoint Detection and Response: Mapping the Landscape of Decentralized Detection-and-Response Architectures",
-   "url": "https://arxiv.org/abs/2610.01872v1",
-   "published": "2026-10-01",
-   "engines": [
-    "crypto",
-    "detect",
-    "pqc"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.01079",
-   "source": "arxiv",
-   "title": "Jev-IDS: System One Models for Network Intrusion Detection",
-   "url": "https://arxiv.org/abs/2610.01079v1",
-   "published": "2026-10-01",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.36494",
-   "source": "arxiv",
-   "title": "Know the Normal, Track the Attack: Context-Grounded and Stateful LLM Investigation over System Provenance",
-   "url": "https://arxiv.org/abs/2609.36494v1",
-   "published": "2026-09-29",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.32516",
-   "source": "arxiv",
-   "title": "REFINE: A Resilient Evolution Framework for Intelligent Enterprise Alert Triage in Security Operations Centers",
-   "url": "https://arxiv.org/abs/2609.32516v1",
-   "published": "2026-09-26",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.23097",
-   "source": "arxiv",
-   "title": "An LLM-Assisted AutoML Framework for Intrusion Detection in IoT Networks",
-   "url": "https://arxiv.org/abs/2609.23097v1",
-   "published": "2026-09-19",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.19091",
-   "source": "arxiv",
-   "title": "When Agents Look Like Beacons: NIDS Evasion by Model Context Protocol Traffic",
-   "url": "https://arxiv.org/abs/2609.19091v1",
-   "published": "2026-09-16",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.16231",
-   "source": "arxiv",
-   "title": "RuleAutoPilot: Synthesizing Deployable Suricata Rules from Network Traffic",
-   "url": "https://arxiv.org/abs/2609.16231v1",
-   "published": "2026-09-14",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.00151",
-   "source": "arxiv",
-   "title": "Intrusion Detection for Agentic Processes: Evidence-Based Runtime Monitoring",
-   "url": "https://arxiv.org/abs/2610.00151v1",
-   "published": "2026-09-10",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.08790",
-   "source": "arxiv",
-   "title": "Evidence-Grounded Retrieval for Investigation Hunt Lead Generation from CTI Reports",
-   "url": "https://arxiv.org/abs/2609.08790v1",
-   "published": "2026-09-08",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2608.27994",
-   "source": "arxiv",
-   "title": "Moirae: A Multimodal Agent Collaborative Framework for Dynamic Android Malware Detection",
-   "url": "https://arxiv.org/abs/2608.27994v3",
-   "published": "2026-08-28",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21746,5 +21749,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "08cb50e25b1b5065e0b4806de440f80105e305b0d7e0e25c2f2871ca3df97200"
+ "digest": "c13b30f4fd00136e00bcb2e1a013cd400a4187cbe7e95b834a935de07def565d"
 }
