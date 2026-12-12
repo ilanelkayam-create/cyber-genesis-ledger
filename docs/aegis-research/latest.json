@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T09:42:21Z",
+ "generated": "2026-12-12T11:24:34Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,17 +10,17 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/632"
+  "eprint:2026/3044"
  ],
  "new_count": 1,
  "by_engine": {
-  "guard": 121,
+  "guard": 113,
   "dlp": 15,
-  "pqc": 166,
+  "pqc": 167,
   "mail": 43,
   "deepfake": 52,
   "detect": 61,
-  "supply": 372,
+  "supply": 371,
   "crypto": 101
  },
  "signals": {
@@ -9150,6 +9150,619 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-q69g-f4f5-v8m7",
+   "source": "ghsa",
+   "title": "ONNX: Denial of service via unchecked expansion of packed sub-byte tensors in ONNX Python APIs",
+   "url": "https://github.com/advisories/GHSA-q69g-f4f5-v8m7",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115922",
+   "cwes": [
+    "CWE-789"
+   ],
+   "packages": [
+    "onnx"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-m4pr-6v3c-6fgr",
+   "source": "ghsa",
+   "title": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
+   "url": "https://github.com/advisories/GHSA-m4pr-6v3c-6fgr",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115921",
+   "cwes": [
+    "CWE-195",
+    "CWE-476"
+   ],
+   "packages": [
+    "onnx"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-48m4-24cq-37qf",
+   "source": "ghsa",
+   "title": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
+   "url": "https://github.com/advisories/GHSA-48m4-24cq-37qf",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115919",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "onnx"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-m4w4-3r8h-jw98",
+   "source": "ghsa",
+   "title": "Agno: Arbitrary code execution via `eval()` on `field_type` in `FunctionCall`",
+   "url": "https://github.com/advisories/GHSA-m4w4-3r8h-jw98",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-35002",
+   "cwes": [
+    "CWE-95"
+   ],
+   "packages": [
+    "agno"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-39wr-7q6h-cf68",
+   "source": "ghsa",
+   "title": "LMDeploy has an SSRF bypass",
+   "url": "https://github.com/advisories/GHSA-39wr-7q6h-cf68",
+   "published": "2026-09-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-123818",
+   "cwes": [
+    "CWE-436",
+    "CWE-918"
+   ],
+   "packages": [
+    "lmdeploy"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-3hmm-rh5q-gwwr",
+   "source": "ghsa",
+   "title": "LMDeploy vulnerable to arbitrary code execution via eval() of untrusted quant_dtype in model config loading",
+   "url": "https://github.com/advisories/GHSA-3hmm-rh5q-gwwr",
+   "published": "2026-09-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-33625",
+   "cwes": [
+    "CWE-400"
+   ],
+   "packages": [
+    "lmdeploy"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-2vh9-42vm-xmv2",
+   "source": "ghsa",
+   "title": "LMDeploy has Remote Code Execution by Pickle Deserialization via handle_zmq_recv in lmdeploy/lmdeploy/pytorch/disagg/conn/engine_conn.py",
+   "url": "https://github.com/advisories/GHSA-2vh9-42vm-xmv2",
+   "published": "2026-09-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-66455",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "lmdeploy"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-5h8j-6crg-7rmw",
+   "source": "ghsa",
+   "title": "LMdeploy has Remote Code Execution by Pickle Deserialization via zmq_rpc.call_and_response() in InterLM/lmdeploy",
+   "url": "https://github.com/advisories/GHSA-5h8j-6crg-7rmw",
+   "published": "2026-09-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-59953",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "lmdeploy"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-wvm9-9g5j-623f",
+   "source": "ghsa",
+   "title": "Open WebUI: Users denied by the OAuth role policy can still sign in via token exchange",
+   "url": "https://github.com/advisories/GHSA-wvm9-9g5j-623f",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-88006",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-3g9q-v48f-hh9w",
+   "source": "ghsa",
+   "title": "Open WebUI: Unauthenticated requests can stall the server via uncached OIDC fetches in back-channel logout",
+   "url": "https://github.com/advisories/GHSA-3g9q-v48f-hh9w",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87011",
+   "cwes": [
+    "CWE-405",
+    "CWE-770"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-v39v-59xw-j98g",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can suppress calendar alerts instance-wide via a non-numeric alert value",
+   "url": "https://github.com/advisories/GHSA-v39v-59xw-j98g",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87012",
+   "cwes": [
+    "CWE-754",
+    "CWE-1287"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-8r35-5x5r-hv74",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can start a non-terminating request via a folder parent cycle",
+   "url": "https://github.com/advisories/GHSA-8r35-5x5r-hv74",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87013",
+   "cwes": [
+    "CWE-835"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-wjwr-xfp9-r66p",
+   "source": "ghsa",
+   "title": "Open WebUI: Admin demoted through SSO role sync keeps read and write access to all users' notes",
+   "url": "https://github.com/advisories/GHSA-wjwr-xfp9-r66p",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87014",
+   "cwes": [
+    "CWE-613",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-p78m-89r6-pgf7",
+   "source": "ghsa",
+   "title": "Open WebUI: A user's session cookies are sent to tool servers configured for bearer authentication",
+   "url": "https://github.com/advisories/GHSA-p78m-89r6-pgf7",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87015",
+   "cwes": [
+    "CWE-201"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-wpmr-8h3q-fwj7",
+   "source": "ghsa",
+   "title": "Open WebUI: Sign-in as another user via wildcard characters in the OAuth subject claim on SQLite",
+   "url": "https://github.com/advisories/GHSA-wpmr-8h3q-fwj7",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87016",
+   "cwes": [
+    "CWE-155",
+    "CWE-287"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-pcvc-8vrv-8q6w",
+   "source": "ghsa",
+   "title": "Open WebUI: Inaccessible knowledge bases are exposed through the built-in knowledge tool on most vector backends",
+   "url": "https://github.com/advisories/GHSA-pcvc-8vrv-8q6w",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87017",
+   "cwes": [
+    "CWE-200",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-fmqh-xp37-5hr8",
+   "source": "ghsa",
+   "title": "Open WebUI: Channel members can overwrite another member's message via the chat completions endpoint",
+   "url": "https://github.com/advisories/GHSA-fmqh-xp37-5hr8",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87994",
+   "cwes": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-jmc6-2wr8-h3wj",
+   "source": "ghsa",
+   "title": "Open WebUI: Same-origin XSS to account takeover via terminal port-preview iframe hardcoding allow-same-origin",
+   "url": "https://github.com/advisories/GHSA-jmc6-2wr8-h3wj",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87995",
+   "cwes": [
+    "CWE-79",
+    "CWE-1021"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-4v28-j6q3-5m4r",
+   "source": "ghsa",
+   "title": "Open WebUI: SSRF into internal services via DNS rebinding in the Playwright web loader",
+   "url": "https://github.com/advisories/GHSA-4v28-j6q3-5m4r",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87996",
+   "cwes": [
+    "CWE-367",
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-3pf7-q2g3-wj28",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can inject chats into another user's folder via chat completions",
+   "url": "https://github.com/advisories/GHSA-3pf7-q2g3-wj28",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-87997",
+   "cwes": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-2724-6cpj-gf3v",
+   "source": "ghsa",
+   "title": "Open WebUI: Non-admin users can delete admin-owned external knowledge connections via knowledge base deletion",
+   "url": "https://github.com/advisories/GHSA-2724-6cpj-gf3v",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87998",
+   "cwes": [
+    "CWE-269",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-34r3-9m95-vq73",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can reach the Azure platform channel via server-side web fetch",
+   "url": "https://github.com/advisories/GHSA-34r3-9m95-vq73",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-87999",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-4qg5-cxx4-g927",
+   "source": "ghsa",
+   "title": "Open WebUI: Users denied by the OAuth domain allowlist or role policy can still sign in via token exchange",
+   "url": "https://github.com/advisories/GHSA-4qg5-cxx4-g927",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-88005",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-3cgp-3cqx-j8w2",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can hang the server via message deletion in a cyclic chat tree",
+   "url": "https://github.com/advisories/GHSA-3cgp-3cqx-j8w2",
+   "published": "2026-09-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-88000",
+   "cwes": [
+    "CWE-835"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-5x7x-4c3c-qf5w",
+   "source": "ghsa",
+   "title": "Open WebUI: Server-side fetches reach blocked and internal hosts via unvalidated HTTP redirect targets",
+   "url": "https://github.com/advisories/GHSA-5x7x-4c3c-qf5w",
+   "published": "2026-09-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-88001",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-jqhh-cjmq-vmv6",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can hang the server via a cyclic chat message history",
+   "url": "https://github.com/advisories/GHSA-jqhh-cjmq-vmv6",
+   "published": "2026-09-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-88002",
+   "cwes": [
+    "CWE-835"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-486p-g8x4-77mg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: ONNX: TOCTOU arbitrary file read/write in save_external_dat",
+   "url": "https://github.com/advisories/GHSA-486p-g8x4-77mg",
+   "published": "2026-08-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "onnx"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-74m6-m3xx-3vmj",
+   "source": "ghsa",
+   "title": "Keras model loading is vulnerable to denial of service through HDF5 shape bombs",
+   "url": "https://github.com/advisories/GHSA-74m6-m3xx-3vmj",
+   "published": "2026-08-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-12570",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "keras"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-3cg5-48j3-v4gv",
+   "source": "ghsa",
+   "title": "Open WebUI: A folder write-collaborator can permanently delete the owner's chats by deleting a shared subfolder",
+   "url": "https://github.com/advisories/GHSA-3cg5-48j3-v4gv",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70494",
+   "cwes": [
+    "CWE-862",
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-2f54-p244-32q6",
+   "source": "ghsa",
+   "title": "Open WebUI: Any authenticated user can stall a worker via a knowledge-search pattern that backtracks catastrophically",
+   "url": "https://github.com/advisories/GHSA-2f54-p244-32q6",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-70493",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "ghsa:GHSA-pwxh-7358-jq2x",
+   "source": "ghsa",
+   "title": "Open WebUI: Stored XSS via unescaped KaTeX render-error fallback in rendered messages",
+   "url": "https://github.com/advisories/GHSA-pwxh-7358-jq2x",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70492",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
+  {
+   "id": "eprint:2026/3044",
+   "source": "eprint",
+   "title": "Quorus 2.0: Practical and Scalable Threshold Signature Scheme for NIST-Standardized ML-DSA",
+   "url": "https://eprint.iacr.org/2026/3044",
+   "published": "Wed, 25 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-12T11:24:34Z"
+  },
   {
    "id": "ghsa:GHSA-3r7g-q6cg-q2vx",
    "source": "ghsa",
@@ -20904,629 +21517,6 @@
     "langflow"
    ],
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-h7x2-h6g9-p789",
-   "source": "ghsa",
-   "title": "MLflow AI Gateway permits SSRF through an unvalidated api_base",
-   "url": "https://github.com/advisories/GHSA-h7x2-h6g9-p789",
-   "published": "2026-08-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-71211",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-xrqw-3rrv-vx5w",
-   "source": "ghsa",
-   "title": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
-   "url": "https://github.com/advisories/GHSA-xrqw-3rrv-vx5w",
-   "published": "2026-08-02",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-9856",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "transformers"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hhrp-gw25-jr43",
-   "source": "ghsa",
-   "title": "Ray: Arbitrary code execution via ray.data.read_webdataset default decoder: pickle.loads(value) and torch.load(weights_only=False)",
-   "url": "https://github.com/advisories/GHSA-hhrp-gw25-jr43",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-57516",
-   "cwes": [
-    "CWE-94",
-    "CWE-502"
-   ],
-   "packages": [
-    "ray"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-72m8-9m7m-h278",
-   "source": "ghsa",
-   "title": "LiteLLM: Custom Code Guardrails production endpoints bypass code safety checks",
-   "url": "https://github.com/advisories/GHSA-72m8-9m7m-h278",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-59821",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-7488-6r32-c95q",
-   "source": "ghsa",
-   "title": "LiteLLM: MCP Authentication Bypass via OAuth2 Passthrough Fallback",
-   "url": "https://github.com/advisories/GHSA-7488-6r32-c95q",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59822",
-   "cwes": [
-    "CWE-287"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4g5m-c9r5-49xf",
-   "source": "ghsa",
-   "title": "LiteLLM: Local file read via request-supplied OIDC file references",
-   "url": "https://github.com/advisories/GHSA-4g5m-c9r5-49xf",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-59819",
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-5jmr-gcrj-2c9q",
-   "source": "ghsa",
-   "title": "LiteLLM: Arbitrary file write via path traversal in Skills archive extraction",
-   "url": "https://github.com/advisories/GHSA-5jmr-gcrj-2c9q",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59820",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-33cg-gxv8-3p8g",
-   "source": "ghsa",
-   "title": "vLLM denial of service via prompt embeds on M-RoPE models",
-   "url": "https://github.com/advisories/GHSA-33cg-gxv8-3p8g",
-   "published": "2026-07-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-55514",
-   "cwes": [
-    "CWE-617"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9cc5-j3qq-69gv",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Unauthenticated Flow Execution via Webhook Authentication Bypass",
-   "url": "https://github.com/advisories/GHSA-9cc5-j3qq-69gv",
-   "published": "2026-07-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": null,
-   "cwes": [
-    "CWE-306"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v82g-2437-67m2",
-   "source": "ghsa",
-   "title": "vLLM: Speech-to-text upload size limit is enforced after full UploadFile read",
-   "url": "https://github.com/advisories/GHSA-v82g-2437-67m2",
-   "published": "2026-07-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-55646",
-   "cwes": [
-    "CWE-400",
-    "CWE-770"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-rwxx-mrjm-wc2m",
-   "source": "ghsa",
-   "title": "vLLM: ReDoS via structured_outputs.regex compiled without timeout in xgrammar and outlines backends",
-   "url": "https://github.com/advisories/GHSA-rwxx-mrjm-wc2m",
-   "published": "2026-07-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-55574",
-   "cwes": [
-    "CWE-1333"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-8wr5-jm2h-8r4f",
-   "source": "ghsa",
-   "title": "vLLM has Remote DoS via Invalid Recovered Token Reinjection",
-   "url": "https://github.com/advisories/GHSA-8wr5-jm2h-8r4f",
-   "published": "2026-07-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54234",
-   "cwes": [
-    "CWE-20"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6c4r-fmh3-7rh8",
-   "source": "ghsa",
-   "title": "vLLM: Processing differential in multi-channel audio downmixing enables hidden-input/moderation bypass for audio models",
-   "url": "https://github.com/advisories/GHSA-6c4r-fmh3-7rh8",
-   "published": "2026-07-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-34760",
-   "cwes": [
-    "CWE-20"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vj7q-gjh5-988w",
-   "source": "ghsa",
-   "title": "MCP Python SDK: WebSocket server transport does not support Host/Origin validation",
-   "url": "https://github.com/advisories/GHSA-vj7q-gjh5-988w",
-   "published": "2026-07-16",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59950",
-   "cwes": [
-    "CWE-346",
-    "CWE-1385"
-   ],
-   "packages": [
-    "mcp"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-jpw9-pfvf-9f58",
-   "source": "ghsa",
-   "title": "MCP Python SDK: HTTP transports serve session requests without verifying the authenticated principal",
-   "url": "https://github.com/advisories/GHSA-jpw9-pfvf-9f58",
-   "published": "2026-07-16",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-52869",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "mcp"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-hvrp-rf83-w775",
-   "source": "ghsa",
-   "title": "MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks",
-   "url": "https://github.com/advisories/GHSA-hvrp-rf83-w775",
-   "published": "2026-07-16",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-52870",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "mcp"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-2cm6-r77w-6g96",
-   "source": "ghsa",
-   "title": "MLflow: trace API endpoints lack proper authorization validators",
-   "url": "https://github.com/advisories/GHSA-2cm6-r77w-6g96",
-   "published": "2026-07-02",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-8147",
-   "cwes": [
-    "CWE-284"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-j36p-7w88-g82j",
-   "source": "ghsa",
-   "title": "Gradio FileExplorer preprocess path traversal allows files outside root_dir to reach callbacks",
-   "url": "https://github.com/advisories/GHSA-j36p-7w88-g82j",
-   "published": "2026-07-01",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-49119",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "gradio"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-v798-mcc6-2m3m",
-   "source": "ghsa",
-   "title": "Langflow: Code Injection Vulnerability in Code Validation Endpoint",
-   "url": "https://github.com/advisories/GHSA-v798-mcc6-2m3m",
-   "published": "2026-06-30",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-7873",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-m2v5-74w2-qhcj",
-   "source": "ghsa",
-   "title": "BerriAI litellm: UI User Enumeration leads to System-Wide Information Disclosure",
-   "url": "https://github.com/advisories/GHSA-m2v5-74w2-qhcj",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12799",
-   "cwes": [
-    "CWE-266"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-c693-x898-5g4h",
-   "source": "ghsa",
-   "title": "BerriAI litellm has SSRF via Unvalidated spec_path URL in MCP OpenAPI Spec Loader",
-   "url": "https://github.com/advisories/GHSA-c693-x898-5g4h",
-   "published": "2026-06-21",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12798",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p897-vf7j-f5h8",
-   "source": "ghsa",
-   "title": "BerriAI litellm has Security Feature Bypass in BannedKeywords and AzureContentSafety Guardrails via call_type Mismatch on Async Endpoints",
-   "url": "https://github.com/advisories/GHSA-p897-vf7j-f5h8",
-   "published": "2026-06-21",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12797",
-   "cwes": [
-    "CWE-285"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-w2mh-qq9q-453x",
-   "source": "ghsa",
-   "title": "BerriAI litellm: SSO Login Does Not Invalidate Previous UI Session Tokens",
-   "url": "https://github.com/advisories/GHSA-w2mh-qq9q-453x",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12796",
-   "cwes": [
-    "CWE-613"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-j37q-q7p9-vpwm",
-   "source": "ghsa",
-   "title": "LiteLLM: SSO Debug Flow Has Improper Authentication",
-   "url": "https://github.com/advisories/GHSA-j37q-q7p9-vpwm",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12795",
-   "cwes": [
-    "CWE-287"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-4jcj-7x88-m979",
-   "source": "ghsa",
-   "title": "LiteLLM: MCP Proxy Has Improper Authentication",
-   "url": "https://github.com/advisories/GHSA-4jcj-7x88-m979",
-   "published": "2026-06-21",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12773",
-   "cwes": [
-    "CWE-287",
-    "CWE-303"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6qr3-3g89-m4jj",
-   "source": "ghsa",
-   "title": "LiteLLM: Admin Key Handler Has Improper Authorization",
-   "url": "https://github.com/advisories/GHSA-6qr3-3g89-m4jj",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12770",
-   "cwes": [
-    "CWE-266"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-qmf3-4767-5fg3",
-   "source": "ghsa",
-   "title": "LiteLLM: M2M JWT Handler Has Improper Authorization",
-   "url": "https://github.com/advisories/GHSA-qmf3-4767-5fg3",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12771",
-   "cwes": [
-    "CWE-266",
-    "CWE-285"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-mf52-j94g-746m",
-   "source": "ghsa",
-   "title": "LiteLLM: PROXY_ADMIN database API Key Generator Has Insufficient Session Expiration",
-   "url": "https://github.com/advisories/GHSA-mf52-j94g-746m",
-   "published": "2026-06-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12772",
-   "cwes": [
-    "CWE-613"
-   ],
-   "packages": [
-    "litellm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vfm7-4h43-gp6m",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: vLLM Vulnerable to Regular Expression Denial of Service",
-   "url": "https://github.com/advisories/GHSA-vfm7-4h43-gp6m",
-   "published": "2026-06-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-1333"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-78fp-cf4h-g36p",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: vLLM introduced enhanced protection for CVE-2025-62164",
-   "url": "https://github.com/advisories/GHSA-78fp-cf4h-g36p",
-   "published": "2026-06-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-20",
-    "CWE-787"
-   ],
-   "packages": [
-    "vllm"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-ccv6-r384-xp75",
-   "source": "ghsa",
-   "title": "Langflow: BaseFileComponent-based nodes arbitrary file read with RCE exploit",
-   "url": "https://github.com/advisories/GHSA-ccv6-r384-xp75",
-   "published": "2026-06-19",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-55447",
-   "cwes": [
-    "CWE-61",
-    "CWE-200"
-   ],
-   "packages": [
-    "langflow"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-6pwm-x34p-fvj2",
-   "source": "ghsa",
-   "title": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
-   "url": "https://github.com/advisories/GHSA-6pwm-x34p-fvj2",
-   "published": "2026-10-28",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-115920",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21539,5 +21529,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "87f1fafe42f3b2d8c03c366f0b6ddc82d485f4bf201fcd98bbf36b11e6510521"
+ "digest": "908c63b2732db622d80754fd8f4911db8d1de4b45da4783e85ef9752c092bdb7"
 }
