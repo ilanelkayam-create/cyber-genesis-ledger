@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T00:26:52Z",
+ "generated": "2026-12-13T03:02:31Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,12 +14,12 @@
  "by_engine": {
   "guard": 117,
   "dlp": 14,
-  "pqc": 167,
-  "mail": 27,
-  "deepfake": 41,
-  "detect": 56,
-  "supply": 398,
-  "crypto": 100
+  "pqc": 166,
+  "mail": 41,
+  "deepfake": 28,
+  "detect": 58,
+  "supply": 399,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9148,6 +9148,205 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.27215",
+   "source": "arxiv",
+   "title": "Neural Defend Ranks #1 in Global Audio Deepfake Detection Benchmark - ARCAS on the Podonos Independent Leaderboard",
+   "url": "https://arxiv.org/abs/2611.27215v1",
+   "published": "2026-11-20",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2611.27080",
+   "source": "arxiv",
+   "title": "Fooling the Mind Twice: Human Detection of Audiovisual Deepfakes Under Repeated Exposure and Corrective Feedback",
+   "url": "https://arxiv.org/abs/2611.27080v1",
+   "published": "2026-11-20",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2612.01254",
+   "source": "arxiv",
+   "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+   "url": "https://arxiv.org/abs/2612.01254v1",
+   "published": "2026-12-01",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2611.23683",
+   "source": "arxiv",
+   "title": "JEV vs. LLMs: A Comparative Analysis for Phishing Email Detection",
+   "url": "https://arxiv.org/abs/2611.23683v1",
+   "published": "2026-11-18",
+   "engines": [
+    "mail",
+    "pqc"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2611.22971",
+   "source": "arxiv",
+   "title": "SEAM: Computer-Use Agents Know the Harm Between Screens, and Commit It Anyway",
+   "url": "https://arxiv.org/abs/2611.22971v1",
+   "published": "2026-11-17",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2611.22761",
+   "source": "arxiv",
+   "title": "Network-Exposed Configuration Attacks on LLM-Controlled Social Robots",
+   "url": "https://arxiv.org/abs/2611.22761v1",
+   "published": "2026-11-17",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2611.14227",
+   "source": "arxiv",
+   "title": "Model-Based Authoring of SOC Simulation Exercises for Cybersecurity Education",
+   "url": "https://arxiv.org/abs/2611.14227v1",
+   "published": "2026-11-10",
+   "engines": [
+    "detect",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2610.31573",
+   "source": "arxiv",
+   "title": "Social-HUMINT: An LLM-Augmented Unified Framework for Measuring Social Media Exposure",
+   "url": "https://arxiv.org/abs/2610.31573v1",
+   "published": "2026-10-22",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2610.31404",
+   "source": "arxiv",
+   "title": "AgentPhishing: A Benchmark of LLM Email Agents Under Adaptive Attack",
+   "url": "https://arxiv.org/abs/2610.31404v1",
+   "published": "2026-10-22",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2610.30226",
+   "source": "arxiv",
+   "title": "PhishGen: Understanding LLM Capabilities in Automated Phishing Website Generation",
+   "url": "https://arxiv.org/abs/2610.30226v1",
+   "published": "2026-10-21",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2610.03124",
+   "source": "arxiv",
+   "title": "The Fragility of Trigger-Tag Mechanisms for Misuse Detection in Open-Weight LLMs",
+   "url": "https://arxiv.org/abs/2610.03124v1",
+   "published": "2026-10-02",
+   "engines": [
+    "mail",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2609.30683",
+   "source": "arxiv",
+   "title": "A Large-Scale Empirical Study of Modern Phishing Email Content",
+   "url": "https://arxiv.org/abs/2609.30683v1",
+   "published": "2026-09-25",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2609.29130",
+   "source": "arxiv",
+   "title": "ClaimMirage: When Self-Claims in Domain Names Change LLM Threat Judgments",
+   "url": "https://arxiv.org/abs/2609.29130v1",
+   "published": "2026-09-24",
+   "engines": [
+    "mail",
+    "pqc"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2609.04410",
+   "source": "arxiv",
+   "title": "Engineered Persuasion: Evaluating Personalized Pretexts in LLM-Generated Spear Phishing",
+   "url": "https://arxiv.org/abs/2609.04410v1",
+   "published": "2026-09-03",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2608.28124",
+   "source": "arxiv",
+   "title": "TagZilla: Automated Owner and Abuse Type Tagging for Indicators of Compromise in Threat Reports",
+   "url": "https://arxiv.org/abs/2608.28124v1",
+   "published": "2026-08-28",
+   "engines": [
+    "crypto",
+    "detect",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
+  {
+   "id": "arxiv:2608.21547",
+   "source": "arxiv",
+   "title": "Enhancing User Resilience Against AI-Augmented Phishing: A Two-Stage Framework for Detection and Personalized Training",
+   "url": "https://arxiv.org/abs/2608.21547v1",
+   "published": "2026-08-21",
+   "engines": [
+    "deepfake",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T03:02:31Z"
+  },
   {
    "id": "arxiv:2608.02296",
    "source": "arxiv",
@@ -21538,201 +21737,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35283",
-   "source": "arxiv",
-   "title": "Segmented vs. Contextual Phoneme Encoding for Cross-Language Audio Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.35283v1",
-   "published": "2026-11-25",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34426",
-   "source": "arxiv",
-   "title": "A Head-Level Investigative Study of Self-Supervised Backbones for Synthetic Speech Detection",
-   "url": "https://arxiv.org/abs/2611.34426v1",
-   "published": "2026-11-25",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34032",
-   "source": "arxiv",
-   "title": "Counter-DECEIVR: Counterfactual Explanations for Deepfake Detectors using Detector-Guided Rectified Flow Inversion",
-   "url": "https://arxiv.org/abs/2611.34032v1",
-   "published": "2026-11-25",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.32457",
-   "source": "arxiv",
-   "title": "Do Layer Rankings Survive Silence Trimming? The Silence Shortcut in Frozen WavLM Representations for Audio Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.32457v1",
-   "published": "2026-11-24",
-   "engines": [
-    "deepfake",
-    "pqc"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.32386",
-   "source": "arxiv",
-   "title": "Spoofing Wireless Sensing with Metasurface-based Physical Deepfakes",
-   "url": "https://arxiv.org/abs/2611.32386v2",
-   "published": "2026-11-24",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.31487",
-   "source": "arxiv",
-   "title": "GDD: A Remote Sensing Image Deepfake Detection and Manipulation Localization Dataset",
-   "url": "https://arxiv.org/abs/2611.31487v1",
-   "published": "2026-11-23",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38010",
-   "source": "arxiv",
-   "title": "FairTalking-Bench: A Large-Scale Demographic-Balanced Talking-Head Video Benchmark for Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.38010v1",
-   "published": "2026-11-23",
-   "engines": [
-    "deepfake",
-    "pqc"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.29999",
-   "source": "arxiv",
-   "title": "Antiphony: A Dual-Process Agent for Deepfake Video Detection with Real-Video Calibration",
-   "url": "https://arxiv.org/abs/2611.29999v1",
-   "published": "2026-11-23",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.29871",
-   "source": "arxiv",
-   "title": "Which Layer to Trust? Layer Selection in Frozen Speech Encoders for Singing-Voice Deepfake Detection under Signal Corruption",
-   "url": "https://arxiv.org/abs/2611.29871v1",
-   "published": "2026-11-23",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.29865",
-   "source": "arxiv",
-   "title": "Characterizing Frozen SSL Encoders and Backends for Cross-Domain Speech Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.29865v1",
-   "published": "2026-11-23",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.29315",
-   "source": "arxiv",
-   "title": "SWIFT: A Handcrafted, Arithmetic-Minimal FPGA Engine for Real-Time Audio Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.29315v1",
-   "published": "2026-11-22",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.31301",
-   "source": "arxiv",
-   "title": "MOZAIC: An Audio-Video Deepfake Benchmark for Telling What Is Fake",
-   "url": "https://arxiv.org/abs/2611.31301v3",
-   "published": "2026-11-21",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.28718",
-   "source": "arxiv",
-   "title": "Training speech deepfake detectors against worst-case filters: Gains, Costs and Limits",
-   "url": "https://arxiv.org/abs/2611.28718v1",
-   "published": "2026-11-21",
-   "engines": [
-    "deepfake",
-    "pqc"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27784",
-   "source": "arxiv",
-   "title": "Neural Defend ARCAS 290M: A Robust Foundation Model for AI-Generated Audio Detection",
-   "url": "https://arxiv.org/abs/2611.27784v1",
-   "published": "2026-11-20",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27601",
-   "source": "arxiv",
-   "title": "PromptTTSD: Controllable Text to Spoken Dialogue Synthesis with Open-Ended Text Descriptions",
-   "url": "https://arxiv.org/abs/2611.27601v1",
-   "published": "2026-11-20",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27253",
-   "source": "arxiv",
-   "title": "Proactive Defense Benchmark against Deepfake Generation",
-   "url": "https://arxiv.org/abs/2611.27253v1",
-   "published": "2026-11-20",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21745,5 +21749,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e26c219aa85fa84997c9576a2b55c4c6be3da8ed6177077dd802f4beaf27d90a"
+ "digest": "b871dd6571758c138a753ede16f7c349f28fcc6363ce27cb6a7b094660bdeac1"
 }
