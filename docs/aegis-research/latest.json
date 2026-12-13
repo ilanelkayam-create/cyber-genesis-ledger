@@ -1,29 +1,30 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T05:13:11Z",
+ "generated": "2026-12-13T07:19:36Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3279"
+  "eprint:2026/3289",
+  "eprint:2026/3287",
+  "eprint:2026/3285",
+  "eprint:2026/3284"
  ],
- "new_count": 1,
+ "new_count": 4,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
-  "pqc": 166,
+  "pqc": 153,
   "mail": 41,
-  "deepfake": 30,
+  "deepfake": 44,
   "detect": 58,
   "supply": 399,
-  "crypto": 101
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9152,6 +9153,221 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.05590",
+   "source": "arxiv",
+   "title": "Unified Physical-Digital Face Security across Lossy Channels",
+   "url": "https://arxiv.org/abs/2612.05590v1",
+   "published": "2026-12-03",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2612.04027",
+   "source": "arxiv",
+   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+   "url": "https://arxiv.org/abs/2612.04027v3",
+   "published": "2026-12-02",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2612.01865",
+   "source": "arxiv",
+   "title": "Exploiting Cross-Modal Coherence Shortcuts: Adversarial Attacks on Audio-Visual Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.01865v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2612.01804",
+   "source": "arxiv",
+   "title": "Exploring Text-to-Speech as a Data Source for Speaker Diarization",
+   "url": "https://arxiv.org/abs/2612.01804v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2612.01343",
+   "source": "arxiv",
+   "title": "BA: Right Words, Wrong Dialect. Standard Metrics Pick the Wrong Model for Egyptian Arabic Voice Cloning",
+   "url": "https://arxiv.org/abs/2612.01343v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.41196",
+   "source": "arxiv",
+   "title": "LITE: Look at the Image and Trust the Expert",
+   "url": "https://arxiv.org/abs/2611.41196v1",
+   "published": "2026-11-30",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.38821",
+   "source": "arxiv",
+   "title": "When Stillness Looks Fake: Mouth Dynamics Bias in Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.38821v1",
+   "published": "2026-11-28",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.37073",
+   "source": "arxiv",
+   "title": "Same Speaker, Not Human: Forensic Voice Examiners and Modern Deepfake Speech",
+   "url": "https://arxiv.org/abs/2611.37073v1",
+   "published": "2026-11-27",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.37000",
+   "source": "arxiv",
+   "title": "Fake-X-RayVerse: Detecting Subtle Anomalies and Fine-Grained Deepfakes in Medical Radiographs",
+   "url": "https://arxiv.org/abs/2611.37000v1",
+   "published": "2026-11-27",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.36516",
+   "source": "arxiv",
+   "title": "An evaluation study of consonants in synthetic speech: fricatives stand out",
+   "url": "https://arxiv.org/abs/2611.36516v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.35896",
+   "source": "arxiv",
+   "title": "Why Does Deepfake Detection Fail in the Real World? A Comprehensive Study and Dataset",
+   "url": "https://arxiv.org/abs/2611.35896v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.35885",
+   "source": "arxiv",
+   "title": "Spatiotemporal Message Flow Adapter for Generalizable Face Forgery Detection",
+   "url": "https://arxiv.org/abs/2611.35885v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.35875",
+   "source": "arxiv",
+   "title": "Explaining Without Forgetting: Bridging Off-the-Shelf Detectors with a Multimodal LLM for Explainable Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.35875v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "arxiv:2611.35425",
+   "source": "arxiv",
+   "title": "Iterative Collaborative Source-free Adaptation for Unseen Face Forgery Detection",
+   "url": "https://arxiv.org/abs/2611.35425v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "eprint:2026/3289",
+   "source": "eprint",
+   "title": "Lattice-based Accumulation Scheme from Akita Polynomial Commitment Scheme",
+   "url": "https://eprint.iacr.org/2026/3289",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "eprint:2026/3287",
+   "source": "eprint",
+   "title": "Olive: A Hash-Based Successor Chain for Bitcoin Holders",
+   "url": "https://eprint.iacr.org/2026/3287",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "eprint:2026/3285",
+   "source": "eprint",
+   "title": "QuHash: A Hash-Based Incremental Set Commitment",
+   "url": "https://eprint.iacr.org/2026/3285",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
+  {
+   "id": "eprint:2026/3284",
+   "source": "eprint",
+   "title": "Small Potatoes Before Doomsday: AI-Generated Cryptanalysis of Digital Signature Schemes",
+   "url": "https://eprint.iacr.org/2026/3284",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T07:19:36Z"
+  },
   {
    "id": "arxiv:2611.35283",
    "source": "arxiv",
@@ -21523,225 +21739,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27909",
-   "source": "arxiv",
-   "title": "Metadata-Private Voice Communication over Tor using Post-Quantum Key Encapsulation",
-   "url": "https://arxiv.org/abs/2611.27909v1",
-   "published": "2026-11-20",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27735",
-   "source": "arxiv",
-   "title": "Post-Quantum Migration in Brownfield 5G Core Networks: Verified Hybrid Key Establishment, Performance, and Rollback",
-   "url": "https://arxiv.org/abs/2611.27735v1",
-   "published": "2026-11-20",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27250",
-   "source": "arxiv",
-   "title": "PCC: Proof-Carrying Credentials for Enhanced Anonymity and Post-Quantum Delegation",
-   "url": "https://arxiv.org/abs/2611.27250v1",
-   "published": "2026-11-20",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.25663",
-   "source": "arxiv",
-   "title": "Correctable Enrollment and One-Transaction Seed Proofs for Ethereum's Post-Quantum Migration",
-   "url": "https://arxiv.org/abs/2611.25663v2",
-   "published": "2026-11-19",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.25339",
-   "source": "arxiv",
-   "title": "From FIPS to FPGA with LLM Agents: Measuring What Tests and Reviews Miss in Post-Quantum Cryptographic Hardware",
-   "url": "https://arxiv.org/abs/2611.25339v1",
-   "published": "2026-11-19",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21590",
-   "source": "arxiv",
-   "title": "The Provenance-Privacy Paradox: Can Private Cloud Compute (PCC) Prove That Apple Reference Images Are Not Used for Learning?",
-   "url": "https://arxiv.org/abs/2611.21590v1",
-   "published": "2026-11-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21528",
-   "source": "arxiv",
-   "title": "Post-Quantum Migration of Wi-Fi Key Establishment: A Hybrid ML-KEM Design for OWE and FILS, Validated on OWE with hostapd",
-   "url": "https://arxiv.org/abs/2611.21528v1",
-   "published": "2026-11-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21206",
-   "source": "arxiv",
-   "title": "PQC Migration: End-to-End Performance Profiling of Post Quantum Cryptographic Algorithms in mTLS",
-   "url": "https://arxiv.org/abs/2611.21206v1",
-   "published": "2026-11-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.20782",
-   "source": "arxiv",
-   "title": "Baryonic Keys and the Inheritance of Crypto-Assets: Revisiting the Tales From the Crypt Protocol",
-   "url": "https://arxiv.org/abs/2611.20782v1",
-   "published": "2026-11-16",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.20187",
-   "source": "arxiv",
-   "title": "Cyber-Secure Wearable, Ultra-Low-Power Networked Sensors for Soldier Health Monitoring: Insights from the CAPSARII project",
-   "url": "https://arxiv.org/abs/2611.20187v1",
-   "published": "2026-11-15",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.18355",
-   "source": "arxiv",
-   "title": "Information-Theoretic Threshold Designated-Verifier Digital Signatures for Resource-Constrained Devices",
-   "url": "https://arxiv.org/abs/2611.18355v2",
-   "published": "2026-11-13",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.17003",
-   "source": "arxiv",
-   "title": "Maturity$^2$: Assessing the Maturity of Crypto Agility Maturity Models",
-   "url": "https://arxiv.org/abs/2611.17003v1",
-   "published": "2026-11-12",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.23311",
-   "source": "arxiv",
-   "title": "Post-Quantum Cryptography Education for Software Developers: A Multivocal Literature Review",
-   "url": "https://arxiv.org/abs/2611.23311v1",
-   "published": "2026-11-12",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.12479",
-   "source": "arxiv",
-   "title": "Brief introduction to post-quantum cryptography in industrial applications",
-   "url": "https://arxiv.org/abs/2611.12479v2",
-   "published": "2026-11-09",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.12367",
-   "source": "arxiv",
-   "title": "An Agile Homomorphic Encryption and ML-KEM Scheme for Privacy-Preserving Health Data Processing",
-   "url": "https://arxiv.org/abs/2611.12367v1",
-   "published": "2026-11-09",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.10966",
-   "source": "arxiv",
-   "title": "PQC-Corpus: A Dataset of Linked Development Histories for Post-Quantum Cryptography",
-   "url": "https://arxiv.org/abs/2611.10966v1",
-   "published": "2026-11-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.10403",
-   "source": "arxiv",
-   "title": "QUASI: Post-Quantum Quorum Attestation of Pre-Validated Statements",
-   "url": "https://arxiv.org/abs/2611.10403v3",
-   "published": "2026-11-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.09707",
-   "source": "arxiv",
-   "title": "Empirical Assessment of Post-Quantum Cryptography Adoption Status in TLS",
-   "url": "https://arxiv.org/abs/2611.09707v1",
-   "published": "2026-11-06",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21754,5 +21751,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "024dc6130058b4b4a795df568d617108ba86d3d6cde681a8e70d5e12e3681292"
+ "digest": "f0ff03ed0a978ca8b69cdebd43fdc6f849ca41e1dc8990ac5f75192927b26de2"
 }
