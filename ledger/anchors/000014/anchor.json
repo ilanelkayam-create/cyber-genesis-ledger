@@ -28,8 +28,8 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "at": "2026-12-13T08:07:12Z",
-      "attempts": 9,
+      "at": "2026-12-13T19:20:24Z",
+      "attempts": 10,
       "error": "HTTP 500",
       "status": "error"
     }
