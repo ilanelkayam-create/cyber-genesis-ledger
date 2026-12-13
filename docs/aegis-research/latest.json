@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T13:44:22Z",
+ "generated": "2026-12-13T15:27:39Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -19,7 +19,7 @@
   "deepfake": 44,
   "detect": 58,
   "supply": 399,
-  "crypto": 101
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9148,6 +9148,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.32024",
+   "source": "arxiv",
+   "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
+   "url": "https://arxiv.org/abs/2611.32024v1",
+   "published": "2026-11-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T15:27:39Z"
+  },
   {
    "id": "arxiv:2611.30453",
    "source": "arxiv",
@@ -21719,19 +21731,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34229",
-   "source": "arxiv",
-   "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
-   "url": "https://arxiv.org/abs/2611.34229v1",
-   "published": "2026-11-25",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21744,5 +21743,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2be43715981f26f0faac2fa2c635b1df4ad9a41f6c96bd2148e4b7483e951804"
+ "digest": "6457b15001b3a52f167cc2a6b7977c47b552de3060c8f797bde9f6779c43f57c"
 }
