@@ -1,22 +1,26 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T03:02:31Z",
+ "generated": "2026-12-13T05:13:11Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3279"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
   "pqc": 166,
   "mail": 41,
-  "deepfake": 28,
+  "deepfake": 30,
   "detect": 58,
   "supply": 399,
   "crypto": 101
@@ -9148,6 +9152,212 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.35283",
+   "source": "arxiv",
+   "title": "Segmented vs. Contextual Phoneme Encoding for Cross-Language Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.35283v1",
+   "published": "2026-11-25",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.34426",
+   "source": "arxiv",
+   "title": "A Head-Level Investigative Study of Self-Supervised Backbones for Synthetic Speech Detection",
+   "url": "https://arxiv.org/abs/2611.34426v1",
+   "published": "2026-11-25",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.34032",
+   "source": "arxiv",
+   "title": "Counter-DECEIVR: Counterfactual Explanations for Deepfake Detectors using Detector-Guided Rectified Flow Inversion",
+   "url": "https://arxiv.org/abs/2611.34032v1",
+   "published": "2026-11-25",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.32457",
+   "source": "arxiv",
+   "title": "Do Layer Rankings Survive Silence Trimming? The Silence Shortcut in Frozen WavLM Representations for Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.32457v1",
+   "published": "2026-11-24",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.32386",
+   "source": "arxiv",
+   "title": "Spoofing Wireless Sensing with Metasurface-based Physical Deepfakes",
+   "url": "https://arxiv.org/abs/2611.32386v2",
+   "published": "2026-11-24",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.31487",
+   "source": "arxiv",
+   "title": "GDD: A Remote Sensing Image Deepfake Detection and Manipulation Localization Dataset",
+   "url": "https://arxiv.org/abs/2611.31487v1",
+   "published": "2026-11-23",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.38010",
+   "source": "arxiv",
+   "title": "FairTalking-Bench: A Large-Scale Demographic-Balanced Talking-Head Video Benchmark for Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.38010v1",
+   "published": "2026-11-23",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.29999",
+   "source": "arxiv",
+   "title": "Antiphony: A Dual-Process Agent for Deepfake Video Detection with Real-Video Calibration",
+   "url": "https://arxiv.org/abs/2611.29999v1",
+   "published": "2026-11-23",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.29871",
+   "source": "arxiv",
+   "title": "Which Layer to Trust? Layer Selection in Frozen Speech Encoders for Singing-Voice Deepfake Detection under Signal Corruption",
+   "url": "https://arxiv.org/abs/2611.29871v1",
+   "published": "2026-11-23",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.29865",
+   "source": "arxiv",
+   "title": "Characterizing Frozen SSL Encoders and Backends for Cross-Domain Speech Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.29865v1",
+   "published": "2026-11-23",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.29315",
+   "source": "arxiv",
+   "title": "SWIFT: A Handcrafted, Arithmetic-Minimal FPGA Engine for Real-Time Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.29315v1",
+   "published": "2026-11-22",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.31301",
+   "source": "arxiv",
+   "title": "MOZAIC: An Audio-Video Deepfake Benchmark for Telling What Is Fake",
+   "url": "https://arxiv.org/abs/2611.31301v3",
+   "published": "2026-11-21",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.28718",
+   "source": "arxiv",
+   "title": "Training speech deepfake detectors against worst-case filters: Gains, Costs and Limits",
+   "url": "https://arxiv.org/abs/2611.28718v1",
+   "published": "2026-11-21",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.27784",
+   "source": "arxiv",
+   "title": "Neural Defend ARCAS 290M: A Robust Foundation Model for AI-Generated Audio Detection",
+   "url": "https://arxiv.org/abs/2611.27784v1",
+   "published": "2026-11-20",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.27601",
+   "source": "arxiv",
+   "title": "PromptTTSD: Controllable Text to Spoken Dialogue Synthesis with Open-Ended Text Descriptions",
+   "url": "https://arxiv.org/abs/2611.27601v1",
+   "published": "2026-11-20",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "arxiv:2611.27253",
+   "source": "arxiv",
+   "title": "Proactive Defense Benchmark against Deepfake Generation",
+   "url": "https://arxiv.org/abs/2611.27253v1",
+   "published": "2026-11-20",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
+  {
+   "id": "eprint:2026/3279",
+   "source": "eprint",
+   "title": "Semi-Quantum Money from Trapdoor One-Way Permutations",
+   "url": "https://eprint.iacr.org/2026/3279",
+   "published": "Wed, 09 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T05:13:11Z"
+  },
   {
    "id": "arxiv:2611.27215",
    "source": "arxiv",
@@ -21532,211 +21742,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.09703",
-   "source": "arxiv",
-   "title": "Empirical Study of Post-Quantum Cryptography Adoption Status in SSH Infrastructure",
-   "url": "https://arxiv.org/abs/2611.09703v1",
-   "published": "2026-11-06",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.08442",
-   "source": "arxiv",
-   "title": "SoK: Assessing Post-Quantum Cryptography Adoption in Software Development: Standards, Lifecycle Coverage, Deployment Maturity, and Evidence of Readiness",
-   "url": "https://arxiv.org/abs/2611.08442v2",
-   "published": "2026-11-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.08200",
-   "source": "arxiv",
-   "title": "Zirah: A Post-Quantum True Random Number Generator Hardware Signer With an Avalanche Noise",
-   "url": "https://arxiv.org/abs/2611.08200v1",
-   "published": "2026-11-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.05590",
-   "source": "arxiv",
-   "title": "Unified Physical-Digital Face Security across Lossy Channels",
-   "url": "https://arxiv.org/abs/2612.05590v1",
-   "published": "2026-12-03",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04027",
-   "source": "arxiv",
-   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
-   "url": "https://arxiv.org/abs/2612.04027v3",
-   "published": "2026-12-02",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01865",
-   "source": "arxiv",
-   "title": "Exploiting Cross-Modal Coherence Shortcuts: Adversarial Attacks on Audio-Visual Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.01865v1",
-   "published": "2026-12-01",
-   "engines": [
-    "deepfake",
-    "pqc"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01804",
-   "source": "arxiv",
-   "title": "Exploring Text-to-Speech as a Data Source for Speaker Diarization",
-   "url": "https://arxiv.org/abs/2612.01804v1",
-   "published": "2026-12-01",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01343",
-   "source": "arxiv",
-   "title": "BA: Right Words, Wrong Dialect. Standard Metrics Pick the Wrong Model for Egyptian Arabic Voice Cloning",
-   "url": "https://arxiv.org/abs/2612.01343v1",
-   "published": "2026-12-01",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.41196",
-   "source": "arxiv",
-   "title": "LITE: Look at the Image and Trust the Expert",
-   "url": "https://arxiv.org/abs/2611.41196v1",
-   "published": "2026-11-30",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38821",
-   "source": "arxiv",
-   "title": "When Stillness Looks Fake: Mouth Dynamics Bias in Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.38821v1",
-   "published": "2026-11-28",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.37073",
-   "source": "arxiv",
-   "title": "Same Speaker, Not Human: Forensic Voice Examiners and Modern Deepfake Speech",
-   "url": "https://arxiv.org/abs/2611.37073v1",
-   "published": "2026-11-27",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.37000",
-   "source": "arxiv",
-   "title": "Fake-X-RayVerse: Detecting Subtle Anomalies and Fine-Grained Deepfakes in Medical Radiographs",
-   "url": "https://arxiv.org/abs/2611.37000v1",
-   "published": "2026-11-27",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.36516",
-   "source": "arxiv",
-   "title": "An evaluation study of consonants in synthetic speech: fricatives stand out",
-   "url": "https://arxiv.org/abs/2611.36516v1",
-   "published": "2026-11-26",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35896",
-   "source": "arxiv",
-   "title": "Why Does Deepfake Detection Fail in the Real World? A Comprehensive Study and Dataset",
-   "url": "https://arxiv.org/abs/2611.35896v1",
-   "published": "2026-11-26",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35885",
-   "source": "arxiv",
-   "title": "Spatiotemporal Message Flow Adapter for Generalizable Face Forgery Detection",
-   "url": "https://arxiv.org/abs/2611.35885v1",
-   "published": "2026-11-26",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35875",
-   "source": "arxiv",
-   "title": "Explaining Without Forgetting: Bridging Off-the-Shelf Detectors with a Multimodal LLM for Explainable Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.35875v1",
-   "published": "2026-11-26",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35425",
-   "source": "arxiv",
-   "title": "Iterative Collaborative Source-free Adaptation for Unseen Face Forgery Detection",
-   "url": "https://arxiv.org/abs/2611.35425v1",
-   "published": "2026-11-26",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21749,5 +21754,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "b871dd6571758c138a753ede16f7c349f28fcc6363ce27cb6a7b094660bdeac1"
+ "digest": "024dc6130058b4b4a795df568d617108ba86d3d6cde681a8e70d5e12e3681292"
 }
