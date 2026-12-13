@@ -1,25 +1,40 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T15:27:39Z",
+ "generated": "2026-12-13T17:26:53Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3348",
+  "eprint:2026/3346",
+  "eprint:2026/3343",
+  "eprint:2026/3341",
+  "eprint:2026/3336",
+  "eprint:2026/3329",
+  "eprint:2026/3328",
+  "eprint:2026/3323",
+  "eprint:2026/3320",
+  "eprint:2026/3317",
+  "eprint:2026/3308",
+  "eprint:2026/3300"
+ ],
+ "new_count": 12,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
   "pqc": 153,
   "mail": 41,
   "deepfake": 44,
-  "detect": 58,
-  "supply": 399,
-  "crypto": 100
+  "detect": 59,
+  "supply": 398,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9148,6 +9163,153 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.34229",
+   "source": "arxiv",
+   "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
+   "url": "https://arxiv.org/abs/2611.34229v1",
+   "published": "2026-11-25",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3348",
+   "source": "eprint",
+   "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+   "url": "https://eprint.iacr.org/2026/3348",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3346",
+   "source": "eprint",
+   "title": "Gordias: A Verifiable Delay Function from Richelot Isogeny Chains",
+   "url": "https://eprint.iacr.org/2026/3346",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3343",
+   "source": "eprint",
+   "title": "Anamorphic Cryptographic Functionalities: One Execution, Two Functionalities",
+   "url": "https://eprint.iacr.org/2026/3343",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3341",
+   "source": "eprint",
+   "title": "Related-Key Boomerang Attacks on Full HIGHT",
+   "url": "https://eprint.iacr.org/2026/3341",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3336",
+   "source": "eprint",
+   "title": "A Simple Fallback for Public-Key Cryptography",
+   "url": "https://eprint.iacr.org/2026/3336",
+   "published": "Sat, 12 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3329",
+   "source": "eprint",
+   "title": "DECaMeL: Divisible E-Cash from Module Lattices",
+   "url": "https://eprint.iacr.org/2026/3329",
+   "published": "Sat, 12 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3328",
+   "source": "eprint",
+   "title": "Flipping CRYSTALS: Generic Key Recovery via Rowhammer in Kyber and Dilithium",
+   "url": "https://eprint.iacr.org/2026/3328",
+   "published": "Sat, 12 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3323",
+   "source": "eprint",
+   "title": "From Floating-Point to Full-Integer Arithmetic in SOLMAE-512: Implementation and Experimental Evaluation",
+   "url": "https://eprint.iacr.org/2026/3323",
+   "published": "Sat, 12 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3320",
+   "source": "eprint",
+   "title": "Hybrid Post-Quantum Key Establishment: From Robust Combiners to End-to-End Security",
+   "url": "https://eprint.iacr.org/2026/3320",
+   "published": "Fri, 11 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3317",
+   "source": "eprint",
+   "title": "$\\textsf{CoSPAR}$: Convolutional Amortized FHEW Bootstrapping from Sparse Secrets",
+   "url": "https://eprint.iacr.org/2026/3317",
+   "published": "Fri, 11 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3308",
+   "source": "eprint",
+   "title": "Hardness of Approximating the Shortest Vector in Cyclotomic Modules",
+   "url": "https://eprint.iacr.org/2026/3308",
+   "published": "Fri, 11 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
+  {
+   "id": "eprint:2026/3300",
+   "source": "eprint",
+   "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
+   "url": "https://eprint.iacr.org/2026/3300",
+   "published": "Thu, 10 Dec 2026",
+   "engines": [
+    "detect",
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T17:26:53Z"
+  },
   {
    "id": "arxiv:2611.32024",
    "source": "arxiv",
@@ -21573,164 +21735,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.06106",
-   "source": "arxiv",
-   "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
-   "url": "https://arxiv.org/abs/2612.06106v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.05999",
-   "source": "arxiv",
-   "title": "SPARQ: Post-Quantum Location-Attested Spectrum Access with Bilateral Privacy for Database-Driven Cognitive Radio Networks",
-   "url": "https://arxiv.org/abs/2612.05999v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.05462",
-   "source": "arxiv",
-   "title": "A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange",
-   "url": "https://arxiv.org/abs/2612.05462v2",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04023",
-   "source": "arxiv",
-   "title": "Computational Bernoulli Smoothing and Worst-Case Errors in LPN Reductions",
-   "url": "https://arxiv.org/abs/2612.04023v1",
-   "published": "2026-12-02",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.03088",
-   "source": "arxiv",
-   "title": "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries",
-   "url": "https://arxiv.org/abs/2612.03088v1",
-   "published": "2026-12-02",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01422",
-   "source": "arxiv",
-   "title": "A Model for Cryptography Artifacts",
-   "url": "https://arxiv.org/abs/2612.01422v1",
-   "published": "2026-12-01",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.41023",
-   "source": "arxiv",
-   "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies",
-   "url": "https://arxiv.org/abs/2611.41023v1",
-   "published": "2026-11-30",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.39984",
-   "source": "arxiv",
-   "title": "Correlated Failures in Hybrid Post-Quantum and Quantum Key Distribution: A Formal Security Model",
-   "url": "https://arxiv.org/abs/2611.39984v1",
-   "published": "2026-11-29",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.39511",
-   "source": "arxiv",
-   "title": "Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs",
-   "url": "https://arxiv.org/abs/2611.39511v1",
-   "published": "2026-11-29",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38056",
-   "source": "arxiv",
-   "title": "Implementation of a Hybrid Scheme Combining Post-Quantum Cryptography and Quantum Key Distribution: A Case Study of ETSI Specifications",
-   "url": "https://arxiv.org/abs/2611.38056v1",
-   "published": "2026-11-26",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34835",
-   "source": "arxiv",
-   "title": "Full Structure Recovery of Linearized Reed-Solomon Codes",
-   "url": "https://arxiv.org/abs/2611.34835v1",
-   "published": "2026-11-25",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34470",
-   "source": "arxiv",
-   "title": "Fuel as Identity: Authenticating Inter-Satellite Laser Links after Total Key Compromise",
-   "url": "https://arxiv.org/abs/2611.34470v1",
-   "published": "2026-11-25",
-   "engines": [
-    "pqc",
-    "supply"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.34417",
-   "source": "arxiv",
-   "title": "Northstar: Efficient Verifiable Negacyclic Polynomial Arithmetic with Applications to Encrypted Lattice-based Multi-Asset ERC-20 and Verifiable FHE",
-   "url": "https://arxiv.org/abs/2611.34417v1",
-   "published": "2026-11-25",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21743,5 +21747,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6457b15001b3a52f167cc2a6b7977c47b552de3060c8f797bde9f6779c43f57c"
+ "digest": "464fc69a6bcfd3a7ab849205740d52a706b71ea714361f6cccf2b8b665358e59"
 }
