@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T11:37:48Z",
+ "generated": "2026-12-13T13:44:22Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,18 +8,9 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-deepfake: HTTP 429",
-  "arxiv-mail: HTTP 429",
-  "arxiv-detect: HTTP 429",
-  "arxiv-crypto: HTTP 429"
- ],
- "new": [
-  "eprint:2026/1624",
-  "eprint:2026/3293",
-  "eprint:2026/3292"
- ],
- "new_count": 3,
+ "errors": [],
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
@@ -28,7 +19,7 @@
   "deepfake": 44,
   "detect": 58,
   "supply": 399,
-  "crypto": 100
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9157,6 +9148,19 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.30453",
+   "source": "arxiv",
+   "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
+   "url": "https://arxiv.org/abs/2611.30453v1",
+   "published": "2026-11-23",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-13T13:44:22Z"
+  },
   {
    "id": "eprint:2026/1624",
    "source": "eprint",
@@ -18663,7 +18667,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-09T05:54:53Z"
   },
   {
@@ -19216,7 +19220,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-08T05:22:10Z"
   },
   {
@@ -19369,7 +19373,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-07T05:32:55Z"
   },
   {
@@ -21252,7 +21256,7 @@
     "crypto",
     "guard"
    ],
-   "query": "guard",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21726,19 +21730,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.32024",
-   "source": "arxiv",
-   "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
-   "url": "https://arxiv.org/abs/2611.32024v1",
-   "published": "2026-11-24",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
@@ -21752,5 +21744,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ee55030c1a9a2cf85e0ce5c437ee6b3ea549eb96265d3c038cead6c366935e49"
+ "digest": "2be43715981f26f0faac2fa2c635b1df4ad9a41f6c96bd2148e4b7483e951804"
 }
