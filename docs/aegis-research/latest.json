@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T07:19:36Z",
+ "generated": "2026-12-13T09:56:24Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,13 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3289",
-  "eprint:2026/3287",
-  "eprint:2026/3285",
-  "eprint:2026/3284"
- ],
- "new_count": 4,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
@@ -24,7 +19,7 @@
   "deepfake": 44,
   "detect": 58,
   "supply": 399,
-  "crypto": 100
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9153,6 +9148,19 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.20782",
+   "source": "arxiv",
+   "title": "Baryonic Keys and the Inheritance of Crypto-Assets: Revisiting the Tales From the Crypt Protocol",
+   "url": "https://arxiv.org/abs/2611.20782v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-13T09:56:24Z"
+  },
   {
    "id": "arxiv:2612.05590",
    "source": "arxiv",
@@ -21727,18 +21735,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.28687",
-   "source": "arxiv",
-   "title": "QUISA: A Compact, Flexible and Unified Instruction-Set Coprocessor for QR-UOV Signature",
-   "url": "https://arxiv.org/abs/2611.28687v1",
-   "published": "2026-11-21",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21751,5 +21747,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f0ff03ed0a978ca8b69cdebd43fdc6f849ca41e1dc8990ac5f75192927b26de2"
+ "digest": "c2da3581a46264c8603fd315ae927fef703f33d0449674b32be19f23050f9b8b"
 }
