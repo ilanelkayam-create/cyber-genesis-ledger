@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T09:56:24Z",
+ "generated": "2026-12-13T11:37:48Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,9 +8,18 @@
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [],
- "new_count": 0,
+ "errors": [
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-mail: HTTP 429",
+  "arxiv-detect: HTTP 429",
+  "arxiv-crypto: HTTP 429"
+ ],
+ "new": [
+  "eprint:2026/1624",
+  "eprint:2026/3293",
+  "eprint:2026/3292"
+ ],
+ "new_count": 3,
  "by_engine": {
   "guard": 117,
   "dlp": 14,
@@ -19,7 +28,7 @@
   "deepfake": 44,
   "detect": 58,
   "supply": 399,
-  "crypto": 101
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9148,6 +9157,39 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/1624",
+   "source": "eprint",
+   "title": "Code Generation of Faster Formally Verified NTT with Plantard Reduction",
+   "url": "https://eprint.iacr.org/2026/1624",
+   "published": "Thu, 06 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T11:37:48Z"
+  },
+  {
+   "id": "eprint:2026/3293",
+   "source": "eprint",
+   "title": "SQIsignTriangle: Isogeny-based Signatures via Modular Degree Challenges",
+   "url": "https://eprint.iacr.org/2026/3293",
+   "published": "Thu, 10 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T11:37:48Z"
+  },
+  {
+   "id": "eprint:2026/3292",
+   "source": "eprint",
+   "title": "T-LeOPaRd: Efficient Threshold Oblivious PRFs from Lattices",
+   "url": "https://eprint.iacr.org/2026/3292",
+   "published": "Thu, 10 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-13T11:37:48Z"
+  },
   {
    "id": "arxiv:2611.20782",
    "source": "arxiv",
@@ -18621,7 +18663,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "crypto",
+   "query": "pqc",
    "first_seen": "2026-12-09T05:54:53Z"
   },
   {
@@ -19174,7 +19216,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "crypto",
+   "query": "pqc",
    "first_seen": "2026-12-08T05:22:10Z"
   },
   {
@@ -19327,7 +19369,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "crypto",
+   "query": "pqc",
    "first_seen": "2026-12-07T05:32:55Z"
   },
   {
@@ -21210,7 +21252,7 @@
     "crypto",
     "guard"
    ],
-   "query": "crypto",
+   "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21684,7 +21726,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "crypto",
+   "query": "pqc",
    "first_seen": "2026-12-04T11:16:03Z"
   },
   {
@@ -21693,43 +21735,6 @@
    "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
    "url": "https://arxiv.org/abs/2611.32024v1",
    "published": "2026-11-24",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.30453",
-   "source": "arxiv",
-   "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
-   "url": "https://arxiv.org/abs/2611.30453v1",
-   "published": "2026-11-23",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.30396",
-   "source": "arxiv",
-   "title": "WEPWAWET-CORE: A Hardware-Resident ML-DSA Architecture with Fabric-Generated, Fabric-Sealed Keys for Post-Quantum Avionics",
-   "url": "https://arxiv.org/abs/2611.30396v1",
-   "published": "2026-11-23",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.30107",
-   "source": "arxiv",
-   "title": "Quantum-Resilient, PUF-Based, and Anonymity-Preserving Authentication and Key Agreement Scheme for UAV Networks",
-   "url": "https://arxiv.org/abs/2611.30107v1",
-   "published": "2026-11-23",
    "engines": [
     "pqc"
    ],
@@ -21747,5 +21752,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c2da3581a46264c8603fd315ae927fef703f33d0449674b32be19f23050f9b8b"
+ "digest": "ee55030c1a9a2cf85e0ce5c437ee6b3ea549eb96265d3c038cead6c366935e49"
 }
