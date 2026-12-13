@@ -1,40 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-13T17:26:53Z",
+ "generated": "2026-12-13T19:30:25Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3348",
-  "eprint:2026/3346",
-  "eprint:2026/3343",
-  "eprint:2026/3341",
-  "eprint:2026/3336",
-  "eprint:2026/3329",
-  "eprint:2026/3328",
-  "eprint:2026/3323",
-  "eprint:2026/3320",
-  "eprint:2026/3317",
-  "eprint:2026/3308",
-  "eprint:2026/3300"
- ],
- "new_count": 12,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 117,
+  "guard": 104,
   "dlp": 14,
-  "pqc": 153,
+  "pqc": 166,
   "mail": 41,
   "deepfake": 44,
   "detect": 59,
-  "supply": 398,
-  "crypto": 101
+  "supply": 399,
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9163,6 +9148,164 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.06106",
+   "source": "arxiv",
+   "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
+   "url": "https://arxiv.org/abs/2612.06106v1",
+   "published": "2026-12-03",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2612.05999",
+   "source": "arxiv",
+   "title": "SPARQ: Post-Quantum Location-Attested Spectrum Access with Bilateral Privacy for Database-Driven Cognitive Radio Networks",
+   "url": "https://arxiv.org/abs/2612.05999v1",
+   "published": "2026-12-03",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2612.05462",
+   "source": "arxiv",
+   "title": "A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange",
+   "url": "https://arxiv.org/abs/2612.05462v2",
+   "published": "2026-12-03",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2612.04023",
+   "source": "arxiv",
+   "title": "Computational Bernoulli Smoothing and Worst-Case Errors in LPN Reductions",
+   "url": "https://arxiv.org/abs/2612.04023v1",
+   "published": "2026-12-02",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2612.03088",
+   "source": "arxiv",
+   "title": "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries",
+   "url": "https://arxiv.org/abs/2612.03088v1",
+   "published": "2026-12-02",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2612.01422",
+   "source": "arxiv",
+   "title": "A Model for Cryptography Artifacts",
+   "url": "https://arxiv.org/abs/2612.01422v1",
+   "published": "2026-12-01",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.41023",
+   "source": "arxiv",
+   "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies",
+   "url": "https://arxiv.org/abs/2611.41023v1",
+   "published": "2026-11-30",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.39984",
+   "source": "arxiv",
+   "title": "Correlated Failures in Hybrid Post-Quantum and Quantum Key Distribution: A Formal Security Model",
+   "url": "https://arxiv.org/abs/2611.39984v1",
+   "published": "2026-11-29",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.39511",
+   "source": "arxiv",
+   "title": "Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs",
+   "url": "https://arxiv.org/abs/2611.39511v1",
+   "published": "2026-11-29",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.38056",
+   "source": "arxiv",
+   "title": "Implementation of a Hybrid Scheme Combining Post-Quantum Cryptography and Quantum Key Distribution: A Case Study of ETSI Specifications",
+   "url": "https://arxiv.org/abs/2611.38056v1",
+   "published": "2026-11-26",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.34835",
+   "source": "arxiv",
+   "title": "Full Structure Recovery of Linearized Reed-Solomon Codes",
+   "url": "https://arxiv.org/abs/2611.34835v1",
+   "published": "2026-11-25",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.34470",
+   "source": "arxiv",
+   "title": "Fuel as Identity: Authenticating Inter-Satellite Laser Links after Total Key Compromise",
+   "url": "https://arxiv.org/abs/2611.34470v1",
+   "published": "2026-11-25",
+   "engines": [
+    "pqc",
+    "supply"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
+  {
+   "id": "arxiv:2611.34417",
+   "source": "arxiv",
+   "title": "Northstar: Efficient Verifiable Negacyclic Polynomial Arithmetic with Applications to Encrypted Lattice-based Multi-Asset ERC-20 and Verifiable FHE",
+   "url": "https://arxiv.org/abs/2611.34417v1",
+   "published": "2026-11-25",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-13T19:30:25Z"
+  },
   {
    "id": "arxiv:2611.34229",
    "source": "arxiv",
@@ -21579,162 +21722,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.39112",
-   "source": "arxiv",
-   "title": "Aligning Tool Descriptions and Implementations to Detect Prompt Injections in LLM Agents",
-   "url": "https://arxiv.org/abs/2611.39112v1",
-   "published": "2026-11-28",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38925",
-   "source": "arxiv",
-   "title": "Recoverable but Unused: Cross-Script Jailbreaks Are a Failure to Act on Meaning the Model Can Recover",
-   "url": "https://arxiv.org/abs/2611.38925v1",
-   "published": "2026-11-28",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38450",
-   "source": "arxiv",
-   "title": "For Research Purpose Only --- Jailbreaking Large Language Models with Jailbreaking Research",
-   "url": "https://arxiv.org/abs/2611.38450v1",
-   "published": "2026-11-28",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38261",
-   "source": "arxiv",
-   "title": "Prompt Injection in Aviation NOTAM Assessment: Relayed Authority, Expert Adjudication and Coded Field Defences",
-   "url": "https://arxiv.org/abs/2611.38261v1",
-   "published": "2026-11-27",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.37071",
-   "source": "arxiv",
-   "title": "DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection",
-   "url": "https://arxiv.org/abs/2611.37071v1",
-   "published": "2026-11-27",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.38113",
-   "source": "arxiv",
-   "title": "Taming AI Agents with seL4",
-   "url": "https://arxiv.org/abs/2611.38113v1",
-   "published": "2026-11-27",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.36622",
-   "source": "arxiv",
-   "title": "Prompt Injection Detection using DeBERTa-v3: A Position-Neutral Dataset for AI Security",
-   "url": "https://arxiv.org/abs/2611.36622v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.36609",
-   "source": "arxiv",
-   "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
-   "url": "https://arxiv.org/abs/2611.36609v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.36552",
-   "source": "arxiv",
-   "title": "Agent Smith in Action: Internet-scale, Automated Security Analysis of MCP Tools",
-   "url": "https://arxiv.org/abs/2611.36552v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.36530",
-   "source": "arxiv",
-   "title": "Kernel-Layer Runtime Defense for LLM Agents Against Indirect Prompt Injection",
-   "url": "https://arxiv.org/abs/2611.36530v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35948",
-   "source": "arxiv",
-   "title": "MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers",
-   "url": "https://arxiv.org/abs/2611.35948v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35886",
-   "source": "arxiv",
-   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
-   "url": "https://arxiv.org/abs/2611.35886v1",
-   "published": "2026-11-26",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.35313",
-   "source": "arxiv",
-   "title": "ReSAT: Training LLMs Resistant against Refusal Ablation Attacks",
-   "url": "https://arxiv.org/abs/2611.35313v1",
-   "published": "2026-11-25",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21747,5 +21734,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "464fc69a6bcfd3a7ab849205740d52a706b71ea714361f6cccf2b8b665358e59"
+ "digest": "f36d4b51df565a41f04ecfa357d3e91516d32a5dd2796db1beac2d5bff3475fa"
 }
