@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-12T23:16:19Z",
+ "generated": "2026-12-13T00:26:52Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,12 +12,12 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 111,
+  "guard": 117,
   "dlp": 14,
-  "pqc": 169,
-  "mail": 17,
-  "deepfake": 52,
-  "detect": 54,
+  "pqc": 167,
+  "mail": 27,
+  "deepfake": 41,
+  "detect": 56,
   "supply": 398,
   "crypto": 100
  },
@@ -9148,6 +9148,306 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2608.02296",
+   "source": "arxiv",
+   "title": "TrainShield: Targeted Awareness for Cybersecurity Training",
+   "url": "https://arxiv.org/abs/2608.02296v1",
+   "published": "2026-08-03",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2607.09970",
+   "source": "arxiv",
+   "title": "Evaluating AI Models' Capability to Automate Voice Phishing Attacks",
+   "url": "https://arxiv.org/abs/2607.09970v2",
+   "published": "2026-07-10",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2607.06963",
+   "source": "arxiv",
+   "title": "Large Language Models (LLMs) and Generative AI in Cybersecurity and Privacy: A Survey of Dual-Use Risks, AI-Generated Malware, Explainability, and Defensive Strategies",
+   "url": "https://arxiv.org/abs/2607.06963v1",
+   "published": "2026-07-08",
+   "engines": [
+    "detect",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.29602",
+   "source": "arxiv",
+   "title": "An Empirical Evaluation of Prompt Injection Vulnerabilities in Large Language Models Across Multilingual and Obfuscated Attack Scenarios",
+   "url": "https://arxiv.org/abs/2606.29602v1",
+   "published": "2026-06-28",
+   "engines": [
+    "detect",
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.26377",
+   "source": "arxiv",
+   "title": "Verifying Intent and Harm: A Unified Defense Against LLM-Generated Threats",
+   "url": "https://arxiv.org/abs/2606.26377v1",
+   "published": "2026-06-24",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.20868",
+   "source": "arxiv",
+   "title": "Can LLMs Reason About Brand Ownership? An Empirical Study of Domain Attribution Intelligence",
+   "url": "https://arxiv.org/abs/2606.20868v1",
+   "published": "2026-06-18",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.13757",
+   "source": "arxiv",
+   "title": "SEVRA-BENCH: Social Engineering of Vulnerabilities in Review Agents",
+   "url": "https://arxiv.org/abs/2606.13757v2",
+   "published": "2026-06-11",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.00654",
+   "source": "arxiv",
+   "title": "The Invitation Trap: Proactive Availability Backdoor in LLMs via Conversational Induction",
+   "url": "https://arxiv.org/abs/2606.00654v1",
+   "published": "2026-05-30",
+   "engines": [
+    "mail",
+    "supply"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2606.00497",
+   "source": "arxiv",
+   "title": "\"I Strongly Suspect This Website Is a Scam\": Benchmarking PII Leakage and Detection without Defense in Autonomous Web Agents",
+   "url": "https://arxiv.org/abs/2606.00497v2",
+   "published": "2026-05-30",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2605.11268",
+   "source": "arxiv",
+   "title": "Context-Aware Spear Phishing: Generative AI-Enabled Attacks Against Individuals via Public Social Media Data",
+   "url": "https://arxiv.org/abs/2605.11268v2",
+   "published": "2026-05-11",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2605.09225",
+   "source": "arxiv",
+   "title": "The Art of the Jailbreak: Formulating Jailbreak Attacks for LLM Security Beyond Binary Scoring",
+   "url": "https://arxiv.org/abs/2605.09225v1",
+   "published": "2026-05-09",
+   "engines": [
+    "detect",
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2605.06713",
+   "source": "arxiv",
+   "title": "Agentic AI and the Industrialization of Cyber Offense: Forecast, Consequences, and Defensive Priorities for Enterprises and the Mittelstand",
+   "url": "https://arxiv.org/abs/2605.06713v1",
+   "published": "2026-05-06",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2605.05509",
+   "source": "arxiv",
+   "title": "WAAA! Web Adversaries Against Web Agents",
+   "url": "https://arxiv.org/abs/2605.05509v2",
+   "published": "2026-05-06",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2604.23563",
+   "source": "arxiv",
+   "title": "CyberCane: a privacy-bounded neuro-symbolic retrieval framework for phishing detection under distribution shift",
+   "url": "https://arxiv.org/abs/2604.23563v2",
+   "published": "2026-04-26",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2604.23141",
+   "source": "arxiv",
+   "title": "UNSEEN: A Cross-Stack LLM Unlearning Defense against AR-LLM Social Engineering Attacks",
+   "url": "https://arxiv.org/abs/2604.23141v1",
+   "published": "2026-04-25",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2604.21840",
+   "source": "arxiv",
+   "title": "TraceScope: Interactive URL Triage via Decoupled Checklist Adjudication",
+   "url": "https://arxiv.org/abs/2604.21840v1",
+   "published": "2026-04-23",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2604.17313",
+   "source": "arxiv",
+   "title": "GuardPhish: Securing Open-Source LLMs from Phishing Abuse",
+   "url": "https://arxiv.org/abs/2604.17313v1",
+   "published": "2026-04-19",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2603.25056",
+   "source": "arxiv",
+   "title": "The System Prompt Is the Attack Surface: How LLM Agent Configuration Shapes Security and Creates Exploitable Vulnerabilities",
+   "url": "https://arxiv.org/abs/2603.25056v1",
+   "published": "2026-03-26",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2603.10080",
+   "source": "arxiv",
+   "title": "Amnesia: Adversarial Semantic Layer Specific Activation Steering in Large Language Models",
+   "url": "https://arxiv.org/abs/2603.10080v2",
+   "published": "2026-03-10",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2603.06422",
+   "source": "arxiv",
+   "title": "Before You Hand Over the Wheel: Evaluating LLMs for Security Incident Analysis",
+   "url": "https://arxiv.org/abs/2603.06422v1",
+   "published": "2026-03-06",
+   "engines": [
+    "detect",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2602.24223",
+   "source": "arxiv",
+   "title": "Anansi: Scalable Characterization of Message-Based Job Scams",
+   "url": "https://arxiv.org/abs/2602.24223v1",
+   "published": "2026-02-27",
+   "engines": [
+    "crypto",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2602.21394",
+   "source": "arxiv",
+   "title": "MemoPhishAgent: Memory-Augmented Multi-Modal LLM Agent for Phishing URL Detection",
+   "url": "https://arxiv.org/abs/2602.21394v3",
+   "published": "2026-02-24",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2602.22250",
+   "source": "arxiv",
+   "title": "A Lightweight Defense Mechanism against Next Generation of Phishing Emails using Distilled Attention-Augmented BiLSTM",
+   "url": "https://arxiv.org/abs/2602.22250v1",
+   "published": "2026-02-24",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
+  {
+   "id": "arxiv:2602.13363",
+   "source": "arxiv",
+   "title": "Assessing Spear-Phishing Website Generation in Large Language Model Coding Agents",
+   "url": "https://arxiv.org/abs/2602.13363v1",
+   "published": "2026-02-13",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-13T00:26:52Z"
+  },
   {
    "id": "arxiv:2611.33470",
    "source": "arxiv",
@@ -21433,301 +21733,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27215",
-   "source": "arxiv",
-   "title": "Neural Defend Ranks #1 in Global Audio Deepfake Detection Benchmark - ARCAS on the Podonos Independent Leaderboard",
-   "url": "https://arxiv.org/abs/2611.27215v1",
-   "published": "2026-11-20",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.27080",
-   "source": "arxiv",
-   "title": "Fooling the Mind Twice: Human Detection of Audiovisual Deepfakes Under Repeated Exposure and Corrective Feedback",
-   "url": "https://arxiv.org/abs/2611.27080v1",
-   "published": "2026-11-20",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.25935",
-   "source": "arxiv",
-   "title": "TwinD: Generalizing Deepfake Detection from Blending to Entire Face Synthesis",
-   "url": "https://arxiv.org/abs/2611.25935v1",
-   "published": "2026-11-19",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.24993",
-   "source": "arxiv",
-   "title": "The landscape of AI speech generation and deepfake detection",
-   "url": "https://arxiv.org/abs/2611.24993v1",
-   "published": "2026-11-18",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.24145",
-   "source": "arxiv",
-   "title": "Inherited Adapter Experts for Replay-Free Domain-Incremental Learning",
-   "url": "https://arxiv.org/abs/2611.24145v1",
-   "published": "2026-11-18",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21846",
-   "source": "arxiv",
-   "title": "Can a World Model Predict a Deepfake Video? A Consistency Margin Prior for Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.21846v1",
-   "published": "2026-11-16",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.21604",
-   "source": "arxiv",
-   "title": "FaceJev: Direct Visual Decisions for Face Forgery Detection",
-   "url": "https://arxiv.org/abs/2611.21604v1",
-   "published": "2026-11-16",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.16525",
-   "source": "arxiv",
-   "title": "ZONOS3-Mini Technical Report",
-   "url": "https://arxiv.org/abs/2611.16525v2",
-   "published": "2026-11-12",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.14856",
-   "source": "arxiv",
-   "title": "Honest Fusion Evaluation for Cross-Domain Deepfake Detection: Leakage Audits and Tail Robustness",
-   "url": "https://arxiv.org/abs/2611.14856v1",
-   "published": "2026-11-11",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.14851",
-   "source": "arxiv",
-   "title": "Paired Geometric Supervision for Generalizable Deepfake Detection",
-   "url": "https://arxiv.org/abs/2611.14851v1",
-   "published": "2026-11-11",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01254",
-   "source": "arxiv",
-   "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-   "url": "https://arxiv.org/abs/2612.01254v1",
-   "published": "2026-12-01",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.23683",
-   "source": "arxiv",
-   "title": "JEV vs. LLMs: A Comparative Analysis for Phishing Email Detection",
-   "url": "https://arxiv.org/abs/2611.23683v1",
-   "published": "2026-11-18",
-   "engines": [
-    "mail",
-    "pqc"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.22971",
-   "source": "arxiv",
-   "title": "SEAM: Computer-Use Agents Know the Harm Between Screens, and Commit It Anyway",
-   "url": "https://arxiv.org/abs/2611.22971v1",
-   "published": "2026-11-17",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.22761",
-   "source": "arxiv",
-   "title": "Network-Exposed Configuration Attacks on LLM-Controlled Social Robots",
-   "url": "https://arxiv.org/abs/2611.22761v1",
-   "published": "2026-11-17",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2611.14227",
-   "source": "arxiv",
-   "title": "Model-Based Authoring of SOC Simulation Exercises for Cybersecurity Education",
-   "url": "https://arxiv.org/abs/2611.14227v1",
-   "published": "2026-11-10",
-   "engines": [
-    "detect",
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.31573",
-   "source": "arxiv",
-   "title": "Social-HUMINT: An LLM-Augmented Unified Framework for Measuring Social Media Exposure",
-   "url": "https://arxiv.org/abs/2610.31573v1",
-   "published": "2026-10-22",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.31404",
-   "source": "arxiv",
-   "title": "AgentPhishing: A Benchmark of LLM Email Agents Under Adaptive Attack",
-   "url": "https://arxiv.org/abs/2610.31404v1",
-   "published": "2026-10-22",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.30226",
-   "source": "arxiv",
-   "title": "PhishGen: Understanding LLM Capabilities in Automated Phishing Website Generation",
-   "url": "https://arxiv.org/abs/2610.30226v1",
-   "published": "2026-10-21",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2610.03124",
-   "source": "arxiv",
-   "title": "The Fragility of Trigger-Tag Mechanisms for Misuse Detection in Open-Weight LLMs",
-   "url": "https://arxiv.org/abs/2610.03124v1",
-   "published": "2026-10-02",
-   "engines": [
-    "mail",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.30683",
-   "source": "arxiv",
-   "title": "A Large-Scale Empirical Study of Modern Phishing Email Content",
-   "url": "https://arxiv.org/abs/2609.30683v1",
-   "published": "2026-09-25",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.29130",
-   "source": "arxiv",
-   "title": "ClaimMirage: When Self-Claims in Domain Names Change LLM Threat Judgments",
-   "url": "https://arxiv.org/abs/2609.29130v1",
-   "published": "2026-09-24",
-   "engines": [
-    "mail",
-    "pqc"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2609.04410",
-   "source": "arxiv",
-   "title": "Engineered Persuasion: Evaluating Personalized Pretexts in LLM-Generated Spear Phishing",
-   "url": "https://arxiv.org/abs/2609.04410v1",
-   "published": "2026-09-03",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2608.28124",
-   "source": "arxiv",
-   "title": "TagZilla: Automated Owner and Abuse Type Tagging for Indicators of Compromise in Threat Reports",
-   "url": "https://arxiv.org/abs/2608.28124v1",
-   "published": "2026-08-28",
-   "engines": [
-    "crypto",
-    "detect",
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2608.21547",
-   "source": "arxiv",
-   "title": "Enhancing User Resilience Against AI-Augmented Phishing: A Two-Stage Framework for Detection and Personalized Training",
-   "url": "https://arxiv.org/abs/2608.21547v1",
-   "published": "2026-08-21",
-   "engines": [
-    "deepfake",
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21740,5 +21745,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "33a011580f6fd4c942d2db83c7b6f364807727ea274d913e7a04064757cfe2a5"
+ "digest": "e26c219aa85fa84997c9576a2b55c4c6be3da8ed6177077dd802f4beaf27d90a"
 }
