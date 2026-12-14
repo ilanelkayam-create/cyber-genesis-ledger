@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T08:47:59Z",
+ "generated": "2026-12-14T13:00:55Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,19 +8,15 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "eprint: HTTP 500"
- ],
+ "errors": [],
  "new": [
-  "arxiv:2612.18946",
-  "arxiv:2612.18849",
-  "arxiv:2612.18611"
+  "eprint:2026/2375"
  ],
- "new_count": 3,
+ "new_count": 1,
  "by_engine": {
-  "guard": 93,
+  "guard": 92,
   "dlp": 14,
-  "pqc": 171,
+  "pqc": 172,
   "mail": 44,
   "deepfake": 45,
   "detect": 61,
@@ -9154,6 +9150,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/2375",
+   "source": "eprint",
+   "title": "PoP! Goes the VOLE: Shorter Proofs of Possession for KEM Certificates",
+   "url": "https://eprint.iacr.org/2026/2375",
+   "published": "Tue, 06 Oct 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-14T13:00:55Z"
+  },
   {
    "id": "arxiv:2612.18946",
    "source": "arxiv",
@@ -21715,18 +21722,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04649",
-   "source": "arxiv",
-   "title": "Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines",
-   "url": "https://arxiv.org/abs/2612.04649v1",
-   "published": "2026-12-02",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21739,5 +21734,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f835bb1bd8e0787d5a75e1e7a0e65ffeebdadb76daf3b6869c61a0ccab6e4731"
+ "digest": "99033375dda5192d21ecd3c3a9044454e67df2e43a748ba9d01af6ff2d5ad2a1"
 }
