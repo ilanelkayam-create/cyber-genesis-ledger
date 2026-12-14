@@ -1,34 +1,31 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T06:09:41Z",
+ "generated": "2026-12-14T08:47:59Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [
-  "arxiv-guard: TimeoutError",
-  "arxiv-pqc: HTTP 429",
   "eprint: HTTP 500"
  ],
  "new": [
-  "arxiv:2612.18826",
-  "arxiv:2612.18628"
+  "arxiv:2612.18946",
+  "arxiv:2612.18849",
+  "arxiv:2612.18611"
  ],
- "new_count": 2,
+ "new_count": 3,
  "by_engine": {
   "guard": 93,
-  "dlp": 13,
+  "dlp": 14,
   "pqc": 171,
   "mail": 44,
   "deepfake": 45,
-  "detect": 62,
+  "detect": 61,
   "supply": 398,
-  "crypto": 103
+  "crypto": 104
  },
  "signals": {
   "ai_advisories": [
@@ -9157,6 +9154,56 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.18946",
+   "source": "arxiv",
+   "title": "Text Preprocessing for Red Teaming of Large Language Models",
+   "url": "https://arxiv.org/abs/2612.18946v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T08:47:59Z"
+  },
+  {
+   "id": "arxiv:2612.18849",
+   "source": "arxiv",
+   "title": "Argox: A Framework for Securing Large Language Models from Model Inversion Attacks",
+   "url": "https://arxiv.org/abs/2612.18849v1",
+   "published": "2026-12-11",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T08:47:59Z"
+  },
+  {
+   "id": "arxiv:2612.18611",
+   "source": "arxiv",
+   "title": "No Words Needed: Automated Semantic Prompt Injection via Text-Free Images",
+   "url": "https://arxiv.org/abs/2612.18611v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T08:47:59Z"
+  },
+  {
+   "id": "arxiv:2612.02549",
+   "source": "arxiv",
+   "title": "Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams",
+   "url": "https://arxiv.org/abs/2612.02549v1",
+   "published": "2026-12-01",
+   "engines": [
+    "crypto",
+    "guard"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-14T08:47:59Z"
+  },
   {
    "id": "arxiv:2612.18826",
    "source": "arxiv",
@@ -21680,55 +21727,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04580",
-   "source": "arxiv",
-   "title": "Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them",
-   "url": "https://arxiv.org/abs/2612.04580v1",
-   "published": "2026-12-02",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.03586",
-   "source": "arxiv",
-   "title": "Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls",
-   "url": "https://arxiv.org/abs/2612.03586v1",
-   "published": "2026-12-02",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.03557",
-   "source": "arxiv",
-   "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
-   "url": "https://arxiv.org/abs/2612.03557v1",
-   "published": "2026-12-02",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.02318",
-   "source": "arxiv",
-   "title": "AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection",
-   "url": "https://arxiv.org/abs/2612.02318v1",
-   "published": "2026-12-01",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21741,5 +21739,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "40d307d5074980c11d8928640263f6f06182454ea7f8f507c51b5bfef5023a50"
+ "digest": "f835bb1bd8e0787d5a75e1e7a0e65ffeebdadb76daf3b6869c61a0ccab6e4731"
 }
