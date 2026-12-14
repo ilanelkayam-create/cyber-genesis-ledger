@@ -1,20 +1,16 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T18:40:27Z",
+ "generated": "2026-12-14T20:40:04Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/618"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 91,
   "dlp": 14,
@@ -22,7 +18,7 @@
   "mail": 44,
   "deepfake": 45,
   "detect": 61,
-  "supply": 397,
+  "supply": 398,
   "crypto": 105
  },
  "signals": {
@@ -9152,6 +9148,31 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.05213",
+   "source": "arxiv",
+   "title": "From Binary to Source Code: Measuring LLMs Reverse Engineering Capabilities on Obfuscated Binaries",
+   "url": "https://arxiv.org/abs/2612.05213v1",
+   "published": "2026-12-03",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-14T20:40:04Z"
+  },
+  {
+   "id": "arxiv:2612.05114",
+   "source": "arxiv",
+   "title": "Typographic Response Jailbreak: A Safety Blind Spot in Image Editing Models",
+   "url": "https://arxiv.org/abs/2612.05114v1",
+   "published": "2026-12-03",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T20:40:04Z"
+  },
   {
    "id": "arxiv:2612.04847",
    "source": "arxiv",
@@ -21699,30 +21720,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.05583",
-   "source": "arxiv",
-   "title": "SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness",
-   "url": "https://arxiv.org/abs/2612.05583v1",
-   "published": "2026-12-03",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.05556",
-   "source": "arxiv",
-   "title": "DP-Bits: Bounding the Influence of Untrusted Data on AI Agent Planners with Priced Guidance",
-   "url": "https://arxiv.org/abs/2612.05556v1",
-   "published": "2026-12-03",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21735,5 +21732,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "9a1ce8d6674b1529d028929999247175332259d1f5d6f62cbd0836236f66c4bb"
+ "digest": "e8ecd661251c30754bf213dd713532f3d42088d39b0ee794323c25ad2135da4e"
 }
