@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T13:00:55Z",
+ "generated": "2026-12-14T15:12:59Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,10 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/2375"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 92,
   "dlp": 14,
@@ -9150,6 +9148,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.04649",
+   "source": "arxiv",
+   "title": "Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines",
+   "url": "https://arxiv.org/abs/2612.04649v1",
+   "published": "2026-12-02",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T15:12:59Z"
+  },
   {
    "id": "eprint:2026/2375",
    "source": "eprint",
@@ -21710,18 +21720,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04826",
-   "source": "arxiv",
-   "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
-   "url": "https://arxiv.org/abs/2612.04826v3",
-   "published": "2026-12-03",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21734,5 +21732,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "99033375dda5192d21ecd3c3a9044454e67df2e43a748ba9d01af6ff2d5ad2a1"
+ "digest": "d386ddac50d908cfad8b5461d97cab8de4dca2bf32da988a45b3581b60f6ad31"
 }
