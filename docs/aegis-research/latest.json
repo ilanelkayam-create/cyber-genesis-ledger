@@ -1,32 +1,30 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T03:57:11Z",
+ "generated": "2026-12-14T06:09:41Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
- "errors": [],
+ "errors": [
+  "arxiv-guard: TimeoutError",
+  "arxiv-pqc: HTTP 429",
+  "eprint: HTTP 500"
+ ],
  "new": [
-  "arxiv:2612.17952",
-  "arxiv:2612.18453",
-  "arxiv:2612.18118",
-  "arxiv:2612.17780",
-  "arxiv:2612.18270",
-  "arxiv:2612.17579",
-  "arxiv:2612.18032",
-  "arxiv:2612.17683",
-  "arxiv:2612.18307",
-  "eprint:2026/1715"
+  "arxiv:2612.18826",
+  "arxiv:2612.18628"
  ],
- "new_count": 10,
+ "new_count": 2,
  "by_engine": {
-  "guard": 94,
+  "guard": 93,
   "dlp": 13,
   "pqc": 171,
-  "mail": 42,
+  "mail": 44,
   "deepfake": 45,
   "detect": 62,
   "supply": 398,
@@ -9159,6 +9157,32 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.18826",
+   "source": "arxiv",
+   "title": "Automated Brand Impersonation Detection through Proactive Domain Discovery and AI-Assisted Classification",
+   "url": "https://arxiv.org/abs/2612.18826v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-14T06:09:41Z"
+  },
+  {
+   "id": "arxiv:2612.18628",
+   "source": "arxiv",
+   "title": "ZOLTRAAK-SC: Adversarial Robustness of ML-Based Detection of Malicious Smart Contracts",
+   "url": "https://arxiv.org/abs/2612.18628v1",
+   "published": "2026-12-11",
+   "engines": [
+    "crypto",
+    "mail"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-14T06:09:41Z"
+  },
   {
    "id": "arxiv:2612.17952",
    "source": "arxiv",
@@ -19001,7 +19025,7 @@
    "id": "arxiv:2612.13805",
    "source": "arxiv",
    "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
-   "url": "https://arxiv.org/abs/2612.13805v1",
+   "url": "https://arxiv.org/abs/2612.13805v2",
    "published": "2026-12-08",
    "engines": [
     "crypto"
@@ -21705,31 +21729,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.02549",
-   "source": "arxiv",
-   "title": "Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams",
-   "url": "https://arxiv.org/abs/2612.02549v1",
-   "published": "2026-12-01",
-   "engines": [
-    "crypto",
-    "guard"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.01883",
-   "source": "arxiv",
-   "title": "Who Is in the Image? Benchmarking Any Identity Anonymization in Multimodal Large Language Models",
-   "url": "https://arxiv.org/abs/2612.01883v1",
-   "published": "2026-12-01",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21742,5 +21741,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a401ba5cd8f1ab80ead4b6e5297e53c4dde982a5465d9c01d25acf9cbbc8e63b"
+ "digest": "40d307d5074980c11d8928640263f6f06182454ea7f8f507c51b5bfef5023a50"
 }
