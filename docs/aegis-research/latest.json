@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T15:12:59Z",
+ "generated": "2026-12-14T16:56:24Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9148,6 +9148,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.04826",
+   "source": "arxiv",
+   "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
+   "url": "https://arxiv.org/abs/2612.04826v3",
+   "published": "2026-12-03",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-14T16:56:24Z"
+  },
   {
    "id": "arxiv:2612.04649",
    "source": "arxiv",
@@ -21708,18 +21720,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-04T11:16:03Z"
-  },
-  {
-   "id": "arxiv:2612.04847",
-   "source": "arxiv",
-   "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies",
-   "url": "https://arxiv.org/abs/2612.04847v1",
-   "published": "2026-12-03",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21732,5 +21732,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d386ddac50d908cfad8b5461d97cab8de4dca2bf32da988a45b3581b60f6ad31"
+ "digest": "ae9876c68d3a09ef4ca4d247f302889c211000637b7f544c801df6ce508727b0"
 }
