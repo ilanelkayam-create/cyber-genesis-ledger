@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-15T17:43:54Z",
+ "generated": "2026-12-15T23:34:26Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,19 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/2967"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 98,
   "dlp": 14,
-  "pqc": 163,
+  "pqc": 164,
   "mail": 44,
   "deepfake": 52,
   "detect": 62,
   "supply": 396,
-  "crypto": 98
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9150,6 +9152,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/2967",
+   "source": "eprint",
+   "title": "MIKE for Beginners",
+   "url": "https://eprint.iacr.org/2026/2967",
+   "published": "Fri, 20 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-15T23:34:26Z"
+  },
   {
    "id": "ghsa:GHSA-8vv3-6qpc-gpw6",
    "source": "ghsa",
@@ -21722,18 +21735,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.34279",
-   "source": "arxiv",
-   "title": "Decentralized Medical Data Sharing with Off-chain Storage and View-based Access Control",
-   "url": "https://arxiv.org/abs/2610.34279v1",
-   "published": "2026-10-25",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21746,5 +21747,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "97d6b39d06f2d8e91ddd53959a365458101e04a699af80b4fa45676a5ba259fc"
+ "digest": "e429a4440c952eb4bd481e75202bcbe846f872f6ef023a26f7b56963b465d95b"
 }
