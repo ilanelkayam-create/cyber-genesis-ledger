@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-15T15:52:57Z",
+ "generated": "2026-12-15T17:43:54Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -13,8 +13,8 @@
  "new_count": 0,
  "by_engine": {
   "guard": 98,
-  "dlp": 13,
-  "pqc": 164,
+  "dlp": 14,
+  "pqc": 163,
   "mail": 44,
   "deepfake": 52,
   "detect": 62,
@@ -9150,6 +9150,233 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-8vv3-6qpc-gpw6",
+   "source": "ghsa",
+   "title": "bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list",
+   "url": "https://github.com/advisories/GHSA-8vv3-6qpc-gpw6",
+   "published": "2026-11-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-107846",
+   "packages": [
+    "bitcoinjs-lib",
+    "bitcoinjs-lib",
+    "bitcoinjs-lib"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-qj3p-xc97-xw74",
+   "source": "ghsa",
+   "title": "MetaMask SDK indirectly exposed via malicious debug@4.4.2 dependency",
+   "url": "https://github.com/advisories/GHSA-qj3p-xc97-xw74",
+   "published": "2025-09-15",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "@metamask/sdk",
+    "@metamask/sdk-react",
+    "@metamask/sdk-communication-layer"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-33qr-m49q-rxfx",
+   "source": "ghsa",
+   "title": "Compromised xrpl.js versions 4.2.1, 4.2.2, 4.2.3, 4.2.4, and 2.14.2",
+   "url": "https://github.com/advisories/GHSA-33qr-m49q-rxfx",
+   "published": "2025-04-22",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-32965",
+   "packages": [
+    "xrpl",
+    "xrpl"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-8rgj-285w-qcq4",
+   "source": "ghsa",
+   "title": "Unknown vulnerability in Coinbase Wallet SDK",
+   "url": "https://github.com/advisories/GHSA-8rgj-285w-qcq4",
+   "published": "2025-02-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "@coinbase/wallet-sdk"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-jcxm-7wvp-g6p5",
+   "source": "ghsa",
+   "title": "Modified package published to npm, containing malware that exfiltrates private key material",
+   "url": "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5",
+   "published": "2024-12-04",
+   "engines": [
+    "crypto",
+    "detect",
+    "dlp"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-54134",
+   "packages": [
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-8m45-2rjm-j347",
+   "source": "ghsa",
+   "title": "Handling untrusted input can result in a crash, leading to loss of availability / denial of service",
+   "url": "https://github.com/advisories/GHSA-8m45-2rjm-j347",
+   "published": "2024-04-17",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-30253",
+   "packages": [
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-27v7-qhfv-rqq8",
+   "source": "ghsa",
+   "title": "Insecure Credential Storage in web3",
+   "url": "https://github.com/advisories/GHSA-27v7-qhfv-rqq8",
+   "published": "2019-05-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "low",
+   "cve": null,
+   "packages": [
+    "web3"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
+  {
+   "id": "ghsa:GHSA-5hr4-253g-cpx2",
+   "source": "ghsa",
+   "title": "web3.py: SSRF via CCIP Read (EIP-3668) OffchainLookup URL handling",
+   "url": "https://github.com/advisories/GHSA-5hr4-253g-cpx2",
+   "published": "2026-04-04",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-40072",
+   "packages": [
+    "web3",
+    "web3"
+   ],
+   "first_seen": "2026-12-15T17:43:54Z"
+  },
   {
    "id": "ghsa:GHSA-3qwc-47jf-5rf7",
    "source": "ghsa",
@@ -21507,104 +21734,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.34121",
-   "source": "arxiv",
-   "title": "BE-CTDE: Blockchain-Enabled Multi-Agent Reinforcement Learning with Anomaly Detection and Token Economics",
-   "url": "https://arxiv.org/abs/2610.34121v1",
-   "published": "2026-10-25",
-   "engines": [
-    "crypto",
-    "detect"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.32453",
-   "source": "arxiv",
-   "title": "Beyond Copying: Lifelong Smart Contract Security Task Construction via Protocol Mutation",
-   "url": "https://arxiv.org/abs/2610.32453v1",
-   "published": "2026-10-23",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.32210",
-   "source": "arxiv",
-   "title": "Tracing Money Laundering Across DeFi, Bridges, and Mixers on Ethereum",
-   "url": "https://arxiv.org/abs/2610.32210v1",
-   "published": "2026-10-23",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.31814",
-   "source": "arxiv",
-   "title": "SILMARILS-MV: Information-Theoretically Secure Multi-Verifier Signatures with Dealer-Free Key Issuance and Linear Aggregation for Permissioned Blockchains",
-   "url": "https://arxiv.org/abs/2610.31814v1",
-   "published": "2026-10-22",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.26713",
-   "source": "arxiv",
-   "title": "Proof-of-Machine-Learning-Inference: Mining Knowledge, Not Hashes",
-   "url": "https://arxiv.org/abs/2610.26713v1",
-   "published": "2026-10-19",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.26327",
-   "source": "arxiv",
-   "title": "Fortress: Fork Resistant Transparency logs Relying on Social graph Structure",
-   "url": "https://arxiv.org/abs/2610.26327v1",
-   "published": "2026-10-19",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.25714",
-   "source": "arxiv",
-   "title": "Peer-Relative Trust-Guided Update Screening for Robust Semi-Decentralized Federated Learning under Label-Flipping Attacks",
-   "url": "https://arxiv.org/abs/2610.25714v3",
-   "published": "2026-10-19",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.24284",
-   "source": "arxiv",
-   "title": "Empirical Analysis of TEE-Enabled Rollup Designs",
-   "url": "https://arxiv.org/abs/2610.24284v1",
-   "published": "2026-10-16",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21617,5 +21746,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "aa96cfe9b25cea0dd358ee7b03bcbcf123b480f99a6b18083e73898a285c64bc"
+ "digest": "97d6b39d06f2d8e91ddd53959a365458101e04a699af80b4fa45676a5ba259fc"
 }
