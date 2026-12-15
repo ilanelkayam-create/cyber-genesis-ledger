@@ -28,10 +28,12 @@
       "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     },
     "freetsa": {
-      "at": "2026-12-14T19:34:01Z",
-      "attempts": 4,
-      "error": "HTTP 500",
-      "status": "error"
+      "attempts": 5,
+      "gen_time": "Dec 15 08:01:13.486 2026 GMT",
+      "status": "complete",
+      "tsr_sha256": "f6efcf5cb8589f489816f9d65035d5bc24d06450e99d8babefaec977e90d7928",
+      "url": "https://freetsa.org/tsr",
+      "verify": "Using configuration from /usr/lib/ssl/openssl.cnf"
     }
   }
 }
