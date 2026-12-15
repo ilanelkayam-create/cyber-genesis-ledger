@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-14T22:29:39Z",
+ "generated": "2026-12-15T00:28:12Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,15 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3034"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 91,
+  "guard": 92,
   "dlp": 14,
-  "pqc": 173,
+  "pqc": 172,
   "mail": 44,
   "deepfake": 45,
-  "detect": 60,
+  "detect": 61,
   "supply": 398,
   "crypto": 105
  },
@@ -9150,6 +9152,42 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.05686",
+   "source": "arxiv",
+   "title": "Uncovering Device-Effect Authorization Inconsistencies in MCP-Based IoT Systems",
+   "url": "https://arxiv.org/abs/2612.05686v1",
+   "published": "2026-12-03",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-15T00:28:12Z"
+  },
+  {
+   "id": "arxiv:2612.05593",
+   "source": "arxiv",
+   "title": "PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI",
+   "url": "https://arxiv.org/abs/2612.05593v1",
+   "published": "2026-12-03",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-15T00:28:12Z"
+  },
+  {
+   "id": "eprint:2026/3034",
+   "source": "eprint",
+   "title": "Bounding the security of the FALCON signature scheme in the quantum random oracle model",
+   "url": "https://eprint.iacr.org/2026/3034",
+   "published": "Wed, 25 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-15T00:28:12Z"
+  },
   {
    "id": "arxiv:2612.05583",
    "source": "arxiv",
@@ -21689,40 +21727,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-04T16:21:01Z"
-  },
-  {
-   "id": "eprint:2025/1193",
-   "source": "eprint",
-   "title": "Non-Homomorphic Key Blinding from Symmetric Primitives",
-   "url": "https://eprint.iacr.org/2025/1193",
-   "published": "Thu, 26 Jun 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T14:34:05Z"
-  },
-  {
-   "id": "eprint:2026/472",
-   "source": "eprint",
-   "title": "Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization",
-   "url": "https://eprint.iacr.org/2026/472",
-   "published": "Fri, 06 Mar 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-04T12:25:41Z"
-  },
-  {
-   "id": "arxiv:2612.05992",
-   "source": "arxiv",
-   "title": "RECOON - Research Environment for Cyber Offensive Operations on Networks",
-   "url": "https://arxiv.org/abs/2612.05992v1",
-   "published": "2026-12-03",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-04T11:16:03Z"
   }
  ],
  "licences": {
@@ -21735,5 +21739,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "abfeb4896461e20a3bc28dfe6ba44f9bae2701ea7393cfca3d9209daa7f465a1"
+ "digest": "f729690132a2b4dcede0d0d3c43d1ffe0c952f91cae5f285103d7191982541d2"
 }
