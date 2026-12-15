@@ -1,34 +1,34 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-15T04:57:47Z",
+ "generated": "2026-12-15T06:56:33Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.20473",
-  "arxiv:2612.20304",
-  "arxiv:2612.20888",
-  "arxiv:2612.20156",
-  "arxiv:2612.20305",
-  "arxiv:2611.41377",
-  "eprint:2026/2547",
-  "eprint:2026/357"
+  "arxiv:2612.21307",
+  "arxiv:2612.21855",
+  "arxiv:2612.21485",
+  "arxiv:2612.22041",
+  "arxiv:2612.21950",
+  "arxiv:2612.21078"
  ],
- "new_count": 8,
+ "new_count": 6,
  "by_engine": {
-  "guard": 97,
+  "guard": 98,
   "dlp": 14,
-  "pqc": 159,
+  "pqc": 161,
   "mail": 44,
-  "deepfake": 49,
+  "deepfake": 51,
   "detect": 63,
   "supply": 396,
-  "crypto": 107
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9159,6 +9159,78 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.21307",
+   "source": "arxiv",
+   "title": "Be Careful What LLM Agents Automate in HPC Scientific Workflows",
+   "url": "https://arxiv.org/abs/2612.21307v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
+  {
+   "id": "arxiv:2612.21855",
+   "source": "arxiv",
+   "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+   "url": "https://arxiv.org/abs/2612.21855v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
+  {
+   "id": "arxiv:2612.21485",
+   "source": "arxiv",
+   "title": "AVXMIKE: Accelerating MIKE with AVX-512 on x86 Processors",
+   "url": "https://arxiv.org/abs/2612.21485v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
+  {
+   "id": "arxiv:2612.22041",
+   "source": "arxiv",
+   "title": "DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos",
+   "url": "https://arxiv.org/abs/2612.22041v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
+  {
+   "id": "arxiv:2612.21950",
+   "source": "arxiv",
+   "title": "ELMA: Event-Based Visual Speaker Verification with Physics-Guided Replay Detection",
+   "url": "https://arxiv.org/abs/2612.21950v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
+  {
+   "id": "arxiv:2612.21078",
+   "source": "arxiv",
+   "title": "Beyond Cash: Financial Primitives from Signature-Capable Quantum Money",
+   "url": "https://arxiv.org/abs/2612.21078v1",
+   "published": "2026-12-13",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-15T06:56:33Z"
+  },
   {
    "id": "arxiv:2612.20473",
    "source": "arxiv",
@@ -21650,103 +21722,6 @@
     "github.com/ethereum/go-ethereum"
    ],
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-jm5c-rv3w-w83m",
-   "source": "ghsa",
-   "title": "Denial of service in geth",
-   "url": "https://github.com/advisories/GHSA-jm5c-rv3w-w83m",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26242",
-   "packages": [
-    "github.com/ethereum/go-ethereum",
-    "github.com/holiman/uint256"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-69v6-xc2j-r2jf",
-   "source": "ghsa",
-   "title": "Shallow copy bug in geth",
-   "url": "https://github.com/advisories/GHSA-69v6-xc2j-r2jf",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26241",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-v592-xf75-856p",
-   "source": "ghsa",
-   "title": "Erroneous Proof of Work calculation in geth",
-   "url": "https://github.com/advisories/GHSA-v592-xf75-856p",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26240",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-qr2j-wrhx-4829",
-   "source": "ghsa",
-   "title": "Go Ethereum Improper Input Validation",
-   "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829",
-   "published": "2021-05-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2018-16733",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-429q-fhh4-r6hj",
-   "source": "ghsa",
-   "title": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
-   "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj",
-   "published": "2026-05-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": null,
-   "packages": [
-    "anchor-lang"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-c6rc-8jpp-2fgc",
-   "source": "ghsa",
-   "title": "Anchor: Program<'info, System> is not properly validated",
-   "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc",
-   "published": "2026-05-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-45137",
-   "packages": [
-    "anchor-lang"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21759,5 +21734,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6ad2cf724134e9124601fa99365abb9396363da9d1f541ff26067163e5e76e6c"
+ "digest": "ae5ce050a89b1d1fd2e59b28d1e4e87177c624677b3d1f3eb8e4e7e61cb231e4"
 }
