@@ -1,34 +1,29 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-15T06:56:33Z",
+ "generated": "2026-12-15T09:19:50Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.21307",
-  "arxiv:2612.21855",
-  "arxiv:2612.21485",
-  "arxiv:2612.22041",
-  "arxiv:2612.21950",
-  "arxiv:2612.21078"
+  "arxiv:2612.22348",
+  "arxiv:2612.22751",
+  "eprint:2026/275"
  ],
- "new_count": 6,
+ "new_count": 3,
  "by_engine": {
   "guard": 98,
   "dlp": 14,
-  "pqc": 161,
+  "pqc": 163,
   "mail": 44,
-  "deepfake": 51,
+  "deepfake": 52,
   "detect": 63,
   "supply": 396,
-  "crypto": 102
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9159,6 +9154,138 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.22348",
+   "source": "arxiv",
+   "title": "ALCHEMY: Modular Auto-Parallel GPU Compilation for Lattice-Based Cryptography",
+   "url": "https://arxiv.org/abs/2612.22348v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "arxiv:2612.22751",
+   "source": "arxiv",
+   "title": "NoSeam: Exposing a Detection Gap in Whole-Frame Person Editing",
+   "url": "https://arxiv.org/abs/2612.22751v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-jm5c-rv3w-w83m",
+   "source": "ghsa",
+   "title": "Denial of service in geth",
+   "url": "https://github.com/advisories/GHSA-jm5c-rv3w-w83m",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26242",
+   "packages": [
+    "github.com/ethereum/go-ethereum",
+    "github.com/holiman/uint256"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-69v6-xc2j-r2jf",
+   "source": "ghsa",
+   "title": "Shallow copy bug in geth",
+   "url": "https://github.com/advisories/GHSA-69v6-xc2j-r2jf",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26241",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-v592-xf75-856p",
+   "source": "ghsa",
+   "title": "Erroneous Proof of Work calculation in geth",
+   "url": "https://github.com/advisories/GHSA-v592-xf75-856p",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26240",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-qr2j-wrhx-4829",
+   "source": "ghsa",
+   "title": "Go Ethereum Improper Input Validation",
+   "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829",
+   "published": "2021-05-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-16733",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-429q-fhh4-r6hj",
+   "source": "ghsa",
+   "title": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
+   "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "ghsa:GHSA-c6rc-8jpp-2fgc",
+   "source": "ghsa",
+   "title": "Anchor: Program<'info, System> is not properly validated",
+   "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-45137",
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
+  {
+   "id": "eprint:2026/275",
+   "source": "eprint",
+   "title": "PhantomCrypt: Content Deniability, Existence Deniability, and Hidden Secrets under a Post-Quantum Envelope",
+   "url": "https://eprint.iacr.org/2026/275",
+   "published": "Mon, 16 Feb 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-15T09:19:50Z"
+  },
   {
    "id": "arxiv:2612.21307",
    "source": "arxiv",
@@ -21578,150 +21705,6 @@
     "github.com/ethereum/go-ethereum"
    ],
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-pvx3-gm3c-gmpr",
-   "source": "ghsa",
-   "title": "Denial of Service in Go-Ethereum",
-   "url": "https://github.com/advisories/GHSA-pvx3-gm3c-gmpr",
-   "published": "2022-03-05",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2022-23327",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-vmf7-hmh6-vv57",
-   "source": "ghsa",
-   "title": "Denial of Service in Go-Ethereum",
-   "url": "https://github.com/advisories/GHSA-vmf7-hmh6-vv57",
-   "published": "2022-03-05",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2022-23328",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-5m8f-chrv-7rw5",
-   "source": "ghsa",
-   "title": "Denial of Service in Go-Ethereum",
-   "url": "https://github.com/advisories/GHSA-5m8f-chrv-7rw5",
-   "published": "2021-11-23",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2021-43668",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-59hh-656j-3p7v",
-   "source": "ghsa",
-   "title": "Geth Node Vulnerable to DoS via maliciously crafted p2p message",
-   "url": "https://github.com/advisories/GHSA-59hh-656j-3p7v",
-   "published": "2021-10-25",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2021-41173",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-9856-9gg9-qcmq",
-   "source": "ghsa",
-   "title": "Ethereum Contains Consensus Flaw During Block Processing",
-   "url": "https://github.com/advisories/GHSA-9856-9gg9-qcmq",
-   "published": "2021-08-30",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2021-39137",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-9h4h-8w5p-f28w",
-   "source": "ghsa",
-   "title": "Go Ethereum Denial of Service",
-   "url": "https://github.com/advisories/GHSA-9h4h-8w5p-f28w",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2018-19184",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-xw37-57qp-9mm4",
-   "source": "ghsa",
-   "title": "Consensus flaw during block processing in github.com/ethereum/go-ethereum",
-   "url": "https://github.com/advisories/GHSA-xw37-57qp-9mm4",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26265",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-r33q-22hv-j29q",
-   "source": "ghsa",
-   "title": "Denial of service in github.com/ethereum/go-ethereum",
-   "url": "https://github.com/advisories/GHSA-r33q-22hv-j29q",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26264",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-m6gx-rhvj-fh52",
-   "source": "ghsa",
-   "title": "Denial of service in go-ethereum due to CVE-2020-28362",
-   "url": "https://github.com/advisories/GHSA-m6gx-rhvj-fh52",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "critical",
-   "cve": null,
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21734,5 +21717,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ae5ce050a89b1d1fd2e59b28d1e4e87177c624677b3d1f3eb8e4e7e61cb231e4"
+ "digest": "045ddee04c75ae6430b76a02a2d83a9b2bef8bd626a731de4482445623c878c1"
 }
