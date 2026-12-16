@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-16T22:57:27+00:00",
+ "checked_at": "2026-12-16T23:31:32+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,8 +9,6 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "aiid",
-   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -42,8 +40,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +54,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +68,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +82,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -140,8 +138,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +152,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +166,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +180,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +194,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +209,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +222,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +236,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -252,8 +250,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,17 +264,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T22:57:27+00:00",
-   "last_attempt": "2026-12-16T22:57:27+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-16T23:31:32+00:00",
+   "last_attempt": "2026-12-16T23:31:32+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 21,
+  "alerts": 22,
   "confirmed_alerts": 2,
   "watch": 27,
-  "findings": 58
+  "findings": 59
  },
  "events": [
   {
@@ -301,6 +299,31 @@
    "confirmed": false,
    "id": "a23baefea14e",
    "title": "AI-enabled attack — Finance and banking"
+  },
+  {
+   "key": "AI-enabled attack|Crypto and digital assets|Israel",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Crypto and digital assets"
+   ],
+   "countries": [
+    "Israel"
+   ],
+   "first": "2026-12-16T22:01:39+00:00",
+   "findings": [
+    "securityaffairs:83b3eeba2171768c"
+   ],
+   "publishers": [
+    "Security Affairs"
+   ],
+   "last": "2026-12-16T22:01:39+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "bf31dc29d080",
+   "title": "AI-enabled attack — Crypto and digital assets, Israel"
   },
   {
    "key": "AI-enabled attack|Technology and SaaS|China",
@@ -1472,6 +1495,49 @@
    ],
    "countries": [],
    "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "securityaffairs:83b3eeba2171768c",
+   "source": "securityaffairs",
+   "source_name": "Security Affairs",
+   "tier": "news",
+   "publisher": "Security Affairs",
+   "publisher_country": null,
+   "language": null,
+   "title": "AI-powered attack reportedly breached US Justice Department exploiting NemesIIS flaw",
+   "url": "https://securityaffairs.com/205755/hacking/ai-powered-attack-reportedly-breached-us-justice-department-exploiting-nemesiis-flaw.html",
+   "published": "2026-12-16T22:01:39+00:00",
+   "retrieved": "2026-12-16T23:31:32+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted",
+    "AI-powered"
+   ],
+   "scale": [
+    "23 organizations",
+    "290 organizations",
+    "critical infrastructure",
+    "widespread"
+   ],
+   "industries": [
+    "Crypto and digital assets",
+    "Energy and utilities",
+    "Government and public sector"
+   ],
+   "countries": [
+    "Israel",
+    "United States"
+   ],
+   "country_codes": [
+    "IL",
+    "US"
+   ],
    "actors": []
   },
   {
