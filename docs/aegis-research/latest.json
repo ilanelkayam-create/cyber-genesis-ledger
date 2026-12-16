@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T18:59:12Z",
+ "generated": "2026-12-16T20:55:21Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,18 +9,15 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "ghsa:GHSA-v267-gpq6-pvhv",
-  "ghsa:GHSA-984c-w4rc-mv87"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
+  "guard": 104,
   "dlp": 14,
-  "pqc": 151,
+  "pqc": 154,
   "mail": 44,
   "deepfake": 54,
-  "detect": 63,
+  "detect": 62,
   "supply": 399,
   "crypto": 95
  },
@@ -9192,6 +9189,42 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.06728",
+   "source": "arxiv",
+   "title": "Benchmarking Stateful Post-Quantum Signatures Under Failover in Redundant Industrial Controllers",
+   "url": "https://arxiv.org/abs/2612.06728v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-16T20:55:21Z"
+  },
+  {
+   "id": "arxiv:2612.06716",
+   "source": "arxiv",
+   "title": "Beyond Signature Speed:Post-Quantum Attestation for Large-Scale PLC Deployments",
+   "url": "https://arxiv.org/abs/2612.06716v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-16T20:55:21Z"
+  },
+  {
+   "id": "arxiv:2612.06526",
+   "source": "arxiv",
+   "title": "Aggregate Hash-Based Signatures via Deterministic QUASI",
+   "url": "https://arxiv.org/abs/2612.06526v1",
+   "published": "2026-12-03",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-16T20:55:21Z"
+  },
   {
    "id": "arxiv:2612.06380",
    "source": "arxiv",
@@ -21763,43 +21796,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-07T05:32:55Z"
-  },
-  {
-   "id": "arxiv:2612.07401",
-   "source": "arxiv",
-   "title": "CouncilAttack: Red Teaming LLMs with a Deliberative Council over Fabricated Multi-Turn Dialogues",
-   "url": "https://arxiv.org/abs/2612.07401v1",
-   "published": "2026-12-04",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.07106",
-   "source": "arxiv",
-   "title": "ShiftShield: Detecting Jailbreak Attacks against Large Vision-Language Models via Monitoring Perception-to-Decision Safety Dynamics",
-   "url": "https://arxiv.org/abs/2612.07106v1",
-   "published": "2026-12-04",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06948",
-   "source": "arxiv",
-   "title": "SoK: Security Benchmarking for Autonomous AI Agents",
-   "url": "https://arxiv.org/abs/2612.06948v1",
-   "published": "2026-12-04",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-07T03:17:44Z"
   }
  ],
  "licences": {
@@ -21812,5 +21808,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a309b76ffcef21a3dabfa3a30fc06fa8658f57260863acd3d3bc7a28f080d7c5"
+ "digest": "0218df054b7ac2fe8efaecea7233f982a049746d9ee337aa7990ed4e2cf0bed0"
 }
