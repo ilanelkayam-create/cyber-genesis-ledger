@@ -1,16 +1,16 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T09:11:24Z",
+ "generated": "2026-12-16T11:01:51Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
- "errors": [],
+ "errors": [
+  "arxiv-guard: HTTP 429"
+ ],
  "new": [],
  "new_count": 0,
  "by_engine": {
@@ -18,8 +18,8 @@
   "dlp": 14,
   "pqc": 153,
   "mail": 44,
-  "deepfake": 55,
-  "detect": 62,
+  "deepfake": 54,
+  "detect": 63,
   "supply": 397,
   "crypto": 95
  },
@@ -9152,6 +9152,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.06885",
+   "source": "arxiv",
+   "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
+   "url": "https://arxiv.org/abs/2612.06885v1",
+   "published": "2026-12-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-16T11:01:51Z"
+  },
   {
    "id": "arxiv:2612.06898",
    "source": "arxiv",
@@ -21734,18 +21746,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06349",
-   "source": "arxiv",
-   "title": "Why Do Audio Deepfake Detectors Fail Out-of-Distribution? A Mechanistic Analysis Across Languages and Generators",
-   "url": "https://arxiv.org/abs/2612.06349v1",
-   "published": "2026-11-18",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-07T03:17:44Z"
   }
  ],
  "licences": {
@@ -21758,5 +21758,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ce972fb4b11dd2409dd3d1be346b0284b61d11e15760437ed2b69a3fa9acfcc7"
+ "digest": "13d8faffebe49394f35d51f7cc9bee2f7fc273814151cdbffb9dd075f39e4bfc"
 }
