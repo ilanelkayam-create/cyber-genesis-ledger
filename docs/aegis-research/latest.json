@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T02:56:15Z",
+ "generated": "2026-12-16T03:57:30Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,25 +10,18 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.23339",
-  "arxiv:2612.23265",
-  "arxiv:2612.23209",
-  "arxiv:2612.23098",
-  "arxiv:2612.23279",
-  "arxiv:2612.23104",
-  "arxiv:2612.23082",
-  "eprint:2025/859"
+  "arxiv:2612.23934"
  ],
- "new_count": 8,
+ "new_count": 1,
  "by_engine": {
-  "guard": 102,
-  "dlp": 14,
+  "guard": 101,
+  "dlp": 13,
   "pqc": 165,
   "mail": 44,
-  "deepfake": 54,
-  "detect": 62,
+  "deepfake": 53,
+  "detect": 63,
   "supply": 397,
-  "crypto": 89
+  "crypto": 88
  },
  "signals": {
   "ai_advisories": [
@@ -9160,6 +9153,78 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.23934",
+   "source": "arxiv",
+   "title": "An Agent-Assisted Modular Linux Malware Detection Platform Using YARA, eBPF, and Host Telemetry",
+   "url": "https://arxiv.org/abs/2612.23934v1",
+   "published": "2026-12-15",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
+   "id": "arxiv:2611.12252",
+   "source": "arxiv",
+   "title": "Lessons Not Learned: Why Cross-Chain Bridges Keep Losing Billions the Same Way",
+   "url": "https://arxiv.org/abs/2611.12252v1",
+   "published": "2026-11-09",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
+   "id": "arxiv:2611.05816",
+   "source": "arxiv",
+   "title": "GRIDSHIELD: Verifiable Grid Feasibility and Manipulation Resistance in Privacy-Preserving Peer-to-Peer Energy Trading",
+   "url": "https://arxiv.org/abs/2611.05816v1",
+   "published": "2026-11-04",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
+   "id": "arxiv:2611.04411",
+   "source": "arxiv",
+   "title": "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
+   "url": "https://arxiv.org/abs/2611.04411v2",
+   "published": "2026-11-03",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
+   "id": "arxiv:2611.01587",
+   "source": "arxiv",
+   "title": "Attack Patterns in Cross-chain Bridges: A Trust-based Empirical Analysis",
+   "url": "https://arxiv.org/abs/2611.01587v1",
+   "published": "2026-11-01",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
+   "id": "arxiv:2611.00587",
+   "source": "arxiv",
+   "title": "Price is Only the Symptom: Understanding and Analyzing Economic-State Manipulation Vulnerabilities in DeFi",
+   "url": "https://arxiv.org/abs/2611.00587v1",
+   "published": "2026-10-31",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T03:57:30Z"
+  },
+  {
    "id": "arxiv:2612.23339",
    "source": "arxiv",
    "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
@@ -10184,7 +10249,7 @@
    "id": "arxiv:2612.20888",
    "source": "arxiv",
    "title": "ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks?",
-   "url": "https://arxiv.org/abs/2612.20888v1",
+   "url": "https://arxiv.org/abs/2612.20888v2",
    "published": "2026-12-13",
    "engines": [
     "deepfake"
@@ -21666,81 +21731,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.20298",
-   "source": "arxiv",
-   "title": "Type-Confusion Security",
-   "url": "https://arxiv.org/abs/2611.20298v1",
-   "published": "2026-11-15",
-   "engines": [
-    "crypto",
-    "guard"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.17703",
-   "source": "arxiv",
-   "title": "iGRAIL: Blockchain-Based Generative Federated Learning for Trustworthy Healthcare Intelligence",
-   "url": "https://arxiv.org/abs/2611.17703v1",
-   "published": "2026-11-13",
-   "engines": [
-    "crypto",
-    "dlp"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.16065",
-   "source": "arxiv",
-   "title": "Tokenized Reward Systems for Federated Learning: The Privacy vs. Fairness Tradeoff",
-   "url": "https://arxiv.org/abs/2611.16065v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.15847",
-   "source": "arxiv",
-   "title": "SoK: Design Choices in Tendermint BFT Consensus",
-   "url": "https://arxiv.org/abs/2611.15847v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto",
-    "deepfake"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.14916",
-   "source": "arxiv",
-   "title": "CuEVM: Scaling Smart Contract Execution on GPUs",
-   "url": "https://arxiv.org/abs/2611.14916v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.12636",
-   "source": "arxiv",
-   "title": "BioBind: Binding Biometric Deduplication to Zero-Knowledge Authentication",
-   "url": "https://arxiv.org/abs/2611.12636v1",
-   "published": "2026-11-09",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21753,5 +21743,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6a8e86cc36c5592e4163af12fe95728581705c1876849387aceb7fa8249135ab"
+ "digest": "3120dab616611717df65418b39ef6732db5f1c79a85445ab143e0b9f3f81b3b2"
 }
