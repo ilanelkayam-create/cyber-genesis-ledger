@@ -1,28 +1,27 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T07:17:32Z",
+ "generated": "2026-12-16T09:11:24Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.24462",
-  "arxiv:2612.24681"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
   "pqc": 153,
   "mail": 44,
   "deepfake": 55,
-  "detect": 63,
+  "detect": 62,
   "supply": 397,
-  "crypto": 94
+  "crypto": 95
  },
  "signals": {
   "ai_advisories": [
@@ -9153,6 +9152,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.06898",
+   "source": "arxiv",
+   "title": "A Blockchain-Enabled Integrity Verification: A Framework for LHashMov Spatiotemporal Indexing",
+   "url": "https://arxiv.org/abs/2612.06898v1",
+   "published": "2026-12-04",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T09:11:24Z"
+  },
   {
    "id": "arxiv:2612.24462",
    "source": "arxiv",
@@ -21735,18 +21746,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06885",
-   "source": "arxiv",
-   "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
-   "url": "https://arxiv.org/abs/2612.06885v1",
-   "published": "2026-12-04",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-07T03:17:44Z"
   }
  ],
  "licences": {
@@ -21759,5 +21758,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "4a849aa017a85531a01561490e4a61838118fde3c1d856c09c272bf6e06803b8"
+ "digest": "ce972fb4b11dd2409dd3d1be346b0284b61d11e15760437ed2b69a3fa9acfcc7"
 }
