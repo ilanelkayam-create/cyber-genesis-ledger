@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T20:55:21Z",
+ "generated": "2026-12-16T22:48:57Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,8 +9,11 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2025/2097",
+  "eprint:2026/2938"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 104,
   "dlp": 14,
@@ -9189,6 +9192,29 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2025/2097",
+   "source": "eprint",
+   "title": "Hash-Based Blind (Multi)Signatures",
+   "url": "https://eprint.iacr.org/2025/2097",
+   "published": "Fri, 14 Nov 2025",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-16T22:48:57Z"
+  },
+  {
+   "id": "eprint:2026/2938",
+   "source": "eprint",
+   "title": "Post-Quantum Adaptive Multiparty NIKE",
+   "url": "https://eprint.iacr.org/2026/2938",
+   "published": "Wed, 18 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-16T22:48:57Z"
+  },
   {
    "id": "arxiv:2612.06728",
    "source": "arxiv",
@@ -21771,31 +21797,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-07T09:42:41Z"
-  },
-  {
-   "id": "arxiv:2612.07696",
-   "source": "arxiv",
-   "title": "Short Signature-Free Transactions in Byzantine Consensus",
-   "url": "https://arxiv.org/abs/2612.07696v1",
-   "published": "2026-12-04",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-07T05:32:55Z"
-  },
-  {
-   "id": "arxiv:2612.07544",
-   "source": "arxiv",
-   "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
-   "url": "https://arxiv.org/abs/2612.07544v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-07T05:32:55Z"
   }
  ],
  "licences": {
@@ -21808,5 +21809,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0218df054b7ac2fe8efaecea7233f982a049746d9ee337aa7990ed4e2cf0bed0"
+ "digest": "ff7ab251a98f0702ef354352a3e627b08be127e98b6af38d978212eb89a836fe"
 }
