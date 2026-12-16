@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-15T23:34:26Z",
+ "generated": "2026-12-16T02:56:15Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,18 +10,25 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2967"
+  "arxiv:2612.23339",
+  "arxiv:2612.23265",
+  "arxiv:2612.23209",
+  "arxiv:2612.23098",
+  "arxiv:2612.23279",
+  "arxiv:2612.23104",
+  "arxiv:2612.23082",
+  "eprint:2025/859"
  ],
- "new_count": 1,
+ "new_count": 8,
  "by_engine": {
-  "guard": 98,
+  "guard": 102,
   "dlp": 14,
-  "pqc": 164,
+  "pqc": 165,
   "mail": 44,
-  "deepfake": 52,
+  "deepfake": 54,
   "detect": 62,
-  "supply": 396,
-  "crypto": 97
+  "supply": 397,
+  "crypto": 89
  },
  "signals": {
   "ai_advisories": [
@@ -9153,6 +9160,101 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.23339",
+   "source": "arxiv",
+   "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
+   "url": "https://arxiv.org/abs/2612.23339v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23265",
+   "source": "arxiv",
+   "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
+   "url": "https://arxiv.org/abs/2612.23265v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23209",
+   "source": "arxiv",
+   "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+   "url": "https://arxiv.org/abs/2612.23209v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23098",
+   "source": "arxiv",
+   "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+   "url": "https://arxiv.org/abs/2612.23098v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23279",
+   "source": "arxiv",
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "url": "https://arxiv.org/abs/2612.23279v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23104",
+   "source": "arxiv",
+   "title": "The Deepfake Hydra: An empirical audit of open-weights deepfake models post-takedown",
+   "url": "https://arxiv.org/abs/2612.23104v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "arxiv:2612.23082",
+   "source": "arxiv",
+   "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
+   "url": "https://arxiv.org/abs/2612.23082v1",
+   "published": "2026-12-13",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
+   "id": "eprint:2025/859",
+   "source": "eprint",
+   "title": "On the Provable Dual Attack for LWE by Modulus Switching",
+   "url": "https://eprint.iacr.org/2025/859",
+   "published": "Thu, 15 May 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-16T02:56:15Z"
+  },
+  {
    "id": "eprint:2026/2967",
    "source": "eprint",
    "title": "MIKE for Beginners",
@@ -11538,7 +11640,7 @@
     "mail",
     "supply"
    ],
-   "query": "supply",
+   "query": "mail",
    "first_seen": "2026-12-13T03:02:31Z"
   },
   {
@@ -21639,102 +21741,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.12252",
-   "source": "arxiv",
-   "title": "Lessons Not Learned: Why Cross-Chain Bridges Keep Losing Billions the Same Way",
-   "url": "https://arxiv.org/abs/2611.12252v1",
-   "published": "2026-11-09",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.05816",
-   "source": "arxiv",
-   "title": "GRIDSHIELD: Verifiable Grid Feasibility and Manipulation Resistance in Privacy-Preserving Peer-to-Peer Energy Trading",
-   "url": "https://arxiv.org/abs/2611.05816v1",
-   "published": "2026-11-04",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.04411",
-   "source": "arxiv",
-   "title": "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
-   "url": "https://arxiv.org/abs/2611.04411v2",
-   "published": "2026-11-03",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.01587",
-   "source": "arxiv",
-   "title": "Attack Patterns in Cross-chain Bridges: A Trust-based Empirical Analysis",
-   "url": "https://arxiv.org/abs/2611.01587v1",
-   "published": "2026-11-01",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2611.00587",
-   "source": "arxiv",
-   "title": "Price is Only the Symptom: Understanding and Analyzing Economic-State Manipulation Vulnerabilities in DeFi",
-   "url": "https://arxiv.org/abs/2611.00587v1",
-   "published": "2026-10-31",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.41032",
-   "source": "arxiv",
-   "title": "An Incentive-Aligned Trust-Centric Coordination Layer for Heterogeneous Blockchain Interoperability",
-   "url": "https://arxiv.org/abs/2610.41032v1",
-   "published": "2026-10-29",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.39132",
-   "source": "arxiv",
-   "title": "DICE: Decentralized Incentive-driven Federated Learning for Efficient & Scalable Customization of Pretrained Models in Web3",
-   "url": "https://arxiv.org/abs/2610.39132v1",
-   "published": "2026-10-29",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
-  },
-  {
-   "id": "arxiv:2610.36866",
-   "source": "arxiv",
-   "title": "UniPCH: A Unified Framework for Cross-Chain Payments via Payment Channel Hubs",
-   "url": "https://arxiv.org/abs/2610.36866v2",
-   "published": "2026-10-27",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-05T09:10:38Z"
   }
  ],
  "licences": {
@@ -21747,5 +21753,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e429a4440c952eb4bd481e75202bcbe846f872f6ef023a26f7b56963b465d95b"
+ "digest": "6a8e86cc36c5592e4163af12fe95728581705c1876849387aceb7fa8249135ab"
 }
