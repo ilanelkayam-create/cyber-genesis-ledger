@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T16:56:48Z",
+ "generated": "2026-12-16T18:59:12Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,21 +10,61 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2024/1769"
+  "ghsa:GHSA-v267-gpq6-pvhv",
+  "ghsa:GHSA-984c-w4rc-mv87"
  ],
- "new_count": 1,
+ "new_count": 2,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 153,
+  "pqc": 151,
   "mail": 44,
   "deepfake": 54,
   "detect": 63,
-  "supply": 397,
+  "supply": 399,
   "crypto": 95
  },
  "signals": {
   "ai_advisories": [
+   {
+    "ghsa": "GHSA-v267-gpq6-pvhv",
+    "cve": "CVE-2026-59719",
+    "severity": "high",
+    "summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+    "published": "2026-12-16",
+    "cwes": [
+     "CWE-409"
+    ],
+    "vulnerable": [
+     {
+      "package": "vllm",
+      "ecosystem": "pip",
+      "range": "< 0.25.0",
+      "patched": "0.25.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
+   },
+   {
+    "ghsa": "GHSA-984c-w4rc-mv87",
+    "cve": "CVE-2026-59718",
+    "severity": "medium",
+    "summary": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+    "published": "2026-12-16",
+    "cwes": [
+     "CWE-400",
+     "CWE-770"
+    ],
+    "vulnerable": [
+     {
+      "package": "vllm",
+      "ecosystem": "pip",
+      "range": ">= 0.22.0, < 0.25.0",
+      "patched": "0.25.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87"
+   },
    {
     "ghsa": "GHSA-vmv4-587g-282m",
     "cve": "CVE-2026-140117",
@@ -9152,6 +9192,57 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.06380",
+   "source": "arxiv",
+   "title": "Robust Post-Quantum Watermarking for Diffusion Models Using Tree-Ring Latent Embedding",
+   "url": "https://arxiv.org/abs/2612.06380v1",
+   "published": "2026-12-03",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-16T18:59:12Z"
+  },
+  {
+   "id": "ghsa:GHSA-v267-gpq6-pvhv",
+   "source": "ghsa",
+   "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+   "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+   "published": "2026-12-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59719",
+   "cwes": [
+    "CWE-409"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-16T18:59:12Z"
+  },
+  {
+   "id": "ghsa:GHSA-984c-w4rc-mv87",
+   "source": "ghsa",
+   "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+   "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+   "published": "2026-12-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59718",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-16T18:59:12Z"
+  },
   {
    "id": "eprint:2024/1769",
    "source": "eprint",
@@ -21709,42 +21800,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06728",
-   "source": "arxiv",
-   "title": "Benchmarking Stateful Post-Quantum Signatures Under Failover in Redundant Industrial Controllers",
-   "url": "https://arxiv.org/abs/2612.06728v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06716",
-   "source": "arxiv",
-   "title": "Beyond Signature Speed:Post-Quantum Attestation for Large-Scale PLC Deployments",
-   "url": "https://arxiv.org/abs/2612.06716v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06526",
-   "source": "arxiv",
-   "title": "Aggregate Hash-Based Signatures via Deterministic QUASI",
-   "url": "https://arxiv.org/abs/2612.06526v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-07T03:17:44Z"
   }
  ],
  "licences": {
@@ -21757,5 +21812,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c47b712641848ea6cc1fa7d365b45f6981b484f8c2a5b70b00c74f478e87ee66"
+ "digest": "a309b76ffcef21a3dabfa3a30fc06fa8658f57260863acd3d3bc7a28f080d7c5"
 }
