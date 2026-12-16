@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-16T09:27:06+00:00",
+ "checked_at": "2026-12-16T10:24:15+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,8 +9,6 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "aiid",
-   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -22,8 +20,10 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
-  "issues": []
+  "new_findings": 2,
+  "issues": [
+   "opened #4"
+  ]
  },
  "rules": {
   "alert": "AI-or-quantum attack + scale phrase + named industry or country",
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 20 items",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,9 +182,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,19 +266,47 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T09:27:06+00:00",
-   "last_attempt": "2026-12-16T09:27:06+00:00",
+   "last_ok": "2026-12-16T10:24:15+00:00",
+   "last_attempt": "2026-12-16T10:24:15+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 20,
-  "confirmed_alerts": 1,
+  "alerts": 21,
+  "confirmed_alerts": 2,
   "watch": 26,
-  "findings": 55
+  "findings": 57
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Finance and banking|United States",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "first": "2026-12-16T09:34:00+00:00",
+   "findings": [
+    "bleepingcomputer:d151caade2fef17a",
+    "helpnetsecurity:1af573d5b7071ce1"
+   ],
+   "publishers": [
+    "BleepingComputer",
+    "Help Net Security"
+   ],
+   "last": "2026-12-16T09:45:54+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": true,
+   "id": "2a2994213658",
+   "title": "AI-enabled attack — Finance and banking, United States",
+   "issue": 4
+  },
   {
    "key": "AI-enabled attack|any sector|Germany",
    "kinds": [
@@ -1394,6 +1422,74 @@
   }
  ],
  "findings": [
+  {
+   "id": "helpnetsecurity:1af573d5b7071ce1",
+   "source": "helpnetsecurity",
+   "source_name": "Help Net Security",
+   "tier": "news",
+   "publisher": "Help Net Security",
+   "publisher_country": null,
+   "language": null,
+   "title": "Allstate blames AI-driven cyberattacks for widespread system outages",
+   "url": "https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/",
+   "published": "2026-12-16T09:45:54+00:00",
+   "retrieved": "2026-12-16T10:24:15+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-driven"
+   ],
+   "scale": [
+    "widespread"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "country_codes": [
+    "US"
+   ],
+   "actors": []
+  },
+  {
+   "id": "bleepingcomputer:d151caade2fef17a",
+   "source": "bleepingcomputer",
+   "source_name": "BleepingComputer",
+   "tier": "news",
+   "publisher": "BleepingComputer",
+   "publisher_country": null,
+   "language": null,
+   "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+   "published": "2026-12-16T09:34:00+00:00",
+   "retrieved": "2026-12-16T10:24:15+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-driven"
+   ],
+   "scale": [],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "country_codes": [
+    "US"
+   ],
+   "actors": []
+  },
   {
    "id": "darkreading:58af0d1ff798385e",
    "source": "darkreading",
