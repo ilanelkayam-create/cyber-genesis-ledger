@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-16T03:19:21+00:00",
+ "checked_at": "2026-12-16T04:51:45+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -22,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 4,
   "issues": []
  },
  "rules": {
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,17 +266,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-16T03:19:21+00:00",
-   "last_attempt": "2026-12-16T03:19:21+00:00",
+   "last_ok": "2026-12-16T04:51:45+00:00",
+   "last_attempt": "2026-12-16T04:51:45+00:00",
    "last_status": "not modified",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 18,
+  "alerts": 20,
   "confirmed_alerts": 1,
-  "watch": 24,
-  "findings": 51
+  "watch": 26,
+  "findings": 55
  },
  "events": [
   {
@@ -347,6 +347,52 @@
    "confirmed": false,
    "id": "4163820d9401",
    "title": "AI-enabled attack — Manufacturing, Germany"
+  },
+  {
+   "key": "AI-enabled attack|any sector|Singapore",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [
+    "Singapore"
+   ],
+   "first": "2026-12-15T00:00:00+00:00",
+   "findings": [
+    "aiid:0e19d9b57cfb450e"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-15T00:00:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "d761f34a79b0",
+   "title": "AI-enabled attack — Singapore"
+  },
+  {
+   "key": "AI-enabled attack|any sector|Greece",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [
+    "Greece"
+   ],
+   "first": "2026-12-15T00:00:00+00:00",
+   "findings": [
+    "aiid:836f82565e695093"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-15T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "ae402b974f6a",
+   "title": "AI-enabled attack — Greece"
   },
   {
    "key": "AI-enabled attack|Government and public sector|United States",
@@ -449,6 +495,56 @@
    "confirmed": false,
    "id": "8d4ec769258e",
    "title": "AI-enabled attack — Finance and banking, Australia"
+  },
+  {
+   "key": "AI-enabled attack|Energy and utilities|United States",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Energy and utilities"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "first": "2026-12-14T00:00:00+00:00",
+   "findings": [
+    "aiid:9877af2d1c3a5123"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-14T00:00:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "ffdd7247415d",
+   "title": "AI-enabled attack — Energy and utilities, United States"
+  },
+  {
+   "key": "AI-enabled attack|Energy and utilities|China",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Energy and utilities"
+   ],
+   "countries": [
+    "China"
+   ],
+   "first": "2026-12-14T00:00:00+00:00",
+   "findings": [
+    "aiid:41006210cec2545e"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-14T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "f3c9ebdd25c3",
+   "title": "AI-enabled attack — Energy and utilities, China"
   },
   {
    "key": "AI-enabled attack|Energy and utilities|Australia",
@@ -1403,6 +1499,70 @@
    "actors": []
   },
   {
+   "id": "aiid:0e19d9b57cfb450e",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Kazakhstan-linked hackers used AI agent to spy on Central Asian governments",
+   "url": "https://therecord.media/kazakhstan-hackers-central-asia",
+   "published": "2026-12-15T00:00:00+00:00",
+   "retrieved": "2026-12-16T04:51:45+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "used AI agent"
+   ],
+   "scale": [
+    "critical infrastructure"
+   ],
+   "industries": [],
+   "countries": [
+    "Singapore"
+   ],
+   "country_codes": [
+    "SG"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:836f82565e695093",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Greece tightens cybersecurity after major AI-assisted attack, concerns raised ahead of election year",
+   "url": "https://apnews.com/article/greece-cyberattack-security-ai-0e82fc4057e979e8eac8507888899074",
+   "published": "2026-12-15T00:00:00+00:00",
+   "retrieved": "2026-12-16T04:51:45+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted"
+   ],
+   "scale": [],
+   "industries": [],
+   "countries": [
+    "Greece"
+   ],
+   "country_codes": [
+    "GR"
+   ],
+   "actors": []
+  },
+  {
    "id": "darkreading:bee3b8a25342e7d4",
    "source": "darkreading",
    "source_name": "Dark Reading",
@@ -1583,6 +1743,79 @@
    "country_codes": [
     "AU",
     "NZ"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:9877af2d1c3a5123",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "US space, energy and patent agencies hit by new AI hacking wave, data shows",
+   "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+   "published": "2026-12-14T00:00:00+00:00",
+   "retrieved": "2026-12-16T04:51:45+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [
+    "wave of"
+   ],
+   "industries": [
+    "Energy and utilities",
+    "Government and public sector"
+   ],
+   "countries": [
+    "United States"
+   ],
+   "country_codes": [
+    "US"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:41006210cec2545e",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Department of Energy among 80 government sites hit by AI enabled cyberattack",
+   "url": "https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites",
+   "published": "2026-12-14T00:00:00+00:00",
+   "retrieved": "2026-12-16T04:51:45+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI enabled",
+    "AI-assisted"
+   ],
+   "scale": [],
+   "industries": [
+    "Energy and utilities",
+    "Government and public sector"
+   ],
+   "countries": [
+    "China",
+    "United States"
+   ],
+   "country_codes": [
+    "CN",
+    "US"
    ],
    "actors": []
   },
