@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T04:57:24Z",
+ "generated": "2026-12-16T07:17:32Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,23 +10,19 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.24715",
-  "arxiv:2612.24427",
-  "arxiv:2612.24374",
-  "arxiv:2612.23993",
-  "arxiv:2612.23802",
-  "eprint:2026/1630"
+  "arxiv:2612.24462",
+  "arxiv:2612.24681"
  ],
- "new_count": 6,
+ "new_count": 2,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 165,
+  "pqc": 153,
   "mail": 44,
-  "deepfake": 54,
+  "deepfake": 55,
   "detect": 63,
-  "supply": 396,
-  "crypto": 83
+  "supply": 397,
+  "crypto": 94
  },
  "signals": {
   "ai_advisories": [
@@ -9158,6 +9154,163 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.24462",
+   "source": "arxiv",
+   "title": "ConFD: Concept-Driven Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.24462v1",
+   "published": "2026-12-15",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2612.24681",
+   "source": "arxiv",
+   "title": "A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification",
+   "url": "https://arxiv.org/abs/2612.24681v1",
+   "published": "2026-12-15",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2612.05445",
+   "source": "arxiv",
+   "title": "CrossDID: Privacy-preserving and Accountable Cross-chain Decentralized Identity Management with Proactive Committees",
+   "url": "https://arxiv.org/abs/2612.05445v1",
+   "published": "2026-12-03",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2612.04147",
+   "source": "arxiv",
+   "title": "Assessing the Robustness of LLM-Based Oracles for Blockchain-Based Services",
+   "url": "https://arxiv.org/abs/2612.04147v1",
+   "published": "2026-12-02",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.39610",
+   "source": "arxiv",
+   "title": "Sunk Slippage Is Not a General Cost: A Structural Census of 901 DeFi Exploit Proofs-of-Concept",
+   "url": "https://arxiv.org/abs/2611.39610v1",
+   "published": "2026-11-29",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.38874",
+   "source": "arxiv",
+   "title": "Confidential Model Sharing Protocol for Distributed Transfer Learning and Blockchain-Governed Access",
+   "url": "https://arxiv.org/abs/2611.38874v1",
+   "published": "2026-11-28",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.37105",
+   "source": "arxiv",
+   "title": "LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale",
+   "url": "https://arxiv.org/abs/2611.37105v1",
+   "published": "2026-11-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.36952",
+   "source": "arxiv",
+   "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
+   "url": "https://arxiv.org/abs/2611.36952v1",
+   "published": "2026-11-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.35553",
+   "source": "arxiv",
+   "title": "Incentive-Driven Access Control Framework with Smart Contracts for Secure P2P Networks",
+   "url": "https://arxiv.org/abs/2611.35553v1",
+   "published": "2026-11-26",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.24659",
+   "source": "arxiv",
+   "title": "ChainIT Transaction Truth: Stablecoins, Web3 Wallets, and Multi-Rail Commerce. A Zero-Trust Control Plane for Verified Identity, Organizational Authority, Runtime Compliance, Secure Wallet Execution, and Immutable Settlement Evidence",
+   "url": "https://arxiv.org/abs/2611.24659v1",
+   "published": "2026-11-18",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.21932",
+   "source": "arxiv",
+   "title": "V2V Communications Using Blockchain-Enabled 6G Technology and Federated Learning",
+   "url": "https://arxiv.org/abs/2611.21932v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.21777",
+   "source": "arxiv",
+   "title": "LLMs as Validators for Cross-Chain Bridges: Evaluating Source-Level and Transaction-Level Attack Detection on Solana",
+   "url": "https://arxiv.org/abs/2611.21777v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
+   "id": "arxiv:2611.21480",
+   "source": "arxiv",
+   "title": "RESILAGENT: A Three-Pillar Architecture for Cyber-Physical Resilience in Electrical Power and Energy Systems",
+   "url": "https://arxiv.org/abs/2611.21480v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto",
+    "supply"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-16T07:17:32Z"
+  },
+  {
    "id": "arxiv:2612.24715",
    "source": "arxiv",
    "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
@@ -10437,7 +10590,7 @@
    "id": "arxiv:2611.41377",
    "source": "arxiv",
    "title": "When the Peg Breaks: Measuring and Containing Stablecoin Depeg Contagion in DeFi Systems",
-   "url": "https://arxiv.org/abs/2611.41377v2",
+   "url": "https://arxiv.org/abs/2611.41377v3",
    "published": "2026-11-30",
    "engines": [
     "crypto"
@@ -21594,150 +21747,6 @@
    ],
    "query": "detect",
    "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06898",
-   "source": "arxiv",
-   "title": "A Blockchain-Enabled Integrity Verification: A Framework for LHashMov Spatiotemporal Indexing",
-   "url": "https://arxiv.org/abs/2612.06898v1",
-   "published": "2026-12-04",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "eprint:2026/3177",
-   "source": "eprint",
-   "title": "A New Algebraic Attack on a Family of RSA-type Systems",
-   "url": "https://eprint.iacr.org/2026/3177",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/3175",
-   "source": "eprint",
-   "title": "Accountable Threshold Signatures with Proactive Refresh featuring Constant Size Public Keys",
-   "url": "https://eprint.iacr.org/2026/3175",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/3174",
-   "source": "eprint",
-   "title": "Improved Dixon Resultants: Applications to Poseidon",
-   "url": "https://eprint.iacr.org/2026/3174",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/3172",
-   "source": "eprint",
-   "title": "Group-based generalizations of the Learning with Errors problem",
-   "url": "https://eprint.iacr.org/2026/3172",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/3166",
-   "source": "eprint",
-   "title": "One for One: Single-Trace ML-KEM Key Recovery from a Known Answer Test",
-   "url": "https://eprint.iacr.org/2026/3166",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/3163",
-   "source": "eprint",
-   "title": "Order-MLWE: Effective Pairings and Direct Worst-Case Foundations",
-   "url": "https://eprint.iacr.org/2026/3163",
-   "published": "Wed, 02 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T01:38:14Z"
-  },
-  {
-   "id": "eprint:2026/847",
-   "source": "eprint",
-   "title": "Lattice Group Signatures, Revisited",
-   "url": "https://eprint.iacr.org/2026/847",
-   "published": "Thu, 30 Apr 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-06T15:01:51Z"
-  },
-  {
-   "id": "eprint:2026/083",
-   "source": "eprint",
-   "title": "Tag-Friendly Lattice Sampler and Applications",
-   "url": "https://eprint.iacr.org/2026/083",
-   "published": "Mon, 19 Jan 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-06T15:01:51Z"
-  },
-  {
-   "id": "eprint:2026/106",
-   "source": "eprint",
-   "title": "New Quantum Circuits for ECDLP: Breaking Prime Elliptic Curve Cryptography",
-   "url": "https://eprint.iacr.org/2026/106",
-   "published": "Fri, 23 Jan 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-06T15:01:51Z"
-  },
-  {
-   "id": "eprint:2024/1615",
-   "source": "eprint",
-   "title": "LeOPaRd: Towards Practical Post-Quantum Oblivious PRFs via 2HashDH Paradigm",
-   "url": "https://eprint.iacr.org/2024/1615",
-   "published": "Thu, 10 Oct 2024",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-06T15:01:51Z"
-  },
-  {
-   "id": "eprint:2025/1902",
-   "source": "eprint",
-   "title": "Multi-Party Functional Encryption (MPFE): A tool in the distributed and decentralized world",
-   "url": "https://eprint.iacr.org/2025/1902",
-   "published": "Sat, 11 Oct 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-05T17:06:05Z"
-  },
-  {
-   "id": "eprint:2026/2574",
-   "source": "eprint",
-   "title": "Optimal Traitor Tracing from Lattices: Collusion-Resistant and Publicly Traceable",
-   "url": "https://eprint.iacr.org/2026/2574",
-   "published": "Wed, 21 Oct 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-05T16:00:23Z"
   }
  ],
  "licences": {
@@ -21750,5 +21759,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2e2968b8b3666d493b60b1bc639324bf8221ad8600fbdad0d09e171ac21dbda6"
+ "digest": "4a849aa017a85531a01561490e4a61838118fde3c1d856c09c272bf6e06803b8"
 }
