@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T11:01:51Z",
+ "generated": "2026-12-16T16:56:48Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,11 +8,11 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429"
+ "errors": [],
+ "new": [
+  "eprint:2024/1769"
  ],
- "new": [],
- "new_count": 0,
+ "new_count": 1,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
@@ -9152,6 +9152,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2024/1769",
+   "source": "eprint",
+   "title": "A Closer Look at Falcon",
+   "url": "https://eprint.iacr.org/2024/1769",
+   "published": "Wed, 30 Oct 2024",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-16T16:56:48Z"
+  },
   {
    "id": "arxiv:2612.06885",
    "source": "arxiv",
@@ -21734,18 +21745,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-07T03:17:44Z"
-  },
-  {
-   "id": "arxiv:2612.06380",
-   "source": "arxiv",
-   "title": "Robust Post-Quantum Watermarking for Diffusion Models Using Tree-Ring Latent Embedding",
-   "url": "https://arxiv.org/abs/2612.06380v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-07T03:17:44Z"
   }
  ],
  "licences": {
@@ -21758,5 +21757,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "13d8faffebe49394f35d51f7cc9bee2f7fc273814151cdbffb9dd075f39e4bfc"
+ "digest": "c47b712641848ea6cc1fa7d365b45f6981b484f8c2a5b70b00c74f478e87ee66"
 }
