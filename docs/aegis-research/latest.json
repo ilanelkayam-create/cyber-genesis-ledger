@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T14:59:47Z",
+ "generated": "2026-12-17T16:56:57Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,8 +9,11 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/2178",
+  "eprint:2026/1067"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 104,
   "dlp": 13,
@@ -19,7 +22,7 @@
   "deepfake": 54,
   "detect": 62,
   "supply": 399,
-  "crypto": 96
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9189,6 +9192,29 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/2178",
+   "source": "eprint",
+   "title": "Breaking the Spell: Cryptanalysis of VDOO",
+   "url": "https://eprint.iacr.org/2026/2178",
+   "published": "Wed, 23 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T16:56:57Z"
+  },
+  {
+   "id": "eprint:2026/1067",
+   "source": "eprint",
+   "title": "GATOR: Group Action AdapTOR Signatures via MPC-in-the-Head",
+   "url": "https://eprint.iacr.org/2026/1067",
+   "published": "Wed, 27 May 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T16:56:57Z"
+  },
   {
    "id": "arxiv:2612.11588",
    "source": "arxiv",
@@ -21777,28 +21803,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3201",
-   "source": "eprint",
-   "title": "A Generalized Lattice Attack Against Some RSA Variants",
-   "url": "https://eprint.iacr.org/2026/3201",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3200",
-   "source": "eprint",
-   "title": "Improved quantum algorithm for factoring integers with Jacobi symbol",
-   "url": "https://eprint.iacr.org/2026/3200",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
   }
  ],
  "licences": {
@@ -21811,5 +21815,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f08f581cac4829c78b0fbf995446f9ef466a2745997bfdc85d60a5517c9b672c"
+ "digest": "bb51e2f828724c910be02935fbc0bd9c9d184770e5a8d60b9998211f2bf214fb"
 }
