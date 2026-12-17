@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T02:57:54Z",
+ "generated": "2026-12-17T07:18:04Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,23 +10,24 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.25601",
-  "arxiv:2612.25579",
-  "arxiv:2612.25451",
-  "arxiv:2612.25397",
-  "arxiv:2612.25659",
-  "arxiv:2612.25574"
+  "arxiv:2612.26127",
+  "arxiv:2612.26769",
+  "arxiv:2612.26575",
+  "arxiv:2612.25886",
+  "eprint:2026/3352",
+  "eprint:2026/3350",
+  "eprint:2026/3349"
  ],
- "new_count": 6,
+ "new_count": 7,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 151,
+  "pqc": 152,
   "mail": 44,
-  "deepfake": 55,
-  "detect": 61,
-  "supply": 399,
-  "crypto": 96
+  "deepfake": 52,
+  "detect": 62,
+  "supply": 398,
+  "crypto": 95
  },
  "signals": {
   "ai_advisories": [
@@ -9197,6 +9198,123 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.26127",
+   "source": "arxiv",
+   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+   "url": "https://arxiv.org/abs/2612.26127v1",
+   "published": "2026-12-16",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.26769",
+   "source": "arxiv",
+   "title": "Rethinking $\\mathsf{r}\\text{-}\\mathsf{PKP}$: a New Formulation for the Relaxed Permuted Kernel Problem",
+   "url": "https://arxiv.org/abs/2612.26769v1",
+   "published": "2026-12-16",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.26575",
+   "source": "arxiv",
+   "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
+   "url": "https://arxiv.org/abs/2612.26575v1",
+   "published": "2026-12-16",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.25886",
+   "source": "arxiv",
+   "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
+   "url": "https://arxiv.org/abs/2612.25886v1",
+   "published": "2026-12-16",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.09172",
+   "source": "arxiv",
+   "title": "Estimating Incremental Data Center Power Demand from Cryptographic Transitions",
+   "url": "https://arxiv.org/abs/2612.09172v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.08803",
+   "source": "arxiv",
+   "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
+   "url": "https://arxiv.org/abs/2612.08803v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "arxiv:2612.08243",
+   "source": "arxiv",
+   "title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+   "url": "https://arxiv.org/abs/2612.08243v1",
+   "published": "2026-12-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "eprint:2026/3352",
+   "source": "eprint",
+   "title": "Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards",
+   "url": "https://eprint.iacr.org/2026/3352",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "eprint:2026/3350",
+   "source": "eprint",
+   "title": "Chosen-Ciphertext Secure Flexible Broadcast Encryption",
+   "url": "https://eprint.iacr.org/2026/3350",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
+   "id": "eprint:2026/3349",
+   "source": "eprint",
+   "title": "AuTHENA: Verifiable Identity, Delegation, and Mandates for Autonomous AI Agents",
+   "url": "https://eprint.iacr.org/2026/3349",
+   "published": "Sun, 13 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T07:18:04Z"
+  },
+  {
    "id": "arxiv:2612.25601",
    "source": "arxiv",
    "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
@@ -9841,7 +9959,7 @@
    "id": "arxiv:2612.23209",
    "source": "arxiv",
    "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
-   "url": "https://arxiv.org/abs/2612.23209v1",
+   "url": "https://arxiv.org/abs/2612.23209v2",
    "published": "2026-12-14",
    "engines": [
     "guard"
@@ -21246,7 +21364,7 @@
    "id": "arxiv:2612.12436",
    "source": "arxiv",
    "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
-   "url": "https://arxiv.org/abs/2612.12436v2",
+   "url": "https://arxiv.org/abs/2612.12436v3",
    "published": "2026-12-08",
    "engines": [
     "guard"
@@ -21684,128 +21802,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09306",
-   "source": "arxiv",
-   "title": "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
-   "url": "https://arxiv.org/abs/2612.09306v1",
-   "published": "2026-12-06",
-   "engines": [
-    "deepfake",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.10319",
-   "source": "arxiv",
-   "title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
-   "url": "https://arxiv.org/abs/2612.10319v1",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09780",
-   "source": "arxiv",
-   "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
-   "url": "https://arxiv.org/abs/2612.09780v1",
-   "published": "2026-12-06",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09285",
-   "source": "arxiv",
-   "title": "Post-Quantum Encrypted Databases: The Case for Horizon-Partitioned Secure Data Management",
-   "url": "https://arxiv.org/abs/2612.09285v1",
-   "published": "2026-12-06",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09245",
-   "source": "arxiv",
-   "title": "AdaptivePQC: Human-centered adaptive cryptographic discovery for trustworthy post-quantum readiness assessment in cyber-physical systems",
-   "url": "https://arxiv.org/abs/2612.09245v1",
-   "published": "2026-12-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2611.33413",
-   "source": "arxiv",
-   "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
-   "url": "https://arxiv.org/abs/2611.33413v1",
-   "published": "2026-11-24",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.10275",
-   "source": "arxiv",
-   "title": "One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning",
-   "url": "https://arxiv.org/abs/2612.10275v1",
-   "published": "2026-12-07",
-   "engines": [
-    "deepfake",
-    "pqc"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09263",
-   "source": "arxiv",
-   "title": "SoK: The Practical Robustness Frontier: Cost-Aware Vulnerability Analysis for Deepfake Detectors",
-   "url": "https://arxiv.org/abs/2612.09263v1",
-   "published": "2026-12-06",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.10049",
-   "source": "arxiv",
-   "title": "Self-Activating LLM Backdoors",
-   "url": "https://arxiv.org/abs/2612.10049v1",
-   "published": "2026-12-06",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "eprint:2026/1689",
-   "source": "eprint",
-   "title": "A Hybrid Post-Quantum Encryption Architecture with Self-Hosted Key Management for SME Cloud Data Protection",
-   "url": "https://eprint.iacr.org/2026/1689",
-   "published": "Fri, 14 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-08T05:22:10Z"
   }
  ],
  "licences": {
@@ -21818,5 +21814,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "463d0391f7f241146f847d358fa3650d05eb5992ab15a77c9dfc09bd7b553ae2"
+ "digest": "7f9a3c27c849b6fc67eaf840f94874143135342f5d9ff1dc55599b5f1c61587c"
 }
