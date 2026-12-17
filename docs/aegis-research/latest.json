@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T01:18:29Z",
+ "generated": "2026-12-17T02:57:54Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,15 +9,22 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "arxiv:2612.25601",
+  "arxiv:2612.25579",
+  "arxiv:2612.25451",
+  "arxiv:2612.25397",
+  "arxiv:2612.25659",
+  "arxiv:2612.25574"
+ ],
+ "new_count": 6,
  "by_engine": {
-  "guard": 104,
+  "guard": 107,
   "dlp": 14,
-  "pqc": 154,
+  "pqc": 151,
   "mail": 44,
-  "deepfake": 54,
-  "detect": 62,
+  "deepfake": 55,
+  "detect": 61,
   "supply": 399,
   "crypto": 96
  },
@@ -9189,6 +9196,78 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.25601",
+   "source": "arxiv",
+   "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+   "url": "https://arxiv.org/abs/2612.25601v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
+  {
+   "id": "arxiv:2612.25579",
+   "source": "arxiv",
+   "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+   "url": "https://arxiv.org/abs/2612.25579v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
+  {
+   "id": "arxiv:2612.25451",
+   "source": "arxiv",
+   "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+   "url": "https://arxiv.org/abs/2612.25451v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
+  {
+   "id": "arxiv:2612.25397",
+   "source": "arxiv",
+   "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
+   "url": "https://arxiv.org/abs/2612.25397v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
+  {
+   "id": "arxiv:2612.25659",
+   "source": "arxiv",
+   "title": "HPPK KEM and the Lattice Reconstitution Attack",
+   "url": "https://arxiv.org/abs/2612.25659v1",
+   "published": "2026-12-16",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
+  {
+   "id": "arxiv:2612.25574",
+   "source": "arxiv",
+   "title": "Deepfake Speech Detection in German: The Effects of Bona Fide Speech Sources and Synthesis Methods",
+   "url": "https://arxiv.org/abs/2612.25574v1",
+   "published": "2026-12-15",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-17T02:57:54Z"
+  },
   {
    "id": "arxiv:2612.07696",
    "source": "arxiv",
@@ -21727,76 +21806,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "eprint:2026/575",
-   "source": "eprint",
-   "title": "RoKoko: Lattice-based Succinct Arguments, a Committed Refinement",
-   "url": "https://eprint.iacr.org/2026/575",
-   "published": "Mon, 23 Mar 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09027",
-   "source": "arxiv",
-   "title": "Sentinel: Vetting Agent Skills at the NLIP Tool Boundary",
-   "url": "https://arxiv.org/abs/2612.09027v1",
-   "published": "2026-12-05",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T03:18:32Z"
-  },
-  {
-   "id": "arxiv:2612.09172",
-   "source": "arxiv",
-   "title": "Estimating Incremental Data Center Power Demand from Cryptographic Transitions",
-   "url": "https://arxiv.org/abs/2612.09172v1",
-   "published": "2026-12-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T03:18:32Z"
-  },
-  {
-   "id": "arxiv:2612.08803",
-   "source": "arxiv",
-   "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
-   "url": "https://arxiv.org/abs/2612.08803v1",
-   "published": "2026-12-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T03:18:32Z"
-  },
-  {
-   "id": "arxiv:2612.08243",
-   "source": "arxiv",
-   "title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
-   "url": "https://arxiv.org/abs/2612.08243v1",
-   "published": "2026-12-04",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-08T03:18:32Z"
-  },
-  {
-   "id": "eprint:2026/3182",
-   "source": "eprint",
-   "title": "Combining Securely Is Hard: Understanding Security Risks in Hybrid Post-Quantum KEM Implementations",
-   "url": "https://eprint.iacr.org/2026/3182",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-08T01:37:40Z"
   }
  ],
  "licences": {
@@ -21809,5 +21818,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2483f385b808c1dfc4a354a91a707db23644bfcf535a4a5f61d933411342c4f5"
+ "digest": "463d0391f7f241146f847d358fa3650d05eb5992ab15a77c9dfc09bd7b553ae2"
 }
