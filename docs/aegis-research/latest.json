@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T07:18:04Z",
+ "generated": "2026-12-17T09:03:16Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,24 +9,16 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.26127",
-  "arxiv:2612.26769",
-  "arxiv:2612.26575",
-  "arxiv:2612.25886",
-  "eprint:2026/3352",
-  "eprint:2026/3350",
-  "eprint:2026/3349"
- ],
- "new_count": 7,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
-  "dlp": 14,
-  "pqc": 152,
-  "mail": 44,
-  "deepfake": 52,
+  "guard": 104,
+  "dlp": 13,
+  "pqc": 155,
+  "mail": 43,
+  "deepfake": 53,
   "detect": 62,
-  "supply": 398,
+  "supply": 399,
   "crypto": 95
  },
  "signals": {
@@ -9197,6 +9189,104 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.10319",
+   "source": "arxiv",
+   "title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
+   "url": "https://arxiv.org/abs/2612.10319v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.09780",
+   "source": "arxiv",
+   "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.09780v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.09285",
+   "source": "arxiv",
+   "title": "Post-Quantum Encrypted Databases: The Case for Horizon-Partitioned Secure Data Management",
+   "url": "https://arxiv.org/abs/2612.09285v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.09245",
+   "source": "arxiv",
+   "title": "AdaptivePQC: Human-centered adaptive cryptographic discovery for trustworthy post-quantum readiness assessment in cyber-physical systems",
+   "url": "https://arxiv.org/abs/2612.09245v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.10275",
+   "source": "arxiv",
+   "title": "One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning",
+   "url": "https://arxiv.org/abs/2612.10275v1",
+   "published": "2026-12-07",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.09263",
+   "source": "arxiv",
+   "title": "SoK: The Practical Robustness Frontier: Cost-Aware Vulnerability Analysis for Deepfake Detectors",
+   "url": "https://arxiv.org/abs/2612.09263v1",
+   "published": "2026-12-06",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2612.10049",
+   "source": "arxiv",
+   "title": "Self-Activating LLM Backdoors",
+   "url": "https://arxiv.org/abs/2612.10049v1",
+   "published": "2026-12-06",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
+  {
+   "id": "arxiv:2611.33413",
+   "source": "arxiv",
+   "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
+   "url": "https://arxiv.org/abs/2611.33413v1",
+   "published": "2026-11-24",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-17T09:03:16Z"
+  },
   {
    "id": "arxiv:2612.26127",
    "source": "arxiv",
@@ -21704,104 +21794,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.11354",
-   "source": "arxiv",
-   "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
-   "url": "https://arxiv.org/abs/2612.11354v2",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.11211",
-   "source": "arxiv",
-   "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
-   "url": "https://arxiv.org/abs/2612.11211v1",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.10400",
-   "source": "arxiv",
-   "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
-   "url": "https://arxiv.org/abs/2612.10400v1",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.10455",
-   "source": "arxiv",
-   "title": "Who Is AI Singing As? Singer-Timbre Misuse Detection in AI Music",
-   "url": "https://arxiv.org/abs/2612.10455v1",
-   "published": "2026-12-07",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.10624",
-   "source": "arxiv",
-   "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
-   "url": "https://arxiv.org/abs/2612.10624v1",
-   "published": "2026-12-07",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.10316",
-   "source": "arxiv",
-   "title": "Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models",
-   "url": "https://arxiv.org/abs/2612.10316v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09713",
-   "source": "arxiv",
-   "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
-   "url": "https://arxiv.org/abs/2612.09713v2",
-   "published": "2026-12-06",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T05:22:10Z"
-  },
-  {
-   "id": "arxiv:2612.09322",
-   "source": "arxiv",
-   "title": "Hardening Single Sign-On for a Multi-Tenant, Multi-Product Financial Platform: Proof-Bound Grants, Tenant-Scoped Handoff, and Step-Up Access for AI Agents",
-   "url": "https://arxiv.org/abs/2612.09322v1",
-   "published": "2026-12-06",
-   "engines": [
-    "guard",
-    "mail"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T05:22:10Z"
   }
  ],
  "licences": {
@@ -21814,5 +21806,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "7f9a3c27c849b6fc67eaf840f94874143135342f5d9ff1dc55599b5f1c61587c"
+ "digest": "948d76a7710b8ee8bf0f3202b4c87c35f199045b0406335be902350d8cdf3754"
 }
