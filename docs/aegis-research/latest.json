@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T09:03:16Z",
+ "generated": "2026-12-17T10:56:16Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,14 +12,14 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 104,
+  "guard": 100,
   "dlp": 13,
-  "pqc": 155,
+  "pqc": 157,
   "mail": 43,
-  "deepfake": 53,
+  "deepfake": 54,
   "detect": 62,
   "supply": 399,
-  "crypto": 95
+  "crypto": 96
  },
  "signals": {
   "ai_advisories": [
@@ -9189,6 +9189,66 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.11354",
+   "source": "arxiv",
+   "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
+   "url": "https://arxiv.org/abs/2612.11354v2",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T10:56:16Z"
+  },
+  {
+   "id": "arxiv:2612.11211",
+   "source": "arxiv",
+   "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
+   "url": "https://arxiv.org/abs/2612.11211v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T10:56:16Z"
+  },
+  {
+   "id": "arxiv:2612.10400",
+   "source": "arxiv",
+   "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
+   "url": "https://arxiv.org/abs/2612.10400v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T10:56:16Z"
+  },
+  {
+   "id": "arxiv:2612.10455",
+   "source": "arxiv",
+   "title": "Who Is AI Singing As? Singer-Timbre Misuse Detection in AI Music",
+   "url": "https://arxiv.org/abs/2612.10455v1",
+   "published": "2026-12-07",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-17T10:56:16Z"
+  },
+  {
+   "id": "arxiv:2612.10624",
+   "source": "arxiv",
+   "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
+   "url": "https://arxiv.org/abs/2612.10624v1",
+   "published": "2026-12-07",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-17T10:56:16Z"
+  },
   {
    "id": "arxiv:2612.10319",
    "source": "arxiv",
@@ -21735,65 +21795,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-08T11:15:48Z"
-  },
-  {
-   "id": "eprint:2025/436",
-   "source": "eprint",
-   "title": "The Algebraic One-More MISIS Problem and Applications to Threshold Signatures",
-   "url": "https://eprint.iacr.org/2025/436",
-   "published": "Thu, 06 Mar 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-08T11:15:48Z"
-  },
-  {
-   "id": "arxiv:2612.11370",
-   "source": "arxiv",
-   "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
-   "url": "https://arxiv.org/abs/2612.11370v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.11264",
-   "source": "arxiv",
-   "title": "Unguided Automatic Jailbreaking",
-   "url": "https://arxiv.org/abs/2612.11264v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.11013",
-   "source": "arxiv",
-   "title": "NXDirection: Bringing the NX-bit to the Residual Stream",
-   "url": "https://arxiv.org/abs/2612.11013v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T07:40:06Z"
-  },
-  {
-   "id": "arxiv:2612.10967",
-   "source": "arxiv",
-   "title": "HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation",
-   "url": "https://arxiv.org/abs/2612.10967v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T07:40:06Z"
   }
  ],
  "licences": {
@@ -21806,5 +21807,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "948d76a7710b8ee8bf0f3202b4c87c35f199045b0406335be902350d8cdf3754"
+ "digest": "0883087f995f59be6f02152c87f589cb7e5d17919afb7572050b4fb0b56f3635"
 }
