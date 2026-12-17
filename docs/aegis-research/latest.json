@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-16T22:48:57Z",
+ "generated": "2026-12-17T01:18:29Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,11 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2025/2097",
-  "eprint:2026/2938"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 104,
   "dlp": 14,
@@ -22,7 +19,7 @@
   "deepfake": 54,
   "detect": 62,
   "supply": 399,
-  "crypto": 95
+  "crypto": 96
  },
  "signals": {
   "ai_advisories": [
@@ -9192,6 +9189,31 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.07696",
+   "source": "arxiv",
+   "title": "Short Signature-Free Transactions in Byzantine Consensus",
+   "url": "https://arxiv.org/abs/2612.07696v1",
+   "published": "2026-12-04",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-17T01:18:29Z"
+  },
+  {
+   "id": "arxiv:2612.07544",
+   "source": "arxiv",
+   "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.07544v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-17T01:18:29Z"
+  },
   {
    "id": "eprint:2025/2097",
    "source": "eprint",
@@ -21775,28 +21797,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-08T01:37:40Z"
-  },
-  {
-   "id": "eprint:2026/1854",
-   "source": "eprint",
-   "title": "Distributed Key Generation for NTRU",
-   "url": "https://eprint.iacr.org/2026/1854",
-   "published": "Tue, 01 Sep 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T09:42:41Z"
-  },
-  {
-   "id": "eprint:2026/1720",
-   "source": "eprint",
-   "title": "Improved Polynomial-Memory Algorithms via Nested Collision Search: Applications to Small Max-Norm LWE and Subset-Sum",
-   "url": "https://eprint.iacr.org/2026/1720",
-   "published": "Tue, 18 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-07T09:42:41Z"
   }
  ],
  "licences": {
@@ -21809,5 +21809,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ff7ab251a98f0702ef354352a3e627b08be127e98b6af38d978212eb89a836fe"
+ "digest": "2483f385b808c1dfc4a354a91a707db23644bfcf535a4a5f61d933411342c4f5"
 }
