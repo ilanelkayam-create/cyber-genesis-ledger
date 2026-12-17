@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T13:15:02Z",
+ "generated": "2026-12-17T14:59:47Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,15 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/1605"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 103,
-  "dlp": 12,
-  "pqc": 154,
+  "guard": 104,
+  "dlp": 13,
+  "pqc": 153,
   "mail": 43,
   "deepfake": 54,
-  "detect": 61,
+  "detect": 62,
   "supply": 399,
   "crypto": 96
  },
@@ -9191,6 +9189,20 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.11588",
+   "source": "arxiv",
+   "title": "Obfuscation as the Next Stage of Prompt Injections",
+   "url": "https://arxiv.org/abs/2612.11588v1",
+   "published": "2026-12-07",
+   "engines": [
+    "detect",
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T14:59:47Z"
+  },
   {
    "id": "arxiv:2612.11370",
    "source": "arxiv",
@@ -21787,17 +21799,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3199",
-   "source": "eprint",
-   "title": "Aggregate Hash-Based Signatures via Deterministic QUASI",
-   "url": "https://eprint.iacr.org/2026/3199",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
   }
  ],
  "licences": {
@@ -21810,5 +21811,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f7bc317de859620a3fdd8815a2a2a297c861d7b145dda55b8d92e2b8ad016a06"
+ "digest": "f08f581cac4829c78b0fbf995446f9ef466a2745997bfdc85d60a5517c9b672c"
 }
