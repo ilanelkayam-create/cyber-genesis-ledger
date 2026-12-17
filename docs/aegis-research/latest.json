@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T10:56:16Z",
+ "generated": "2026-12-17T13:15:02Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,15 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1605"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 100,
-  "dlp": 13,
-  "pqc": 157,
+  "guard": 103,
+  "dlp": 12,
+  "pqc": 154,
   "mail": 43,
   "deepfake": 54,
-  "detect": 62,
+  "detect": 61,
   "supply": 399,
   "crypto": 96
  },
@@ -9189,6 +9191,65 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.11370",
+   "source": "arxiv",
+   "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
+   "url": "https://arxiv.org/abs/2612.11370v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T13:15:02Z"
+  },
+  {
+   "id": "arxiv:2612.11264",
+   "source": "arxiv",
+   "title": "Unguided Automatic Jailbreaking",
+   "url": "https://arxiv.org/abs/2612.11264v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T13:15:02Z"
+  },
+  {
+   "id": "arxiv:2612.11013",
+   "source": "arxiv",
+   "title": "NXDirection: Bringing the NX-bit to the Residual Stream",
+   "url": "https://arxiv.org/abs/2612.11013v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T13:15:02Z"
+  },
+  {
+   "id": "arxiv:2612.10967",
+   "source": "arxiv",
+   "title": "HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation",
+   "url": "https://arxiv.org/abs/2612.10967v1",
+   "published": "2026-12-07",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-17T13:15:02Z"
+  },
+  {
+   "id": "eprint:2026/1605",
+   "source": "eprint",
+   "title": "UC, Categorically: Rigorous Diagrammatic Proofs",
+   "url": "https://eprint.iacr.org/2026/1605",
+   "published": "Tue, 04 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T13:15:02Z"
+  },
   {
    "id": "arxiv:2612.11354",
    "source": "arxiv",
@@ -21737,64 +21798,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3195",
-   "source": "eprint",
-   "title": "Enriching Standardized Lattice Signatures, Generically",
-   "url": "https://eprint.iacr.org/2026/3195",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3194",
-   "source": "eprint",
-   "title": "Cryptanalysis for Adaptive Learning with Errors Problem",
-   "url": "https://eprint.iacr.org/2026/3194",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3192",
-   "source": "eprint",
-   "title": "Peregrine: Practical MPC-Friendly Post-Quantum Signatures with Falcon Verification",
-   "url": "https://eprint.iacr.org/2026/3192",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3185",
-   "source": "eprint",
-   "title": "Security of a Repaired SDitH v3 Family in the Quantum Random-Oracle and Ideal-Cipher Models",
-   "url": "https://eprint.iacr.org/2026/3185",
-   "published": "Thu, 03 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-08T21:08:03Z"
-  },
-  {
-   "id": "arxiv:2612.11588",
-   "source": "arxiv",
-   "title": "Obfuscation as the Next Stage of Prompt Injections",
-   "url": "https://arxiv.org/abs/2612.11588v1",
-   "published": "2026-12-07",
-   "engines": [
-    "detect",
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-08T11:15:48Z"
   }
  ],
  "licences": {
@@ -21807,5 +21810,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0883087f995f59be6f02152c87f589cb7e5d17919afb7572050b4fb0b56f3635"
+ "digest": "f7bc317de859620a3fdd8815a2a2a297c861d7b145dda55b8d92e2b8ad016a06"
 }
