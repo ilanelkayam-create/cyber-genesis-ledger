@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T16:56:57Z",
+ "generated": "2026-12-17T19:00:00Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,10 +10,9 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/2178",
-  "eprint:2026/1067"
+  "eprint:2026/1348"
  ],
- "new_count": 2,
+ "new_count": 1,
  "by_engine": {
   "guard": 104,
   "dlp": 13,
@@ -9192,6 +9191,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/1348",
+   "source": "eprint",
+   "title": "On Canonical Liftings, Group Actions, and Linkable Ring Signatures",
+   "url": "https://eprint.iacr.org/2026/1348",
+   "published": "Tue, 30 Jun 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-17T19:00:00Z"
+  },
   {
    "id": "eprint:2026/2178",
    "source": "eprint",
@@ -21792,17 +21802,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3207",
-   "source": "eprint",
-   "title": "Low-memory and Faster SNOVA on ARM Cortex-M4",
-   "url": "https://eprint.iacr.org/2026/3207",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
   }
  ],
  "licences": {
@@ -21815,5 +21814,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "bb51e2f828724c910be02935fbc0bd9c9d184770e5a8d60b9998211f2bf214fb"
+ "digest": "703f47127d1871f275d2826719b98eb69d0dc474ebe85eb7ac9aa30ee05cbc43"
 }
