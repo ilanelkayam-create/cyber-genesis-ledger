@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T16:51:40Z",
+ "generated": "2026-12-18T19:02:52Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,19 +8,28 @@
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [
-  "ghsa:GHSA-gqch-g4w5-7qcw"
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: HTTP 429",
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-mail: HTTP 429",
+  "arxiv-detect: HTTP 429",
+  "arxiv-supply: HTTP 429",
+  "arxiv-crypto: HTTP 429"
  ],
- "new_count": 1,
+ "new": [
+  "ghsa:GHSA-r4wp-gg33-whwg",
+  "eprint:2026/1708"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 147,
+  "pqc": 146,
   "mail": 43,
   "deepfake": 56,
   "detect": 62,
-  "supply": 398,
+  "supply": 399,
   "crypto": 99
  },
  "signals": {
@@ -7269,6 +7278,25 @@
     "url": "https://github.com/advisories/GHSA-x99g-8v8j-25j2"
    },
    {
+    "ghsa": "GHSA-r4wp-gg33-whwg",
+    "cve": "CVE-2026-5530",
+    "severity": "medium",
+    "summary": "Ollama Model Pull API server-side request forgery",
+    "published": "2026-04-05",
+    "cwes": [
+     "CWE-918"
+    ],
+    "vulnerable": [
+     {
+      "package": "github.com/ollama/ollama",
+      "ecosystem": "go",
+      "range": ">= 0.18.0, <= 0.18.1",
+      "patched": null
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-r4wp-gg33-whwg"
+   },
+   {
     "ghsa": "GHSA-xw59-hvm2-8pj6",
     "cve": "CVE-2026-34742",
     "severity": "high",
@@ -9210,6 +9238,36 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-r4wp-gg33-whwg",
+   "source": "ghsa",
+   "title": "Ollama Model Pull API server-side request forgery",
+   "url": "https://github.com/advisories/GHSA-r4wp-gg33-whwg",
+   "published": "2026-04-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-5530",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-18T19:02:52Z"
+  },
+  {
+   "id": "eprint:2026/1708",
+   "source": "eprint",
+   "title": "Prepared Episodes for Short Online Hash Based Signatures",
+   "url": "https://eprint.iacr.org/2026/1708",
+   "published": "Mon, 17 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T19:02:52Z"
+  },
   {
    "id": "arxiv:2612.14330",
    "source": "arxiv",
@@ -21812,28 +21870,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-10T10:57:41Z"
-  },
-  {
-   "id": "eprint:2026/2894",
-   "source": "eprint",
-   "title": "BMuSig-L: Blind Multi-Signature from Lattice",
-   "url": "https://eprint.iacr.org/2026/2894",
-   "published": "Sat, 14 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-10T08:21:58Z"
-  },
-  {
-   "id": "eprint:2026/1098",
-   "source": "eprint",
-   "title": "A gentle introduction to lattice-based cryptography",
-   "url": "https://eprint.iacr.org/2026/1098",
-   "published": "Fri, 29 May 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-10T08:21:58Z"
   }
  ],
  "licences": {
@@ -21846,5 +21882,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "63f9f68823af61c2afd5bbbc29a383300a9c6ce59ec6e4fea25146029fcd0728"
+ "digest": "533568b805d5c2ab3474fbec9e447a30516c28fdbd60d07b74a879738a6108e2"
 }
