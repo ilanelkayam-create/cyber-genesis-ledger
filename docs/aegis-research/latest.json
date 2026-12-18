@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T14:58:25Z",
+ "generated": "2026-12-18T16:51:40Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,13 +10,13 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/1722"
+  "ghsa:GHSA-gqch-g4w5-7qcw"
  ],
  "new_count": 1,
  "by_engine": {
   "guard": 107,
-  "dlp": 13,
-  "pqc": 146,
+  "dlp": 14,
+  "pqc": 147,
   "mail": 43,
   "deepfake": 56,
   "detect": 62,
@@ -3224,6 +3224,25 @@
      }
     ],
     "url": "https://github.com/advisories/GHSA-7gwp-5pfp-969j"
+   },
+   {
+    "ghsa": "GHSA-gqch-g4w5-7qcw",
+    "cve": "CVE-2026-69148",
+    "severity": "high",
+    "summary": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+    "published": "2026-08-17",
+    "cwes": [
+     "CWE-862"
+    ],
+    "vulnerable": [
+     {
+      "package": "mlflow",
+      "ecosystem": "pip",
+      "range": "< 3.15.0",
+      "patched": "3.15.0"
+     }
+    ],
+    "url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw"
    },
    {
     "ghsa": "GHSA-87x5-vmc3-756j",
@@ -9191,6 +9210,75 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.14330",
+   "source": "arxiv",
+   "title": "Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing",
+   "url": "https://arxiv.org/abs/2612.14330v1",
+   "published": "2026-12-09",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T16:51:40Z"
+  },
+  {
+   "id": "arxiv:2612.14289",
+   "source": "arxiv",
+   "title": "Agentic AI Systems as Digital Insiders: The MA-STITM Framework for Multi-Agent Insider Threat Detection and Control",
+   "url": "https://arxiv.org/abs/2612.14289v1",
+   "published": "2026-12-09",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T16:51:40Z"
+  },
+  {
+   "id": "arxiv:2612.14080",
+   "source": "arxiv",
+   "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
+   "url": "https://arxiv.org/abs/2612.14080v2",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T16:51:40Z"
+  },
+  {
+   "id": "arxiv:2612.14665",
+   "source": "arxiv",
+   "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
+   "url": "https://arxiv.org/abs/2612.14665v1",
+   "published": "2026-12-09",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-18T16:51:40Z"
+  },
+  {
+   "id": "ghsa:GHSA-gqch-g4w5-7qcw",
+   "source": "ghsa",
+   "title": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+   "url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw",
+   "published": "2026-08-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69148",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-18T16:51:40Z"
+  },
   {
    "id": "arxiv:2612.14013",
    "source": "arxiv",
@@ -21746,66 +21834,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-10T08:21:58Z"
-  },
-  {
-   "id": "arxiv:2612.15274",
-   "source": "arxiv",
-   "title": "Authorizing Agent Tool Calls on Clean Model State",
-   "url": "https://arxiv.org/abs/2612.15274v1",
-   "published": "2026-12-09",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T05:59:38Z"
-  },
-  {
-   "id": "arxiv:2612.15167",
-   "source": "arxiv",
-   "title": "Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents",
-   "url": "https://arxiv.org/abs/2612.15167v1",
-   "published": "2026-12-09",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T05:59:38Z"
-  },
-  {
-   "id": "arxiv:2612.10582",
-   "source": "arxiv",
-   "title": "What You Scan Is Not What You Consume: Charset-Induced Smuggling in LLM Application Pipelines (Extended Version)",
-   "url": "https://arxiv.org/abs/2612.10582v5",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T05:59:38Z"
-  },
-  {
-   "id": "arxiv:2612.15196",
-   "source": "arxiv",
-   "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
-   "url": "https://arxiv.org/abs/2612.15196v1",
-   "published": "2026-12-09",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-10T05:59:38Z"
-  },
-  {
-   "id": "arxiv:2612.15364",
-   "source": "arxiv",
-   "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
-   "url": "https://arxiv.org/abs/2612.15364v1",
-   "published": "2026-12-09",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-10T05:59:38Z"
   }
  ],
  "licences": {
@@ -21818,5 +21846,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "46827a3b1c0a1aac214480aa43f0c620233517f65b78b6de4a88e56a1dd37e0d"
+ "digest": "63f9f68823af61c2afd5bbbc29a383300a9c6ce59ec6e4fea25146029fcd0728"
 }
