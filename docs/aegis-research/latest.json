@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T20:51:51Z",
+ "generated": "2026-12-18T22:48:56Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,9 +14,9 @@
  "by_engine": {
   "guard": 109,
   "dlp": 14,
-  "pqc": 143,
+  "pqc": 142,
   "mail": 43,
-  "deepfake": 55,
+  "deepfake": 56,
   "detect": 63,
   "supply": 401,
   "crypto": 98
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.15993",
+   "source": "arxiv",
+   "title": "A Geometric Lens on Cross-Corpus Transferability for Speech Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.15993v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-18T22:48:56Z"
+  },
   {
    "id": "arxiv:2612.15274",
    "source": "arxiv",
@@ -21853,17 +21865,6 @@
    ],
    "query": "supply",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "eprint:2026/1942",
-   "source": "eprint",
-   "title": "Improved Multi-Party Distributed Point Functions from Oblivious Tensor Evaluation",
-   "url": "https://eprint.iacr.org/2026/1942",
-   "published": "Wed, 09 Sep 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21877,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "05e185872d13c81d26b1b09d85f15a3179d2b14dc2c8c321e1701896d4f96396"
+ "digest": "d9d3c7c864743fdaef49d64bd5572b71a913a9055a1bcc38262a125d052f572d"
 }
