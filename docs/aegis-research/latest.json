@@ -1,29 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T10:56:27Z",
+ "generated": "2026-12-18T13:11:35Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/2731"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 110,
   "dlp": 14,
-  "pqc": 145,
+  "pqc": 144,
   "mail": 43,
   "deepfake": 56,
   "detect": 63,
-  "supply": 396,
-  "crypto": 99
+  "supply": 398,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9193,6 +9189,44 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-3pfc-79r8-p8r7",
+   "source": "ghsa",
+   "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+   "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7",
+   "published": "2026-12-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-126195",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "ray"
+   ],
+   "first_seen": "2026-12-18T13:11:35Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmv4-587g-282m",
+   "source": "ghsa",
+   "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+   "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
+   "published": "2026-12-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-140117",
+   "cwes": [
+    "CWE-352"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-18T13:11:35Z"
+  },
   {
    "id": "arxiv:2612.12681",
    "source": "arxiv",
@@ -21774,30 +21808,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "arxiv:2612.14013",
-   "source": "arxiv",
-   "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
-   "url": "https://arxiv.org/abs/2612.14013v1",
-   "published": "2026-12-08",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "arxiv:2612.13805",
-   "source": "arxiv",
-   "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
-   "url": "https://arxiv.org/abs/2612.13805v2",
-   "published": "2026-12-08",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-10T03:57:46Z"
   }
  ],
  "licences": {
@@ -21810,5 +21820,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "8c0dbe6799738fb7bee3350f72e887562819362f9aa2e819c9663aacf8376b38"
+ "digest": "d96257834ee56ce0ec3d121cdb757d7dfd2cc6b063ae59610644a4a7efe0f5a7"
 }
