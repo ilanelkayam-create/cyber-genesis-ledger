@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-17T19:00:00Z",
+ "generated": "2026-12-18T02:58:21Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,13 +10,14 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/1348"
+  "arxiv:2612.27494",
+  "eprint:2026/1731"
  ],
- "new_count": 1,
+ "new_count": 2,
  "by_engine": {
-  "guard": 104,
+  "guard": 105,
   "dlp": 13,
-  "pqc": 153,
+  "pqc": 152,
   "mail": 43,
   "deepfake": 54,
   "detect": 62,
@@ -9191,6 +9192,29 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.27494",
+   "source": "arxiv",
+   "title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+   "url": "https://arxiv.org/abs/2612.27494v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T02:58:21Z"
+  },
+  {
+   "id": "eprint:2026/1731",
+   "source": "eprint",
+   "title": "Generic Ring-Signature Transforms for Fiat-Shamir with Aborts and Hash-and-Sign with Retry",
+   "url": "https://eprint.iacr.org/2026/1731",
+   "published": "Wed, 19 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T02:58:21Z"
+  },
   {
    "id": "eprint:2026/1348",
    "source": "eprint",
@@ -21780,28 +21804,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3209",
-   "source": "eprint",
-   "title": "Updatable Signatures from Ordinary Signatures",
-   "url": "https://eprint.iacr.org/2026/3209",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3208",
-   "source": "eprint",
-   "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
-   "url": "https://eprint.iacr.org/2026/3208",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
   }
  ],
  "licences": {
@@ -21814,5 +21816,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "703f47127d1871f275d2826719b98eb69d0dc474ebe85eb7ac9aa30ee05cbc43"
+ "digest": "cb89fc98bf8b97424c9defcfde213df64191099279320a801844d43f13263b3f"
 }
