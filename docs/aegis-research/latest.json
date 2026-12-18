@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T19:02:52Z",
+ "generated": "2026-12-18T20:51:51Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,29 +8,18 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429",
-  "arxiv-deepfake: HTTP 429",
-  "arxiv-mail: HTTP 429",
-  "arxiv-detect: HTTP 429",
-  "arxiv-supply: HTTP 429",
-  "arxiv-crypto: HTTP 429"
- ],
- "new": [
-  "ghsa:GHSA-r4wp-gg33-whwg",
-  "eprint:2026/1708"
- ],
- "new_count": 2,
+ "errors": [],
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
+  "guard": 109,
   "dlp": 14,
-  "pqc": 146,
+  "pqc": 143,
   "mail": 43,
-  "deepfake": 56,
-  "detect": 62,
-  "supply": 399,
-  "crypto": 99
+  "deepfake": 55,
+  "detect": 63,
+  "supply": 401,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9238,6 +9227,69 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.15274",
+   "source": "arxiv",
+   "title": "Authorizing Agent Tool Calls on Clean Model State",
+   "url": "https://arxiv.org/abs/2612.15274v1",
+   "published": "2026-12-09",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T20:51:51Z"
+  },
+  {
+   "id": "arxiv:2612.15167",
+   "source": "arxiv",
+   "title": "Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents",
+   "url": "https://arxiv.org/abs/2612.15167v1",
+   "published": "2026-12-09",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T20:51:51Z"
+  },
+  {
+   "id": "arxiv:2612.15196",
+   "source": "arxiv",
+   "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
+   "url": "https://arxiv.org/abs/2612.15196v1",
+   "published": "2026-12-09",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-18T20:51:51Z"
+  },
+  {
+   "id": "arxiv:2612.15364",
+   "source": "arxiv",
+   "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+   "url": "https://arxiv.org/abs/2612.15364v1",
+   "published": "2026-12-09",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-18T20:51:51Z"
+  },
+  {
+   "id": "kev:CVE-2026-144435",
+   "source": "kev",
+   "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+   "published": "2026-12-09",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-18T20:51:51Z"
+  },
   {
    "id": "ghsa:GHSA-r4wp-gg33-whwg",
    "source": "ghsa",
@@ -21812,64 +21864,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "eprint:2026/3230",
-   "source": "eprint",
-   "title": "Blockchain Security before Full Post-Quantum Migration under Weakened ECDLP Assumptions",
-   "url": "https://eprint.iacr.org/2026/3230",
-   "published": "Sun, 06 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.15592",
-   "source": "arxiv",
-   "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection",
-   "url": "https://arxiv.org/abs/2612.15592v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-11T02:59:33Z"
-  },
-  {
-   "id": "arxiv:2612.15993",
-   "source": "arxiv",
-   "title": "A Geometric Lens on Cross-Corpus Transferability for Speech Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.15993v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-11T02:59:33Z"
-  },
-  {
-   "id": "eprint:2026/1690",
-   "source": "eprint",
-   "title": "Concurrently Secure Compact Blind Signatures from Standard Lattice Assumptions",
-   "url": "https://eprint.iacr.org/2026/1690",
-   "published": "Fri, 14 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-10T16:54:17Z"
-  },
-  {
-   "id": "eprint:2025/978",
-   "source": "eprint",
-   "title": "Multi-Party Distributed Point Functions with Polylogarithmic Key Size from Invariants of Matrices",
-   "url": "https://eprint.iacr.org/2025/978",
-   "published": "Wed, 28 May 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-10T10:57:41Z"
   }
  ],
  "licences": {
@@ -21882,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "533568b805d5c2ab3474fbec9e447a30516c28fdbd60d07b74a879738a6108e2"
+ "digest": "05e185872d13c81d26b1b09d85f15a3179d2b14dc2c8c321e1701896d4f96396"
 }
