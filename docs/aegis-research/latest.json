@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T07:22:20Z",
+ "generated": "2026-12-18T09:01:52Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,28 +9,15 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.29325",
-  "arxiv:2612.29076",
-  "arxiv:2612.28757",
-  "arxiv:2612.28569",
-  "arxiv:2612.28030",
-  "arxiv:2612.28020",
-  "arxiv:2612.28210",
-  "arxiv:2612.28184",
-  "arxiv:2612.28147",
-  "arxiv:2612.28412",
-  "arxiv:2612.28331",
-  "eprint:2026/1213"
- ],
- "new_count": 12,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 111,
+  "guard": 108,
   "dlp": 14,
   "pqc": 146,
-  "mail": 43,
-  "deepfake": 55,
-  "detect": 62,
+  "mail": 42,
+  "deepfake": 56,
+  "detect": 63,
   "supply": 399,
   "crypto": 97
  },
@@ -9202,6 +9189,89 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.12600",
+   "source": "arxiv",
+   "title": "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes",
+   "url": "https://arxiv.org/abs/2612.12600v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "arxiv:2612.12393",
+   "source": "arxiv",
+   "title": "Topology-Induced Equilibrium-SAT-Based Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.12393v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "arxiv:2612.12587",
+   "source": "arxiv",
+   "title": "Evaluating ImageNet Xception and Radial Fourier Features alongside Frozen CLIP for Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.12587v1",
+   "published": "2026-12-08",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "arxiv:2612.12181",
+   "source": "arxiv",
+   "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.12181v1",
+   "published": "2026-12-07",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "arxiv:2612.12784",
+   "source": "arxiv",
+   "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
+   "url": "https://arxiv.org/abs/2612.12784v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "arxiv:2612.11956",
+   "source": "arxiv",
+   "title": "Briber's Paradise: Bribing Digital Identities With Digital Currencies",
+   "url": "https://arxiv.org/abs/2612.11956v1",
+   "published": "2026-12-07",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
+  {
+   "id": "eprint:2026/3220",
+   "source": "eprint",
+   "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
+   "url": "https://eprint.iacr.org/2026/3220",
+   "published": "Sat, 05 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T09:01:52Z"
+  },
   {
    "id": "arxiv:2612.29325",
    "source": "arxiv",
@@ -21737,90 +21807,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-09T14:00:14Z"
-  },
-  {
-   "id": "eprint:2026/123",
-   "source": "eprint",
-   "title": "Masking Out of Order: Side-Channel Leaks from Software-Masked Cryptography on Out-of-Order Processors",
-   "url": "https://eprint.iacr.org/2026/123",
-   "published": "Mon, 26 Jan 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T14:00:14Z"
-  },
-  {
-   "id": "arxiv:2612.13109",
-   "source": "arxiv",
-   "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
-   "url": "https://arxiv.org/abs/2612.13109v1",
-   "published": "2026-12-08",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-09T05:54:53Z"
-  },
-  {
-   "id": "arxiv:2612.13187",
-   "source": "arxiv",
-   "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
-   "url": "https://arxiv.org/abs/2612.13187v1",
-   "published": "2026-12-08",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-09T05:54:53Z"
-  },
-  {
-   "id": "eprint:2026/3226",
-   "source": "eprint",
-   "title": "Hotwire: Linking zkVM Tables without Fingerprints",
-   "url": "https://eprint.iacr.org/2026/3226",
-   "published": "Sun, 06 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T05:54:53Z"
-  },
-  {
-   "id": "arxiv:2612.12681",
-   "source": "arxiv",
-   "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
-   "url": "https://arxiv.org/abs/2612.12681v1",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12436",
-   "source": "arxiv",
-   "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
-   "url": "https://arxiv.org/abs/2612.12436v3",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12274",
-   "source": "arxiv",
-   "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
-   "url": "https://arxiv.org/abs/2612.12274v1",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-09T03:36:43Z"
   }
  ],
  "licences": {
@@ -21833,5 +21819,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "061c43cebc2d1ab8e83c29e5527d0e20c1933b7f8f3ac5bc139a1752251ab25e"
+ "digest": "92b3a380f8181d52e2eb9b3debcd6343ee954df813292eb2f38c3e3e923c117a"
 }
