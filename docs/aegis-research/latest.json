@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T02:58:21Z",
+ "generated": "2026-12-18T07:22:20Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,16 +10,26 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.27494",
-  "eprint:2026/1731"
+  "arxiv:2612.29325",
+  "arxiv:2612.29076",
+  "arxiv:2612.28757",
+  "arxiv:2612.28569",
+  "arxiv:2612.28030",
+  "arxiv:2612.28020",
+  "arxiv:2612.28210",
+  "arxiv:2612.28184",
+  "arxiv:2612.28147",
+  "arxiv:2612.28412",
+  "arxiv:2612.28331",
+  "eprint:2026/1213"
  ],
- "new_count": 2,
+ "new_count": 12,
  "by_engine": {
-  "guard": 105,
-  "dlp": 13,
-  "pqc": 152,
+  "guard": 111,
+  "dlp": 14,
+  "pqc": 146,
   "mail": 43,
-  "deepfake": 54,
+  "deepfake": 55,
   "detect": 62,
   "supply": 399,
   "crypto": 97
@@ -9192,6 +9202,151 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.29325",
+   "source": "arxiv",
+   "title": "Negotiation-Based Attacks on Language Model Agents",
+   "url": "https://arxiv.org/abs/2612.29325v1",
+   "published": "2026-12-17",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.29076",
+   "source": "arxiv",
+   "title": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
+   "url": "https://arxiv.org/abs/2612.29076v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28757",
+   "source": "arxiv",
+   "title": "VLMVaccine: A Defense Against Jailbreak Attacks on Vision-Language Models Preserving Legitimate Functionality and Inference Efficiency",
+   "url": "https://arxiv.org/abs/2612.28757v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28569",
+   "source": "arxiv",
+   "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
+   "url": "https://arxiv.org/abs/2612.28569v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28030",
+   "source": "arxiv",
+   "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
+   "url": "https://arxiv.org/abs/2612.28030v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28020",
+   "source": "arxiv",
+   "title": "Hercules' Rebuke: Mission-Scoped Runtime Monitoring for LLM Agents",
+   "url": "https://arxiv.org/abs/2612.28020v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28210",
+   "source": "arxiv",
+   "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
+   "url": "https://arxiv.org/abs/2612.28210v1",
+   "published": "2026-12-17",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28184",
+   "source": "arxiv",
+   "title": "IT-RAP: Image Transformation-Robust Adversarial Perturbation for Deepfake Defense Through Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.28184v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28147",
+   "source": "arxiv",
+   "title": "Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.28147v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28412",
+   "source": "arxiv",
+   "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+   "url": "https://arxiv.org/abs/2612.28412v1",
+   "published": "2026-12-17",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "arxiv:2612.28331",
+   "source": "arxiv",
+   "title": "Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning",
+   "url": "https://arxiv.org/abs/2612.28331v1",
+   "published": "2026-12-17",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
+  {
+   "id": "eprint:2026/1213",
+   "source": "eprint",
+   "title": "Another Look at Non-Frameability in Group Signatures for Anonymous Auctions",
+   "url": "https://eprint.iacr.org/2026/1213",
+   "published": "Tue, 09 Jun 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T07:22:20Z"
+  },
   {
    "id": "arxiv:2612.27494",
    "source": "arxiv",
@@ -21666,144 +21821,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12600",
-   "source": "arxiv",
-   "title": "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes",
-   "url": "https://arxiv.org/abs/2612.12600v1",
-   "published": "2026-12-08",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12393",
-   "source": "arxiv",
-   "title": "Topology-Induced Equilibrium-SAT-Based Post-Quantum Cryptography",
-   "url": "https://arxiv.org/abs/2612.12393v1",
-   "published": "2026-12-08",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12587",
-   "source": "arxiv",
-   "title": "Evaluating ImageNet Xception and Radial Fourier Features alongside Frozen CLIP for Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.12587v1",
-   "published": "2026-12-08",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12181",
-   "source": "arxiv",
-   "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
-   "url": "https://arxiv.org/abs/2612.12181v1",
-   "published": "2026-12-07",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.12784",
-   "source": "arxiv",
-   "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
-   "url": "https://arxiv.org/abs/2612.12784v1",
-   "published": "2026-12-08",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "arxiv:2612.11956",
-   "source": "arxiv",
-   "title": "Briber's Paradise: Bribing Digital Identities With Digital Currencies",
-   "url": "https://arxiv.org/abs/2612.11956v1",
-   "published": "2026-12-07",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-09T03:36:43Z"
-  },
-  {
-   "id": "eprint:2026/3223",
-   "source": "eprint",
-   "title": "AESOP: Post-Quantum Oblivious PRFs from NIST Assumptions",
-   "url": "https://eprint.iacr.org/2026/3223",
-   "published": "Sat, 05 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3220",
-   "source": "eprint",
-   "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
-   "url": "https://eprint.iacr.org/2026/3220",
-   "published": "Sat, 05 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3219",
-   "source": "eprint",
-   "title": "Don’t Prove ML-DSA, Rerandomize It: Device Binding for Post-Quantum Anonymous Credentials",
-   "url": "https://eprint.iacr.org/2026/3219",
-   "published": "Sat, 05 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3215",
-   "source": "eprint",
-   "title": "SRD-HIBE: Hierarchical Identity-Based Encryption from Single NTRU Relations",
-   "url": "https://eprint.iacr.org/2026/3215",
-   "published": "Sat, 05 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3212",
-   "source": "eprint",
-   "title": "On the Computational Feasibility of Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices: A Reproducibility and Resource Analysis",
-   "url": "https://eprint.iacr.org/2026/3212",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
-  },
-  {
-   "id": "eprint:2026/3211",
-   "source": "eprint",
-   "title": "CALLA: Confidential Assets from Lattice Lookup Arguments",
-   "url": "https://eprint.iacr.org/2026/3211",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T01:38:52Z"
   }
  ],
  "licences": {
@@ -21816,5 +21833,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "cb89fc98bf8b97424c9defcfde213df64191099279320a801844d43f13263b3f"
+ "digest": "061c43cebc2d1ab8e83c29e5527d0e20c1933b7f8f3ac5bc139a1752251ab25e"
 }
