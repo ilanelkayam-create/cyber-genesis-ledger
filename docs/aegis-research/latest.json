@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T13:11:35Z",
+ "generated": "2026-12-18T14:58:25Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,19 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1722"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 110,
-  "dlp": 14,
-  "pqc": 144,
+  "guard": 107,
+  "dlp": 13,
+  "pqc": 146,
   "mail": 43,
   "deepfake": 56,
-  "detect": 63,
+  "detect": 62,
   "supply": 398,
-  "crypto": 98
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9189,6 +9191,52 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.14013",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+   "url": "https://arxiv.org/abs/2612.14013v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-18T14:58:25Z"
+  },
+  {
+   "id": "arxiv:2612.13805",
+   "source": "arxiv",
+   "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+   "url": "https://arxiv.org/abs/2612.13805v2",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-18T14:58:25Z"
+  },
+  {
+   "id": "eprint:2026/1722",
+   "source": "eprint",
+   "title": "Elementary-Vector Modeling for Shorter VOLE-Based Signatures from SD and PKP",
+   "url": "https://eprint.iacr.org/2026/1722",
+   "published": "Tue, 18 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T14:58:25Z"
+  },
+  {
+   "id": "eprint:2025/445",
+   "source": "eprint",
+   "title": "A proof of P≠NP (New symmetric encryption algorithm against any linear attacks and differential attacks)",
+   "url": "https://eprint.iacr.org/2025/445",
+   "published": "Sat, 08 Mar 2025",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T14:58:25Z"
+  },
   {
    "id": "ghsa:GHSA-3pfc-79r8-p8r7",
    "source": "ghsa",
@@ -21758,56 +21806,6 @@
    ],
    "query": "supply",
    "first_seen": "2026-12-10T05:59:38Z"
-  },
-  {
-   "id": "arxiv:2612.14330",
-   "source": "arxiv",
-   "title": "Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing",
-   "url": "https://arxiv.org/abs/2612.14330v1",
-   "published": "2026-12-09",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "arxiv:2612.14289",
-   "source": "arxiv",
-   "title": "Agentic AI Systems as Digital Insiders: The MA-STITM Framework for Multi-Agent Insider Threat Detection and Control",
-   "url": "https://arxiv.org/abs/2612.14289v1",
-   "published": "2026-12-09",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "arxiv:2612.14080",
-   "source": "arxiv",
-   "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
-   "url": "https://arxiv.org/abs/2612.14080v2",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "arxiv:2612.14665",
-   "source": "arxiv",
-   "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
-   "url": "https://arxiv.org/abs/2612.14665v1",
-   "published": "2026-12-09",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-10T03:57:46Z"
   }
  ],
  "licences": {
@@ -21820,5 +21818,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d96257834ee56ce0ec3d121cdb757d7dfd2cc6b063ae59610644a4a7efe0f5a7"
+ "digest": "46827a3b1c0a1aac214480aa43f0c620233517f65b78b6de4a88e56a1dd37e0d"
 }
