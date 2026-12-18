@@ -1,25 +1,29 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T09:01:52Z",
+ "generated": "2026-12-18T10:56:27Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/2731"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 108,
+  "guard": 110,
   "dlp": 14,
-  "pqc": 146,
-  "mail": 42,
+  "pqc": 145,
+  "mail": 43,
   "deepfake": 56,
   "detect": 63,
-  "supply": 399,
-  "crypto": 97
+  "supply": 396,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9189,6 +9193,90 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.12681",
+   "source": "arxiv",
+   "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+   "url": "https://arxiv.org/abs/2612.12681v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "arxiv:2612.12436",
+   "source": "arxiv",
+   "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
+   "url": "https://arxiv.org/abs/2612.12436v3",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "arxiv:2612.12274",
+   "source": "arxiv",
+   "title": "Layered Role Authorization for LLM-Enabled Smart-Home Assistants: Execution-Time Enforcement Against Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.12274v1",
+   "published": "2026-12-08",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "arxiv:2612.13109",
+   "source": "arxiv",
+   "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
+   "url": "https://arxiv.org/abs/2612.13109v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "arxiv:2612.13187",
+   "source": "arxiv",
+   "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+   "url": "https://arxiv.org/abs/2612.13187v1",
+   "published": "2026-12-08",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "eprint:2026/2731",
+   "source": "eprint",
+   "title": "FixSampZ: A Fixed-Point Hardware-Efficient Discrete Gaussian Sampler for Falcon Signatures",
+   "url": "https://eprint.iacr.org/2026/2731",
+   "published": "Tue, 03 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
+  {
+   "id": "eprint:2026/3226",
+   "source": "eprint",
+   "title": "Hotwire: Linking zkVM Tables without Fingerprints",
+   "url": "https://eprint.iacr.org/2026/3226",
+   "published": "Sun, 06 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-18T10:56:27Z"
+  },
   {
    "id": "arxiv:2612.12600",
    "source": "arxiv",
@@ -21710,103 +21798,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "eprint:2026/688",
-   "source": "eprint",
-   "title": "A Dual-Enhanced Two-Stage Algebraic Algorithm for LWE: New Polynomial Construction and Resultant-Based Solving",
-   "url": "https://eprint.iacr.org/2026/688",
-   "published": "Wed, 08 Apr 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-10T03:57:46Z"
-  },
-  {
-   "id": "ghsa:GHSA-vmv4-587g-282m",
-   "source": "ghsa",
-   "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
-   "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
-   "published": "2026-12-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-140117",
-   "cwes": [
-    "CWE-352"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-10T02:00:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-3pfc-79r8-p8r7",
-   "source": "ghsa",
-   "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
-   "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7",
-   "published": "2026-12-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-126195",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "ray"
-   ],
-   "first_seen": "2026-12-09T23:25:36Z"
-  },
-  {
-   "id": "eprint:2026/3112",
-   "source": "eprint",
-   "title": "Fixed-Point Antrag Signatures and Their Application to Compact Identity-Based Signatures",
-   "url": "https://eprint.iacr.org/2026/3112",
-   "published": "Sun, 29 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T21:24:57Z"
-  },
-  {
-   "id": "kev:CVE-2026-144435",
-   "source": "kev",
-   "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
-   "published": "2026-12-09",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "vendor": "F5",
-   "product": "AI Guardrails and Red Team",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-09T17:47:45Z"
-  },
-  {
-   "id": "eprint:2026/122",
-   "source": "eprint",
-   "title": "The Motte-and-Bailey Framework for Leakage-Resilient Accordion Modes: Featuring Qaitbay and Alicante",
-   "url": "https://eprint.iacr.org/2026/122",
-   "published": "Mon, 26 Jan 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T14:00:14Z"
-  },
-  {
-   "id": "eprint:2025/445",
-   "source": "eprint",
-   "title": "A proof of P≠NP (New symmetric encryption algorithm against any linear attacks and differential attacks)",
-   "url": "https://eprint.iacr.org/2025/445",
-   "published": "Sat, 08 Mar 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-09T14:00:14Z"
   }
  ],
  "licences": {
@@ -21819,5 +21810,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "92b3a380f8181d52e2eb9b3debcd6343ee954df813292eb2f38c3e3e923c117a"
+ "digest": "8c0dbe6799738fb7bee3350f72e887562819362f9aa2e819c9663aacf8376b38"
 }
