@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T20:49:00Z",
+ "generated": "2026-12-19T22:45:19Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,14 +12,14 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 109,
-  "dlp": 14,
-  "pqc": 142,
+  "guard": 108,
+  "dlp": 13,
+  "pqc": 143,
   "mail": 43,
   "deepfake": 56,
   "detect": 63,
   "supply": 401,
-  "crypto": 97
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9227,6 +9227,19 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16808",
+   "source": "arxiv",
+   "title": "QuHash: A Hash-Based Incremental Set Commitment",
+   "url": "https://arxiv.org/abs/2612.16808v1",
+   "published": "2026-12-10",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-19T22:45:19Z"
+  },
   {
    "id": "arxiv:2612.16781",
    "source": "arxiv",
@@ -21850,19 +21863,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16134",
-   "source": "arxiv",
-   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
-   "url": "https://arxiv.org/abs/2612.16134v1",
-   "published": "2026-12-10",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21875,5 +21875,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a87adac2a54d341c961ba93f94e276cba7b9cf113cad88dc0e63e6e0ee65266c"
+ "digest": "191f0489676d2e7823752837dce125d023c74ac9ef32b3bf41d2d992b3ac78ad"
 }
