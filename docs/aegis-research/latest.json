@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T10:47:09Z",
+ "generated": "2026-12-19T13:00:28Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -15,8 +15,8 @@
   "guard": 109,
   "dlp": 14,
   "pqc": 143,
-  "mail": 42,
-  "deepfake": 56,
+  "mail": 43,
+  "deepfake": 55,
   "detect": 63,
   "supply": 401,
   "crypto": 98
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16558",
+   "source": "arxiv",
+   "title": "Efficient Phishing Website Detection with Typed Decision Models",
+   "url": "https://arxiv.org/abs/2612.16558v1",
+   "published": "2026-12-10",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-19T13:00:28Z"
+  },
   {
    "id": "arxiv:2610.24784",
    "source": "arxiv",
@@ -21852,18 +21864,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16817",
-   "source": "arxiv",
-   "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
-   "url": "https://arxiv.org/abs/2612.16817v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "cca3827c48d3daa5e4b5edd944b57e2a57fa8f437e642169cc3bbb47eaabe9e7"
+ "digest": "b32d3499e3670b252d60d1bafc6ff3e1dcfc58eca0c2b23b077f65f70eb64a2d"
 }
