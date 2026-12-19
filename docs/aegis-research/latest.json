@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T16:51:23Z",
+ "generated": "2026-12-19T18:55:02Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16739",
+   "source": "arxiv",
+   "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
+   "url": "https://arxiv.org/abs/2612.16739v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-19T18:55:02Z"
+  },
   {
    "id": "arxiv:2612.17114",
    "source": "arxiv",
@@ -21852,18 +21864,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16781",
-   "source": "arxiv",
-   "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
-   "url": "https://arxiv.org/abs/2612.16781v1",
-   "published": "2026-12-10",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0d402b6d800498ce9f95b7a5603c43b6650c1f3fbf8ec5ec4dbb5dc66cd132bb"
+ "digest": "6dfdd51f0a75be94606958d33cdcde9dc2b87ed4b9fb13e5ea1a9142832850b6"
 }
