@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T15:46:49Z",
+ "generated": "2026-12-19T16:51:23Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,9 +14,9 @@
  "by_engine": {
   "guard": 109,
   "dlp": 14,
-  "pqc": 143,
+  "pqc": 142,
   "mail": 43,
-  "deepfake": 55,
+  "deepfake": 56,
   "detect": 63,
   "supply": 401,
   "crypto": 98
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.17114",
+   "source": "arxiv",
+   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
+   "url": "https://arxiv.org/abs/2612.17114v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-19T16:51:23Z"
+  },
   {
    "id": "arxiv:2612.17016",
    "source": "arxiv",
@@ -21852,18 +21864,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16739",
-   "source": "arxiv",
-   "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
-   "url": "https://arxiv.org/abs/2612.16739v1",
-   "published": "2026-12-10",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2b4c703db17bbe645ff96d49cf0869436de3f80b87740e0eeea8e1d88007e281"
+ "digest": "0d402b6d800498ce9f95b7a5603c43b6650c1f3fbf8ec5ec4dbb5dc66cd132bb"
 }
