@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T13:00:28Z",
+ "generated": "2026-12-19T14:47:01Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16817",
+   "source": "arxiv",
+   "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
+   "url": "https://arxiv.org/abs/2612.16817v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-19T14:47:01Z"
+  },
   {
    "id": "arxiv:2612.16558",
    "source": "arxiv",
@@ -21852,18 +21864,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.17016",
-   "source": "arxiv",
-   "title": "SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.17016v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "b32d3499e3670b252d60d1bafc6ff3e1dcfc58eca0c2b23b077f65f70eb64a2d"
+ "digest": "e5eca65a159c75359f92e7ae56b4c207ceef117242a1a0a904b8482637fea62d"
 }
