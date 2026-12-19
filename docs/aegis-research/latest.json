@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T08:53:16Z",
+ "generated": "2026-12-19T10:47:09Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -15,10 +15,10 @@
   "guard": 109,
   "dlp": 14,
   "pqc": 143,
-  "mail": 43,
+  "mail": 42,
   "deepfake": 56,
   "detect": 63,
-  "supply": 400,
+  "supply": 401,
   "crypto": 98
  },
  "signals": {
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2610.24784",
+   "source": "arxiv",
+   "title": "LLM Trojans that Increase Response Lengths and Cost",
+   "url": "https://arxiv.org/abs/2610.24784v2",
+   "published": "2026-10-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-19T10:47:09Z"
+  },
   {
    "id": "eprint:2026/3208",
    "source": "eprint",
@@ -21852,18 +21864,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16558",
-   "source": "arxiv",
-   "title": "Efficient Phishing Website Detection with Typed Decision Models",
-   "url": "https://arxiv.org/abs/2612.16558v1",
-   "published": "2026-12-10",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "3c558c16b2342f929420fbd2e9c35ac79ca17b5c0d87a59599289e7fe800732d"
+ "digest": "cca3827c48d3daa5e4b5edd944b57e2a57fa8f437e642169cc3bbb47eaabe9e7"
 }
