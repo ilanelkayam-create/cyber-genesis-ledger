@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T18:55:02Z",
+ "generated": "2026-12-19T20:49:00Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -19,7 +19,7 @@
   "deepfake": 56,
   "detect": 63,
   "supply": 401,
-  "crypto": 98
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16781",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
+   "url": "https://arxiv.org/abs/2612.16781v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-19T20:49:00Z"
+  },
   {
    "id": "arxiv:2612.16739",
    "source": "arxiv",
@@ -21851,19 +21863,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.16808",
-   "source": "arxiv",
-   "title": "QuHash: A Hash-Based Incremental Set Commitment",
-   "url": "https://arxiv.org/abs/2612.16808v1",
-   "published": "2026-12-10",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21875,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6dfdd51f0a75be94606958d33cdcde9dc2b87ed4b9fb13e5ea1a9142832850b6"
+ "digest": "a87adac2a54d341c961ba93f94e276cba7b9cf113cad88dc0e63e6e0ee65266c"
 }
