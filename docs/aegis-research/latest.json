@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T14:47:01Z",
+ "generated": "2026-12-19T15:46:49Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9227,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.17016",
+   "source": "arxiv",
+   "title": "SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.17016v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-19T15:46:49Z"
+  },
   {
    "id": "arxiv:2612.16817",
    "source": "arxiv",
@@ -21852,18 +21864,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.17114",
-   "source": "arxiv",
-   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
-   "url": "https://arxiv.org/abs/2612.17114v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21876,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e5eca65a159c75359f92e7ae56b4c207ceef117242a1a0a904b8482637fea62d"
+ "digest": "2b4c703db17bbe645ff96d49cf0869436de3f80b87740e0eeea8e1d88007e281"
 }
