@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-18T22:48:56Z",
+ "generated": "2026-12-19T08:53:16Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,11 +14,11 @@
  "by_engine": {
   "guard": 109,
   "dlp": 14,
-  "pqc": 142,
+  "pqc": 143,
   "mail": 43,
   "deepfake": 56,
   "detect": 63,
-  "supply": 401,
+  "supply": 400,
   "crypto": 98
  },
  "signals": {
@@ -9227,6 +9227,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3208",
+   "source": "eprint",
+   "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
+   "url": "https://eprint.iacr.org/2026/3208",
+   "published": "Fri, 04 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-19T08:53:16Z"
+  },
   {
    "id": "arxiv:2612.15993",
    "source": "arxiv",
@@ -21853,18 +21864,6 @@
    ],
    "query": "mail",
    "first_seen": "2026-12-11T04:56:57Z"
-  },
-  {
-   "id": "arxiv:2610.24784",
-   "source": "arxiv",
-   "title": "LLM Trojans that Increase Response Lengths and Cost",
-   "url": "https://arxiv.org/abs/2610.24784v2",
-   "published": "2026-10-17",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21877,5 +21876,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d9d3c7c864743fdaef49d64bd5572b71a913a9055a1bcc38262a125d052f572d"
+ "digest": "3c558c16b2342f929420fbd2e9c35ac79ca17b5c0d87a59599289e7fe800732d"
 }
