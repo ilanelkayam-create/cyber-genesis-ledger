@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T02:55:03Z",
+ "generated": "2026-12-20T05:49:34Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,15 +9,18 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/423",
+  "eprint:2026/3361"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 109,
   "dlp": 14,
   "pqc": 142,
   "mail": 43,
   "deepfake": 56,
-  "detect": 63,
+  "detect": 64,
   "supply": 401,
   "crypto": 98
  },
@@ -9227,6 +9230,29 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/423",
+   "source": "eprint",
+   "title": "Coppersmith's Method for Solving Modular Inversion Hidden Number Problem via Determinant-Based Elimination",
+   "url": "https://eprint.iacr.org/2026/423",
+   "published": "Mon, 02 Mar 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T05:49:34Z"
+  },
+  {
+   "id": "eprint:2026/3361",
+   "source": "eprint",
+   "title": "Cryptanalytic Extraction of Gated Recurrent LSTM Networks",
+   "url": "https://eprint.iacr.org/2026/3361",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "detect",
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T05:49:34Z"
+  },
   {
    "id": "arxiv:2612.16868",
    "source": "arxiv",
@@ -21843,28 +21869,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3241",
-   "source": "eprint",
-   "title": "E$\\ell\\ell$Poly: On $\\ell-$Polynomials for Isogeny-based Cryptography and zk-SNARKs",
-   "url": "https://eprint.iacr.org/2026/3241",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3238",
-   "source": "eprint",
-   "title": "Space-Efficient Quantum Algorithm for the CSIDH Group Action",
-   "url": "https://eprint.iacr.org/2026/3238",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
   }
  ],
  "licences": {
@@ -21877,5 +21881,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "1e6bcc6223e8a4e7444fef59a37cc6c4cf13bef0184a822e76199030b72d8a58"
+ "digest": "5db12f0dd49b078d17ffb0ab6523103467718e565f8d636aceca551c25fc910a"
 }
