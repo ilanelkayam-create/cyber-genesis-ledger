@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T14:58:21Z",
+ "generated": "2026-12-20T17:06:01Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,15 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3396"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 108,
   "dlp": 14,
   "pqc": 150,
   "mail": 43,
   "deepfake": 56,
-  "detect": 64,
+  "detect": 63,
   "supply": 393,
   "crypto": 99
  },
@@ -9229,6 +9227,162 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-89xv-2j6f-qhc8",
+   "source": "ghsa",
+   "title": "Cross-Site Tool Execution for HTTP Servers without Authorizatrion in github.com/modelcontextprotocol/go-sdk",
+   "url": "https://github.com/advisories/GHSA-89xv-2j6f-qhc8",
+   "published": "2026-03-19",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-33252",
+   "cwes": [
+    "CWE-352"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-q382-vc8q-7jhj",
+   "source": "ghsa",
+   "title": "Improper handling of null Unicode character when parsing JSON in github.com/modelcontextprotocol/go-sdk",
+   "url": "https://github.com/advisories/GHSA-q382-vc8q-7jhj",
+   "published": "2026-03-19",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-436",
+    "CWE-1395"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-wvj2-96wp-fq3f",
+   "source": "ghsa",
+   "title": "MCP Go SDK Vulnerable to Improper Handling of Case Sensitivity",
+   "url": "https://github.com/advisories/GHSA-wvj2-96wp-fq3f",
+   "published": "2026-02-26",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-27896",
+   "cwes": [
+    "CWE-178",
+    "CWE-436"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-f6mr-38g8-39rg",
+   "source": "ghsa",
+   "title": "Ollama Platform has missing authentication enabling attackers to perform model management operations",
+   "url": "https://github.com/advisories/GHSA-f6mr-38g8-39rg",
+   "published": "2025-12-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-63389",
+   "cwes": [
+    "CWE-284",
+    "CWE-306"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-93jv-pvg8-hf3v",
+   "source": "ghsa",
+   "title": "Ollama allows deletion of arbitrary files",
+   "url": "https://github.com/advisories/GHSA-93jv-pvg8-hf3v",
+   "published": "2025-08-07",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-44779",
+   "cwes": [
+    "CWE-20"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-x9hg-5q6g-q3jr",
+   "source": "ghsa",
+   "title": "Ollama vulnerable to Cross-Domain Token Exposure",
+   "url": "https://github.com/advisories/GHSA-x9hg-5q6g-q3jr",
+   "published": "2025-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-51471",
+   "cwes": [
+    "CWE-345"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-wrh5-cmwx-q2qr",
+   "source": "ghsa",
+   "title": "Ollama Server Vulnerable to Denial of Service (DoS) Attack",
+   "url": "https://github.com/advisories/GHSA-wrh5-cmwx-q2qr",
+   "published": "2025-05-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2025-1975",
+   "cwes": [
+    "CWE-129"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-p2wh-w96x-w232",
+   "source": "ghsa",
+   "title": "Ollama Denial of Service (DoS) via Null Pointer Dereference",
+   "url": "https://github.com/advisories/GHSA-p2wh-w96x-w232",
+   "published": "2025-03-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2025-0312",
+   "cwes": [
+    "CWE-476"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T17:06:01Z"
+  },
   {
    "id": "ghsa:GHSA-fccc-8m69-8r78",
    "source": "ghsa",
@@ -21647,160 +21801,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-mhvh-gwhr-76pw",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Google Service Account Private Key Exposed in JWT Header",
-   "url": "https://github.com/advisories/GHSA-mhvh-gwhr-76pw",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-312"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-725q-c4vp-q4cg",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-   "url": "https://github.com/advisories/GHSA-725q-c4vp-q4cg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-367"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-vhcw-f978-xjjg",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
-   "url": "https://github.com/advisories/GHSA-vhcw-f978-xjjg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-h5xr-fqvj-253p",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Stored DOM XSS via Resource Locator `cachedResultUrl`",
-   "url": "https://github.com/advisories/GHSA-h5xr-fqvj-253p",
-   "published": "2026-07-22",
-   "engines": [
-    "detect",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-88c4-pcqm-3r9p",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: GraphQL Node Bypasses \"Allowed HTTP Request Domains\" Restriction",
-   "url": "https://github.com/advisories/GHSA-88c4-pcqm-3r9p",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-x8qc-fggm-mpqg",
-   "source": "ghsa",
-   "title": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader",
-   "url": "https://github.com/advisories/GHSA-x8qc-fggm-mpqg",
-   "published": "2026-05-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-7482",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-x99g-8v8j-25j2",
-   "source": "ghsa",
-   "title": "Ollama is Vulnerable to Path Traversal",
-   "url": "https://github.com/advisories/GHSA-x99g-8v8j-25j2",
-   "published": "2026-04-26",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-7020",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-xw59-hvm2-8pj6",
-   "source": "ghsa",
-   "title": "DNS Rebinding Protection Disabled by Default in Model Context Protocol Go SDK for Servers Running on Localhost",
-   "url": "https://github.com/advisories/GHSA-xw59-hvm2-8pj6",
-   "published": "2026-04-01",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-34742",
-   "cwes": [
-    "CWE-1188"
-   ],
-   "packages": [
-    "github.com/modelcontextprotocol/go-sdk"
-   ],
-   "first_seen": "2026-12-11T16:49:05Z"
   }
  ],
  "licences": {
@@ -21813,5 +21813,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "791e2e0155fe6f48dd5c5a82547580a332d06ab4f043000f9ef198e85b351d3a"
+ "digest": "0da2b4c6ab07e1bbb61cfbd18de9815c8cf7a40626f9ad41e404add92ffa2610"
 }
