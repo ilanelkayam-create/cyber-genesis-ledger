@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T10:47:11Z",
+ "generated": "2026-12-20T13:05:11Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,19 +10,27 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3374",
-  "eprint:2026/3372"
+  "eprint:2026/3392",
+  "eprint:2026/3391",
+  "eprint:2026/3390",
+  "eprint:2026/3388",
+  "eprint:2026/3387",
+  "eprint:2026/3384",
+  "eprint:2026/3383",
+  "eprint:2026/3380",
+  "eprint:2026/3379",
+  "eprint:2026/3378"
  ],
- "new_count": 2,
+ "new_count": 10,
  "by_engine": {
   "guard": 109,
   "dlp": 14,
-  "pqc": 142,
+  "pqc": 151,
   "mail": 43,
   "deepfake": 56,
   "detect": 64,
-  "supply": 401,
-  "crypto": 97
+  "supply": 392,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9230,6 +9238,118 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3392",
+   "source": "eprint",
+   "title": "Auditorus: Verifiable Functional Bootstrapping in Less Than a Second",
+   "url": "https://eprint.iacr.org/2026/3392",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3391",
+   "source": "eprint",
+   "title": "Resolving the Subspace Flatness Conjecture",
+   "url": "https://eprint.iacr.org/2026/3391",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3390",
+   "source": "eprint",
+   "title": "Efficient Elliptic-Curve Cryptography in R1CS over Almost Arbitrary Curves",
+   "url": "https://eprint.iacr.org/2026/3390",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3388",
+   "source": "eprint",
+   "title": "Which Required Checks Can ACVP Detect? Mutation Analysis of the ML-KEM and ML-DSA Validation Vectors",
+   "url": "https://eprint.iacr.org/2026/3388",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3387",
+   "source": "eprint",
+   "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
+   "url": "https://eprint.iacr.org/2026/3387",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3384",
+   "source": "eprint",
+   "title": "Measuring the Cost of Quantum-Resistant Key Establishment: ML-KEM-512 Compared with RSA-2048 and X25519",
+   "url": "https://eprint.iacr.org/2026/3384",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3383",
+   "source": "eprint",
+   "title": "Broadcast Encryption from Plain Learning with Errors",
+   "url": "https://eprint.iacr.org/2026/3383",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3380",
+   "source": "eprint",
+   "title": "QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback",
+   "url": "https://eprint.iacr.org/2026/3380",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3379",
+   "source": "eprint",
+   "title": "LiSTEn: Lattice-Based Silent Threshold Encryption from Programmable Secret Sharing",
+   "url": "https://eprint.iacr.org/2026/3379",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
+  {
+   "id": "eprint:2026/3378",
+   "source": "eprint",
+   "title": "AESpresso: Shorter VOLEitH-based Signatures from AES",
+   "url": "https://eprint.iacr.org/2026/3378",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T13:05:11Z"
+  },
   {
    "id": "eprint:2026/3374",
    "source": "eprint",
@@ -21685,189 +21805,6 @@
     "github.com/ollama/ollama"
    ],
    "first_seen": "2026-12-11T14:58:56Z"
-  },
-  {
-   "id": "ghsa:GHSA-fccc-8m69-8r78",
-   "source": "ghsa",
-   "title": "Ollama Allocation of Resources Without Limits or Throttling vulnerability",
-   "url": "https://github.com/advisories/GHSA-fccc-8m69-8r78",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0315",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T14:58:56Z"
-  },
-  {
-   "id": "ghsa:GHSA-9gcr-28rp-cc24",
-   "source": "ghsa",
-   "title": "Ollama Divide By Zero vulnerability",
-   "url": "https://github.com/advisories/GHSA-9gcr-28rp-cc24",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0317",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T14:58:56Z"
-  },
-  {
-   "id": "ghsa:GHSA-2xf2-gjm6-g2c6",
-   "source": "ghsa",
-   "title": "Ollama Divide by Zero Vulnerability",
-   "url": "https://github.com/advisories/GHSA-2xf2-gjm6-g2c6",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-8063",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T14:58:56Z"
-  },
-  {
-   "id": "ghsa:GHSA-v464-r2r9-www7",
-   "source": "ghsa",
-   "title": "Ollama Vulnerable to Denial of Service (DoS) via Crafted GZIP",
-   "url": "https://github.com/advisories/GHSA-v464-r2r9-www7",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12886",
-   "cwes": [
-    "CWE-400",
-    "CWE-409"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T14:58:56Z"
-  },
-  {
-   "id": "ghsa:GHSA-89qx-m49c-8crf",
-   "source": "ghsa",
-   "title": "Ollama Allows Out-of-Bounds Read",
-   "url": "https://github.com/advisories/GHSA-89qx-m49c-8crf",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12055",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "ghsa:GHSA-95j2-w8x7-hm88",
-   "source": "ghsa",
-   "title": "Ollama Out-of-bounds Read",
-   "url": "https://github.com/advisories/GHSA-95j2-w8x7-hm88",
-   "published": "2024-10-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-39720",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "ghsa:GHSA-846m-99qv-67mg",
-   "source": "ghsa",
-   "title": "Ollama can extract members of a ZIP archive outside of the parent directory",
-   "url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
-   "published": "2024-08-29",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-45436",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "ghsa:GHSA-8hqg-whrw-pv92",
-   "source": "ghsa",
-   "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)",
-   "url": "https://github.com/advisories/GHSA-8hqg-whrw-pv92",
-   "published": "2024-05-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2024-37032",
-   "cwes": [],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "ghsa:GHSA-5jx5-hqx5-2vrj",
-   "source": "ghsa",
-   "title": "Ollama DNS rebinding vulnerability",
-   "url": "https://github.com/advisories/GHSA-5jx5-hqx5-2vrj",
-   "published": "2024-04-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-28224",
-   "cwes": [
-    "CWE-290",
-    "CWE-346",
-    "CWE-350"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "eprint:2026/1317",
-   "source": "eprint",
-   "title": "ProtogaLattice: Lattice-based Algebraic Folding",
-   "url": "https://eprint.iacr.org/2026/1317",
-   "published": "Thu, 25 Jun 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
   }
  ],
  "licences": {
@@ -21880,5 +21817,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "52fb7dd6b6497959bcee83eee8beb6aa828e4a4d9a384f28bc8e785ed1ba46e8"
+ "digest": "6c68a9e9914f4a287947b721d850800d418bdcb23e9c767c2755a8166c522e61"
 }
