@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T05:49:34Z",
+ "generated": "2026-12-20T07:10:55Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,10 +10,12 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/423",
-  "eprint:2026/3361"
+  "eprint:2026/3369",
+  "eprint:2026/3367",
+  "eprint:2026/3366",
+  "eprint:2026/3365"
  ],
- "new_count": 2,
+ "new_count": 4,
  "by_engine": {
   "guard": 109,
   "dlp": 14,
@@ -22,7 +24,7 @@
   "deepfake": 56,
   "detect": 64,
   "supply": 401,
-  "crypto": 98
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9230,6 +9232,50 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3369",
+   "source": "eprint",
+   "title": "There Is No Tower to Climb: Approximate Fully Homomorphic Encryption over Root Subset Fields via RS-SIMD Encoding",
+   "url": "https://eprint.iacr.org/2026/3369",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T07:10:55Z"
+  },
+  {
+   "id": "eprint:2026/3367",
+   "source": "eprint",
+   "title": "Sub-One-Bit Distributed Garbling against a Dishonest Majority",
+   "url": "https://eprint.iacr.org/2026/3367",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T07:10:55Z"
+  },
+  {
+   "id": "eprint:2026/3366",
+   "source": "eprint",
+   "title": "PQ-WOMBAT: Post-Quantum Witness Encryption for Merkle Openings and Laconic OT",
+   "url": "https://eprint.iacr.org/2026/3366",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T07:10:55Z"
+  },
+  {
+   "id": "eprint:2026/3365",
+   "source": "eprint",
+   "title": "ALCHEMY: Modular Auto-Parallel GPU Compilation for Lattice-Based Cryptography",
+   "url": "https://eprint.iacr.org/2026/3365",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T07:10:55Z"
+  },
   {
    "id": "eprint:2026/423",
    "source": "eprint",
@@ -21824,51 +21870,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "eprint:2026/3247",
-   "source": "eprint",
-   "title": "Amortizing SDitH Proofs: Direct Sums and Joint Signatures",
-   "url": "https://eprint.iacr.org/2026/3247",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "eprint:2026/404",
-   "source": "eprint",
-   "title": "Ultra short signatures with Dragon $HFE_{LL'}$",
-   "url": "https://eprint.iacr.org/2026/404",
-   "published": "Fri, 27 Feb 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3244",
-   "source": "eprint",
-   "title": "Verified but Vacuous: Lessons from Formalizing the XOR-then-MAC Combiner with an LLM",
-   "url": "https://eprint.iacr.org/2026/3244",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3242",
-   "source": "eprint",
-   "title": "If Lattices Weaken: A Cryptographic-Engineering View of FHE and Advanced Cryptography",
-   "url": "https://eprint.iacr.org/2026/3242",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
   }
  ],
  "licences": {
@@ -21881,5 +21882,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "5db12f0dd49b078d17ffb0ab6523103467718e565f8d636aceca551c25fc910a"
+ "digest": "88d37d1d495b774081efefee98f74b6c2b52cad9045ae78fa4a29f97feddde8a"
 }
