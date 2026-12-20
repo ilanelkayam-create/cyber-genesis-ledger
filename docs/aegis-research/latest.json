@@ -1,19 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-19T22:45:19Z",
+ "generated": "2026-12-20T01:14:42Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1903",
+  "eprint:2026/3357",
+  "eprint:2026/3355"
+ ],
+ "new_count": 3,
  "by_engine": {
   "guard": 108,
-  "dlp": 13,
+  "dlp": 14,
   "pqc": 143,
   "mail": 43,
   "deepfake": 56,
@@ -9227,6 +9233,52 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16134",
+   "source": "arxiv",
+   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.16134v1",
+   "published": "2026-12-10",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-20T01:14:42Z"
+  },
+  {
+   "id": "eprint:2026/1903",
+   "source": "eprint",
+   "title": "Chosen-Block BAA Codes: Fast, Near the Gilbert–Varshamov Bound, and Field-Agnostic",
+   "url": "https://eprint.iacr.org/2026/1903",
+   "published": "Sun, 06 Sep 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T01:14:42Z"
+  },
+  {
+   "id": "eprint:2026/3357",
+   "source": "eprint",
+   "title": "3T-DSS: Enabling Lattice-Based Homomorphic Signatures for Arithmetic Circuits with Standard Security and High Efficiency",
+   "url": "https://eprint.iacr.org/2026/3357",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T01:14:42Z"
+  },
+  {
+   "id": "eprint:2026/3355",
+   "source": "eprint",
+   "title": "Randomizing One-More ISIS: From Polynomial-Time Attacks to LWE Hardness",
+   "url": "https://eprint.iacr.org/2026/3355",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T01:14:42Z"
+  },
   {
    "id": "arxiv:2612.16808",
    "source": "arxiv",
@@ -21818,51 +21870,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3232",
-   "source": "eprint",
-   "title": "LDLWE: An LWE-Based PKE/KEM Using Low-Density Lattice Codes",
-   "url": "https://eprint.iacr.org/2026/3232",
-   "published": "Sun, 06 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3076",
-   "source": "eprint",
-   "title": "Exact Post-Quantum Security Analysis of Ascon Authenticated Encryption under Nonce Misuse",
-   "url": "https://eprint.iacr.org/2026/3076",
-   "published": "Fri, 27 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T06:54:01Z"
-  },
-  {
-   "id": "eprint:2025/377",
-   "source": "eprint",
-   "title": "HiAE: A New Performance Record for AES-Based Authenticated Encryption",
-   "url": "https://eprint.iacr.org/2025/377",
-   "published": "Thu, 27 Feb 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T06:54:01Z"
-  },
-  {
-   "id": "arxiv:2612.16868",
-   "source": "arxiv",
-   "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
-   "url": "https://arxiv.org/abs/2612.16868v1",
-   "published": "2026-12-10",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-11T04:56:57Z"
   }
  ],
  "licences": {
@@ -21875,5 +21882,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "191f0489676d2e7823752837dce125d023c74ac9ef32b3bf41d2d992b3ac78ad"
+ "digest": "f96c62e7fc5350dba50ab8d4b29114e37c564158e190544beb44b690a4f090a7"
 }
