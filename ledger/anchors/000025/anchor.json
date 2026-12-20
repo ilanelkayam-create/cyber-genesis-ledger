@@ -1,15 +1,18 @@
 {
   "archive": {
-    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
-    "status": "skipped"
+    "at": "2026-12-20T18:55:25Z",
+    "http": 200,
+    "snapshot": "https://web.archive.org/web/20261220185512/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000025.json",
+    "status": "complete"
   },
   "checkpoint_seq": 25,
   "first_anchored_at": "2026-12-20T06:56:35Z",
   "note_sha256": "4f839e0faa02c75983f688f46ee5a93de6203c9539f680403a4df76e07e61d43",
   "ots": {
-    "checked_at": "2026-12-20T06:56:40Z",
-    "ots_sha256": "037ee0b84c8c7c56007b29cd7cad9ba65a29456364d7e4f16665c60ecb451973",
-    "status": "pending",
+    "checked_at": "2026-12-20T18:55:27Z",
+    "completed_at": "2026-12-20T18:55:27Z",
+    "ots_sha256": "7aa5aef13e50886d327635ad5c1377b1e83aee6926edc3490c49cc788b1828b8",
+    "status": "complete",
     "submitted_at": "2026-12-20T06:56:37Z"
   },
   "root": "sha256:b53c8f5577b97c5273d03da129c505b5bc826462efefded71ee899ec2a9b8197",
