@@ -1,26 +1,20 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T01:14:42Z",
+ "generated": "2026-12-20T02:55:03Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/1903",
-  "eprint:2026/3357",
-  "eprint:2026/3355"
- ],
- "new_count": 3,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 108,
+  "guard": 109,
   "dlp": 14,
-  "pqc": 143,
+  "pqc": 142,
   "mail": 43,
   "deepfake": 56,
   "detect": 63,
@@ -9233,6 +9227,18 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16868",
+   "source": "arxiv",
+   "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
+   "url": "https://arxiv.org/abs/2612.16868v1",
+   "published": "2026-12-10",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-20T02:55:03Z"
+  },
   {
    "id": "arxiv:2612.16134",
    "source": "arxiv",
@@ -21859,17 +21865,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T10:55:52Z"
-  },
-  {
-   "id": "eprint:2026/3233",
-   "source": "eprint",
-   "title": "MatNova: Asymptotically Efficient Matrix Triple PCGs with GPU Acceleration",
-   "url": "https://eprint.iacr.org/2026/3233",
-   "published": "Sun, 06 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T10:55:52Z"
   }
  ],
  "licences": {
@@ -21882,5 +21877,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f96c62e7fc5350dba50ab8d4b29114e37c564158e190544beb44b690a4f090a7"
+ "digest": "1e6bcc6223e8a4e7444fef59a37cc6c4cf13bef0184a822e76199030b72d8a58"
 }
