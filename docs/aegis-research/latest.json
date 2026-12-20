@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T17:06:01Z",
+ "generated": "2026-12-20T19:00:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,11 +14,11 @@
  "by_engine": {
   "guard": 108,
   "dlp": 14,
-  "pqc": 150,
+  "pqc": 151,
   "mail": 43,
   "deepfake": 56,
   "detect": 63,
-  "supply": 393,
+  "supply": 392,
   "crypto": 99
  },
  "signals": {
@@ -9227,6 +9227,171 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-mhvh-gwhr-76pw",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Google Service Account Private Key Exposed in JWT Header",
+   "url": "https://github.com/advisories/GHSA-mhvh-gwhr-76pw",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-312"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-725q-c4vp-q4cg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+   "url": "https://github.com/advisories/GHSA-725q-c4vp-q4cg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-367"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-vhcw-f978-xjjg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
+   "url": "https://github.com/advisories/GHSA-vhcw-f978-xjjg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-h5xr-fqvj-253p",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Stored DOM XSS via Resource Locator `cachedResultUrl`",
+   "url": "https://github.com/advisories/GHSA-h5xr-fqvj-253p",
+   "published": "2026-07-22",
+   "engines": [
+    "detect",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-88c4-pcqm-3r9p",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: GraphQL Node Bypasses \"Allowed HTTP Request Domains\" Restriction",
+   "url": "https://github.com/advisories/GHSA-88c4-pcqm-3r9p",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-x8qc-fggm-mpqg",
+   "source": "ghsa",
+   "title": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader",
+   "url": "https://github.com/advisories/GHSA-x8qc-fggm-mpqg",
+   "published": "2026-05-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-7482",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-x99g-8v8j-25j2",
+   "source": "ghsa",
+   "title": "Ollama is Vulnerable to Path Traversal",
+   "url": "https://github.com/advisories/GHSA-x99g-8v8j-25j2",
+   "published": "2026-04-26",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-7020",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-xw59-hvm2-8pj6",
+   "source": "ghsa",
+   "title": "DNS Rebinding Protection Disabled by Default in Model Context Protocol Go SDK for Servers Running on Localhost",
+   "url": "https://github.com/advisories/GHSA-xw59-hvm2-8pj6",
+   "published": "2026-04-01",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-34742",
+   "cwes": [
+    "CWE-1188"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
+  {
+   "id": "eprint:2026/3252",
+   "source": "eprint",
+   "title": "Helper-Assisted Bloom Filters for Secret-Shared Feature Extraction in Privacy-Preserving Text Classification",
+   "url": "https://eprint.iacr.org/2026/3252",
+   "published": "Tue, 08 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T19:00:05Z"
+  },
   {
    "id": "ghsa:GHSA-89xv-2j6f-qhc8",
    "source": "ghsa",
@@ -21612,195 +21777,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-11T20:39:23Z"
-  },
-  {
-   "id": "ghsa:GHSA-mq3m-f8x3-579w",
-   "source": "ghsa",
-   "title": "n8n: Cross-Issuer Token Exchange Account Binding via Subject-Only Identity Resolution",
-   "url": "https://github.com/advisories/GHSA-mq3m-f8x3-579w",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59208",
-   "cwes": [
-    "CWE-287",
-    "CWE-346"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-h44j-f5r5-ph73",
-   "source": "ghsa",
-   "title": "n8n: \"Allowed HTTP Request Domains\" Restriction Bypass via AI Agents MCP Connector",
-   "url": "https://github.com/advisories/GHSA-h44j-f5r5-ph73",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59207",
-   "cwes": [
-    "CWE-693"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-75qm-gp28-rcq9",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Workflow Credentials Leads to Unauthenticated User and Project Enumeration",
-   "url": "https://github.com/advisories/GHSA-75qm-gp28-rcq9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59206",
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-q3j5-8vrg-4p9q",
-   "source": "ghsa",
-   "title": "n8n: Shared Credential Header Leak via HTTP Request Pagination Expression",
-   "url": "https://github.com/advisories/GHSA-q3j5-8vrg-4p9q",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59209",
-   "cwes": [
-    "CWE-200"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9r8p-h6cc-6qhm",
-   "source": "ghsa",
-   "title": "n8n: Google Service Account Private Key Exposed in JWT Header",
-   "url": "https://github.com/advisories/GHSA-9r8p-h6cc-6qhm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65599",
-   "cwes": [
-    "CWE-312"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-9wcp-9r3j-383q",
-   "source": "ghsa",
-   "title": "n8n: Stored DOM XSS via Resource Locator `cachedResultUrl`",
-   "url": "https://github.com/advisories/GHSA-9wcp-9r3j-383q",
-   "published": "2026-07-22",
-   "engines": [
-    "detect",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65592",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-p3rg-hrf9-w9gj",
-   "source": "ghsa",
-   "title": "n8n: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
-   "url": "https://github.com/advisories/GHSA-p3rg-hrf9-w9gj",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65597",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-g3r5-9h93-4j2c",
-   "source": "ghsa",
-   "title": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-   "url": "https://github.com/advisories/GHSA-g3r5-9h93-4j2c",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65598",
-   "cwes": [
-    "CWE-367"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
-  },
-  {
-   "id": "ghsa:GHSA-x5vx-c2c8-m3w9",
-   "source": "ghsa",
-   "title": "n8n: AI Agents Project Viewer Privilege Escalation via run_node_tool",
-   "url": "https://github.com/advisories/GHSA-x5vx-c2c8-m3w9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65015",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T18:36:03Z"
   }
  ],
  "licences": {
@@ -21813,5 +21789,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0da2b4c6ab07e1bbb61cfbd18de9815c8cf7a40626f9ad41e404add92ffa2610"
+ "digest": "062714abf9d0bb63f94e213049422746c0d2b70366fb2dc4264c886735b232ef"
 }
