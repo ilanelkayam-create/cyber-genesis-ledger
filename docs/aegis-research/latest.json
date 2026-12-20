@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T07:10:55Z",
+ "generated": "2026-12-20T10:47:11Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,12 +10,10 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3369",
-  "eprint:2026/3367",
-  "eprint:2026/3366",
-  "eprint:2026/3365"
+  "eprint:2026/3374",
+  "eprint:2026/3372"
  ],
- "new_count": 4,
+ "new_count": 2,
  "by_engine": {
   "guard": 109,
   "dlp": 14,
@@ -9232,6 +9230,28 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3374",
+   "source": "eprint",
+   "title": "Short Threshold Structure-Preserving Signatures for General Messages and Their Application to Issuer-Hiding Authentication",
+   "url": "https://eprint.iacr.org/2026/3374",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T10:47:11Z"
+  },
+  {
+   "id": "eprint:2026/3372",
+   "source": "eprint",
+   "title": "Coterie: Hidden-Target Broadcast",
+   "url": "https://eprint.iacr.org/2026/3372",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-20T10:47:11Z"
+  },
   {
    "id": "eprint:2026/3369",
    "source": "eprint",
@@ -21848,28 +21868,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "eprint:2026/3250",
-   "source": "eprint",
-   "title": "Groth’s Lower Bound Is Tight: Two-Group-Element zk-SNARKs for NP Without Random Oracles",
-   "url": "https://eprint.iacr.org/2026/3250",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
-  },
-  {
-   "id": "eprint:2026/3249",
-   "source": "eprint",
-   "title": "Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality",
-   "url": "https://eprint.iacr.org/2026/3249",
-   "published": "Mon, 07 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-11T12:42:13Z"
   }
  ],
  "licences": {
@@ -21882,5 +21880,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "88d37d1d495b774081efefee98f74b6c2b52cad9045ae78fa4a29f97feddde8a"
+ "digest": "52fb7dd6b6497959bcee83eee8beb6aa828e4a4d9a384f28bc8e785ed1ba46e8"
 }
