@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-21T09:17:42Z",
+ "generated": "2026-12-21T11:03:14Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,8 +12,8 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 111,
-  "dlp": 13,
+  "guard": 112,
+  "dlp": 14,
   "pqc": 156,
   "mail": 43,
   "deepfake": 59,
@@ -9227,6 +9227,204 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-7hgx-277f-7vmg",
+   "source": "ghsa",
+   "title": "n8n: Agent Workflow Tool Bypasses Sub-Workflow Caller Policy",
+   "url": "https://github.com/advisories/GHSA-7hgx-277f-7vmg",
+   "published": "2026-09-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86996",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-6j9g-8fxc-25hq",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Flowise contains an unauthenticated sandbox escape",
+   "url": "https://github.com/advisories/GHSA-6j9g-8fxc-25hq",
+   "published": "2026-08-13",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": null,
+   "cwes": [
+    "CWE-78"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-qgvm-j2hm-6m38",
+   "source": "ghsa",
+   "title": "Flowise: Unauthenticated OAuth2 token refresh endpoint returns access tokens — enables token theft for any connected service",
+   "url": "https://github.com/advisories/GHSA-qgvm-j2hm-6m38",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-70478",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-5xvg-pmgg-3mxr",
+   "source": "ghsa",
+   "title": "Flowise: CSV Agent Prompt Injection Remote Code Execution Vulnerability",
+   "url": "https://github.com/advisories/GHSA-5xvg-pmgg-3mxr",
+   "published": "2026-08-04",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-70477",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-gmmw-qg98-6j6p",
+   "source": "ghsa",
+   "title": "Flowise: Broken Access Control in Stripe Subscription Endpoints Allows Cross-Tenant Billing Manipulation",
+   "url": "https://github.com/advisories/GHSA-gmmw-qg98-6j6p",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70476",
+   "cwes": [
+    "CWE-284",
+    "CWE-639"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-8gj2-2cvc-6xx7",
+   "source": "ghsa",
+   "title": "Flowise: Unauthenticated Credential Abuse via Text-to-Speech Endpoint Allows Unauthorized Use of Private Chatflow TTS Credentials",
+   "url": "https://github.com/advisories/GHSA-8gj2-2cvc-6xx7",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-fm2f-4339-4p2f",
+   "source": "ghsa",
+   "title": "Flowise: Missing Authorization on Execution Update Endpoint",
+   "url": "https://github.com/advisories/GHSA-fm2f-4339-4p2f",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70475",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-wch5-xp77-fxg4",
+   "source": "ghsa",
+   "title": "Flowise: Cross-Workspace OAuth2 Credential Metadata Leak",
+   "url": "https://github.com/advisories/GHSA-wch5-xp77-fxg4",
+   "published": "2026-08-04",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70474",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-rwrp-9823-p2xq",
+   "source": "ghsa",
+   "title": "Flowise: Incomplete Credential Redaction Exposes Secrets via API",
+   "url": "https://github.com/advisories/GHSA-rwrp-9823-p2xq",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-fr6g-7cq8-fg82",
+   "source": "ghsa",
+   "title": "Flowise: Information Disclosure in GET /api/v1/upsert-history returns the entire server-wide upsert history",
+   "url": "https://github.com/advisories/GHSA-fr6g-7cq8-fg82",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70473",
+   "cwes": [
+    "CWE-200",
+    "CWE-202",
+    "CWE-862"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T11:03:14Z"
+  },
   {
    "id": "ghsa:GHSA-chm3-vqcf-52rx",
    "source": "ghsa",
@@ -21546,213 +21744,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-5m98-cgcr-xx3q",
-   "source": "ghsa",
-   "title": "n8n: GitHub Trigger 422 Reuse Path Skips Webhook Secret Storage, Causing Signature Verification to Fail-Open",
-   "url": "https://github.com/advisories/GHSA-5m98-cgcr-xx3q",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86080",
-   "cwes": [
-    "CWE-347"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-f2cp-m7mv-8jpv",
-   "source": "ghsa",
-   "title": "n8n: Path Injection in Elasticsearch and ElasticSecurity Nodes via Unencoded Identifiers",
-   "url": "https://github.com/advisories/GHSA-f2cp-m7mv-8jpv",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86079",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-679f-58pq-4v2c",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Workflow Structure Summary Can Lead to Denial of Service",
-   "url": "https://github.com/advisories/GHSA-679f-58pq-4v2c",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86078",
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-65xw-2v52-jhxc",
-   "source": "ghsa",
-   "title": "n8n: Cross-User Active Workflow ID and Lifecycle Event Disclosure via Missing userId Filter",
-   "url": "https://github.com/advisories/GHSA-65xw-2v52-jhxc",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86994",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-6xcw-7xm6-48c6",
-   "source": "ghsa",
-   "title": "n8n: Expression Sandbox Escape via Shared Builtin Tampering and Code-Printer Injection Leads to Code Execution",
-   "url": "https://github.com/advisories/GHSA-6xcw-7xm6-48c6",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86083",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-35jj-42hp-8gmq",
-   "source": "ghsa",
-   "title": "n8n: Anonymous Approval-Gate Bypass via Reused resumeToken over the Chat WebSocket",
-   "url": "https://github.com/advisories/GHSA-35jj-42hp-8gmq",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86077",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-34ff-336r-5q23",
-   "source": "ghsa",
-   "title": "n8n: Domain-Restriction Bypass via Unguarded Model-Search Endpoint in OpenAI Chat Model Node",
-   "url": "https://github.com/advisories/GHSA-34ff-336r-5q23",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86082",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-j535-v25q-vx3q",
-   "source": "ghsa",
-   "title": "n8n: Regular Expression Denial of Service in the Default Blocked-File-Pattern Match via a Git Node Clone Path",
-   "url": "https://github.com/advisories/GHSA-j535-v25q-vx3q",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86081",
-   "cwes": [
-    "CWE-1333"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-hh89-3r9w-qj3j",
-   "source": "ghsa",
-   "title": "n8n: Unauthenticated Persistent Storage Exhaustion via OAuth Dynamic Client Registration Endpoint",
-   "url": "https://github.com/advisories/GHSA-hh89-3r9w-qj3j",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86075",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-hw8v-xxg5-vvvx",
-   "source": "ghsa",
-   "title": "n8n: Expression Sandbox Escape via Class-Field Sanitizer Rebinding Can Lead to Code Execution",
-   "url": "https://github.com/advisories/GHSA-hw8v-xxg5-vvvx",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86076",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
   }
  ],
  "licences": {
@@ -21765,5 +21756,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "1ed8b5921687c202db3c06000601f69dab2ace08895b16271b6e81dbe4ee0aed"
+ "digest": "22242fce05b4f9dd1a3663fea4b75d779c55f801838784b48301ab19fe605539"
 }
