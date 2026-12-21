@@ -1,26 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-21T03:05:13Z",
+ "generated": "2026-12-21T04:09:51Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
- "errors": [],
- "new": [
-  "arxiv:2612.29683",
-  "arxiv:2612.29798",
-  "arxiv:2612.29739",
-  "arxiv:2612.29676"
+ "errors": [
+  "arxiv-pqc: HTTP 429",
+  "arxiv-mail: HTTP 429",
+  "arxiv-detect: HTTP 429",
+  "arxiv-supply: HTTP 429",
+  "arxiv-crypto: HTTP 429"
  ],
- "new_count": 4,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 110,
-  "dlp": 13,
+  "dlp": 14,
   "pqc": 155,
   "mail": 43,
   "deepfake": 57,
@@ -9235,6 +9234,91 @@
  },
  "items": [
   {
+   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
+   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T04:09:51Z"
+  },
+  {
+   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
+   "source": "ghsa",
+   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
+   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-73"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T04:09:51Z"
+  },
+  {
+   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
+   "source": "ghsa",
+   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
+   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
+   "published": "2026-07-22",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T04:09:51Z"
+  },
+  {
+   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
+   "source": "ghsa",
+   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
+   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T04:09:51Z"
+  },
+  {
    "id": "arxiv:2612.29683",
    "source": "arxiv",
    "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
@@ -13613,7 +13697,7 @@
     "guard",
     "mail"
    ],
-   "query": "mail",
+   "query": "guard",
    "first_seen": "2026-12-14T06:09:41Z"
   },
   {
@@ -21716,89 +21800,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwmj-qg4v-cvg9",
-   "source": "ghsa",
-   "title": "n8n: MySQL v1 Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
-   "url": "https://github.com/advisories/GHSA-hwmj-qg4v-cvg9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59257",
-   "cwes": [
-    "CWE-89"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-jp7m-xcgx-57qm",
-   "source": "ghsa",
-   "title": "n8n: External Secrets Permission Bypass via Expression Parser Mismatch",
-   "url": "https://github.com/advisories/GHSA-jp7m-xcgx-57qm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59259",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-pf2q-pxhf-hgmw",
-   "source": "ghsa",
-   "title": "n8n: Path-Confinement Bypass in computer-use search_files Allows Reading Files Outside the Base Directory",
-   "url": "https://github.com/advisories/GHSA-pf2q-pxhf-hgmw",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-hx4h-vr3m-45vh",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via VM Expression Engine Sandbox Escape Leads to Denial of Service",
-   "url": "https://github.com/advisories/GHSA-hx4h-vr3m-45vh",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
   }
  ],
  "licences": {
@@ -21811,5 +21812,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "bf6b7c9f3c9b6a4ae44e116ef2d68c1066b17a669c54bb57809de495475c3104"
+ "digest": "9b594b5e122c5be97b69c6081417467303c77c42f2f957e7b1d7abf2eccaf4e6"
 }
