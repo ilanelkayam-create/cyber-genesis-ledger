@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-21T13:58:49+00:00",
+ "checked_at": "2026-12-21T14:53:14+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,8 +9,6 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "aiid",
-   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -22,7 +20,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 1,
   "issues": []
  },
  "rules": {
@@ -42,8 +40,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +54,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +68,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +82,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -140,8 +138,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +152,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +166,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +180,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -196,8 +194,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +209,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +222,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +236,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -252,8 +250,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,19 +264,44 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-21T13:58:49+00:00",
-   "last_attempt": "2026-12-21T13:58:49+00:00",
+   "last_ok": "2026-12-21T14:53:14+00:00",
+   "last_attempt": "2026-12-21T14:53:14+00:00",
    "last_status": "not modified",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 23,
+  "alerts": 24,
   "confirmed_alerts": 2,
   "watch": 28,
-  "findings": 63
+  "findings": 64
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Media and entertainment|United Kingdom",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Media and entertainment"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "first": "2026-12-21T14:34:12+00:00",
+   "findings": [
+    "helpnetsecurity:bbebc512b43a1bff"
+   ],
+   "publishers": [
+    "Help Net Security"
+   ],
+   "last": "2026-12-21T14:34:12+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "447b61afd961",
+   "title": "AI-enabled attack — Media and entertainment, United Kingdom"
+  },
   {
    "key": "AI-enabled attack|Energy and utilities|Australia",
    "kinds": [
@@ -1522,6 +1545,46 @@
   }
  ],
  "findings": [
+  {
+   "id": "helpnetsecurity:bbebc512b43a1bff",
+   "source": "helpnetsecurity",
+   "source_name": "Help Net Security",
+   "tier": "news",
+   "publisher": "Help Net Security",
+   "publisher_country": null,
+   "language": null,
+   "title": "China-linked attackers used AI agents to target nearly 300 organizations",
+   "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/",
+   "published": "2026-12-21T14:34:12+00:00",
+   "retrieved": "2026-12-21T14:53:14+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "used AI agents"
+   ],
+   "scale": [
+    "290 organizations",
+    "300 organizations"
+   ],
+   "industries": [
+    "Media and entertainment"
+   ],
+   "countries": [
+    "United Kingdom",
+    "United States"
+   ],
+   "country_codes": [
+    "GB",
+    "US"
+   ],
+   "actors": [
+    "China"
+   ]
+  },
   {
    "id": "securityaffairs:8d8f0150983ec969",
    "source": "securityaffairs",
