@@ -1,24 +1,31 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-20T22:57:15Z",
+ "generated": "2026-12-21T03:05:13Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "arxiv:2612.29683",
+  "arxiv:2612.29798",
+  "arxiv:2612.29739",
+  "arxiv:2612.29676"
+ ],
+ "new_count": 4,
  "by_engine": {
-  "guard": 109,
-  "dlp": 14,
+  "guard": 110,
+  "dlp": 13,
   "pqc": 155,
   "mail": 43,
-  "deepfake": 56,
+  "deepfake": 57,
   "detect": 64,
-  "supply": 388,
+  "supply": 386,
   "crypto": 100
  },
  "signals": {
@@ -9227,6 +9234,54 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.29683",
+   "source": "arxiv",
+   "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+   "url": "https://arxiv.org/abs/2612.29683v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-21T03:05:13Z"
+  },
+  {
+   "id": "arxiv:2612.29798",
+   "source": "arxiv",
+   "title": "Can a Callee Still Detect an AI Caller's Watermark? Speech Watermarks Through Telephony Codecs",
+   "url": "https://arxiv.org/abs/2612.29798v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-21T03:05:13Z"
+  },
+  {
+   "id": "arxiv:2612.29739",
+   "source": "arxiv",
+   "title": "Capability-Preserving Payload Injection in Open-Weight LLMs: Vulnerability Characterization, Limits, and Defense",
+   "url": "https://arxiv.org/abs/2612.29739v1",
+   "published": "2026-12-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-21T03:05:13Z"
+  },
+  {
+   "id": "arxiv:2612.29676",
+   "source": "arxiv",
+   "title": "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases",
+   "url": "https://arxiv.org/abs/2612.29676v1",
+   "published": "2026-12-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-21T03:05:13Z"
+  },
   {
    "id": "ghsa:GHSA-gv7g-jm28-cr3m",
    "source": "ghsa",
@@ -21744,91 +21799,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
-   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
-   "source": "ghsa",
-   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
-   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
-   "source": "ghsa",
-   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
-   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
-   "published": "2026-07-22",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
-   "source": "ghsa",
-   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
-   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-11T22:24:50Z"
   }
  ],
  "licences": {
@@ -21841,5 +21811,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "262c77f9c66477047156e389bc11a95d9d29148e4e5be6aa66b06e390fd779e3"
+ "digest": "bf6b7c9f3c9b6a4ae44e116ef2d68c1066b17a669c54bb57809de495475c3104"
 }
