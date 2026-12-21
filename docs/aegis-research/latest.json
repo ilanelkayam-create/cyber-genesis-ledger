@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-21T06:15:28Z",
+ "generated": "2026-12-21T07:46:46Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,8 +12,8 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 112,
-  "dlp": 13,
+  "guard": 111,
+  "dlp": 14,
   "pqc": 156,
   "mail": 43,
   "deepfake": 59,
@@ -9227,6 +9227,206 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-x6vm-w76m-8j7g",
+   "source": "ghsa",
+   "title": "Flowise: Remote Code Execution Vulnerability in CSVAgent",
+   "url": "https://github.com/advisories/GHSA-x6vm-w76m-8j7g",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69256",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "flowise-components",
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmv7-4m6c-3cg5",
+   "source": "ghsa",
+   "title": "Flowise: CSV Agent Remote Code Execution via Pyodide Code Injection — Root Shell Verified",
+   "url": "https://github.com/advisories/GHSA-vmv7-4m6c-3cg5",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69255",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-3769-jgqc-cxm7",
+   "source": "ghsa",
+   "title": "Flowise: RCE via NodeVM Sandbox Escape in executeJavaScriptCode() nodeVMOptions Override",
+   "url": "https://github.com/advisories/GHSA-3769-jgqc-cxm7",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69254",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-wg86-r78f-74mp",
+   "source": "ghsa",
+   "title": "Flowise Sandbox Escape to RCE",
+   "url": "https://github.com/advisories/GHSA-wg86-r78f-74mp",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69253",
+   "cwes": [
+    "CWE-95"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-wp74-f5hh-5f3r",
+   "source": "ghsa",
+   "title": "Flowise: Missing authorization on `/api/v1/files` allows low-privileged API keys to list and delete files across workspaces within the same organization",
+   "url": "https://github.com/advisories/GHSA-wp74-f5hh-5f3r",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69252",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-g32j-mmxr-gfq5",
+   "source": "ghsa",
+   "title": "Flowise RCE via TypeORM DataSource",
+   "url": "https://github.com/advisories/GHSA-g32j-mmxr-gfq5",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69251",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-r745-8hwv-h473",
+   "source": "ghsa",
+   "title": "Flowise: Unauthenticated OAuth2 Refresh Enables Non-Blind SSRF and Secret Exfiltration",
+   "url": "https://github.com/advisories/GHSA-r745-8hwv-h473",
+   "published": "2026-08-04",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69250",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-2364-jh4q-m9vm",
+   "source": "ghsa",
+   "title": "Flowise: IDOR vulnerability exists at the GET /api/v1/organization/customer-default-source endpoint",
+   "url": "https://github.com/advisories/GHSA-2364-jh4q-m9vm",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-7835-87q9-rgvv",
+   "source": "ghsa",
+   "title": "Claude Code: Sandbox Escape via Git Worktree Path Confusion Allows Unsandboxed Code Execution",
+   "url": "https://github.com/advisories/GHSA-7835-87q9-rgvv",
+   "published": "2026-07-24",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-55607",
+   "cwes": [
+    "CWE-22",
+    "CWE-59",
+    "CWE-78"
+   ],
+   "packages": [
+    "@anthropic-ai/claude-code"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
+  {
+   "id": "ghsa:GHSA-652q-gvq3-74qv",
+   "source": "ghsa",
+   "title": "n8n: Snowflake Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
+   "url": "https://github.com/advisories/GHSA-652q-gvq3-74qv",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-89"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-21T07:46:46Z"
+  },
   {
    "id": "ghsa:GHSA-jqwr-vx3p-r266",
    "source": "ghsa",
@@ -21550,207 +21750,6 @@
     "flowise"
    ],
    "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-chm3-vqcf-52rx",
-   "source": "ghsa",
-   "title": "Flowise: Cross-workspace credential IDOR in openai-assistants-vector-store",
-   "url": "https://github.com/advisories/GHSA-chm3-vqcf-52rx",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70472",
-   "cwes": [
-    "CWE-285",
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-4j8x-x6v7-w9rq",
-   "source": "ghsa",
-   "title": "Flowise: RCE via CSVAgent csvFile data URI base64 segment is interpolated into Python source without validation",
-   "url": "https://github.com/advisories/GHSA-4j8x-x6v7-w9rq",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69264",
-   "cwes": [
-    "CWE-94",
-    "CWE-95"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-88pr-878c-24wf",
-   "source": "ghsa",
-   "title": "Flowise: Authenticated arbitrary file write in the `S3 Directory` document loader via unsanitized S3 object keys",
-   "url": "https://github.com/advisories/GHSA-88pr-878c-24wf",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-22",
-    "CWE-73"
-   ],
-   "packages": [
-    "flowise-components",
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T02:04:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-8r8h-6vcc-xhrv",
-   "source": "ghsa",
-   "title": "Flowise: RBAC Bypass Leading to Unauthorized Workspace Variables Disclosure",
-   "url": "https://github.com/advisories/GHSA-8r8h-6vcc-xhrv",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70471",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-52fh-8v99-63c2",
-   "source": "ghsa",
-   "title": "Flowise: Pyodide validator Unicode homoglyph bypass leads to RCE",
-   "url": "https://github.com/advisories/GHSA-52fh-8v99-63c2",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-70470",
-   "cwes": [
-    "CWE-184"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-xc48-889x-5qmw",
-   "source": "ghsa",
-   "title": "Flowise: CVE-2025-8943 Patch Bypass: npm_config_yes bypasses MCP environment variable blocklist (Unauthenticated RCE)",
-   "url": "https://github.com/advisories/GHSA-xc48-889x-5qmw",
-   "published": "2026-08-04",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69263",
-   "cwes": [
-    "CWE-184"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-p5w8-m249-4r4v",
-   "source": "ghsa",
-   "title": "Flowise: `DELETE /api/v1/chatflows/:id` does not validate resource type, allowing `agentflows:delete` and `chatflows:delete` to delete each other’s flow type",
-   "url": "https://github.com/advisories/GHSA-p5w8-m249-4r4v",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69262",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-x3hf-7cj6-3r4m",
-   "source": "ghsa",
-   "title": "Flowise RCE via SQLite Record Manager Node",
-   "url": "https://github.com/advisories/GHSA-x3hf-7cj6-3r4m",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-69259",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-6vh2-wg4h-4vwj",
-   "source": "ghsa",
-   "title": "Flowise: Unauthenticated Property Injection into Flow Execution Context via Ungated `overrideConfig` Spread in Prediction API",
-   "url": "https://github.com/advisories/GHSA-6vh2-wg4h-4vwj",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69258",
-   "cwes": [
-    "CWE-639",
-    "CWE-915"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-c6xh-wv4j-ppv5",
-   "source": "ghsa",
-   "title": "Flowise: SSRF Protection Bypass via IPv4-Mapped IPv6 Addresses",
-   "url": "https://github.com/advisories/GHSA-c6xh-wv4j-ppv5",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69257",
-   "cwes": [
-    "CWE-918",
-    "CWE-1389"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-12T00:16:21Z"
   }
  ],
  "licences": {
@@ -21763,5 +21762,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "12cb474e0618bd52e2d5b44b27a8491847a849a55bd4a5096c602599ef848740"
+ "digest": "4f7e4e5af15b327554b2c3b110db5ed1671021b7015454219e1e323b71588bc4"
 }
