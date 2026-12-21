@@ -1,23 +1,18 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-21T15:04:54Z",
+ "generated": "2026-12-21T16:59:48Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/1340",
-  "eprint:2026/941"
- ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
+  "guard": 112,
   "dlp": 14,
   "pqc": 159,
   "mail": 43,
@@ -9232,6 +9227,271 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-54fq-v6x8-244g",
+   "source": "ghsa",
+   "title": "Hugging Face Smolagents has an Injection issue",
+   "url": "https://github.com/advisories/GHSA-54fq-v6x8-244g",
+   "published": "2026-03-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-4963",
+   "cwes": [
+    "CWE-74"
+   ],
+   "packages": [
+    "smolagents"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-jxgv-6j54-wwc7",
+   "source": "ghsa",
+   "title": "Hugging Face Smolagents has a Server-Side Request Forgery issue",
+   "url": "https://github.com/advisories/GHSA-jxgv-6j54-wwc7",
+   "published": "2026-02-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-2654",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "smolagents"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-wjp5-868j-wqv7",
+   "source": "ghsa",
+   "title": "Pydantic AI has Stored XSS via Path Traversal in Web UI CDN URL",
+   "url": "https://github.com/advisories/GHSA-wjp5-868j-wqv7",
+   "published": "2026-02-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-25640",
+   "cwes": [
+    "CWE-22",
+    "CWE-79"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-2jrp-274c-jhv3",
+   "source": "ghsa",
+   "title": "Pydantic AI has Server-Side Request Forgery (SSRF) in URL Download Handling",
+   "url": "https://github.com/advisories/GHSA-2jrp-274c-jhv3",
+   "published": "2026-02-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-25580",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "pydantic-ai",
+    "pydantic-ai-slim"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-q9r5-6hrr-9ph7",
+   "source": "ghsa",
+   "title": "Hugging Face smolagents: Unsafe deserialization in Remote Python Executor leads to RCE",
+   "url": "https://github.com/advisories/GHSA-q9r5-6hrr-9ph7",
+   "published": "2025-12-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-14931",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "smolagents"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-8mf9-rmgw-33qc",
+   "source": "ghsa",
+   "title": "Hugging Face Smolagents XPath injection vulnerability in the search_item_ctrl_f function",
+   "url": "https://github.com/advisories/GHSA-8mf9-rmgw-33qc",
+   "published": "2025-10-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-11844",
+   "cwes": [
+    "CWE-643"
+   ],
+   "packages": [
+    "smolagents"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-6v92-r5mx-h5fx",
+   "source": "ghsa",
+   "title": "smolagents has Sandbox Escape Vulnerability in the local_python_executor.py Module",
+   "url": "https://github.com/advisories/GHSA-6v92-r5mx-h5fx",
+   "published": "2025-07-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-5120",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "smolagents"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-5xjx-9qx6-jcrv",
+   "source": "ghsa",
+   "title": "Claude Code: TOCTOU Race in Edit Tool Allows File Writes Outside the Workspace",
+   "url": "https://github.com/advisories/GHSA-5xjx-9qx6-jcrv",
+   "published": "2026-11-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-88968",
+   "cwes": [
+    "CWE-59",
+    "CWE-367"
+   ],
+   "packages": [
+    "@anthropic-ai/claude-code"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-f897-62hf-6gxq",
+   "source": "ghsa",
+   "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+   "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+   "published": "2026-10-27",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "@modelcontextprotocol/sdk",
+    "@modelcontextprotocol/server",
+    "@modelcontextprotocol/node",
+    "@modelcontextprotocol/hono"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-46jr-4wx8-v453",
+   "source": "ghsa",
+   "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+   "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+   "published": "2026-10-20",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-111768",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "@modelcontextprotocol/sdk",
+    "@modelcontextprotocol/server"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-rvq5-wwqv-78pq",
+   "source": "ghsa",
+   "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+   "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq",
+   "published": "2026-10-20",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-111771",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "@modelcontextprotocol/sdk",
+    "@modelcontextprotocol/server",
+    "@modelcontextprotocol/express",
+    "@modelcontextprotocol/server-legacy"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-22jm-h49p-29qw",
+   "source": "ghsa",
+   "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+   "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw",
+   "published": "2026-10-20",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-111767",
+   "cwes": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "@modelcontextprotocol/sdk"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
+  {
+   "id": "ghsa:GHSA-6prh-2h8m-c8cw",
+   "source": "ghsa",
+   "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+   "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw",
+   "published": "2026-10-20",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-111769",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "@modelcontextprotocol/sdk",
+    "@modelcontextprotocol/client"
+   ],
+   "first_seen": "2026-12-21T16:59:48Z"
+  },
   {
    "id": "ghsa:GHSA-pq7j-f95f-qfcv",
    "source": "ghsa",
@@ -21437,293 +21697,6 @@
     "sglang"
    ],
    "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-m2jr-x4gq-5rmj",
-   "source": "ghsa",
-   "title": "SGLang: Reachable Assertion via lora_path in LoRAManager enables remote Denial of Dervice",
-   "url": "https://github.com/advisories/GHSA-m2jr-x4gq-5rmj",
-   "published": "2026-06-02",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-10300",
-   "cwes": [
-    "CWE-617"
-   ],
-   "packages": [
-    "sglang"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-6fqq-452j-qhrp",
-   "source": "ghsa",
-   "title": "Pydantic AI: Concurrency-limited models can keep their slot when a streamed request ends early",
-   "url": "https://github.com/advisories/GHSA-6fqq-452j-qhrp",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-107286",
-   "cwes": [
-    "CWE-772"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-v36g-jcw9-x7cw",
-   "source": "ghsa",
-   "title": "Pydantic AI: Excessive resource use when local web fetching converts nested HTML",
-   "url": "https://github.com/advisories/GHSA-v36g-jcw9-x7cw",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-107287",
-   "cwes": [
-    "CWE-400",
-    "CWE-407"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-q2xc-rrxj-58x9",
-   "source": "ghsa",
-   "title": "Pydantic AI Web chat UI (`Agent.to_web()`, `clai web`): the local chat endpoint does not validate the `Host` header",
-   "url": "https://github.com/advisories/GHSA-q2xc-rrxj-58x9",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-107292",
-   "cwes": [
-    "CWE-346",
-    "CWE-350"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-h4xc-3qfq-jf93",
-   "source": "ghsa",
-   "title": "Pydantic AI Web chat UI (`Agent.to_web()`, `clai web`): a website visited by the developer can trigger agent runs and server-side tool execution on the local chat endpoint",
-   "url": "https://github.com/advisories/GHSA-h4xc-3qfq-jf93",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-107295",
-   "cwes": [
-    "CWE-346",
-    "CWE-352"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-3gh4-cghq-f8v4",
-   "source": "ghsa",
-   "title": "Pydantic AI OpenTelemetry instrumentation: retry prompt content is not redacted when `include_content=False`",
-   "url": "https://github.com/advisories/GHSA-3gh4-cghq-f8v4",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-107293",
-   "cwes": [
-    "CWE-212",
-    "CWE-532"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-v2xh-2vp8-57h8",
-   "source": "ghsa",
-   "title": "Pydantic AI: Unbounded memory use when downloading remote content via web_fetch or FileUrl",
-   "url": "https://github.com/advisories/GHSA-v2xh-2vp8-57h8",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-107294",
-   "cwes": [
-    "CWE-400",
-    "CWE-770"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-fpf4-vwcp-v4hp",
-   "source": "ghsa",
-   "title": "Pydantic AI: Event loop blocked by quadratic title extraction in `web_fetch`",
-   "url": "https://github.com/advisories/GHSA-fpf4-vwcp-v4hp",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-107290",
-   "cwes": [
-    "CWE-407",
-    "CWE-1333"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-4x9p-g9wm-8q7f",
-   "source": "ghsa",
-   "title": "Pydantic AI OpenTelemetry instrumentation: exception events on tool and agent run spans include content when `include_content=False`",
-   "url": "https://github.com/advisories/GHSA-4x9p-g9wm-8q7f",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-107291",
-   "cwes": [
-    "CWE-212",
-    "CWE-532"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-vmxc-h2x2-jmf3",
-   "source": "ghsa",
-   "title": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv6 zone identifiers",
-   "url": "https://github.com/advisories/GHSA-vmxc-h2x2-jmf3",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-107289",
-   "cwes": [
-    "CWE-918",
-    "CWE-1289"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-h7p7-w5gc-xj3w",
-   "source": "ghsa",
-   "title": "Pydantic AI: Unvalidated UploadedFile references in UI adapters allow server-side file access using the application's credentials",
-   "url": "https://github.com/advisories/GHSA-h7p7-w5gc-xj3w",
-   "published": "2026-08-13",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54249",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "pydantic-ai-slim",
-    "pydantic-ai-slim",
-    "pydantic-ai",
-    "pydantic-ai"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-cg7w-rg45-pc59",
-   "source": "ghsa",
-   "title": "pydantic-ai: SSRF blocklist bypass via IPv4-compatible, SIIT/IVI, and local NAT64 IPv6 addresses (incomplete fix of CVE-2026-46678)",
-   "url": "https://github.com/advisories/GHSA-cg7w-rg45-pc59",
-   "published": "2026-06-26",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-48782",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "pydantic-ai-slim",
-    "pydantic-ai",
-    "pydantic-ai",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T05:49:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-cqp8-fcvh-x7r3",
-   "source": "ghsa",
-   "title": "Pydantic AI: SSRF cloud-metadata blocklist bypass via IPv4-mapped IPv6 (Incomplete fix of CVE-2026-25580)",
-   "url": "https://github.com/advisories/GHSA-cqp8-fcvh-x7r3",
-   "published": "2026-05-21",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-46678",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "pydantic-ai",
-    "pydantic-ai-slim"
-   ],
-   "first_seen": "2026-12-12T03:47:05Z"
   }
  ],
  "licences": {
@@ -21736,5 +21709,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0c7638477246d957f459e425c60141b012a2c6feff2a083f312e6128ebb86c05"
+ "digest": "254dde0ff4d830651b16dba8b30745740faf7ec66d85356d3aca84e05ec5848c"
 }
