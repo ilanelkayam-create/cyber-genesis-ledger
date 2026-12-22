@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-22T07:27:16Z",
+ "generated": "2026-12-22T09:03:19Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,24 +10,20 @@
  ],
  "errors": [],
  "new": [
-  "arxiv:2612.34437",
-  "arxiv:2612.33110",
-  "arxiv:2612.32569",
-  "arxiv:2612.33376",
-  "arxiv:2612.33042",
-  "arxiv:2612.33652",
-  "eprint:2026/3486"
+  "arxiv:2612.34951",
+  "arxiv:2612.35465",
+  "eprint:2020/688"
  ],
- "new_count": 7,
+ "new_count": 3,
  "by_engine": {
-  "guard": 112,
-  "dlp": 15,
-  "pqc": 184,
+  "guard": 109,
+  "dlp": 14,
+  "pqc": 181,
   "mail": 43,
   "deepfake": 60,
-  "detect": 65,
-  "supply": 344,
-  "crypto": 107
+  "detect": 52,
+  "supply": 353,
+  "crypto": 109
  },
  "signals": {
   "ai_advisories": [
@@ -9375,6 +9371,990 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.34951",
+   "source": "arxiv",
+   "title": "Provably Fair Disappointment: You Still Didn't Win, but Now You Can Verify It",
+   "url": "https://arxiv.org/abs/2612.34951v1",
+   "published": "2026-12-21",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "arxiv:2612.35465",
+   "source": "arxiv",
+   "title": "Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains",
+   "url": "https://arxiv.org/abs/2612.35465v1",
+   "published": "2026-12-21",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-vvpg-rrww-wpmh",
+   "source": "ghsa",
+   "title": "vLLM: Permissive default CORS origins allow cross-origin requests to the vLLM HTTP server",
+   "url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-115917",
+   "cwes": [
+    "CWE-942"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-8397-8qf6-f2gm",
+   "source": "ghsa",
+   "title": "vLLM: Phi-4 multimodal audio encoder materializes and retains full attention matrices: a single max-length audio OOM-crashes the vLLM engine",
+   "url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115913",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-gq5q-89c7-vhvx",
+   "source": "ghsa",
+   "title": "vLLM DeepSeek-OCR image processing vulnerable to denial of service",
+   "url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115914",
+   "cwes": [
+    "CWE-617"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-h3rc-j82p-2c3h",
+   "source": "ghsa",
+   "title": "vLLM: Untrusted EPS inputs can trigger denial of service or Ghostscript RCE",
+   "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-115915",
+   "cwes": [
+    "CWE-20",
+    "CWE-183"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-6757-hggm-hp2w",
+   "source": "ghsa",
+   "title": "vLLM: Public multimodal SHM handle forgery reaches worker-side `pickle.loads()` with insecure serialization disabled",
+   "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-115912",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-q97c-p368-75c4",
+   "source": "ghsa",
+   "title": "vLLM: Out-of-vocabulary prompt token id passes input validation and triggers a CUDA device-side assert (engine crash / DoS)",
+   "url": "https://github.com/advisories/GHSA-q97c-p368-75c4",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115916",
+   "cwes": [
+    "CWE-129",
+    "CWE-193"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-x567-49g5-p4cf",
+   "source": "ghsa",
+   "title": "vLLM: Responses API bypasses trust_request_chat_template for chat_template_kwargs",
+   "url": "https://github.com/advisories/GHSA-x567-49g5-p4cf",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115918",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-542m-9234-8gvf",
+   "source": "ghsa",
+   "title": "vLLM: DoS via unbounded chat_template Jinja2 rendering exhausts the renderer thread pool",
+   "url": "https://github.com/advisories/GHSA-542m-9234-8gvf",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115911",
+   "cwes": [
+    "CWE-400",
+    "CWE-770",
+    "CWE-834"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-3fx2-cqw9-xr3c",
+   "source": "ghsa",
+   "title": "LangGraph: Unencoded identifiers in LangGraph SDK v3 streaming can redirect authenticated GET requests",
+   "url": "https://github.com/advisories/GHSA-3fx2-cqw9-xr3c",
+   "published": "2026-10-28",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-118667",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "langgraph-sdk",
+    "langgraph"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-m65p-9j7q-6w33",
+   "source": "ghsa",
+   "title": "MLflow vulnerable to arbitrary file read on unauthenticated servers via prompt model version source",
+   "url": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-116690",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-j7qq-vr8c-xvw3",
+   "source": "ghsa",
+   "title": "MLflow CrewAI autologging records LLM provider API keys in logged trace spans",
+   "url": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-116691",
+   "cwes": [
+    "CWE-200",
+    "CWE-312",
+    "CWE-532"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-26p8-2jq9-3vq9",
+   "source": "ghsa",
+   "title": "MLflow vulnerable to remote code execution on unauthenticated servers via third-party scorer deserialization importing caller-placed artifact modules",
+   "url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-116692",
+   "cwes": [
+    "CWE-94",
+    "CWE-470"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-w4fh-qvv9-3v23",
+   "source": "ghsa",
+   "title": "Model Context Protocol Python SDK: Server bearer-token authentication accepts tokens issued for a different resource server",
+   "url": "https://github.com/advisories/GHSA-w4fh-qvv9-3v23",
+   "published": "2026-10-27",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-116684",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "mcp",
+    "mcp"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-5h93-6whr-6q8j",
+   "source": "ghsa",
+   "title": "Model Context Protocol Python SDK: HTTP client transports followed cross-origin redirects carrying custom headers and bodies",
+   "url": "https://github.com/advisories/GHSA-5h93-6whr-6q8j",
+   "published": "2026-10-27",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-116685",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "mcp",
+    "mcp"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-rwrf-2pqf-9j8j",
+   "source": "ghsa",
+   "title": "Model Context Protocol Python SDK: Client fetched server-chosen $ref URLs while validating tool results against output schemas",
+   "url": "https://github.com/advisories/GHSA-rwrf-2pqf-9j8j",
+   "published": "2026-10-27",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-116686",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "mcp",
+    "mcp"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-h3rc-6mm3-gc2m",
+   "source": "ghsa",
+   "title": "vLLM: Request-controlled mm_processor_kwargs.code_revision allows remote code execution",
+   "url": "https://github.com/advisories/GHSA-h3rc-6mm3-gc2m",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-114053",
+   "cwes": [
+    "CWE-94",
+    "CWE-829"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-g5ff-637f-6q2m",
+   "source": "ghsa",
+   "title": "LiteLLM: internal_user_viewer arbitrary local file read via `vertex_ai_credentials`",
+   "url": "https://github.com/advisories/GHSA-g5ff-637f-6q2m",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-20",
+    "CWE-22"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-hhww-mrg2-969h",
+   "source": "ghsa",
+   "title": "LiteLLM vulnerable to reflected XSS in /sso/debug/callback",
+   "url": "https://github.com/advisories/GHSA-hhww-mrg2-969h",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "litellm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-7hp6-4w63-5g45",
+   "source": "ghsa",
+   "title": "LiteLLM: Privilege Escalation to Proxy Admin via Cross-Domain Reuse of the Salt Key",
+   "url": "https://github.com/advisories/GHSA-7hp6-4w63-5g45",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-114612",
+   "cwes": [
+    "CWE-269",
+    "CWE-345",
+    "CWE-441"
+   ],
+   "packages": [
+    "litellm",
+    "litellm",
+    "litellm",
+    "litellm",
+    "litellm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-frvg-qw88-hww9",
+   "source": "ghsa",
+   "title": "vllm p2p never connected zmq_exhaustion",
+   "url": "https://github.com/advisories/GHSA-frvg-qw88-hww9",
+   "published": "2026-10-27",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-94624",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-2wqp-q3c6-ccj5",
+   "source": "ghsa",
+   "title": "MLflow: SSRF on unauthenticated MLflow servers via third-party scorer kwargs in the scorer invoke, register, and GenAI evaluate endpoints",
+   "url": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
+   "published": "2026-10-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-115886",
+   "cwes": [
+    "CWE-470",
+    "CWE-918"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-7xgj-8392-5q4r",
+   "source": "ghsa",
+   "title": "FastMCP: Post-transform component authorization is skipped on direct calls",
+   "url": "https://github.com/advisories/GHSA-7xgj-8392-5q4r",
+   "published": "2026-10-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "fastmcp",
+    "fastmcp",
+    "fastmcp-slim",
+    "fastmcp-slim"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-vqqp-x5qm-5qp4",
+   "source": "ghsa",
+   "title": "FastMCP MCP client wrappers construct M2M OAuth providers without issuer binding — client secret redirectable to attacker-advertised authorization server",
+   "url": "https://github.com/advisories/GHSA-vqqp-x5qm-5qp4",
+   "published": "2026-10-23",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-287",
+    "CWE-522"
+   ],
+   "packages": [
+    "fastmcp",
+    "fastmcp-slim"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-gx7p-2j49-hfq4",
+   "source": "ghsa",
+   "title": "vLLM : DoS via unvalidated mm_processor_kwargs in multimodal image processors (Isaac, InternVL, H2OVL, etc.)",
+   "url": "https://github.com/advisories/GHSA-gx7p-2j49-hfq4",
+   "published": "2026-10-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-114055",
+   "cwes": [
+    "CWE-400"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-p92p-rxj5-7p2x",
+   "source": "ghsa",
+   "title": "vLLM: Forged multimodal UUID + P0/P1 processor-cache eviction drift: unauthenticated remote crash of the whole vLLM engine",
+   "url": "https://github.com/advisories/GHSA-p92p-rxj5-7p2x",
+   "published": "2026-10-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-114050",
+   "cwes": [
+    "CWE-345"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-f623-hjm8-5wg5",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: vLLM: Request-controlled mm_processor_kwargs.code_revision allows remote code execution",
+   "url": "https://github.com/advisories/GHSA-f623-hjm8-5wg5",
+   "published": "2026-10-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": null,
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-3cgq-c484-rx5j",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: vLLM 0.7.3 before 0.31.0 DoS via Unvalidated mm_processor_kwargs",
+   "url": "https://github.com/advisories/GHSA-3cgq-c484-rx5j",
+   "published": "2026-10-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-400"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-hfwf-hgvp-4rr8",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: vLLM vulnerable to remote denial of service through forged multimodal UUID cache desynchronization",
+   "url": "https://github.com/advisories/GHSA-hfwf-hgvp-4rr8",
+   "published": "2026-10-21",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-345"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-wqmh-qccw-pqwf",
+   "source": "ghsa",
+   "title": "MLflow FileStore trace IDs allow path traversal and arbitrary file writes",
+   "url": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
+   "published": "2026-10-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-53995",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-84m7-p3x7-pcfv",
+   "source": "ghsa",
+   "title": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+   "url": "https://github.com/advisories/GHSA-84m7-p3x7-pcfv",
+   "published": "2026-10-15",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59951",
+   "cwes": [
+    "CWE-400",
+    "CWE-770",
+    "CWE-772"
+   ],
+   "packages": [
+    "mcp",
+    "mcp"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-w794-rj3p-xv45",
+   "source": "ghsa",
+   "title": "Langflow: OS command injection (RCE) via arbitrary command in MCP stdio server configuration",
+   "url": "https://github.com/advisories/GHSA-w794-rj3p-xv45",
+   "published": "2026-10-07",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-105697",
+   "cwes": [
+    "CWE-78"
+   ],
+   "packages": [
+    "langflow",
+    "langflow-base",
+    "lfx"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-gh98-4phw-6fmw",
+   "source": "ghsa",
+   "title": "Langflow : Cross-user flow access and vertex execution via deprecated /api/v1/build/{flow_id}/vertices endpoints",
+   "url": "https://github.com/advisories/GHSA-gh98-4phw-6fmw",
+   "published": "2026-10-07",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105698",
+   "cwes": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "langflow",
+    "langflow-base"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-4hmc-cfm3-w43c",
+   "source": "ghsa",
+   "title": "Langflow has Authenticated Cross-Project File Disclosure via Unscoped MCP Resource Handlers",
+   "url": "https://github.com/advisories/GHSA-4hmc-cfm3-w43c",
+   "published": "2026-10-07",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-105699",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-4f6c-2vvp-gw82",
+   "source": "ghsa",
+   "title": "Langflow: IP Spoofing Bypass via `X-Forwarded-For` Allowing Remote Configuration Write",
+   "url": "https://github.com/advisories/GHSA-4f6c-2vvp-gw82",
+   "published": "2026-10-07",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-105741",
+   "cwes": [
+    "CWE-290",
+    "CWE-345"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-j8f7-x8jm-wmm4",
+   "source": "ghsa",
+   "title": "Langflow: SSRF in URL-taking components (protection disabled by default / warn-only, not applied to RSS, SearXNG, Web Search, Home Assistant, Glean, Docling)",
+   "url": "https://github.com/advisories/GHSA-j8f7-x8jm-wmm4",
+   "published": "2026-10-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "langflow",
+    "langflow-base",
+    "lfx",
+    "lfx-docling"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-8qpj-27x8-pwpq",
+   "source": "ghsa",
+   "title": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation",
+   "url": "https://github.com/advisories/GHSA-8qpj-27x8-pwpq",
+   "published": "2026-10-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-10561",
+   "cwes": [
+    "CWE-94",
+    "CWE-95",
+    "CWE-266"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-ph3r-5jfg-f84f",
+   "source": "ghsa",
+   "title": "vLLM: Mirrored multimodal IPC caches desync after a rejected request — a later request reusing the same media hash trips a receiver assertion in the engine core",
+   "url": "https://github.com/advisories/GHSA-ph3r-5jfg-f84f",
+   "published": "2026-10-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105753",
+   "cwes": [
+    "CWE-617"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-935w-9g4m-p28p",
+   "source": "ghsa",
+   "title": "vLLM: Harmony tool continuations drop `cache_salt` — restoring a cross-tenant prefix-cache membership oracle",
+   "url": "https://github.com/advisories/GHSA-935w-9g4m-p28p",
+   "published": "2026-10-06",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-105752",
+   "cwes": [
+    "CWE-200",
+    "CWE-524"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-x6mc-67gf-chw4",
+   "source": "ghsa",
+   "title": "vLLM: Qwen2-VL / Qwen3-VL video samplers bound on request-controlled max_frames, which the num_frames ceiling does not reach",
+   "url": "https://github.com/advisories/GHSA-x6mc-67gf-chw4",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105758",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-58v5-2m8f-94pr",
+   "source": "ghsa",
+   "title": "vLLM: GLMGA video sampling permits request-driven CPU and memory exhaustion",
+   "url": "https://github.com/advisories/GHSA-58v5-2m8f-94pr",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105760",
+   "cwes": [
+    "CWE-400"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-ph72-cqr5-qpp7",
+   "source": "ghsa",
+   "title": "vLLM: Scale-out disaggregated multimodal transport trusts caller-supplied features",
+   "url": "https://github.com/advisories/GHSA-ph72-cqr5-qpp7",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105754",
+   "cwes": [
+    "CWE-20",
+    "CWE-617",
+    "CWE-639",
+    "CWE-668",
+    "CWE-704",
+    "CWE-1284"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-85xf-c7hm-whqw",
+   "source": "ghsa",
+   "title": "vLLM: Structured-output request errors escape the request boundary and terminate the shared EngineCore — engine-fatal denial of service (3 sites)",
+   "url": "https://github.com/advisories/GHSA-85xf-c7hm-whqw",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105757",
+   "cwes": [
+    "CWE-20",
+    "CWE-248",
+    "CWE-755"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-2phq-3phc-84px",
+   "source": "ghsa",
+   "title": "vLLM: Flash late-interaction scoring caches query embeddings under a caller-controlled request id — cross-request integrity break and induced errors on `/score` and `/rerank`",
+   "url": "https://github.com/advisories/GHSA-2phq-3phc-84px",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105755",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-2823-qmq8-rwvj",
+   "source": "ghsa",
+   "title": "vLLM: Loose `cache_salt` validation lets a single request kill EngineCore on LMCache-MP deployments — uncaught downstream `ValueError` denial of service",
+   "url": "https://github.com/advisories/GHSA-2823-qmq8-rwvj",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-105756",
+   "cwes": [
+    "CWE-20",
+    "CWE-248"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-jxw3-mjmx-3pqm",
+   "source": "ghsa",
+   "title": "Langflow: Weak Fernet Key via random.seed()",
+   "url": "https://github.com/advisories/GHSA-jxw3-mjmx-3pqm",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-9205",
+   "cwes": [
+    "CWE-228"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-cf6m-vc3m-7cgm",
+   "source": "ghsa",
+   "title": "Langflow: Unauthenticated Flow Execution via Webhook Authentication Bypass",
+   "url": "https://github.com/advisories/GHSA-cf6m-vc3m-7cgm",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-8505",
+   "cwes": [
+    "CWE-306"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-w584-2h2r-2hvf",
+   "source": "ghsa",
+   "title": "Langflow: Title Authenticated Remote Code Execution in validate_code via Malicious Decorators Description",
+   "url": "https://github.com/advisories/GHSA-w584-2h2r-2hvf",
+   "published": "2026-10-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-51886",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "langflow"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
+   "id": "eprint:2020/688",
+   "source": "eprint",
+   "title": "Lin2-Xor Lemma: an OR-proof that leads to the membership proof and signature",
+   "url": "https://eprint.iacr.org/2020/688",
+   "published": "Tue, 09 Jun 2020",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-22T09:03:19Z"
+  },
+  {
    "id": "arxiv:2612.34437",
    "source": "arxiv",
    "title": "REPLAIER: Investigation of Cross-platform Isolation and Monitoring Mechanisms for AI Agents",
@@ -16882,7 +17862,7 @@
    "id": "arxiv:2612.11211",
    "source": "arxiv",
    "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
-   "url": "https://arxiv.org/abs/2612.11211v1",
+   "url": "https://arxiv.org/abs/2612.11211v2",
    "published": "2026-12-07",
    "engines": [
     "pqc"
@@ -20924,647 +21904,6 @@
    ],
    "query": "detect",
    "first_seen": "2026-12-12T23:16:19Z"
-  },
-  {
-   "id": "arxiv:2608.26844",
-   "source": "arxiv",
-   "title": "Are We Shooting Flies with Cannons? Trade-off Analysis for AI-based 5G Intrusion Detection",
-   "url": "https://arxiv.org/abs/2608.26844v1",
-   "published": "2026-08-27",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.22889",
-   "source": "arxiv",
-   "title": "Verification-Guided Specification Synthesis with Large Language Models for Intrusion Detection Rules",
-   "url": "https://arxiv.org/abs/2608.22889v1",
-   "published": "2026-08-24",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2609.27856",
-   "source": "arxiv",
-   "title": "Agentic AI Cybersecurity Framework",
-   "url": "https://arxiv.org/abs/2609.27856v1",
-   "published": "2026-08-20",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.19135",
-   "source": "arxiv",
-   "title": "Autonomous Cyber Defense in Connected Vehicles: A Multi-Agent Approach to V2X Security",
-   "url": "https://arxiv.org/abs/2608.19135v1",
-   "published": "2026-08-19",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.12444",
-   "source": "arxiv",
-   "title": "Non-Degenerate Risk Certification for Automated Security Decisions: A Decision-Contract Theory with ATT\\&CK-Aligned Triage as a Worked Instance",
-   "url": "https://arxiv.org/abs/2608.12444v1",
-   "published": "2026-08-12",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.08100",
-   "source": "arxiv",
-   "title": "Defending Retrieval-Augmented Intrusion Detection Against Knowledge Poisoning and Prompt Injection",
-   "url": "https://arxiv.org/abs/2608.08100v1",
-   "published": "2026-08-08",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2609.26115",
-   "source": "arxiv",
-   "title": "A Cross-Dataset based Zero-Day Intrusion Detection System by Integrating Siamese Network and Reinforcement Learning",
-   "url": "https://arxiv.org/abs/2609.26115v1",
-   "published": "2026-08-06",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.05199",
-   "source": "arxiv",
-   "title": "Post-Hoc Trajectory-Risk Certification for Modular LLM-Based Security Agents",
-   "url": "https://arxiv.org/abs/2608.05199v1",
-   "published": "2026-08-04",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2608.00895",
-   "source": "arxiv",
-   "title": "Multi-LLM Consensus Framework for Evaluating Banking-Sector NIDS Dataset Coverage of MITRE ATT&CK Techniques",
-   "url": "https://arxiv.org/abs/2608.00895v1",
-   "published": "2026-08-01",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2607.17586",
-   "source": "arxiv",
-   "title": "Detection, Attribution, Narration: An End-to-End Pipeline for Explainable Money Mule Identification",
-   "url": "https://arxiv.org/abs/2607.17586v1",
-   "published": "2026-07-20",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2612.00810",
-   "source": "arxiv",
-   "title": "Prior Shift in Disguise: Rethinking the Evaluation of Data Augmentation for Rare-Attack Network Intrusion Detection",
-   "url": "https://arxiv.org/abs/2612.00810v1",
-   "published": "2026-12-01",
-   "engines": [
-    "detect",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.40062",
-   "source": "arxiv",
-   "title": "How to Backdoor LLMs via Hardware Model Co-Attack?",
-   "url": "https://arxiv.org/abs/2611.40062v1",
-   "published": "2026-11-29",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.35561",
-   "source": "arxiv",
-   "title": "Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change",
-   "url": "https://arxiv.org/abs/2611.35561v1",
-   "published": "2026-11-26",
-   "engines": [
-    "pqc",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.35190",
-   "source": "arxiv",
-   "title": "Benign Reinforcement Learning Can Amplify Latent Backdoors",
-   "url": "https://arxiv.org/abs/2611.35190v1",
-   "published": "2026-11-25",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.33370",
-   "source": "arxiv",
-   "title": "RegionAlign: Manipulating Parameter Layouts for Localized Fault Injection on LLMs and VLMs",
-   "url": "https://arxiv.org/abs/2611.33370v1",
-   "published": "2026-11-24",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.32755",
-   "source": "arxiv",
-   "title": "ReQOR: Operator-Discrepancy Subspace Repair for Quantization-Conditioned Backdoors in Large Language Models",
-   "url": "https://arxiv.org/abs/2611.32755v1",
-   "published": "2026-11-24",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.30932",
-   "source": "arxiv",
-   "title": "Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills",
-   "url": "https://arxiv.org/abs/2611.30932v1",
-   "published": "2026-11-23",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.30621",
-   "source": "arxiv",
-   "title": "AgentBouncer: Defending Software Engineering Agents via Dynamic System-Call Mediation",
-   "url": "https://arxiv.org/abs/2611.30621v1",
-   "published": "2026-11-23",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.29217",
-   "source": "arxiv",
-   "title": "Persistent Jailbreak Backdoor Attack",
-   "url": "https://arxiv.org/abs/2611.29217v1",
-   "published": "2026-11-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.27425",
-   "source": "arxiv",
-   "title": "TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming",
-   "url": "https://arxiv.org/abs/2611.27425v1",
-   "published": "2026-11-20",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.26131",
-   "source": "arxiv",
-   "title": "SCARVA: Interpretable Agentic Reasoning in Software Supply-Chain Analysis",
-   "url": "https://arxiv.org/abs/2611.26131v1",
-   "published": "2026-11-19",
-   "engines": [
-    "pqc",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.23507",
-   "source": "arxiv",
-   "title": "ACaM: Automated Capability Modeling for Agentic AI Security",
-   "url": "https://arxiv.org/abs/2611.23507v1",
-   "published": "2026-11-17",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.17395",
-   "source": "arxiv",
-   "title": "Can LLMs Write Backdoors? An Empirical Security Study of Weight-Space Programming",
-   "url": "https://arxiv.org/abs/2611.17395v1",
-   "published": "2026-11-12",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.15013",
-   "source": "arxiv",
-   "title": "Protecting Sensitive Knowledge Under LLM Unlearning: The Proxy Threat and a Superposition-Aware Defense",
-   "url": "https://arxiv.org/abs/2611.15013v1",
-   "published": "2026-11-11",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "eprint:2026/1915",
-   "source": "eprint",
-   "title": "A RAM-Efficient Implementation of Falcon",
-   "url": "https://eprint.iacr.org/2026/1915",
-   "published": "Mon, 07 Sep 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "eprint:2026/3277",
-   "source": "eprint",
-   "title": "A High-Performance HW/SW Co-Design for ML-KEM and ML-DSA on Cortex-M0 SoC FPGA",
-   "url": "https://eprint.iacr.org/2026/3277",
-   "published": "Wed, 09 Dec 2026",
-   "engines": [
-    "detect",
-    "pqc"
-   ],
-   "first_seen": "2026-12-12T21:26:20Z"
-  },
-  {
-   "id": "arxiv:2611.14970",
-   "source": "arxiv",
-   "title": "Poison-then-Hide: Finetuning-Activated Backdoor Attack on Pretrained Vision Encoders",
-   "url": "https://arxiv.org/abs/2611.14970v1",
-   "published": "2026-11-11",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.11720",
-   "source": "arxiv",
-   "title": "ShadowBench-MCP: Measuring Shadow Invocations in MCP-Style Tool Routing",
-   "url": "https://arxiv.org/abs/2611.11720v1",
-   "published": "2026-11-09",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.10830",
-   "source": "arxiv",
-   "title": "The Devil Wears Markdown: Detecting Malicious Intent Hidden in AI Agent Skill Instructions through Hybrid Static, Dynamic, and Agentic Analysis",
-   "url": "https://arxiv.org/abs/2611.10830v1",
-   "published": "2026-11-07",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.10542",
-   "source": "arxiv",
-   "title": "When Experience Becomes a Backdoor: Poisoning Self-Evolving LLM Agents via Failure-Aware Task Optimization",
-   "url": "https://arxiv.org/abs/2611.10542v1",
-   "published": "2026-11-07",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.10056",
-   "source": "arxiv",
-   "title": "Safety Direction Adapter: A Training-Free Post-Hoc Safety Patch for Fine-Tuned Open-Weight LLMs",
-   "url": "https://arxiv.org/abs/2611.10056v1",
-   "published": "2026-11-06",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.01976",
-   "source": "arxiv",
-   "title": "Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security",
-   "url": "https://arxiv.org/abs/2611.01976v1",
-   "published": "2026-11-01",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.41713",
-   "source": "arxiv",
-   "title": "Simple Features Beat Most AI Control Monitors",
-   "url": "https://arxiv.org/abs/2610.41713v1",
-   "published": "2026-10-30",
-   "engines": [
-    "pqc",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2611.00138",
-   "source": "arxiv",
-   "title": "Kerkoporta: Injecting Structured-Output Backdoors in Reasoning Coding Agents",
-   "url": "https://arxiv.org/abs/2611.00138v2",
-   "published": "2026-10-29",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.35043",
-   "source": "arxiv",
-   "title": "Steering for Safety, Hijacking for Profit: Trojan Threats in the LLM Activation Steering Supply Chain",
-   "url": "https://arxiv.org/abs/2610.35043v1",
-   "published": "2026-10-26",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.33489",
-   "source": "arxiv",
-   "title": "From Instructions to Exploits: Applying Program Analysis to Malicious Agent Skills Across Natural Language and Code",
-   "url": "https://arxiv.org/abs/2610.33489v1",
-   "published": "2026-10-24",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.27210",
-   "source": "arxiv",
-   "title": "You Are the Trigger: Speaker-Activated Backdoors",
-   "url": "https://arxiv.org/abs/2610.27210v1",
-   "published": "2026-10-19",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.25937",
-   "source": "arxiv",
-   "title": "RAGLeak: Supply-Chain Privacy Backdoors in Retrieval-Augmented Generation",
-   "url": "https://arxiv.org/abs/2610.25937v1",
-   "published": "2026-10-19",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.19005",
-   "source": "arxiv",
-   "title": "CyberArena: Benchmarking AI Agents in Live Symmetric Attack-and-Defense Combat",
-   "url": "https://arxiv.org/abs/2610.19005v2",
-   "published": "2026-10-13",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.18430",
-   "source": "arxiv",
-   "title": "FedGraph: Defending Federated Large Language Model Fine-Tuning Against Backdoor Attacks via Graph-Based Aggregation",
-   "url": "https://arxiv.org/abs/2610.18430v1",
-   "published": "2026-10-13",
-   "engines": [
-    "detect",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.14701",
-   "source": "arxiv",
-   "title": "Towards Merging-conditional Backdoor Unalignment against Large Language Models",
-   "url": "https://arxiv.org/abs/2610.14701v1",
-   "published": "2026-10-10",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.12644",
-   "source": "arxiv",
-   "title": "Cancerous Backdoor Attack: Gradual Activation via Invisible Tokens and A Stage Controller",
-   "url": "https://arxiv.org/abs/2610.12644v1",
-   "published": "2026-10-08",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.07723",
-   "source": "arxiv",
-   "title": "The Model Plants the Trigger: Answer-Side Backdoor Attacks in Multi-Turn Large Language Models",
-   "url": "https://arxiv.org/abs/2610.07723v1",
-   "published": "2026-10-06",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.07510",
-   "source": "arxiv",
-   "title": "Understanding and Enhancing Backdoor Persistency in LLM Agent Post-Training",
-   "url": "https://arxiv.org/abs/2610.07510v4",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.07334",
-   "source": "arxiv",
-   "title": "Weight Oracles: Reading Neural Network Weights with Language Models",
-   "url": "https://arxiv.org/abs/2610.07334v1",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.06049",
-   "source": "arxiv",
-   "title": "Backdooring Sparse Autoencoders",
-   "url": "https://arxiv.org/abs/2610.06049v1",
-   "published": "2026-10-05",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "arxiv:2610.03857",
-   "source": "arxiv",
-   "title": "Beware EviLLM: Enabling Vulnerability Injection via Large Language Models",
-   "url": "https://arxiv.org/abs/2610.03857v1",
-   "published": "2026-10-02",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "ghsa:GHSA-xhqj-2fcc-8vf7",
-   "source": "ghsa",
-   "title": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
-   "url": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7",
-   "published": "2026-12-02",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-141554",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "ag2",
-    "autogen"
-   ],
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "ghsa:GHSA-qx49-fqc8-xw99",
-   "source": "ghsa",
-   "title": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
-   "url": "https://github.com/advisories/GHSA-qx49-fqc8-xw99",
-   "published": "2026-11-19",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-115563",
-   "cwes": [
-    "CWE-345",
-    "CWE-522"
-   ],
-   "packages": [
-    "mcp",
-    "mcp"
-   ],
-   "first_seen": "2026-12-12T19:31:10Z"
-  },
-  {
-   "id": "ghsa:GHSA-2h4w-29cv-2cmv",
-   "source": "ghsa",
-   "title": "AG2: Newline injection in SandboxShellTool bypasses allowed=[...] and readonly=True, enabling arbitrary command execution",
-   "url": "https://github.com/advisories/GHSA-2h4w-29cv-2cmv",
-   "published": "2026-11-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-113663",
-   "cwes": [
-    "CWE-78",
-    "CWE-184"
-   ],
-   "packages": [
-    "ag2",
-    "autogen"
-   ],
-   "first_seen": "2026-12-12T19:31:10Z"
   }
  ],
  "licences": {
@@ -21577,5 +21916,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6756af7b0de4047123b274f28e3e3820dafb4b36911e435a9fd8fec990b58c12"
+ "digest": "1d879d94436a0a37db0a528ed01132aeae2d76b7a36b4e0fad295ce6c6070ed3"
 }
