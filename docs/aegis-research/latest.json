@@ -1,25 +1,34 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-22T15:01:30Z",
+ "generated": "2026-12-22T17:03:13Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
- "errors": [],
- "new": [],
- "new_count": 0,
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: TimeoutError",
+  "arxiv-supply: HTTP 429"
+ ],
+ "new": [
+  "eprint:2026/1784",
+  "eprint:2026/1700"
+ ],
+ "new_count": 2,
  "by_engine": {
   "guard": 117,
   "dlp": 15,
-  "pqc": 175,
+  "pqc": 148,
   "mail": 41,
-  "deepfake": 28,
-  "detect": 58,
-  "supply": 388,
-  "crypto": 107
+  "deepfake": 43,
+  "detect": 57,
+  "supply": 400,
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9375,391 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.05590",
+   "source": "arxiv",
+   "title": "Unified Physical-Digital Face Security across Lossy Channels",
+   "url": "https://arxiv.org/abs/2612.05590v1",
+   "published": "2026-12-03",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2612.04027",
+   "source": "arxiv",
+   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+   "url": "https://arxiv.org/abs/2612.04027v3",
+   "published": "2026-12-02",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2612.01865",
+   "source": "arxiv",
+   "title": "Exploiting Cross-Modal Coherence Shortcuts: Adversarial Attacks on Audio-Visual Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.01865v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2612.01804",
+   "source": "arxiv",
+   "title": "Exploring Text-to-Speech as a Data Source for Speaker Diarization",
+   "url": "https://arxiv.org/abs/2612.01804v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2612.01343",
+   "source": "arxiv",
+   "title": "BA: Right Words, Wrong Dialect. Standard Metrics Pick the Wrong Model for Egyptian Arabic Voice Cloning",
+   "url": "https://arxiv.org/abs/2612.01343v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.41196",
+   "source": "arxiv",
+   "title": "LITE: Look at the Image and Trust the Expert",
+   "url": "https://arxiv.org/abs/2611.41196v1",
+   "published": "2026-11-30",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.38821",
+   "source": "arxiv",
+   "title": "When Stillness Looks Fake: Mouth Dynamics Bias in Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.38821v1",
+   "published": "2026-11-28",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.37073",
+   "source": "arxiv",
+   "title": "Same Speaker, Not Human: Forensic Voice Examiners and Modern Deepfake Speech",
+   "url": "https://arxiv.org/abs/2611.37073v1",
+   "published": "2026-11-27",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.37000",
+   "source": "arxiv",
+   "title": "Fake-X-RayVerse: Detecting Subtle Anomalies and Fine-Grained Deepfakes in Medical Radiographs",
+   "url": "https://arxiv.org/abs/2611.37000v1",
+   "published": "2026-11-27",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.36516",
+   "source": "arxiv",
+   "title": "An evaluation study of consonants in synthetic speech: fricatives stand out",
+   "url": "https://arxiv.org/abs/2611.36516v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.35896",
+   "source": "arxiv",
+   "title": "Why Does Deepfake Detection Fail in the Real World? A Comprehensive Study and Dataset",
+   "url": "https://arxiv.org/abs/2611.35896v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.35885",
+   "source": "arxiv",
+   "title": "Spatiotemporal Message Flow Adapter for Generalizable Face Forgery Detection",
+   "url": "https://arxiv.org/abs/2611.35885v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.35875",
+   "source": "arxiv",
+   "title": "Explaining Without Forgetting: Bridging Off-the-Shelf Detectors with a Multimodal LLM for Explainable Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.35875v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.35425",
+   "source": "arxiv",
+   "title": "Iterative Collaborative Source-free Adaptation for Unseen Face Forgery Detection",
+   "url": "https://arxiv.org/abs/2611.35425v1",
+   "published": "2026-11-26",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "arxiv:2611.35283",
+   "source": "arxiv",
+   "title": "Segmented vs. Contextual Phoneme Encoding for Cross-Language Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2611.35283v1",
+   "published": "2026-11-25",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-40217",
+   "source": "kev",
+   "title": "CVE-2026-40217: BerriAI LiteLLM Unprotected Alternate Channel Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
+   "published": "2026-11-18",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-59822",
+   "source": "kev",
+   "title": "CVE-2026-59822: BerriAI LiteLLM Improper Authentication Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59822",
+   "published": "2026-09-02",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-64849",
+   "source": "kev",
+   "title": "CVE-2026-64849: MLflow Server-Side Request Forgery Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64849",
+   "published": "2026-08-19",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "MLflow",
+   "product": "MLflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2025-62593",
+   "source": "kev",
+   "title": "CVE-2025-62593: Ray-Project Ray Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62593",
+   "published": "2026-08-17",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Ray-Project",
+   "product": "Ray",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-9198",
+   "source": "kev",
+   "title": "CVE-2026-9198: IBM Langflow Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9198",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "IBM",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-0770",
+   "source": "kev",
+   "title": "CVE-2026-0770: Langflow Inclusion of Functionality from Untrusted Control Sphere Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0770",
+   "published": "2026-07-21",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-55255",
+   "source": "kev",
+   "title": "CVE-2026-55255: Langflow Authorization Bypass Through User-Controlled Key Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55255",
+   "published": "2026-07-07",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-42271",
+   "source": "kev",
+   "title": "CVE-2026-42271: BerriAI LiteLLM Command Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42271",
+   "published": "2026-06-08",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2025-34291",
+   "source": "kev",
+   "title": "CVE-2025-34291: Langflow Origin Validation Error Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
+   "published": "2026-05-21",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-42208",
+   "source": "kev",
+   "title": "CVE-2026-42208: BerriAI LiteLLM SQL Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208",
+   "published": "2026-05-08",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "BerriAI",
+   "product": "LiteLLM",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2026-33017",
+   "source": "kev",
+   "title": "CVE-2026-33017: Langflow Code Injection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017",
+   "published": "2026-03-25",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2025-68613",
+   "source": "kev",
+   "title": "CVE-2025-68613: n8n Improper Control of Dynamically-Managed Code Resources Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68613",
+   "published": "2026-03-11",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "n8n",
+   "product": "n8n",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "kev:CVE-2025-3248",
+   "source": "kev",
+   "title": "CVE-2025-3248: Langflow Missing Authentication Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248",
+   "published": "2025-05-05",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "Langflow",
+   "product": "Langflow",
+   "ransomware": "Known",
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "eprint:2026/1784",
+   "source": "eprint",
+   "title": "Faster Post-Quantum zkSNARK Provers Using the LCH Polynomial Basis",
+   "url": "https://eprint.iacr.org/2026/1784",
+   "published": "Sun, 23 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
+  {
+   "id": "eprint:2026/1700",
+   "source": "eprint",
+   "title": "Qlapoty: Improved analysis and efficiency for quaternionic ideal to isogeny transformation",
+   "url": "https://eprint.iacr.org/2026/1700",
+   "published": "Sat, 15 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-22T17:03:13Z"
+  },
   {
    "id": "arxiv:2612.01254",
    "source": "arxiv",
@@ -21587,358 +21981,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2612.05462",
-   "source": "arxiv",
-   "title": "A Ground-Truth Lab Dataset for Testing How TLS Scanners Report ML-KEM Key Exchange",
-   "url": "https://arxiv.org/abs/2612.05462v2",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2612.04023",
-   "source": "arxiv",
-   "title": "Computational Bernoulli Smoothing and Worst-Case Errors in LPN Reductions",
-   "url": "https://arxiv.org/abs/2612.04023v1",
-   "published": "2026-12-02",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2612.03088",
-   "source": "arxiv",
-   "title": "PQCImplement-Bench: Evaluating LLMs on Implementing NIST Post-Quantum Standards in Production Cryptographic Libraries",
-   "url": "https://arxiv.org/abs/2612.03088v1",
-   "published": "2026-12-02",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2612.01422",
-   "source": "arxiv",
-   "title": "A Model for Cryptography Artifacts",
-   "url": "https://arxiv.org/abs/2612.01422v1",
-   "published": "2026-12-01",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.41023",
-   "source": "arxiv",
-   "title": "Post-Quantum Cryptography in Data Centres: Fat-tree and Jellyfish Case Studies",
-   "url": "https://arxiv.org/abs/2611.41023v1",
-   "published": "2026-11-30",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.39984",
-   "source": "arxiv",
-   "title": "Correlated Failures in Hybrid Post-Quantum and Quantum Key Distribution: A Formal Security Model",
-   "url": "https://arxiv.org/abs/2611.39984v1",
-   "published": "2026-11-29",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.39511",
-   "source": "arxiv",
-   "title": "Securing Enterprise Email Against Quantum Threats: A Ten-Layer Hybrid Architecture and Its Operational Costs",
-   "url": "https://arxiv.org/abs/2611.39511v1",
-   "published": "2026-11-29",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.38056",
-   "source": "arxiv",
-   "title": "Implementation of a Hybrid Scheme Combining Post-Quantum Cryptography and Quantum Key Distribution: A Case Study of ETSI Specifications",
-   "url": "https://arxiv.org/abs/2611.38056v1",
-   "published": "2026-11-26",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.34835",
-   "source": "arxiv",
-   "title": "Full Structure Recovery of Linearized Reed-Solomon Codes",
-   "url": "https://arxiv.org/abs/2611.34835v1",
-   "published": "2026-11-25",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.34470",
-   "source": "arxiv",
-   "title": "Fuel as Identity: Authenticating Inter-Satellite Laser Links after Total Key Compromise",
-   "url": "https://arxiv.org/abs/2611.34470v1",
-   "published": "2026-11-25",
-   "engines": [
-    "pqc",
-    "supply"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.34417",
-   "source": "arxiv",
-   "title": "Northstar: Efficient Verifiable Negacyclic Polynomial Arithmetic with Applications to Encrypted Lattice-based Multi-Asset ERC-20 and Verifiable FHE",
-   "url": "https://arxiv.org/abs/2611.34417v1",
-   "published": "2026-11-25",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2611.34229",
-   "source": "arxiv",
-   "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
-   "url": "https://arxiv.org/abs/2611.34229v1",
-   "published": "2026-11-25",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3348",
-   "source": "eprint",
-   "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
-   "url": "https://eprint.iacr.org/2026/3348",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3346",
-   "source": "eprint",
-   "title": "Gordias: A Verifiable Delay Function from Richelot Isogeny Chains",
-   "url": "https://eprint.iacr.org/2026/3346",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3343",
-   "source": "eprint",
-   "title": "Anamorphic Cryptographic Functionalities: One Execution, Two Functionalities",
-   "url": "https://eprint.iacr.org/2026/3343",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3341",
-   "source": "eprint",
-   "title": "Related-Key Boomerang Attacks on Full HIGHT",
-   "url": "https://eprint.iacr.org/2026/3341",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3336",
-   "source": "eprint",
-   "title": "A Simple Fallback for Public-Key Cryptography",
-   "url": "https://eprint.iacr.org/2026/3336",
-   "published": "Sat, 12 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3329",
-   "source": "eprint",
-   "title": "DECaMeL: Divisible E-Cash from Module Lattices",
-   "url": "https://eprint.iacr.org/2026/3329",
-   "published": "Sat, 12 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3328",
-   "source": "eprint",
-   "title": "Flipping CRYSTALS: Generic Key Recovery via Rowhammer in Kyber and Dilithium",
-   "url": "https://eprint.iacr.org/2026/3328",
-   "published": "Sat, 12 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3323",
-   "source": "eprint",
-   "title": "From Floating-Point to Full-Integer Arithmetic in SOLMAE-512: Implementation and Experimental Evaluation",
-   "url": "https://eprint.iacr.org/2026/3323",
-   "published": "Sat, 12 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3320",
-   "source": "eprint",
-   "title": "Hybrid Post-Quantum Key Establishment: From Robust Combiners to End-to-End Security",
-   "url": "https://eprint.iacr.org/2026/3320",
-   "published": "Fri, 11 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3317",
-   "source": "eprint",
-   "title": "$\\textsf{CoSPAR}$: Convolutional Amortized FHEW Bootstrapping from Sparse Secrets",
-   "url": "https://eprint.iacr.org/2026/3317",
-   "published": "Fri, 11 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3308",
-   "source": "eprint",
-   "title": "Hardness of Approximating the Shortest Vector in Cyclotomic Modules",
-   "url": "https://eprint.iacr.org/2026/3308",
-   "published": "Fri, 11 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "eprint:2026/3300",
-   "source": "eprint",
-   "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
-   "url": "https://eprint.iacr.org/2026/3300",
-   "published": "Thu, 10 Dec 2026",
-   "engines": [
-    "detect",
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T17:26:53Z"
-  },
-  {
-   "id": "arxiv:2611.32024",
-   "source": "arxiv",
-   "title": "APQKE-DR: Entropy-Failure Analysis of a Post-Quantum-Initialized Ratcheted Channel",
-   "url": "https://arxiv.org/abs/2611.32024v1",
-   "published": "2026-11-24",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T15:27:39Z"
-  },
-  {
-   "id": "arxiv:2611.30453",
-   "source": "arxiv",
-   "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
-   "url": "https://arxiv.org/abs/2611.30453v1",
-   "published": "2026-11-23",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-13T13:44:22Z"
-  },
-  {
-   "id": "eprint:2026/1624",
-   "source": "eprint",
-   "title": "Code Generation of Faster Formally Verified NTT with Plantard Reduction",
-   "url": "https://eprint.iacr.org/2026/1624",
-   "published": "Thu, 06 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T11:37:48Z"
-  },
-  {
-   "id": "eprint:2026/3293",
-   "source": "eprint",
-   "title": "SQIsignTriangle: Isogeny-based Signatures via Modular Degree Challenges",
-   "url": "https://eprint.iacr.org/2026/3293",
-   "published": "Thu, 10 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T11:37:48Z"
-  },
-  {
-   "id": "eprint:2026/3292",
-   "source": "eprint",
-   "title": "T-LeOPaRd: Efficient Threshold Oblivious PRFs from Lattices",
-   "url": "https://eprint.iacr.org/2026/3292",
-   "published": "Thu, 10 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-13T11:37:48Z"
-  },
-  {
-   "id": "arxiv:2611.20782",
-   "source": "arxiv",
-   "title": "Baryonic Keys and the Inheritance of Crypto-Assets: Revisiting the Tales From the Crypt Protocol",
-   "url": "https://arxiv.org/abs/2611.20782v1",
-   "published": "2026-11-16",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-13T09:56:24Z"
   }
  ],
  "licences": {
@@ -21951,5 +21993,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "fd3ffe8f2ce16b9aea800a4b1ad28c34565173d49b57e04ba7ce17a68ff7a9e3"
+ "digest": "6b7add64faec51b7cd553869cfa55a8582ca29e952e764d7e43de377323343ec"
 }
