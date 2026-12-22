@@ -1,23 +1,17 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-22T17:03:13Z",
+ "generated": "2026-12-22T19:09:49Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: TimeoutError",
-  "arxiv-supply: HTTP 429"
- ],
+ "errors": [],
  "new": [
-  "eprint:2026/1784",
-  "eprint:2026/1700"
+  "kev:CVE-2026-138442",
+  "eprint:2026/3490"
  ],
  "new_count": 2,
  "by_engine": {
@@ -27,8 +21,8 @@
   "mail": 41,
   "deepfake": 43,
   "detect": 57,
-  "supply": 400,
-  "crypto": 102
+  "supply": 401,
+  "crypto": 104
  },
  "signals": {
   "ai_advisories": [
@@ -9375,6 +9369,70 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.34229",
+   "source": "arxiv",
+   "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
+   "url": "https://arxiv.org/abs/2611.34229v1",
+   "published": "2026-11-25",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-22T19:09:49Z"
+  },
+  {
+   "id": "arxiv:2611.30453",
+   "source": "arxiv",
+   "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
+   "url": "https://arxiv.org/abs/2611.30453v1",
+   "published": "2026-11-23",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-22T19:09:49Z"
+  },
+  {
+   "id": "arxiv:2611.20782",
+   "source": "arxiv",
+   "title": "Baryonic Keys and the Inheritance of Crypto-Assets: Revisiting the Tales From the Crypt Protocol",
+   "url": "https://arxiv.org/abs/2611.20782v1",
+   "published": "2026-11-16",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-22T19:09:49Z"
+  },
+  {
+   "id": "kev:CVE-2026-138442",
+   "source": "kev",
+   "title": "CVE-2026-138442: ServiceNow AI Platform Unsafe Reflection Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+   "published": "2026-12-22",
+   "engines": [
+    "supply"
+   ],
+   "vendor": "ServiceNow",
+   "product": "ServiceNow AI Platform",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-22T19:09:49Z"
+  },
+  {
+   "id": "eprint:2026/3490",
+   "source": "eprint",
+   "title": "High-Throughput GPU Implementation of Aigis-Sig with Dynamic Candidate Scheduling",
+   "url": "https://eprint.iacr.org/2026/3490",
+   "published": "Sun, 20 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-22T19:09:49Z"
+  },
   {
    "id": "arxiv:2612.05590",
    "source": "arxiv",
@@ -21923,64 +21981,6 @@
    ],
    "query": "detect",
    "first_seen": "2026-12-14T03:57:11Z"
-  },
-  {
-   "id": "arxiv:2612.18307",
-   "source": "arxiv",
-   "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
-   "url": "https://arxiv.org/abs/2612.18307v1",
-   "published": "2026-12-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-14T03:57:11Z"
-  },
-  {
-   "id": "eprint:2026/1715",
-   "source": "eprint",
-   "title": "How Compact Can NTRU Encryption Be? Heuristic Frontiers and Practical Schemes",
-   "url": "https://eprint.iacr.org/2026/1715",
-   "published": "Mon, 17 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-14T03:57:11Z"
-  },
-  {
-   "id": "eprint:2026/817",
-   "source": "eprint",
-   "title": "SOLMAE: Lightweight Post-Quantum Signature based on NTRU lattices with Hybrid Sampling",
-   "url": "https://eprint.iacr.org/2026/817",
-   "published": "Sat, 25 Apr 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-14T02:00:17Z"
-  },
-  {
-   "id": "arxiv:2612.06106",
-   "source": "arxiv",
-   "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
-   "url": "https://arxiv.org/abs/2612.06106v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
-  },
-  {
-   "id": "arxiv:2612.05999",
-   "source": "arxiv",
-   "title": "SPARQ: Post-Quantum Location-Attested Spectrum Access with Bilateral Privacy for Database-Driven Cognitive Radio Networks",
-   "url": "https://arxiv.org/abs/2612.05999v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-13T19:30:25Z"
   }
  ],
  "licences": {
@@ -21993,5 +21993,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6b7add64faec51b7cd553869cfa55a8582ca29e952e764d7e43de377323343ec"
+ "digest": "7822fc467d5ed7b2d70825554d55ab1a65d3f725f0ccdd2362b059cc4ffdaf11"
 }
