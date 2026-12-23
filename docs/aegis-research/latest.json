@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T07:26:31Z",
+ "generated": "2026-12-23T09:03:18Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,22 +8,16 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429"
- ],
- "new": [
-  "arxiv:2612.37432",
-  "arxiv:2612.36291"
- ],
- "new_count": 2,
+ "errors": [],
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 107,
-  "dlp": 15,
+  "dlp": 14,
   "pqc": 163,
   "mail": 41,
   "deepfake": 47,
-  "detect": 56,
+  "detect": 55,
   "supply": 403,
   "crypto": 93
  },
@@ -9372,6 +9366,199 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-689v-6xwf-5jf3",
+   "source": "ghsa",
+   "title": "Go Ethereum affected by DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-689v-6xwf-5jf3",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-26313",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-mq3p-rrmp-79jg",
+   "source": "ghsa",
+   "title": "go-ethereum is vulnerable to high CPU usage leading to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-mq3p-rrmp-79jg",
+   "published": "2026-01-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-22868",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-mr7q-c9w9-wh4h",
+   "source": "ghsa",
+   "title": "go-ethereum is vulnerable to DoS via malicious p2p message affecting a vulnerable node",
+   "url": "https://github.com/advisories/GHSA-mr7q-c9w9-wh4h",
+   "published": "2026-01-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-22862",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-q26p-9cq4-7fc2",
+   "source": "ghsa",
+   "title": "Go Ethereum vulnerable to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-q26p-9cq4-7fc2",
+   "published": "2025-01-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-24883",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-27vh-h6mc-q6g8",
+   "source": "ghsa",
+   "title": "btcd did not correctly re-implement Bitcoin Core's \"FindAndDelete()\" functionality",
+   "url": "https://github.com/advisories/GHSA-27vh-h6mc-q6g8",
+   "published": "2024-10-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-38365",
+   "packages": [
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-4xc9-8hmq-j652",
+   "source": "ghsa",
+   "title": "go-ethereum vulnerable to DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-4xc9-8hmq-j652",
+   "published": "2024-05-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-32972",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-3jgf-r68h-xfqm",
+   "source": "ghsa",
+   "title": "btcd susceptible to consensus failures",
+   "url": "https://github.com/advisories/GHSA-3jgf-r68h-xfqm",
+   "published": "2024-05-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2024-34478",
+   "packages": [
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-v9jh-j8px-98vq",
+   "source": "ghsa",
+   "title": "go-ethereum vulnerable to denial of service via crafted GraphQL query",
+   "url": "https://github.com/advisories/GHSA-v9jh-j8px-98vq",
+   "published": "2023-10-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2023-42319",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-ppjg-v974-84cm",
+   "source": "ghsa",
+   "title": "Go-Ethereum vulnerable to denial of service via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-ppjg-v974-84cm",
+   "published": "2023-09-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2023-40591",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-2chg-86hq-7w38",
+   "source": "ghsa",
+   "title": "btcd mishandles witness size checking",
+   "url": "https://github.com/advisories/GHSA-2chg-86hq-7w38",
+   "published": "2022-11-07",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2022-44797",
+   "packages": [
+    "github.com/lightningnetwork/lnd",
+    "github.com/btcsuite/btcd"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-rqmg-hrg4-fm69",
+   "source": "ghsa",
+   "title": "Go Ethereum allows attackers to use manipulation of time-difference values to achieve replacement of main-chain blocks",
+   "url": "https://github.com/advisories/GHSA-rqmg-hrg4-fm69",
+   "published": "2022-08-06",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-37450",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
+  {
+   "id": "ghsa:GHSA-wjxw-gh3m-7pm5",
+   "source": "ghsa",
+   "title": "DoS via malicious p2p message in Go Ethereum",
+   "url": "https://github.com/advisories/GHSA-wjxw-gh3m-7pm5",
+   "published": "2022-05-24",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-29177",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T09:03:18Z"
+  },
   {
    "id": "arxiv:2612.37432",
    "source": "arxiv",
@@ -21630,295 +21817,6 @@
     "bitcoinjs-lib"
    ],
    "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-qj3p-xc97-xw74",
-   "source": "ghsa",
-   "title": "MetaMask SDK indirectly exposed via malicious debug@4.4.2 dependency",
-   "url": "https://github.com/advisories/GHSA-qj3p-xc97-xw74",
-   "published": "2025-09-15",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "packages": [
-    "@metamask/sdk",
-    "@metamask/sdk-react",
-    "@metamask/sdk-communication-layer"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-33qr-m49q-rxfx",
-   "source": "ghsa",
-   "title": "Compromised xrpl.js versions 4.2.1, 4.2.2, 4.2.3, 4.2.4, and 2.14.2",
-   "url": "https://github.com/advisories/GHSA-33qr-m49q-rxfx",
-   "published": "2025-04-22",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2025-32965",
-   "packages": [
-    "xrpl",
-    "xrpl"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-8rgj-285w-qcq4",
-   "source": "ghsa",
-   "title": "Unknown vulnerability in Coinbase Wallet SDK",
-   "url": "https://github.com/advisories/GHSA-8rgj-285w-qcq4",
-   "published": "2025-02-10",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": null,
-   "packages": [
-    "@coinbase/wallet-sdk"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-jcxm-7wvp-g6p5",
-   "source": "ghsa",
-   "title": "Modified package published to npm, containing malware that exfiltrates private key material",
-   "url": "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5",
-   "published": "2024-12-04",
-   "engines": [
-    "crypto",
-    "detect",
-    "dlp"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-54134",
-   "packages": [
-    "@solana/web3.js"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-8m45-2rjm-j347",
-   "source": "ghsa",
-   "title": "Handling untrusted input can result in a crash, leading to loss of availability / denial of service",
-   "url": "https://github.com/advisories/GHSA-8m45-2rjm-j347",
-   "published": "2024-04-17",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-30253",
-   "packages": [
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js",
-    "@solana/web3.js"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-27v7-qhfv-rqq8",
-   "source": "ghsa",
-   "title": "Insecure Credential Storage in web3",
-   "url": "https://github.com/advisories/GHSA-27v7-qhfv-rqq8",
-   "published": "2019-05-30",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "low",
-   "cve": null,
-   "packages": [
-    "web3"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-5hr4-253g-cpx2",
-   "source": "ghsa",
-   "title": "web3.py: SSRF via CCIP Read (EIP-3668) OffchainLookup URL handling",
-   "url": "https://github.com/advisories/GHSA-5hr4-253g-cpx2",
-   "published": "2026-04-04",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-40072",
-   "packages": [
-    "web3",
-    "web3"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-3qwc-47jf-5rf7",
-   "source": "ghsa",
-   "title": "eth-abi is vulnerable to recursive DoS",
-   "url": "https://github.com/advisories/GHSA-3qwc-47jf-5rf7",
-   "published": "2024-03-05",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "packages": [
-    "eth-abi"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-rqr8-pxh7-cq3g",
-   "source": "ghsa",
-   "title": "Ethereum ABI decoder DoS when parsing ZST",
-   "url": "https://github.com/advisories/GHSA-rqr8-pxh7-cq3g",
-   "published": "2023-11-24",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "packages": [
-    "eth-abi"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-v65g-f3cj-fjp4",
-   "source": "ghsa",
-   "title": "Regular expression denial of service in eth-account",
-   "url": "https://github.com/advisories/GHSA-v65g-f3cj-fjp4",
-   "published": "2022-08-23",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2022-1930",
-   "packages": [
-    "eth-account"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-m6j8-rg6r-7mv8",
-   "source": "ghsa",
-   "title": "Go Ethereum Improperly Validates the ECIES Public Key in RLPx Handshake",
-   "url": "https://github.com/advisories/GHSA-m6j8-rg6r-7mv8",
-   "published": "2026-02-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-26315",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-2gjw-fg97-vg3r",
-   "source": "ghsa",
-   "title": "Go Ethereum affected by DoS via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-2gjw-fg97-vg3r",
-   "published": "2026-02-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-26314",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
   }
  ],
  "licences": {
@@ -21931,5 +21829,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6a86607a080d007d1ed5d9e63fd80c8f79ccfe47405adf087742e207773450ce"
+ "digest": "01f1ec4fd0822ff066f48b509ae10766659eec9ed695fc7ee2f76a15eaab1716"
 }
