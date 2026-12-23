@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T19:09:05Z",
+ "generated": "2026-12-23T20:56:06Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,15 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/2970"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 109,
+  "guard": 110,
   "dlp": 15,
-  "pqc": 157,
+  "pqc": 155,
   "mail": 41,
   "deepfake": 47,
-  "detect": 55,
+  "detect": 56,
   "supply": 403,
   "crypto": 99
  },
@@ -9366,6 +9368,65 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.25601",
+   "source": "arxiv",
+   "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
+   "url": "https://arxiv.org/abs/2612.25601v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T20:56:06Z"
+  },
+  {
+   "id": "arxiv:2612.25579",
+   "source": "arxiv",
+   "title": "SafeServe: Securing LLM Agents via Introspective Serving",
+   "url": "https://arxiv.org/abs/2612.25579v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T20:56:06Z"
+  },
+  {
+   "id": "arxiv:2612.08803",
+   "source": "arxiv",
+   "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
+   "url": "https://arxiv.org/abs/2612.08803v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T20:56:06Z"
+  },
+  {
+   "id": "arxiv:2612.08243",
+   "source": "arxiv",
+   "title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+   "url": "https://arxiv.org/abs/2612.08243v1",
+   "published": "2026-12-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-23T20:56:06Z"
+  },
+  {
+   "id": "eprint:2026/2970",
+   "source": "eprint",
+   "title": "Pretzel: Compact Lattice Signatures from Module-LWE and Module-SIS",
+   "url": "https://eprint.iacr.org/2026/2970",
+   "published": "Sat, 21 Nov 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-23T20:56:06Z"
+  },
   {
    "id": "arxiv:2612.25451",
    "source": "arxiv",
@@ -21910,66 +21971,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-17T09:03:16Z"
-  },
-  {
-   "id": "arxiv:2612.26127",
-   "source": "arxiv",
-   "title": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
-   "url": "https://arxiv.org/abs/2612.26127v1",
-   "published": "2026-12-16",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.26769",
-   "source": "arxiv",
-   "title": "Rethinking $\\mathsf{r}\\text{-}\\mathsf{PKP}$: a New Formulation for the Relaxed Permuted Kernel Problem",
-   "url": "https://arxiv.org/abs/2612.26769v1",
-   "published": "2026-12-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.26575",
-   "source": "arxiv",
-   "title": "An Absorbing Problem: Second-Order Key Recovery from the Masked Keccak Absorption of a Unified ML-KEM/ML-DSA FPGA Implementation",
-   "url": "https://arxiv.org/abs/2612.26575v1",
-   "published": "2026-12-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.25886",
-   "source": "arxiv",
-   "title": "Pre-Q-Day Watch: A Daily Web Tracker for the Post-Quantum Transition After Early AI-Driven Cryptographic Warnings",
-   "url": "https://arxiv.org/abs/2612.25886v1",
-   "published": "2026-12-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.09172",
-   "source": "arxiv",
-   "title": "Estimating Incremental Data Center Power Demand from Cryptographic Transitions",
-   "url": "https://arxiv.org/abs/2612.09172v1",
-   "published": "2026-12-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T07:18:04Z"
   }
  ],
  "licences": {
@@ -21982,5 +21983,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d6e3023d9d2b3a38fd7d70c8bad42ed08ef3b6076def607913022de345e11c29"
+ "digest": "551e045ae65d794d35f248fb96d67cdfaf242b88e219e1fea3d4e8a7c2c6fca5"
 }
