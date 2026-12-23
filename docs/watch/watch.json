@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-23T08:10:06+00:00",
+ "checked_at": "2026-12-23T09:01:49+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,8 +9,6 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "aiid",
-   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -42,8 +40,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +54,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +68,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +82,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -140,8 +138,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +152,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +166,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,9 +180,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -196,8 +194,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,9 +209,9 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
-   "last_status": "ok, 50 items",
-   "errors": 0
+   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_status": "error: HTTP 403",
+   "errors": 1
   },
   {
    "key": "cyberscoop",
@@ -224,8 +222,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +236,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -252,8 +250,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,17 +264,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-23T09:01:49+00:00",
+   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_status": "not modified",
    "errors": 0
   }
  ],
  "counts": {
   "alerts": 25,
   "confirmed_alerts": 3,
-  "watch": 33,
-  "findings": 76
+  "watch": 32,
+  "findings": 75
  },
  "events": [
   {
@@ -1679,31 +1677,6 @@
    "confirmed": false,
    "id": "1d3acab25fe4",
    "title": "AI-enabled attack — Healthcare, Argentina"
-  },
-  {
-   "key": "AI-enabled attack|Finance and banking|India",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Finance and banking"
-   ],
-   "countries": [
-    "India"
-   ],
-   "first": "2026-11-23T08:24:15+00:00",
-   "findings": [
-    "thehackernews:3077523564b045f2"
-   ],
-   "publishers": [
-    "The Hacker News"
-   ],
-   "last": "2026-11-23T08:24:15+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "ade06b150bb5",
-   "title": "AI-enabled attack — Finance and banking, India"
   }
  ],
  "findings": [
@@ -4314,39 +4287,6 @@
     "AR",
     "CN",
     "GB"
-   ],
-   "actors": []
-  },
-  {
-   "id": "thehackernews:3077523564b045f2",
-   "source": "thehackernews",
-   "source_name": "The Hacker News",
-   "tier": "news",
-   "publisher": "The Hacker News",
-   "publisher_country": null,
-   "language": null,
-   "title": "AI-Assisted Cyber Attacks Trigger Unauthorized Payments at Indian Banks and Fintech Firms",
-   "url": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html",
-   "published": "2026-11-23T08:24:15+00:00",
-   "retrieved": "2026-11-30T14:31:06+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "watch",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-Assisted"
-   ],
-   "scale": [],
-   "industries": [
-    "Finance and banking"
-   ],
-   "countries": [
-    "India"
-   ],
-   "country_codes": [
-    "IN"
    ],
    "actors": []
   }
