@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T09:03:18Z",
+ "generated": "2026-12-23T10:59:01Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,24 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "arxiv:2612.36688",
+  "arxiv:2612.36512",
+  "arxiv:2612.36208",
+  "arxiv:2612.37141",
+  "arxiv:2612.36304",
+  "eprint:2025/1307"
+ ],
+ "new_count": 6,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 163,
+  "pqc": 166,
   "mail": 41,
-  "deepfake": 47,
+  "deepfake": 44,
   "detect": 55,
-  "supply": 403,
-  "crypto": 93
+  "supply": 402,
+  "crypto": 95
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9373,415 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.36688",
+   "source": "arxiv",
+   "title": "AGENTGUARD: Authenticated Delegation and Just-in-Time Policy Synthesis for Securing LLM Agents",
+   "url": "https://arxiv.org/abs/2612.36688v1",
+   "published": "2026-12-22",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.36512",
+   "source": "arxiv",
+   "title": "Entropy Signatures of Adversarial Suffixes for Indirect Prompt Injection in Tool-Using LLM Agents",
+   "url": "https://arxiv.org/abs/2612.36512v1",
+   "published": "2026-12-22",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.36208",
+   "source": "arxiv",
+   "title": "DepthGate: Depth-Aware Gated Steering for Instruction-Data Separation in LLMs",
+   "url": "https://arxiv.org/abs/2612.36208v1",
+   "published": "2026-12-22",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.21307",
+   "source": "arxiv",
+   "title": "Be Careful What LLM Agents Automate in HPC Scientific Workflows",
+   "url": "https://arxiv.org/abs/2612.21307v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.37141",
+   "source": "arxiv",
+   "title": "Failing Over to HQC Without Collapsing the Gateway: Deadline Analysis, a Terminator Check and Prepared Secrets",
+   "url": "https://arxiv.org/abs/2612.37141v1",
+   "published": "2026-12-22",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.36304",
+   "source": "arxiv",
+   "title": "Semi-Quantum Money from Trapdoor One-Way Permutations",
+   "url": "https://arxiv.org/abs/2612.36304v1",
+   "published": "2026-12-22",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.22348",
+   "source": "arxiv",
+   "title": "ALCHEMY: Modular Auto-Parallel GPU Compilation for Lattice-Based Cryptography",
+   "url": "https://arxiv.org/abs/2612.22348v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.21855",
+   "source": "arxiv",
+   "title": "Benchmarking Hybrid Signatures: Resource Costs, Security Applicability, and Deployment Trade-offs",
+   "url": "https://arxiv.org/abs/2612.21855v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "arxiv:2612.21485",
+   "source": "arxiv",
+   "title": "AVXMIKE: Accelerating MIKE with AVX-512 on x86 Processors",
+   "url": "https://arxiv.org/abs/2612.21485v1",
+   "published": "2026-12-14",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-qj3p-xc97-xw74",
+   "source": "ghsa",
+   "title": "MetaMask SDK indirectly exposed via malicious debug@4.4.2 dependency",
+   "url": "https://github.com/advisories/GHSA-qj3p-xc97-xw74",
+   "published": "2025-09-15",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "@metamask/sdk",
+    "@metamask/sdk-react",
+    "@metamask/sdk-communication-layer"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-33qr-m49q-rxfx",
+   "source": "ghsa",
+   "title": "Compromised xrpl.js versions 4.2.1, 4.2.2, 4.2.3, 4.2.4, and 2.14.2",
+   "url": "https://github.com/advisories/GHSA-33qr-m49q-rxfx",
+   "published": "2025-04-22",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-32965",
+   "packages": [
+    "xrpl",
+    "xrpl"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-8rgj-285w-qcq4",
+   "source": "ghsa",
+   "title": "Unknown vulnerability in Coinbase Wallet SDK",
+   "url": "https://github.com/advisories/GHSA-8rgj-285w-qcq4",
+   "published": "2025-02-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "@coinbase/wallet-sdk"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-jcxm-7wvp-g6p5",
+   "source": "ghsa",
+   "title": "Modified package published to npm, containing malware that exfiltrates private key material",
+   "url": "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5",
+   "published": "2024-12-04",
+   "engines": [
+    "crypto",
+    "detect",
+    "dlp"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-54134",
+   "packages": [
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-8m45-2rjm-j347",
+   "source": "ghsa",
+   "title": "Handling untrusted input can result in a crash, leading to loss of availability / denial of service",
+   "url": "https://github.com/advisories/GHSA-8m45-2rjm-j347",
+   "published": "2024-04-17",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-30253",
+   "packages": [
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js",
+    "@solana/web3.js"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-27v7-qhfv-rqq8",
+   "source": "ghsa",
+   "title": "Insecure Credential Storage in web3",
+   "url": "https://github.com/advisories/GHSA-27v7-qhfv-rqq8",
+   "published": "2019-05-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "low",
+   "cve": null,
+   "packages": [
+    "web3"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-5hr4-253g-cpx2",
+   "source": "ghsa",
+   "title": "web3.py: SSRF via CCIP Read (EIP-3668) OffchainLookup URL handling",
+   "url": "https://github.com/advisories/GHSA-5hr4-253g-cpx2",
+   "published": "2026-04-04",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-40072",
+   "packages": [
+    "web3",
+    "web3"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-3qwc-47jf-5rf7",
+   "source": "ghsa",
+   "title": "eth-abi is vulnerable to recursive DoS",
+   "url": "https://github.com/advisories/GHSA-3qwc-47jf-5rf7",
+   "published": "2024-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "eth-abi"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-rqr8-pxh7-cq3g",
+   "source": "ghsa",
+   "title": "Ethereum ABI decoder DoS when parsing ZST",
+   "url": "https://github.com/advisories/GHSA-rqr8-pxh7-cq3g",
+   "published": "2023-11-24",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "packages": [
+    "eth-abi"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-v65g-f3cj-fjp4",
+   "source": "ghsa",
+   "title": "Regular expression denial of service in eth-account",
+   "url": "https://github.com/advisories/GHSA-v65g-f3cj-fjp4",
+   "published": "2022-08-23",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2022-1930",
+   "packages": [
+    "eth-account"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-m6j8-rg6r-7mv8",
+   "source": "ghsa",
+   "title": "Go Ethereum Improperly Validates the ECIES Public Key in RLPx Handshake",
+   "url": "https://github.com/advisories/GHSA-m6j8-rg6r-7mv8",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-26315",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "ghsa:GHSA-2gjw-fg97-vg3r",
+   "source": "ghsa",
+   "title": "Go Ethereum affected by DoS via malicious p2p message",
+   "url": "https://github.com/advisories/GHSA-2gjw-fg97-vg3r",
+   "published": "2026-02-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-26314",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
+  {
+   "id": "eprint:2025/1307",
+   "source": "eprint",
+   "title": "The Post-Quantum Security of Bitcoin's Taproot as a Commitment Scheme",
+   "url": "https://eprint.iacr.org/2025/1307",
+   "published": "Thu, 17 Jul 2025",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-23T10:59:01Z"
+  },
   {
    "id": "ghsa:GHSA-689v-6xwf-5jf3",
    "source": "ghsa",
@@ -21548,275 +21964,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.17703",
-   "source": "arxiv",
-   "title": "iGRAIL: Blockchain-Based Generative Federated Learning for Trustworthy Healthcare Intelligence",
-   "url": "https://arxiv.org/abs/2611.17703v1",
-   "published": "2026-11-13",
-   "engines": [
-    "crypto",
-    "dlp"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.16065",
-   "source": "arxiv",
-   "title": "Tokenized Reward Systems for Federated Learning: The Privacy vs. Fairness Tradeoff",
-   "url": "https://arxiv.org/abs/2611.16065v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.15847",
-   "source": "arxiv",
-   "title": "SoK: Design Choices in Tendermint BFT Consensus",
-   "url": "https://arxiv.org/abs/2611.15847v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto",
-    "deepfake"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.14916",
-   "source": "arxiv",
-   "title": "CuEVM: Scaling Smart Contract Execution on GPUs",
-   "url": "https://arxiv.org/abs/2611.14916v1",
-   "published": "2026-11-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.12636",
-   "source": "arxiv",
-   "title": "BioBind: Binding Biometric Deduplication to Zero-Knowledge Authentication",
-   "url": "https://arxiv.org/abs/2611.12636v1",
-   "published": "2026-11-09",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "eprint:2026/1630",
-   "source": "eprint",
-   "title": "Quasipolynomial Cryptanalysis of the McEliece Cryptosystem (or: PIR Meets McEliece)",
-   "url": "https://eprint.iacr.org/2026/1630",
-   "published": "Fri, 07 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2612.23934",
-   "source": "arxiv",
-   "title": "An Agent-Assisted Modular Linux Malware Detection Platform Using YARA, eBPF, and Host Telemetry",
-   "url": "https://arxiv.org/abs/2612.23934v1",
-   "published": "2026-12-15",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2611.12252",
-   "source": "arxiv",
-   "title": "Lessons Not Learned: Why Cross-Chain Bridges Keep Losing Billions the Same Way",
-   "url": "https://arxiv.org/abs/2611.12252v1",
-   "published": "2026-11-09",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2611.05816",
-   "source": "arxiv",
-   "title": "GRIDSHIELD: Verifiable Grid Feasibility and Manipulation Resistance in Privacy-Preserving Peer-to-Peer Energy Trading",
-   "url": "https://arxiv.org/abs/2611.05816v1",
-   "published": "2026-11-04",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2611.04411",
-   "source": "arxiv",
-   "title": "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
-   "url": "https://arxiv.org/abs/2611.04411v2",
-   "published": "2026-11-03",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2611.01587",
-   "source": "arxiv",
-   "title": "Attack Patterns in Cross-chain Bridges: A Trust-based Empirical Analysis",
-   "url": "https://arxiv.org/abs/2611.01587v1",
-   "published": "2026-11-01",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2611.00587",
-   "source": "arxiv",
-   "title": "Price is Only the Symptom: Understanding and Analyzing Economic-State Manipulation Vulnerabilities in DeFi",
-   "url": "https://arxiv.org/abs/2611.00587v1",
-   "published": "2026-10-31",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T03:57:30Z"
-  },
-  {
-   "id": "arxiv:2612.23339",
-   "source": "arxiv",
-   "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
-   "url": "https://arxiv.org/abs/2612.23339v1",
-   "published": "2026-12-14",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23265",
-   "source": "arxiv",
-   "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
-   "url": "https://arxiv.org/abs/2612.23265v1",
-   "published": "2026-12-14",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23209",
-   "source": "arxiv",
-   "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
-   "url": "https://arxiv.org/abs/2612.23209v2",
-   "published": "2026-12-14",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23098",
-   "source": "arxiv",
-   "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
-   "url": "https://arxiv.org/abs/2612.23098v1",
-   "published": "2026-12-14",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23279",
-   "source": "arxiv",
-   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
-   "url": "https://arxiv.org/abs/2612.23279v1",
-   "published": "2026-12-14",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23104",
-   "source": "arxiv",
-   "title": "The Deepfake Hydra: An empirical audit of open-weights deepfake models post-takedown",
-   "url": "https://arxiv.org/abs/2612.23104v1",
-   "published": "2026-12-14",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "arxiv:2612.23082",
-   "source": "arxiv",
-   "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
-   "url": "https://arxiv.org/abs/2612.23082v1",
-   "published": "2026-12-13",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "eprint:2025/859",
-   "source": "eprint",
-   "title": "On the Provable Dual Attack for LWE by Modulus Switching",
-   "url": "https://eprint.iacr.org/2025/859",
-   "published": "Thu, 15 May 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-16T02:56:15Z"
-  },
-  {
-   "id": "eprint:2026/2967",
-   "source": "eprint",
-   "title": "MIKE for Beginners",
-   "url": "https://eprint.iacr.org/2026/2967",
-   "published": "Fri, 20 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-15T23:34:26Z"
-  },
-  {
-   "id": "ghsa:GHSA-8vv3-6qpc-gpw6",
-   "source": "ghsa",
-   "title": "bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list",
-   "url": "https://github.com/advisories/GHSA-8vv3-6qpc-gpw6",
-   "published": "2026-11-10",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-107846",
-   "packages": [
-    "bitcoinjs-lib",
-    "bitcoinjs-lib",
-    "bitcoinjs-lib"
-   ],
-   "first_seen": "2026-12-15T17:43:54Z"
   }
  ],
  "licences": {
@@ -21829,5 +21976,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "01f1ec4fd0822ff066f48b509ae10766659eec9ed695fc7ee2f76a15eaab1716"
+ "digest": "6c57822b9c62160bd7a5d7de28991ebe5433571d7969cc3ac6570862aa4396b7"
 }
