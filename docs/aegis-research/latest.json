@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T03:01:28Z",
+ "generated": "2026-12-23T04:05:06Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,24 +8,24 @@
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [
-  "arxiv:2612.35728",
-  "arxiv:2612.35590",
-  "arxiv:2612.35993",
-  "eprint:2026/3552",
-  "eprint:2026/3551"
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: HTTP 429",
+  "arxiv-deepfake: HTTP 429"
  ],
- "new_count": 5,
+ "new": [
+  "arxiv:2612.37007"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 107,
   "dlp": 15,
-  "pqc": 163,
+  "pqc": 162,
   "mail": 41,
-  "deepfake": 42,
+  "deepfake": 41,
   "detect": 56,
-  "supply": 401,
-  "crypto": 99
+  "supply": 402,
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9372,6 +9372,94 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.37007",
+   "source": "arxiv",
+   "title": "S3C2 Summit 2026-02: Industry Secure Supply Chain Summit",
+   "url": "https://arxiv.org/abs/2612.37007v1",
+   "published": "2026-12-22",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
+  {
+   "id": "arxiv:2612.21078",
+   "source": "arxiv",
+   "title": "Beyond Cash: Financial Primitives from Signature-Capable Quantum Money",
+   "url": "https://arxiv.org/abs/2612.21078v1",
+   "published": "2026-12-13",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
+  {
+   "id": "ghsa:GHSA-v592-xf75-856p",
+   "source": "ghsa",
+   "title": "Erroneous Proof of Work calculation in geth",
+   "url": "https://github.com/advisories/GHSA-v592-xf75-856p",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26240",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
+  {
+   "id": "ghsa:GHSA-qr2j-wrhx-4829",
+   "source": "ghsa",
+   "title": "Go Ethereum Improper Input Validation",
+   "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829",
+   "published": "2021-05-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-16733",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
+  {
+   "id": "ghsa:GHSA-429q-fhh4-r6hj",
+   "source": "ghsa",
+   "title": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
+   "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": null,
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
+  {
+   "id": "ghsa:GHSA-c6rc-8jpp-2fgc",
+   "source": "ghsa",
+   "title": "Anchor: Program<'info, System> is not properly validated",
+   "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc",
+   "published": "2026-05-13",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-45137",
+   "packages": [
+    "anchor-lang"
+   ],
+   "first_seen": "2026-12-23T04:05:06Z"
+  },
   {
    "id": "arxiv:2612.35728",
    "source": "arxiv",
@@ -21862,95 +21950,6 @@
     "github.com/ethereum/go-ethereum"
    ],
    "first_seen": "2026-12-15T11:53:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-r33q-22hv-j29q",
-   "source": "ghsa",
-   "title": "Denial of service in github.com/ethereum/go-ethereum",
-   "url": "https://github.com/advisories/GHSA-r33q-22hv-j29q",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26264",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T11:53:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-m6gx-rhvj-fh52",
-   "source": "ghsa",
-   "title": "Denial of service in go-ethereum due to CVE-2020-28362",
-   "url": "https://github.com/advisories/GHSA-m6gx-rhvj-fh52",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "critical",
-   "cve": null,
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T11:53:40Z"
-  },
-  {
-   "id": "arxiv:2612.22348",
-   "source": "arxiv",
-   "title": "ALCHEMY: Modular Auto-Parallel GPU Compilation for Lattice-Based Cryptography",
-   "url": "https://arxiv.org/abs/2612.22348v1",
-   "published": "2026-12-14",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-15T09:19:50Z"
-  },
-  {
-   "id": "arxiv:2612.22751",
-   "source": "arxiv",
-   "title": "NoSeam: Exposing a Detection Gap in Whole-Frame Person Editing",
-   "url": "https://arxiv.org/abs/2612.22751v1",
-   "published": "2026-12-14",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-15T09:19:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-jm5c-rv3w-w83m",
-   "source": "ghsa",
-   "title": "Denial of service in geth",
-   "url": "https://github.com/advisories/GHSA-jm5c-rv3w-w83m",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26242",
-   "packages": [
-    "github.com/ethereum/go-ethereum",
-    "github.com/holiman/uint256"
-   ],
-   "first_seen": "2026-12-15T09:19:50Z"
-  },
-  {
-   "id": "ghsa:GHSA-69v6-xc2j-r2jf",
-   "source": "ghsa",
-   "title": "Shallow copy bug in geth",
-   "url": "https://github.com/advisories/GHSA-69v6-xc2j-r2jf",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26241",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T09:19:50Z"
   }
  ],
  "licences": {
@@ -21963,5 +21962,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "99ee6ff6001d95d78855eeeff4ede788d496e25580c011741fe00a69b9df2bd3"
+ "digest": "1b8b73725e89e9b2d578418e2c779cbab26be7a7fc15f510204daa4187b12f44"
 }
