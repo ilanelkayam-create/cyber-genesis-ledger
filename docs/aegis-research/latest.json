@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T10:59:01Z",
+ "generated": "2026-12-23T13:17:57Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,24 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.36688",
-  "arxiv:2612.36512",
-  "arxiv:2612.36208",
-  "arxiv:2612.37141",
-  "arxiv:2612.36304",
-  "eprint:2025/1307"
- ],
- "new_count": 6,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
-  "dlp": 14,
-  "pqc": 166,
+  "guard": 105,
+  "dlp": 15,
+  "pqc": 167,
   "mail": 41,
-  "deepfake": 44,
-  "detect": 55,
+  "deepfake": 47,
+  "detect": 56,
   "supply": 402,
-  "crypto": 95
+  "crypto": 92
  },
  "signals": {
   "ai_advisories": [
@@ -9373,6 +9366,170 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.23339",
+   "source": "arxiv",
+   "title": "Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games",
+   "url": "https://arxiv.org/abs/2612.23339v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23265",
+   "source": "arxiv",
+   "title": "When the Agent's Model Is the Attacker: Prompt-Injection Defenses as Control Protocols",
+   "url": "https://arxiv.org/abs/2612.23265v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23209",
+   "source": "arxiv",
+   "title": "Multimodal Authority Routing for Inference-Time Jailbreak Defense",
+   "url": "https://arxiv.org/abs/2612.23209v2",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23098",
+   "source": "arxiv",
+   "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+   "url": "https://arxiv.org/abs/2612.23098v1",
+   "published": "2026-12-14",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23279",
+   "source": "arxiv",
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "url": "https://arxiv.org/abs/2612.23279v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23104",
+   "source": "arxiv",
+   "title": "The Deepfake Hydra: An empirical audit of open-weights deepfake models post-takedown",
+   "url": "https://arxiv.org/abs/2612.23104v1",
+   "published": "2026-12-14",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23934",
+   "source": "arxiv",
+   "title": "An Agent-Assisted Modular Linux Malware Detection Platform Using YARA, eBPF, and Host Telemetry",
+   "url": "https://arxiv.org/abs/2612.23934v1",
+   "published": "2026-12-15",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2612.23082",
+   "source": "arxiv",
+   "title": "SpillScan: Black-Box Detection and Functional Reconstruction of Natural-Language Backdoor Triggers in LLMs",
+   "url": "https://arxiv.org/abs/2612.23082v1",
+   "published": "2026-12-13",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2611.17703",
+   "source": "arxiv",
+   "title": "iGRAIL: Blockchain-Based Generative Federated Learning for Trustworthy Healthcare Intelligence",
+   "url": "https://arxiv.org/abs/2611.17703v1",
+   "published": "2026-11-13",
+   "engines": [
+    "crypto",
+    "dlp"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2611.16065",
+   "source": "arxiv",
+   "title": "Tokenized Reward Systems for Federated Learning: The Privacy vs. Fairness Tradeoff",
+   "url": "https://arxiv.org/abs/2611.16065v1",
+   "published": "2026-11-11",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "arxiv:2611.15847",
+   "source": "arxiv",
+   "title": "SoK: Design Choices in Tendermint BFT Consensus",
+   "url": "https://arxiv.org/abs/2611.15847v1",
+   "published": "2026-11-11",
+   "engines": [
+    "crypto",
+    "deepfake"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "ghsa:GHSA-8vv3-6qpc-gpw6",
+   "source": "ghsa",
+   "title": "bitcoinjs-lib: Undetected merkle node duplication in block root computation validates a forged transaction list",
+   "url": "https://github.com/advisories/GHSA-8vv3-6qpc-gpw6",
+   "published": "2026-11-10",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-107846",
+   "packages": [
+    "bitcoinjs-lib",
+    "bitcoinjs-lib",
+    "bitcoinjs-lib"
+   ],
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
+  {
+   "id": "eprint:2026/1508",
+   "source": "eprint",
+   "title": "ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets",
+   "url": "https://eprint.iacr.org/2026/1508",
+   "published": "Thu, 23 Jul 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-23T13:17:57Z"
+  },
   {
    "id": "arxiv:2612.36688",
    "source": "arxiv",
@@ -21806,164 +21963,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.37105",
-   "source": "arxiv",
-   "title": "LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale",
-   "url": "https://arxiv.org/abs/2611.37105v1",
-   "published": "2026-11-27",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.36952",
-   "source": "arxiv",
-   "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
-   "url": "https://arxiv.org/abs/2611.36952v1",
-   "published": "2026-11-27",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.35553",
-   "source": "arxiv",
-   "title": "Incentive-Driven Access Control Framework with Smart Contracts for Secure P2P Networks",
-   "url": "https://arxiv.org/abs/2611.35553v1",
-   "published": "2026-11-26",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.24659",
-   "source": "arxiv",
-   "title": "ChainIT Transaction Truth: Stablecoins, Web3 Wallets, and Multi-Rail Commerce. A Zero-Trust Control Plane for Verified Identity, Organizational Authority, Runtime Compliance, Secure Wallet Execution, and Immutable Settlement Evidence",
-   "url": "https://arxiv.org/abs/2611.24659v1",
-   "published": "2026-11-18",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.21932",
-   "source": "arxiv",
-   "title": "V2V Communications Using Blockchain-Enabled 6G Technology and Federated Learning",
-   "url": "https://arxiv.org/abs/2611.21932v1",
-   "published": "2026-11-16",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.21777",
-   "source": "arxiv",
-   "title": "LLMs as Validators for Cross-Chain Bridges: Evaluating Source-Level and Transaction-Level Attack Detection on Solana",
-   "url": "https://arxiv.org/abs/2611.21777v1",
-   "published": "2026-11-16",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2611.21480",
-   "source": "arxiv",
-   "title": "RESILAGENT: A Three-Pillar Architecture for Cyber-Physical Resilience in Electrical Power and Energy Systems",
-   "url": "https://arxiv.org/abs/2611.21480v1",
-   "published": "2026-11-16",
-   "engines": [
-    "crypto",
-    "supply"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T07:17:32Z"
-  },
-  {
-   "id": "arxiv:2612.24715",
-   "source": "arxiv",
-   "title": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts",
-   "url": "https://arxiv.org/abs/2612.24715v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2612.24427",
-   "source": "arxiv",
-   "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM",
-   "url": "https://arxiv.org/abs/2612.24427v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2612.24374",
-   "source": "arxiv",
-   "title": "Jailbreak Vaccine: A Semantically Preserving Internal Defense Against Harmful Content Generated by Diffusion Models",
-   "url": "https://arxiv.org/abs/2612.24374v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2612.23993",
-   "source": "arxiv",
-   "title": "Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy",
-   "url": "https://arxiv.org/abs/2612.23993v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2612.23802",
-   "source": "arxiv",
-   "title": "NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails",
-   "url": "https://arxiv.org/abs/2612.23802v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-16T04:57:24Z"
-  },
-  {
-   "id": "arxiv:2611.20298",
-   "source": "arxiv",
-   "title": "Type-Confusion Security",
-   "url": "https://arxiv.org/abs/2611.20298v1",
-   "published": "2026-11-15",
-   "engines": [
-    "crypto",
-    "guard"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-16T04:57:24Z"
   }
  ],
  "licences": {
@@ -21976,5 +21975,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6c57822b9c62160bd7a5d7de28991ebe5433571d7969cc3ac6570862aa4396b7"
+ "digest": "dddd7269a3f1c5fac85d6d25683be9d4b8fe4252e78af14aa3a372523b15b838"
 }
