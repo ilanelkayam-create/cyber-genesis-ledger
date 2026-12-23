@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-23T05:11:23+00:00",
+ "checked_at": "2026-12-23T07:00:18+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -22,8 +22,10 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
-  "issues": []
+  "new_findings": 6,
+  "issues": [
+   "opened #5"
+  ]
  },
  "rules": {
   "alert": "AI-or-quantum attack + scale phrase + named industry or country",
@@ -42,8 +44,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +58,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +72,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +86,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +100,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +114,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +142,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +156,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +170,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,9 +184,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -196,8 +198,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -210,9 +212,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": null,
-   "last_attempt": "2026-12-23T05:11:23+00:00",
-   "last_status": "blocked by robots.txt",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
+   "last_status": "ok, 50 items",
    "errors": 0
   },
   {
@@ -224,8 +226,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +240,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -252,8 +254,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,17 +268,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T05:11:23+00:00",
-   "last_attempt": "2026-12-23T05:11:23+00:00",
+   "last_ok": "2026-12-23T07:00:18+00:00",
+   "last_attempt": "2026-12-23T07:00:18+00:00",
    "last_status": "not modified",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 24,
-  "confirmed_alerts": 2,
-  "watch": 31,
-  "findings": 70
+  "alerts": 25,
+  "confirmed_alerts": 3,
+  "watch": 33,
+  "findings": 76
  },
  "events": [
   {
@@ -290,18 +292,20 @@
    "countries": [
     "China"
    ],
-   "first": "2026-12-22T15:46:05+00:00",
+   "first": "2026-12-22T11:26:00+00:00",
    "findings": [
+    "theregister:9038cdd2873f4110",
     "cyberscoop:dcf58d3f73dab542"
    ],
    "publishers": [
+    "The Register (security)",
     "CyberScoop"
    ],
    "last": "2026-12-22T15:46:05+00:00",
    "level": "watch",
    "official": false,
-   "confirmed": false,
-   "id": "24a23121080a",
+   "confirmed": true,
+   "id": "33a80bc09848",
    "title": "AI-enabled attack — Technology and SaaS, China"
   },
   {
@@ -433,6 +437,34 @@
    "title": "AI-enabled attack — Energy and utilities, Australia"
   },
   {
+   "key": "AI-enabled attack|Technology and SaaS|China",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [
+    "China"
+   ],
+   "first": "2026-12-16T16:47:08+00:00",
+   "findings": [
+    "cyberscoop:0c08c94c92012dc2",
+    "theregister:2de7010f29b3b27e"
+   ],
+   "publishers": [
+    "CyberScoop",
+    "The Register (security)"
+   ],
+   "last": "2026-12-17T22:02:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": true,
+   "id": "36350a2017e9",
+   "title": "AI-enabled attack — Technology and SaaS, China",
+   "issue": 5
+  },
+  {
    "key": "AI-enabled attack|Finance and banking|any country",
    "kinds": [
     "AI-enabled attack"
@@ -441,12 +473,14 @@
     "Finance and banking"
    ],
    "countries": [],
-   "first": "2026-12-16T22:23:17+00:00",
+   "first": "2026-12-16T00:27:41+00:00",
    "findings": [
+    "theregister:a7903e9f7ac688e7",
     "darkreading:73338b6ee11c4239",
     "thehackernews:1a4b4bb3f56f203a"
    ],
    "publishers": [
+    "The Register (security)",
     "Dark Reading",
     "The Hacker News"
    ],
@@ -454,8 +488,33 @@
    "level": "watch",
    "official": false,
    "confirmed": true,
-   "id": "a23baefea14e",
+   "id": "51e1e6a41342",
    "title": "AI-enabled attack — Finance and banking"
+  },
+  {
+   "key": "AI-enabled attack|Government and public sector|China",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "China"
+   ],
+   "first": "2026-12-17T15:34:00+00:00",
+   "findings": [
+    "theregister:e1bceb789eb19a31"
+   ],
+   "publishers": [
+    "The Register (security)"
+   ],
+   "last": "2026-12-17T15:34:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "f19a3a94a690",
+   "title": "AI-enabled attack — Government and public sector, China"
   },
   {
    "key": "AI-enabled attack|any sector|United States",
@@ -506,31 +565,6 @@
    "title": "AI-enabled attack — Crypto and digital assets, Israel"
   },
   {
-   "key": "AI-enabled attack|Technology and SaaS|China",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Technology and SaaS"
-   ],
-   "countries": [
-    "China"
-   ],
-   "first": "2026-12-16T16:47:08+00:00",
-   "findings": [
-    "cyberscoop:0c08c94c92012dc2"
-   ],
-   "publishers": [
-    "CyberScoop"
-   ],
-   "last": "2026-12-16T16:47:08+00:00",
-   "level": "alert",
-   "official": false,
-   "confirmed": false,
-   "id": "36350a2017e9",
-   "title": "AI-enabled attack — Technology and SaaS, China"
-  },
-  {
    "key": "AI-enabled attack|Finance and banking|United States",
    "kinds": [
     "AI-enabled attack"
@@ -557,6 +591,31 @@
    "id": "2a2994213658",
    "title": "AI-enabled attack — Finance and banking, United States",
    "issue": 4
+  },
+  {
+   "key": "AI-enabled attack|Government and public sector|Japan",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "Japan"
+   ],
+   "first": "2026-12-15T22:21:04+00:00",
+   "findings": [
+    "theregister:5173d3a33be9b41a"
+   ],
+   "publishers": [
+    "The Register (security)"
+   ],
+   "last": "2026-12-15T22:21:04+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "21bd01434b0b",
+   "title": "AI-enabled attack — Government and public sector, Japan"
   },
   {
    "key": "AI-enabled attack|any sector|Germany",
@@ -724,6 +783,31 @@
    "confirmed": false,
    "id": "a0b4ce767876",
    "title": "AI-enabled attack — Energy and utilities, Mexico"
+  },
+  {
+   "key": "AI-enabled attack|Energy and utilities|United Kingdom",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Energy and utilities"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "first": "2026-12-14T12:34:00+00:00",
+   "findings": [
+    "theregister:3ddedaa4c2eb89e0"
+   ],
+   "publishers": [
+    "The Register (security)"
+   ],
+   "last": "2026-12-14T12:34:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "4ed666ecda1d",
+   "title": "AI-enabled attack — Energy and utilities, United Kingdom"
   },
   {
    "key": "AI-enabled attack|Government and public sector|China",
@@ -1696,6 +1780,44 @@
    "actors": []
   },
   {
+   "id": "theregister:9038cdd2873f4110",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack",
+   "url": "https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108",
+   "published": "2026-12-22T11:26:00+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-enabled",
+    "AI-powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [
+    "China",
+    "Hong Kong",
+    "Singapore"
+   ],
+   "country_codes": [
+    "CN",
+    "HK",
+    "SG"
+   ],
+   "actors": []
+  },
+  {
    "id": "bleepingcomputer:a975261c6ae60f38",
    "source": "bleepingcomputer",
    "source_name": "BleepingComputer",
@@ -1945,6 +2067,43 @@
    "actors": []
   },
   {
+   "id": "theregister:2de7010f29b3b27e",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "Spyware maker vibe coded a zero-click exploit in WeChat",
+   "url": "https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501",
+   "published": "2026-12-17T22:02:00+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "used AI tools"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [
+    "China",
+    "Finland",
+    "Israel"
+   ],
+   "country_codes": [
+    "CN",
+    "FI",
+    "IL"
+   ],
+   "actors": []
+  },
+  {
    "id": "thehackernews:1a4b4bb3f56f203a",
    "source": "thehackernews",
    "source_name": "The Hacker News",
@@ -1971,6 +2130,49 @@
    ],
    "countries": [],
    "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "theregister:e1bceb789eb19a31",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "US Justice Department caught up in AI-powered NemesIIS hacking spree",
+   "url": "https://www.theregister.com/security/2026/12/17/us-justice-department-caught-up-in-ai-powered-nemesiis-hacking-spree/5317290",
+   "published": "2026-12-17T15:34:00+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered",
+    "using AI tools"
+   ],
+   "scale": [
+    "large scale",
+    "spree"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "China",
+    "Israel",
+    "United Kingdom",
+    "United States"
+   ],
+   "country_codes": [
+    "CN",
+    "IL",
+    "GB",
+    "US"
+   ],
    "actors": []
   },
   {
@@ -2209,6 +2411,72 @@
     "United States"
    ],
    "country_codes": [
+    "US"
+   ],
+   "actors": []
+  },
+  {
+   "id": "theregister:a7903e9f7ac688e7",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "OpenAI floats a technique that makes exploits become more effective as they run",
+   "url": "https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880",
+   "published": "2026-12-16T00:27:41+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "using AI agents"
+   ],
+   "scale": [],
+   "industries": [
+    "Finance and banking",
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "theregister:5173d3a33be9b41a",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "Critical VMware vCenter auth-bypass bug exploited to hijack SSO directory and steal secrets",
+   "url": "https://www.theregister.com/security/2026/12/15/critical-vmware-vcenter-auth-bypass-bug-exploited-to-hijack-sso-directory-and-steal-secrets/5316858",
+   "published": "2026-12-15T22:21:04+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted"
+   ],
+   "scale": [],
+   "industries": [
+    "Government and public sector",
+    "Technology and SaaS"
+   ],
+   "countries": [
+    "Japan",
+    "United States"
+   ],
+   "country_codes": [
+    "JP",
     "US"
    ],
    "actors": []
@@ -2453,6 +2721,40 @@
    "country_codes": [
     "MX",
     "US"
+   ],
+   "actors": []
+  },
+  {
+   "id": "theregister:3ddedaa4c2eb89e0",
+   "source": "theregister",
+   "source_name": "The Register (security)",
+   "tier": "news",
+   "publisher": "The Register (security)",
+   "publisher_country": null,
+   "language": null,
+   "title": "UK nuclear fusion agency pulls plug on Microsoft services after cyberattack",
+   "url": "https://www.theregister.com/cyber-crime/2026/12/14/uk-nuclear-fusion-agency-pulls-plug-on-microsoft-services-after-cyberattack/5316366",
+   "published": "2026-12-14T12:34:00+00:00",
+   "retrieved": "2026-12-23T07:00:18+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted"
+   ],
+   "scale": [],
+   "industries": [
+    "Energy and utilities",
+    "Government and public sector"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_codes": [
+    "GB"
    ],
    "actors": []
   },
