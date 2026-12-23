@@ -1,37 +1,31 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T05:05:09Z",
+ "generated": "2026-12-23T07:26:31Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [
   "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429",
-  "arxiv-detect: HTTP 429",
-  "arxiv-supply: HTTP 429",
-  "arxiv-crypto: HTTP 429"
+  "arxiv-pqc: HTTP 429"
  ],
  "new": [
-  "arxiv:2612.37198",
-  "arxiv:2612.36707",
-  "arxiv:2612.36670"
+  "arxiv:2612.37432",
+  "arxiv:2612.36291"
  ],
- "new_count": 3,
+ "new_count": 2,
  "by_engine": {
   "guard": 107,
   "dlp": 15,
-  "pqc": 161,
+  "pqc": 163,
   "mail": 41,
   "deepfake": 47,
   "detect": 56,
-  "supply": 402,
-  "crypto": 95
+  "supply": 403,
+  "crypto": 93
  },
  "signals": {
   "ai_advisories": [
@@ -9378,6 +9372,186 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.37432",
+   "source": "arxiv",
+   "title": "Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?",
+   "url": "https://arxiv.org/abs/2612.37432v1",
+   "published": "2026-12-22",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "arxiv:2612.36291",
+   "source": "arxiv",
+   "title": "Quantum Bitcoin: Quantum Work with Classical Verification",
+   "url": "https://arxiv.org/abs/2612.36291v1",
+   "published": "2026-12-22",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-p5gc-957x-gfw9",
+   "source": "ghsa",
+   "title": "Go Ethereum LES protocol implementation vulnerable to Denial of Service",
+   "url": "https://github.com/advisories/GHSA-p5gc-957x-gfw9",
+   "published": "2022-05-14",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-12018",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-vrcc-g6vj-mh5w",
+   "source": "ghsa",
+   "title": "Denial of service in go-ethereum",
+   "url": "https://github.com/advisories/GHSA-vrcc-g6vj-mh5w",
+   "published": "2022-03-18",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2021-42219",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-pvx3-gm3c-gmpr",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-pvx3-gm3c-gmpr",
+   "published": "2022-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2022-23327",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmf7-hmh6-vv57",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-vmf7-hmh6-vv57",
+   "published": "2022-03-05",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2022-23328",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-5m8f-chrv-7rw5",
+   "source": "ghsa",
+   "title": "Denial of Service in Go-Ethereum",
+   "url": "https://github.com/advisories/GHSA-5m8f-chrv-7rw5",
+   "published": "2021-11-23",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-43668",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-59hh-656j-3p7v",
+   "source": "ghsa",
+   "title": "Geth Node Vulnerable to DoS via maliciously crafted p2p message",
+   "url": "https://github.com/advisories/GHSA-59hh-656j-3p7v",
+   "published": "2021-10-25",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-41173",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-9856-9gg9-qcmq",
+   "source": "ghsa",
+   "title": "Ethereum Contains Consensus Flaw During Block Processing",
+   "url": "https://github.com/advisories/GHSA-9856-9gg9-qcmq",
+   "published": "2021-08-30",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2021-39137",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-9h4h-8w5p-f28w",
+   "source": "ghsa",
+   "title": "Go Ethereum Denial of Service",
+   "url": "https://github.com/advisories/GHSA-9h4h-8w5p-f28w",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "high",
+   "cve": "CVE-2018-19184",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-xw37-57qp-9mm4",
+   "source": "ghsa",
+   "title": "Consensus flaw during block processing in github.com/ethereum/go-ethereum",
+   "url": "https://github.com/advisories/GHSA-xw37-57qp-9mm4",
+   "published": "2021-06-29",
+   "engines": [
+    "crypto"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2020-26265",
+   "packages": [
+    "github.com/ethereum/go-ethereum"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
+  {
+   "id": "eprint:2026/1624",
+   "source": "eprint",
+   "title": "Code Generation of Faster Formally Verified NTT with Plantard Reduction",
+   "url": "https://eprint.iacr.org/2026/1624",
+   "published": "Thu, 06 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-23T07:26:31Z"
+  },
   {
    "id": "arxiv:2612.37198",
    "source": "arxiv",
@@ -21745,199 +21919,6 @@
     "github.com/ethereum/go-ethereum"
    ],
    "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-689v-6xwf-5jf3",
-   "source": "ghsa",
-   "title": "Go Ethereum affected by DoS via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-689v-6xwf-5jf3",
-   "published": "2026-02-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-26313",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-mq3p-rrmp-79jg",
-   "source": "ghsa",
-   "title": "go-ethereum is vulnerable to high CPU usage leading to DoS via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-mq3p-rrmp-79jg",
-   "published": "2026-01-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-22868",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-mr7q-c9w9-wh4h",
-   "source": "ghsa",
-   "title": "go-ethereum is vulnerable to DoS via malicious p2p message affecting a vulnerable node",
-   "url": "https://github.com/advisories/GHSA-mr7q-c9w9-wh4h",
-   "published": "2026-01-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-22862",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-q26p-9cq4-7fc2",
-   "source": "ghsa",
-   "title": "Go Ethereum vulnerable to DoS via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-q26p-9cq4-7fc2",
-   "published": "2025-01-30",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-24883",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-27vh-h6mc-q6g8",
-   "source": "ghsa",
-   "title": "btcd did not correctly re-implement Bitcoin Core's \"FindAndDelete()\" functionality",
-   "url": "https://github.com/advisories/GHSA-27vh-h6mc-q6g8",
-   "published": "2024-10-10",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-38365",
-   "packages": [
-    "github.com/btcsuite/btcd"
-   ],
-   "first_seen": "2026-12-15T15:52:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-4xc9-8hmq-j652",
-   "source": "ghsa",
-   "title": "go-ethereum vulnerable to DoS via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-4xc9-8hmq-j652",
-   "published": "2024-05-06",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-32972",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-3jgf-r68h-xfqm",
-   "source": "ghsa",
-   "title": "btcd susceptible to consensus failures",
-   "url": "https://github.com/advisories/GHSA-3jgf-r68h-xfqm",
-   "published": "2024-05-05",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2024-34478",
-   "packages": [
-    "github.com/btcsuite/btcd"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-v9jh-j8px-98vq",
-   "source": "ghsa",
-   "title": "go-ethereum vulnerable to denial of service via crafted GraphQL query",
-   "url": "https://github.com/advisories/GHSA-v9jh-j8px-98vq",
-   "published": "2023-10-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2023-42319",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-ppjg-v974-84cm",
-   "source": "ghsa",
-   "title": "Go-Ethereum vulnerable to denial of service via malicious p2p message",
-   "url": "https://github.com/advisories/GHSA-ppjg-v974-84cm",
-   "published": "2023-09-06",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2023-40591",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-2chg-86hq-7w38",
-   "source": "ghsa",
-   "title": "btcd mishandles witness size checking",
-   "url": "https://github.com/advisories/GHSA-2chg-86hq-7w38",
-   "published": "2022-11-07",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2022-44797",
-   "packages": [
-    "github.com/lightningnetwork/lnd",
-    "github.com/btcsuite/btcd"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-rqmg-hrg4-fm69",
-   "source": "ghsa",
-   "title": "Go Ethereum allows attackers to use manipulation of time-difference values to achieve replacement of main-chain blocks",
-   "url": "https://github.com/advisories/GHSA-rqmg-hrg4-fm69",
-   "published": "2022-08-06",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2022-37450",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
-  },
-  {
-   "id": "ghsa:GHSA-wjxw-gh3m-7pm5",
-   "source": "ghsa",
-   "title": "DoS via malicious p2p message in Go Ethereum",
-   "url": "https://github.com/advisories/GHSA-wjxw-gh3m-7pm5",
-   "published": "2022-05-24",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2022-29177",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-15T13:58:58Z"
   }
  ],
  "licences": {
@@ -21950,5 +21931,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "1f78dff7b1fa593892068fd3e91da5b4fb43ca121ae0b24cb7c6107a719cb828"
+ "digest": "6a86607a080d007d1ed5d9e63fd80c8f79ccfe47405adf087742e207773450ce"
 }
