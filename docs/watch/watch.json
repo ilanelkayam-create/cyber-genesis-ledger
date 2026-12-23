@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-23T09:01:49+00:00",
+ "checked_at": "2026-12-23T09:52:44+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,6 +9,8 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
+   "aiid",
+   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -20,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 2,
   "issues": []
  },
  "rules": {
@@ -40,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -54,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -68,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -82,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -96,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -110,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T08:10:06+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -138,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -152,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -166,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -180,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -194,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -208,10 +210,10 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T08:10:06+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
-   "last_status": "error: HTTP 403",
-   "errors": 1
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
+   "last_status": "ok, 50 items",
+   "errors": 0
   },
   {
    "key": "cyberscoop",
@@ -222,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -236,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -250,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -264,8 +266,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-23T09:01:49+00:00",
-   "last_attempt": "2026-12-23T09:01:49+00:00",
+   "last_ok": "2026-12-23T09:52:44+00:00",
+   "last_attempt": "2026-12-23T09:52:44+00:00",
    "last_status": "not modified",
    "errors": 0
   }
@@ -273,10 +275,54 @@
  "counts": {
   "alerts": 25,
   "confirmed_alerts": 3,
-  "watch": 32,
-  "findings": 75
+  "watch": 34,
+  "findings": 77
  },
  "events": [
+  {
+   "key": "AI-enabled attack|any sector|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [],
+   "first": "2026-12-23T09:18:19+00:00",
+   "findings": [
+    "helpnetsecurity:4dcb31e620744499"
+   ],
+   "publishers": [
+    "Help Net Security"
+   ],
+   "last": "2026-12-23T09:18:19+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "fabdf3137b1c",
+   "title": "AI-enabled attack — unnamed target"
+  },
+  {
+   "key": "AI-enabled attack|Education and research|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Education and research"
+   ],
+   "countries": [],
+   "first": "2026-12-23T09:15:00+00:00",
+   "findings": [
+    "infosecurity-magazine:282c6b5aac190f1f"
+   ],
+   "publishers": [
+    "Infosecurity Magazine"
+   ],
+   "last": "2026-12-23T09:15:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "0f12a63e6815",
+   "title": "AI-enabled attack — Education and research"
+  },
   {
    "key": "AI-enabled attack|Technology and SaaS|China",
    "kinds": [
@@ -1680,6 +1726,64 @@
   }
  ],
  "findings": [
+  {
+   "id": "helpnetsecurity:4dcb31e620744499",
+   "source": "helpnetsecurity",
+   "source_name": "Help Net Security",
+   "tier": "news",
+   "publisher": "Help Net Security",
+   "publisher_country": null,
+   "language": null,
+   "title": "AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
+   "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/",
+   "published": "2026-12-23T09:18:19+00:00",
+   "retrieved": "2026-12-23T09:52:44+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-driven"
+   ],
+   "scale": [
+    "Hundreds of"
+   ],
+   "industries": [],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "infosecurity-magazine:282c6b5aac190f1f",
+   "source": "infosecurity-magazine",
+   "source_name": "Infosecurity Magazine",
+   "tier": "news",
+   "publisher": "Infosecurity Magazine",
+   "publisher_country": null,
+   "language": null,
+   "title": "Duke University and CMU Restrict Online Access After AI Attacks",
+   "url": "https://www.infosecurity-magazine.com/news/duke-university-cmu-restrict/",
+   "published": "2026-12-23T09:15:00+00:00",
+   "retrieved": "2026-12-23T09:52:44+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted"
+   ],
+   "scale": [],
+   "industries": [
+    "Education and research"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
   {
    "id": "cyberscoop:dcf58d3f73dab542",
    "source": "cyberscoop",
