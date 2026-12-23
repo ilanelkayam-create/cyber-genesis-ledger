@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-22T22:50:54Z",
+ "generated": "2026-12-23T01:24:14Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,14 +12,14 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 104,
+  "guard": 107,
   "dlp": 15,
-  "pqc": 164,
+  "pqc": 161,
   "mail": 41,
   "deepfake": 41,
   "detect": 55,
   "supply": 401,
-  "crypto": 103
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9366,90 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.19294",
+   "source": "arxiv",
+   "title": "Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study",
+   "url": "https://arxiv.org/abs/2612.19294v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19281",
+   "source": "arxiv",
+   "title": "SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)",
+   "url": "https://arxiv.org/abs/2612.19281v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19208",
+   "source": "arxiv",
+   "title": "AttnShield: Detecting Prompt-Injection Attacks on Private LLM Inference",
+   "url": "https://arxiv.org/abs/2612.19208v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19530",
+   "source": "arxiv",
+   "title": "Two Views, One Truth: Dual Visual Representation for Video Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.19530v1",
+   "published": "2026-12-12",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19189",
+   "source": "arxiv",
+   "title": "One Detector Can Catch Them All: Unified On-device AI Audio Detection",
+   "url": "https://arxiv.org/abs/2612.19189v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19426",
+   "source": "arxiv",
+   "title": "ShellSleuth: A Pipeline and Dataset for Command Line Behavior Analysis",
+   "url": "https://arxiv.org/abs/2612.19426v1",
+   "published": "2026-12-11",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
+  {
+   "id": "arxiv:2612.19561",
+   "source": "arxiv",
+   "title": "Share the Indicators, Not the Victim: Revocably Anonymous CTI Sharing with DACTIE",
+   "url": "https://arxiv.org/abs/2612.19561v1",
+   "published": "2026-12-12",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T01:24:14Z"
+  },
   {
    "id": "arxiv:2612.18946",
    "source": "arxiv",
@@ -21877,90 +21961,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-15T06:56:33Z"
-  },
-  {
-   "id": "arxiv:2612.20473",
-   "source": "arxiv",
-   "title": "Chinese NGCC Algorithms: The First Week of AI Cryptanalysis",
-   "url": "https://arxiv.org/abs/2612.20473v1",
-   "published": "2026-12-13",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "arxiv:2612.20304",
-   "source": "arxiv",
-   "title": "A Learning-Based Perspective on the Computational Cost of Post-Quantum Cryptanalysis",
-   "url": "https://arxiv.org/abs/2612.20304v1",
-   "published": "2026-12-12",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "arxiv:2612.20888",
-   "source": "arxiv",
-   "title": "ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks?",
-   "url": "https://arxiv.org/abs/2612.20888v2",
-   "published": "2026-12-13",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "arxiv:2612.20156",
-   "source": "arxiv",
-   "title": "Irodori-TTS v5 Technical Report",
-   "url": "https://arxiv.org/abs/2612.20156v1",
-   "published": "2026-12-12",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "arxiv:2612.20305",
-   "source": "arxiv",
-   "title": "A Lightweight Blockchain-Assisted Trust-Aware Federated Learning Framework for IoT Intrusion Detection",
-   "url": "https://arxiv.org/abs/2612.20305v1",
-   "published": "2026-12-12",
-   "engines": [
-    "crypto",
-    "detect"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "arxiv:2611.41377",
-   "source": "arxiv",
-   "title": "When the Peg Breaks: Measuring and Containing Stablecoin Depeg Contagion in DeFi Systems",
-   "url": "https://arxiv.org/abs/2611.41377v3",
-   "published": "2026-11-30",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-15T04:57:47Z"
-  },
-  {
-   "id": "eprint:2026/2547",
-   "source": "eprint",
-   "title": "$\\mathcal{iO}$ from LWE with Structured Preimage",
-   "url": "https://eprint.iacr.org/2026/2547",
-   "published": "Mon, 19 Oct 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-15T04:57:47Z"
   }
  ],
  "licences": {
@@ -21973,5 +21973,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "19c5df81cf4dcc1e46dfd68fd29fd5002791041e7caad1800beb033ad65967ef"
+ "digest": "292e5091914f99de216ee4bc3b83717e599d07fd995619ac44859ef58f830962"
 }
