@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T17:02:16Z",
+ "generated": "2026-12-23T19:09:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -16,10 +16,10 @@
   "dlp": 15,
   "pqc": 157,
   "mail": 41,
-  "deepfake": 46,
-  "detect": 56,
+  "deepfake": 47,
+  "detect": 55,
   "supply": 403,
-  "crypto": 98
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9366,91 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.25451",
+   "source": "arxiv",
+   "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
+   "url": "https://arxiv.org/abs/2612.25451v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.25397",
+   "source": "arxiv",
+   "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
+   "url": "https://arxiv.org/abs/2612.25397v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.25659",
+   "source": "arxiv",
+   "title": "HPPK KEM and the Lattice Reconstitution Attack",
+   "url": "https://arxiv.org/abs/2612.25659v1",
+   "published": "2026-12-16",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.07696",
+   "source": "arxiv",
+   "title": "Short Signature-Free Transactions in Byzantine Consensus",
+   "url": "https://arxiv.org/abs/2612.07696v1",
+   "published": "2026-12-04",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.07544",
+   "source": "arxiv",
+   "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.07544v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.06728",
+   "source": "arxiv",
+   "title": "Benchmarking Stateful Post-Quantum Signatures Under Failover in Redundant Industrial Controllers",
+   "url": "https://arxiv.org/abs/2612.06728v1",
+   "published": "2026-12-04",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
+  {
+   "id": "arxiv:2612.25574",
+   "source": "arxiv",
+   "title": "Deepfake Speech Detection in German: The Effects of Bona Fide Speech Sources and Synthesis Methods",
+   "url": "https://arxiv.org/abs/2612.25574v1",
+   "published": "2026-12-15",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T19:09:05Z"
+  },
   {
    "id": "arxiv:2612.24462",
    "source": "arxiv",
@@ -21885,87 +21970,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.08803",
-   "source": "arxiv",
-   "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
-   "url": "https://arxiv.org/abs/2612.08803v1",
-   "published": "2026-12-05",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.08243",
-   "source": "arxiv",
-   "title": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
-   "url": "https://arxiv.org/abs/2612.08243v1",
-   "published": "2026-12-04",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "eprint:2026/3352",
-   "source": "eprint",
-   "title": "Assumption Cut Sets for Hybrid Cryptography: Common Causes Inside the Post-Quantum Standards",
-   "url": "https://eprint.iacr.org/2026/3352",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "eprint:2026/3350",
-   "source": "eprint",
-   "title": "Chosen-Ciphertext Secure Flexible Broadcast Encryption",
-   "url": "https://eprint.iacr.org/2026/3350",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "eprint:2026/3349",
-   "source": "eprint",
-   "title": "AuTHENA: Verifiable Identity, Delegation, and Mandates for Autonomous AI Agents",
-   "url": "https://eprint.iacr.org/2026/3349",
-   "published": "Sun, 13 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T07:18:04Z"
-  },
-  {
-   "id": "arxiv:2612.25601",
-   "source": "arxiv",
-   "title": "AgentOrdeal: A Reproducible Benchmark for Security Evaluation of Autonomous AI Agents",
-   "url": "https://arxiv.org/abs/2612.25601v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.25579",
-   "source": "arxiv",
-   "title": "SafeServe: Securing LLM Agents via Introspective Serving",
-   "url": "https://arxiv.org/abs/2612.25579v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T02:57:54Z"
   }
  ],
  "licences": {
@@ -21978,5 +21982,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "bf903a936f8be3b8209e2420d7a9b2202d84c1f0c171fb1790521cbb710d63d6"
+ "digest": "d6e3023d9d2b3a38fd7d70c8bad42ed08ef3b6076def607913022de345e11c29"
 }
