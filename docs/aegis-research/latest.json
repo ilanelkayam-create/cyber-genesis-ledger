@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T15:05:05Z",
+ "generated": "2026-12-23T17:02:16Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,14 +12,14 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 111,
+  "guard": 109,
   "dlp": 15,
-  "pqc": 164,
+  "pqc": 157,
   "mail": 41,
   "deepfake": 46,
-  "detect": 55,
-  "supply": 401,
-  "crypto": 94
+  "detect": 56,
+  "supply": 403,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9366,141 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.24462",
+   "source": "arxiv",
+   "title": "ConFD: Concept-Driven Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.24462v1",
+   "published": "2026-12-15",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2612.06885",
+   "source": "arxiv",
+   "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
+   "url": "https://arxiv.org/abs/2612.06885v1",
+   "published": "2026-12-04",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2612.24681",
+   "source": "arxiv",
+   "title": "A Blockchain-Based Confidentiality-Preserving Electronic Voting System, with Negligible-Knowledge Verification",
+   "url": "https://arxiv.org/abs/2612.24681v1",
+   "published": "2026-12-15",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2612.06898",
+   "source": "arxiv",
+   "title": "A Blockchain-Enabled Integrity Verification: A Framework for LHashMov Spatiotemporal Indexing",
+   "url": "https://arxiv.org/abs/2612.06898v1",
+   "published": "2026-12-04",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2612.05445",
+   "source": "arxiv",
+   "title": "CrossDID: Privacy-preserving and Accountable Cross-chain Decentralized Identity Management with Proactive Committees",
+   "url": "https://arxiv.org/abs/2612.05445v1",
+   "published": "2026-12-03",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2612.04147",
+   "source": "arxiv",
+   "title": "Assessing the Robustness of LLM-Based Oracles for Blockchain-Based Services",
+   "url": "https://arxiv.org/abs/2612.04147v1",
+   "published": "2026-12-02",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2611.39610",
+   "source": "arxiv",
+   "title": "Sunk Slippage Is Not a General Cost: A Structural Census of 901 DeFi Exploit Proofs-of-Concept",
+   "url": "https://arxiv.org/abs/2611.39610v1",
+   "published": "2026-11-29",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "arxiv:2611.38874",
+   "source": "arxiv",
+   "title": "Confidential Model Sharing Protocol for Distributed Transfer Learning and Blockchain-Governed Access",
+   "url": "https://arxiv.org/abs/2611.38874v1",
+   "published": "2026-11-28",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "ghsa:GHSA-v267-gpq6-pvhv",
+   "source": "ghsa",
+   "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+   "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+   "published": "2026-12-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59719",
+   "cwes": [
+    "CWE-409"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
+  {
+   "id": "ghsa:GHSA-984c-w4rc-mv87",
+   "source": "ghsa",
+   "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+   "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+   "published": "2026-12-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59718",
+   "cwes": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "packages": [
+    "vllm"
+   ],
+   "first_seen": "2026-12-23T17:02:16Z"
+  },
   {
    "id": "arxiv:2612.24715",
    "source": "arxiv",
@@ -21831,126 +21966,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.25451",
-   "source": "arxiv",
-   "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security",
-   "url": "https://arxiv.org/abs/2612.25451v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.25397",
-   "source": "arxiv",
-   "title": "The Name Is Not the Tool: Measuring Stale Authority in the Model Context Protocol",
-   "url": "https://arxiv.org/abs/2612.25397v1",
-   "published": "2026-12-15",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.25659",
-   "source": "arxiv",
-   "title": "HPPK KEM and the Lattice Reconstitution Attack",
-   "url": "https://arxiv.org/abs/2612.25659v1",
-   "published": "2026-12-16",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.25574",
-   "source": "arxiv",
-   "title": "Deepfake Speech Detection in German: The Effects of Bona Fide Speech Sources and Synthesis Methods",
-   "url": "https://arxiv.org/abs/2612.25574v1",
-   "published": "2026-12-15",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-17T02:57:54Z"
-  },
-  {
-   "id": "arxiv:2612.07696",
-   "source": "arxiv",
-   "title": "Short Signature-Free Transactions in Byzantine Consensus",
-   "url": "https://arxiv.org/abs/2612.07696v1",
-   "published": "2026-12-04",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-17T01:18:29Z"
-  },
-  {
-   "id": "arxiv:2612.07544",
-   "source": "arxiv",
-   "title": "Exploring The Industry Transition To Post-Quantum Cryptography",
-   "url": "https://arxiv.org/abs/2612.07544v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T01:18:29Z"
-  },
-  {
-   "id": "eprint:2025/2097",
-   "source": "eprint",
-   "title": "Hash-Based Blind (Multi)Signatures",
-   "url": "https://eprint.iacr.org/2025/2097",
-   "published": "Fri, 14 Nov 2025",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-16T22:48:57Z"
-  },
-  {
-   "id": "eprint:2026/2938",
-   "source": "eprint",
-   "title": "Post-Quantum Adaptive Multiparty NIKE",
-   "url": "https://eprint.iacr.org/2026/2938",
-   "published": "Wed, 18 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-16T22:48:57Z"
-  },
-  {
-   "id": "arxiv:2612.06728",
-   "source": "arxiv",
-   "title": "Benchmarking Stateful Post-Quantum Signatures Under Failover in Redundant Industrial Controllers",
-   "url": "https://arxiv.org/abs/2612.06728v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-16T20:55:21Z"
-  },
-  {
-   "id": "arxiv:2612.06716",
-   "source": "arxiv",
-   "title": "Beyond Signature Speed:Post-Quantum Attestation for Large-Scale PLC Deployments",
-   "url": "https://arxiv.org/abs/2612.06716v1",
-   "published": "2026-12-04",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-16T20:55:21Z"
   }
  ],
  "licences": {
@@ -21963,5 +21978,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f7e59ae599b2d616f4afb6463137e12d6f423e38c84043f173b478cf4e0a15e7"
+ "digest": "bf903a936f8be3b8209e2420d7a9b2202d84c1f0c171fb1790521cbb710d63d6"
 }
