@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T01:22:15Z",
+ "generated": "2026-12-24T03:03:06Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,20 +9,28 @@
   "eprint"
  ],
  "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-deepfake: HTTP 429"
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-mail: HTTP 429"
  ],
- "new": [],
- "new_count": 0,
+ "new": [
+  "arxiv:2612.38059",
+  "arxiv:2612.37946",
+  "arxiv:2612.37759",
+  "arxiv:2612.38273",
+  "arxiv:2612.38191",
+  "arxiv:2612.38115",
+  "arxiv:2612.37840"
+ ],
+ "new_count": 7,
  "by_engine": {
-  "guard": 111,
+  "guard": 109,
   "dlp": 15,
-  "pqc": 157,
+  "pqc": 156,
   "mail": 41,
   "deepfake": 44,
-  "detect": 56,
-  "supply": 403,
-  "crypto": 98
+  "detect": 55,
+  "supply": 405,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9369,6 +9377,140 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.38059",
+   "source": "arxiv",
+   "title": "AgentBridged Sandbox: Multi-Agent Isolation for Secure AI Workflows",
+   "url": "https://arxiv.org/abs/2612.38059v1",
+   "published": "2026-12-22",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.37946",
+   "source": "arxiv",
+   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+   "url": "https://arxiv.org/abs/2612.37946v1",
+   "published": "2026-12-22",
+   "engines": [
+    "dlp",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.37759",
+   "source": "arxiv",
+   "title": "Safety and KV Compression Do Not Couple: Harmfulness-Refusal-Guided Token Deletion against Jailbreaks",
+   "url": "https://arxiv.org/abs/2612.37759v1",
+   "published": "2026-12-22",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.38273",
+   "source": "arxiv",
+   "title": "Testing Security Conditions for Bitcoin's Post-Quantum Migration: Spending Paths, Adoption and Residual Access",
+   "url": "https://arxiv.org/abs/2612.38273v1",
+   "published": "2026-12-23",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.38191",
+   "source": "arxiv",
+   "title": "LaWMTS: Non-Interactive Lattice Stake Certificates with Verifier-Chosen Thresholds",
+   "url": "https://arxiv.org/abs/2612.38191v1",
+   "published": "2026-12-23",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.11211",
+   "source": "arxiv",
+   "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
+   "url": "https://arxiv.org/abs/2612.11211v2",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.10400",
+   "source": "arxiv",
+   "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
+   "url": "https://arxiv.org/abs/2612.10400v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.10319",
+   "source": "arxiv",
+   "title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
+   "url": "https://arxiv.org/abs/2612.10319v1",
+   "published": "2026-12-07",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.38115",
+   "source": "arxiv",
+   "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+   "url": "https://arxiv.org/abs/2612.38115v1",
+   "published": "2026-12-23",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.37840",
+   "source": "arxiv",
+   "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+   "url": "https://arxiv.org/abs/2612.37840v1",
+   "published": "2026-12-22",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
+  {
+   "id": "arxiv:2612.10624",
+   "source": "arxiv",
+   "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
+   "url": "https://arxiv.org/abs/2612.10624v1",
+   "published": "2026-12-07",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-24T03:03:06Z"
+  },
   {
    "id": "arxiv:2612.09780",
    "source": "arxiv",
@@ -21839,136 +21981,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-18T02:58:21Z"
-  },
-  {
-   "id": "eprint:2026/1731",
-   "source": "eprint",
-   "title": "Generic Ring-Signature Transforms for Fiat-Shamir with Aborts and Hash-and-Sign with Retry",
-   "url": "https://eprint.iacr.org/2026/1731",
-   "published": "Wed, 19 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-18T02:58:21Z"
-  },
-  {
-   "id": "eprint:2026/1348",
-   "source": "eprint",
-   "title": "On Canonical Liftings, Group Actions, and Linkable Ring Signatures",
-   "url": "https://eprint.iacr.org/2026/1348",
-   "published": "Tue, 30 Jun 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T19:00:00Z"
-  },
-  {
-   "id": "eprint:2026/2178",
-   "source": "eprint",
-   "title": "Breaking the Spell: Cryptanalysis of VDOO",
-   "url": "https://eprint.iacr.org/2026/2178",
-   "published": "Wed, 23 Sep 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T16:56:57Z"
-  },
-  {
-   "id": "eprint:2026/1067",
-   "source": "eprint",
-   "title": "GATOR: Group Action AdapTOR Signatures via MPC-in-the-Head",
-   "url": "https://eprint.iacr.org/2026/1067",
-   "published": "Wed, 27 May 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T16:56:57Z"
-  },
-  {
-   "id": "arxiv:2612.11588",
-   "source": "arxiv",
-   "title": "Obfuscation as the Next Stage of Prompt Injections",
-   "url": "https://arxiv.org/abs/2612.11588v1",
-   "published": "2026-12-07",
-   "engines": [
-    "detect",
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T14:59:47Z"
-  },
-  {
-   "id": "arxiv:2612.11370",
-   "source": "arxiv",
-   "title": "Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models",
-   "url": "https://arxiv.org/abs/2612.11370v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T13:15:02Z"
-  },
-  {
-   "id": "arxiv:2612.11264",
-   "source": "arxiv",
-   "title": "Unguided Automatic Jailbreaking",
-   "url": "https://arxiv.org/abs/2612.11264v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T13:15:02Z"
-  },
-  {
-   "id": "arxiv:2612.11013",
-   "source": "arxiv",
-   "title": "NXDirection: Bringing the NX-bit to the Residual Stream",
-   "url": "https://arxiv.org/abs/2612.11013v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T13:15:02Z"
-  },
-  {
-   "id": "arxiv:2612.10967",
-   "source": "arxiv",
-   "title": "HALO: Jailbreaking Embodied Agents via Hierarchical Abstraction-Level Obfuscation",
-   "url": "https://arxiv.org/abs/2612.10967v1",
-   "published": "2026-12-07",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-17T13:15:02Z"
-  },
-  {
-   "id": "eprint:2026/1605",
-   "source": "eprint",
-   "title": "UC, Categorically: Rigorous Diagrammatic Proofs",
-   "url": "https://eprint.iacr.org/2026/1605",
-   "published": "Tue, 04 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-17T13:15:02Z"
-  },
-  {
-   "id": "arxiv:2612.11354",
-   "source": "arxiv",
-   "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
-   "url": "https://arxiv.org/abs/2612.11354v2",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T10:56:16Z"
   }
  ],
  "licences": {
@@ -21981,5 +21993,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "fb7c1b264eb1b9f43c5a70995f85fad711d1a72a2f38afd5ec6f9f841ca28d50"
+ "digest": "f59122b557be2a8aaa24b8b196f6247c8f041bed793e5ae5357bb655846014a9"
 }
