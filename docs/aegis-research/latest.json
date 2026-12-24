@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T05:06:53Z",
+ "generated": "2026-12-24T07:26:32Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,24 +8,20 @@
   "kev",
   "eprint"
  ],
- "errors": [
-  "arxiv-mail: HTTP 429",
-  "arxiv-supply: HTTP 429",
-  "arxiv-crypto: HTTP 429"
- ],
+ "errors": [],
  "new": [
-  "eprint:2026/1113"
+  "arxiv:2612.38960"
  ],
  "new_count": 1,
  "by_engine": {
-  "guard": 107,
-  "dlp": 15,
+  "guard": 109,
+  "dlp": 14,
   "pqc": 157,
   "mail": 42,
-  "deepfake": 47,
-  "detect": 55,
+  "deepfake": 46,
+  "detect": 54,
   "supply": 405,
-  "crypto": 97
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9373,6 +9369,91 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.28757",
+   "source": "arxiv",
+   "title": "VLMVaccine: A Defense Against Jailbreak Attacks on Vision-Language Models Preserving Legitimate Functionality and Inference Efficiency",
+   "url": "https://arxiv.org/abs/2612.28757v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.28569",
+   "source": "arxiv",
+   "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
+   "url": "https://arxiv.org/abs/2612.28569v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.28030",
+   "source": "arxiv",
+   "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
+   "url": "https://arxiv.org/abs/2612.28030v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.28020",
+   "source": "arxiv",
+   "title": "Hercules' Rebuke: Mission-Scoped Runtime Monitoring for LLM Agents",
+   "url": "https://arxiv.org/abs/2612.28020v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.28210",
+   "source": "arxiv",
+   "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
+   "url": "https://arxiv.org/abs/2612.28210v1",
+   "published": "2026-12-17",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.38960",
+   "source": "arxiv",
+   "title": "Deanonymizing Blockchain RPC Users via Transaction Behavior Patterns",
+   "url": "https://arxiv.org/abs/2612.38960v1",
+   "published": "2026-12-23",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
+   "id": "arxiv:2612.28331",
+   "source": "arxiv",
+   "title": "Paired int8 Secure Aggregation for Blockchain-Auditable BLE Federated Learning",
+   "url": "https://arxiv.org/abs/2612.28331v1",
+   "published": "2026-12-17",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-24T07:26:32Z"
+  },
+  {
    "id": "arxiv:2612.27494",
    "source": "arxiv",
    "title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
@@ -9887,7 +9968,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-23T19:09:05Z"
   },
   {
@@ -21832,7 +21913,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-18T10:56:27Z"
   },
   {
@@ -21893,90 +21974,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "arxiv:2612.12587",
-   "source": "arxiv",
-   "title": "Evaluating ImageNet Xception and Radial Fourier Features alongside Frozen CLIP for Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.12587v1",
-   "published": "2026-12-08",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "arxiv:2612.12181",
-   "source": "arxiv",
-   "title": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
-   "url": "https://arxiv.org/abs/2612.12181v1",
-   "published": "2026-12-07",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "arxiv:2612.12784",
-   "source": "arxiv",
-   "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
-   "url": "https://arxiv.org/abs/2612.12784v1",
-   "published": "2026-12-08",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "arxiv:2612.11956",
-   "source": "arxiv",
-   "title": "Briber's Paradise: Bribing Digital Identities With Digital Currencies",
-   "url": "https://arxiv.org/abs/2612.11956v1",
-   "published": "2026-12-07",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "eprint:2026/3220",
-   "source": "eprint",
-   "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
-   "url": "https://eprint.iacr.org/2026/3220",
-   "published": "Sat, 05 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-18T09:01:52Z"
-  },
-  {
-   "id": "arxiv:2612.29325",
-   "source": "arxiv",
-   "title": "Negotiation-Based Attacks on Language Model Agents",
-   "url": "https://arxiv.org/abs/2612.29325v1",
-   "published": "2026-12-17",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.29076",
-   "source": "arxiv",
-   "title": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
-   "url": "https://arxiv.org/abs/2612.29076v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
   }
  ],
  "licences": {
@@ -21989,5 +21986,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "41cc8a1d52c632937ebc2012c5f088275256ee7a7940bb859e67b923b0e24700"
+ "digest": "5020667aa78d2578fe236fe72cbb893c2dc7b31c043cf7c843d9b74208f15c1c"
 }
