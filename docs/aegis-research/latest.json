@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T09:05:00Z",
+ "generated": "2026-12-24T11:05:07Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,19 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/728"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 110,
+  "guard": 108,
   "dlp": 15,
-  "pqc": 153,
-  "mail": 41,
+  "pqc": 156,
+  "mail": 42,
   "deepfake": 47,
   "detect": 55,
-  "supply": 405,
-  "crypto": 98
+  "supply": 403,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9368,6 +9366,55 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.13109",
+   "source": "arxiv",
+   "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
+   "url": "https://arxiv.org/abs/2612.13109v1",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-24T11:05:07Z"
+  },
+  {
+   "id": "arxiv:2612.12600",
+   "source": "arxiv",
+   "title": "Predicting transport-induced latency thresholds in post-quantum TLS 1.3 and QUIC handshakes",
+   "url": "https://arxiv.org/abs/2612.12600v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T11:05:07Z"
+  },
+  {
+   "id": "arxiv:2612.12393",
+   "source": "arxiv",
+   "title": "Topology-Induced Equilibrium-SAT-Based Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.12393v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T11:05:07Z"
+  },
+  {
+   "id": "arxiv:2612.13187",
+   "source": "arxiv",
+   "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+   "url": "https://arxiv.org/abs/2612.13187v1",
+   "published": "2026-12-08",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-24T11:05:07Z"
+  },
   {
    "id": "arxiv:2612.29325",
    "source": "arxiv",
@@ -21912,68 +21959,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-18T14:58:25Z"
-  },
-  {
-   "id": "ghsa:GHSA-3pfc-79r8-p8r7",
-   "source": "ghsa",
-   "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
-   "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7",
-   "published": "2026-12-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-126195",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "ray"
-   ],
-   "first_seen": "2026-12-18T13:11:35Z"
-  },
-  {
-   "id": "ghsa:GHSA-vmv4-587g-282m",
-   "source": "ghsa",
-   "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
-   "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
-   "published": "2026-12-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-140117",
-   "cwes": [
-    "CWE-352"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-18T13:11:35Z"
-  },
-  {
-   "id": "arxiv:2612.12681",
-   "source": "arxiv",
-   "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
-   "url": "https://arxiv.org/abs/2612.12681v1",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T10:56:27Z"
-  },
-  {
-   "id": "arxiv:2612.12436",
-   "source": "arxiv",
-   "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents",
-   "url": "https://arxiv.org/abs/2612.12436v3",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T10:56:27Z"
   }
  ],
  "licences": {
@@ -21986,5 +21971,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f42099c8e523c617b526864f2ab19d3571f842a9a0834e410d7b96de53cd6ad9"
+ "digest": "407e79cc17e534c1ae865b7b35e3cb8b19a4caf8191100c65827b1e64ef76123"
 }
