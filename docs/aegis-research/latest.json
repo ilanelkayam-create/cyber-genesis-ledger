@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-23T22:53:12Z",
+ "generated": "2026-12-24T01:22:15Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,20 +8,20 @@
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [
-  "eprint:2025/1176",
-  "eprint:2026/3556"
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-deepfake: HTTP 429"
  ],
- "new_count": 2,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 111,
   "dlp": 15,
-  "pqc": 156,
+  "pqc": 157,
   "mail": 41,
-  "deepfake": 45,
+  "deepfake": 44,
   "detect": 56,
-  "supply": 402,
+  "supply": 403,
   "crypto": 98
  },
  "signals": {
@@ -9369,6 +9369,67 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.09780",
+   "source": "arxiv",
+   "title": "High-Memory Masked Convolutional Codes with Directed-Graph Decryption: A new Framework for Niederreiter-Type Post-Quantum Cryptography",
+   "url": "https://arxiv.org/abs/2612.09780v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T01:22:15Z"
+  },
+  {
+   "id": "arxiv:2612.09285",
+   "source": "arxiv",
+   "title": "Post-Quantum Encrypted Databases: The Case for Horizon-Partitioned Secure Data Management",
+   "url": "https://arxiv.org/abs/2612.09285v1",
+   "published": "2026-12-06",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T01:22:15Z"
+  },
+  {
+   "id": "arxiv:2612.09245",
+   "source": "arxiv",
+   "title": "AdaptivePQC: Human-centered adaptive cryptographic discovery for trustworthy post-quantum readiness assessment in cyber-physical systems",
+   "url": "https://arxiv.org/abs/2612.09245v1",
+   "published": "2026-12-05",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-24T01:22:15Z"
+  },
+  {
+   "id": "arxiv:2612.10049",
+   "source": "arxiv",
+   "title": "Self-Activating LLM Backdoors",
+   "url": "https://arxiv.org/abs/2612.10049v1",
+   "published": "2026-12-06",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-24T01:22:15Z"
+  },
+  {
+   "id": "arxiv:2611.33413",
+   "source": "arxiv",
+   "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
+   "url": "https://arxiv.org/abs/2611.33413v1",
+   "published": "2026-11-24",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-24T01:22:15Z"
+  },
   {
    "id": "arxiv:2612.26127",
    "source": "arxiv",
@@ -21908,66 +21969,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-17T10:56:16Z"
-  },
-  {
-   "id": "arxiv:2612.11211",
-   "source": "arxiv",
-   "title": "Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery, Migration, and Security Assurance",
-   "url": "https://arxiv.org/abs/2612.11211v2",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T10:56:16Z"
-  },
-  {
-   "id": "arxiv:2612.10400",
-   "source": "arxiv",
-   "title": "PQC Migration: End-to-End Performance Profiling of Quantum Cryptographic Algorithms in QUIC",
-   "url": "https://arxiv.org/abs/2612.10400v1",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T10:56:16Z"
-  },
-  {
-   "id": "arxiv:2612.10455",
-   "source": "arxiv",
-   "title": "Who Is AI Singing As? Singer-Timbre Misuse Detection in AI Music",
-   "url": "https://arxiv.org/abs/2612.10455v1",
-   "published": "2026-12-07",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-17T10:56:16Z"
-  },
-  {
-   "id": "arxiv:2612.10624",
-   "source": "arxiv",
-   "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
-   "url": "https://arxiv.org/abs/2612.10624v1",
-   "published": "2026-12-07",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-17T10:56:16Z"
-  },
-  {
-   "id": "arxiv:2612.10319",
-   "source": "arxiv",
-   "title": "Who Chooses Post-Quantum? Hybrid Key Exchange on Inbound SMTP",
-   "url": "https://arxiv.org/abs/2612.10319v1",
-   "published": "2026-12-07",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-17T09:03:16Z"
   }
  ],
  "licences": {
@@ -21980,5 +21981,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "7df11384a17943d3ae2d002ff93265f4c1518e2605036c0afdb839c8097f8ab2"
+ "digest": "fb7c1b264eb1b9f43c5a70995f85fad711d1a72a2f38afd5ec6f9f841ca28d50"
 }
