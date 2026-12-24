@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T11:05:07Z",
+ "generated": "2026-12-24T13:17:19Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,11 +14,11 @@
  "by_engine": {
   "guard": 108,
   "dlp": 15,
-  "pqc": 156,
+  "pqc": 154,
   "mail": 42,
   "deepfake": 47,
   "detect": 55,
-  "supply": 403,
+  "supply": 405,
   "crypto": 99
  },
  "signals": {
@@ -9366,6 +9366,44 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-3pfc-79r8-p8r7",
+   "source": "ghsa",
+   "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+   "url": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7",
+   "published": "2026-12-09",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-126195",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "ray"
+   ],
+   "first_seen": "2026-12-24T13:17:19Z"
+  },
+  {
+   "id": "ghsa:GHSA-vmv4-587g-282m",
+   "source": "ghsa",
+   "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+   "url": "https://github.com/advisories/GHSA-vmv4-587g-282m",
+   "published": "2026-12-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-140117",
+   "cwes": [
+    "CWE-352"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-24T13:17:19Z"
+  },
   {
    "id": "arxiv:2612.13109",
    "source": "arxiv",
@@ -21937,28 +21975,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-18T14:58:25Z"
-  },
-  {
-   "id": "eprint:2026/1722",
-   "source": "eprint",
-   "title": "Elementary-Vector Modeling for Shorter VOLE-Based Signatures from SD and PKP",
-   "url": "https://eprint.iacr.org/2026/1722",
-   "published": "Tue, 18 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-18T14:58:25Z"
-  },
-  {
-   "id": "eprint:2025/445",
-   "source": "eprint",
-   "title": "A proof of P≠NP (New symmetric encryption algorithm against any linear attacks and differential attacks)",
-   "url": "https://eprint.iacr.org/2025/445",
-   "published": "Sat, 08 Mar 2025",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-18T14:58:25Z"
   }
  ],
  "licences": {
@@ -21971,5 +21987,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "407e79cc17e534c1ae865b7b35e3cb8b19a4caf8191100c65827b1e64ef76123"
+ "digest": "4705c74183ca85af644e4922d4aeaab9d09ee47d76e8335e3d226fd768c9df7b"
 }
