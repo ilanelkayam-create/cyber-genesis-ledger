@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-24T12:55:12+00:00",
+ "checked_at": "2026-12-24T13:55:27+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,6 +9,8 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
+   "aiid",
+   "mitre-atlas",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -20,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 1,
   "issues": []
  },
  "rules": {
@@ -40,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -54,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -68,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -82,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -96,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-24T11:58:59+00:00",
-   "last_attempt": "2026-12-24T11:58:59+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -110,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-24T11:58:59+00:00",
-   "last_attempt": "2026-12-24T11:58:59+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -138,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -152,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -166,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -180,9 +182,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -194,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -209,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-24T05:17:16+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -222,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -236,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -250,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -264,8 +266,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-24T12:55:12+00:00",
-   "last_attempt": "2026-12-24T12:55:12+00:00",
+   "last_ok": "2026-12-24T13:55:27+00:00",
+   "last_attempt": "2026-12-24T13:55:27+00:00",
    "last_status": "not modified",
    "errors": 0
   }
@@ -274,9 +276,40 @@
   "alerts": 26,
   "confirmed_alerts": 3,
   "watch": 34,
-  "findings": 78
+  "findings": 79
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Technology and SaaS|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "first": "2026-12-17T14:24:20+00:00",
+   "findings": [
+    "thehackernews:4c187f11e1840e05",
+    "securityaffairs:4fbe5d077feb72e5",
+    "cyberscoop:ae87e201ff622292",
+    "thehackernews:03e08597edede43f",
+    "bleepingcomputer:a975261c6ae60f38",
+    "bleepingcomputer:af18d1c017e4f059"
+   ],
+   "publishers": [
+    "The Hacker News",
+    "Security Affairs",
+    "CyberScoop",
+    "BleepingComputer"
+   ],
+   "last": "2026-12-24T13:02:50+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": true,
+   "id": "95989f351693",
+   "title": "AI-enabled attack — Technology and SaaS"
+  },
   {
    "key": "AI-enabled attack|Manufacturing|European Union",
    "kinds": [
@@ -395,36 +428,6 @@
    "confirmed": false,
    "id": "e58b2a14536d",
    "title": "AI-enabled attack — European Union"
-  },
-  {
-   "key": "AI-enabled attack|Technology and SaaS|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Technology and SaaS"
-   ],
-   "countries": [],
-   "first": "2026-12-17T14:24:20+00:00",
-   "findings": [
-    "thehackernews:4c187f11e1840e05",
-    "securityaffairs:4fbe5d077feb72e5",
-    "cyberscoop:ae87e201ff622292",
-    "thehackernews:03e08597edede43f",
-    "bleepingcomputer:a975261c6ae60f38"
-   ],
-   "publishers": [
-    "The Hacker News",
-    "Security Affairs",
-    "CyberScoop",
-    "BleepingComputer"
-   ],
-   "last": "2026-12-22T11:11:31+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": true,
-   "id": "95989f351693",
-   "title": "AI-enabled attack — Technology and SaaS"
   },
   {
    "key": "AI-enabled attack|Government and public sector|China",
@@ -1749,6 +1752,36 @@
   }
  ],
  "findings": [
+  {
+   "id": "bleepingcomputer:af18d1c017e4f059",
+   "source": "bleepingcomputer",
+   "source_name": "BleepingComputer",
+   "tier": "news",
+   "publisher": "BleepingComputer",
+   "publisher_country": null,
+   "language": null,
+   "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+   "published": "2026-12-24T13:02:50+00:00",
+   "retrieved": "2026-12-24T13:55:27+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted",
+    "using AI tools"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
   {
    "id": "securityweek:7b3c1d430f488d26",
    "source": "securityweek",
