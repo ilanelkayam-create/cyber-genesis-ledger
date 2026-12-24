@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T04:05:32Z",
+ "generated": "2026-12-24T05:06:53Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -14,19 +14,18 @@
   "arxiv-crypto: HTTP 429"
  ],
  "new": [
-  "arxiv:2612.39352",
-  "arxiv:2612.38423"
+  "eprint:2026/1113"
  ],
- "new_count": 2,
+ "new_count": 1,
  "by_engine": {
-  "guard": 110,
+  "guard": 107,
   "dlp": 15,
   "pqc": 157,
   "mail": 42,
-  "deepfake": 45,
-  "detect": 54,
+  "deepfake": 47,
+  "detect": 55,
   "supply": 405,
-  "crypto": 98
+  "crypto": 97
  },
  "signals": {
   "ai_advisories": [
@@ -9373,6 +9372,65 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.27494",
+   "source": "arxiv",
+   "title": "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP",
+   "url": "https://arxiv.org/abs/2612.27494v1",
+   "published": "2026-12-15",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-24T05:06:53Z"
+  },
+  {
+   "id": "arxiv:2612.28184",
+   "source": "arxiv",
+   "title": "IT-RAP: Image Transformation-Robust Adversarial Perturbation for Deepfake Defense Through Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.28184v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-24T05:06:53Z"
+  },
+  {
+   "id": "arxiv:2612.28147",
+   "source": "arxiv",
+   "title": "Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.28147v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-24T05:06:53Z"
+  },
+  {
+   "id": "arxiv:2612.28412",
+   "source": "arxiv",
+   "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+   "url": "https://arxiv.org/abs/2612.28412v1",
+   "published": "2026-12-17",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-24T05:06:53Z"
+  },
+  {
+   "id": "eprint:2026/1113",
+   "source": "eprint",
+   "title": "Single-Hop HRA-Secure Owner-Encrypted Lattice-Based Proxy Re-Encryption without Statistical Noise Flooding",
+   "url": "https://eprint.iacr.org/2026/1113",
+   "published": "Sat, 30 May 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-24T05:06:53Z"
+  },
   {
    "id": "arxiv:2612.39352",
    "source": "arxiv",
@@ -21919,67 +21977,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.28757",
-   "source": "arxiv",
-   "title": "VLMVaccine: A Defense Against Jailbreak Attacks on Vision-Language Models Preserving Legitimate Functionality and Inference Efficiency",
-   "url": "https://arxiv.org/abs/2612.28757v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.28569",
-   "source": "arxiv",
-   "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents",
-   "url": "https://arxiv.org/abs/2612.28569v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.28030",
-   "source": "arxiv",
-   "title": "AdvCoT: Jailbreaking LLMs through Reasoning Trajectory Hijacking",
-   "url": "https://arxiv.org/abs/2612.28030v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.28020",
-   "source": "arxiv",
-   "title": "Hercules' Rebuke: Mission-Scoped Runtime Monitoring for LLM Agents",
-   "url": "https://arxiv.org/abs/2612.28020v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T07:22:20Z"
-  },
-  {
-   "id": "arxiv:2612.28210",
-   "source": "arxiv",
-   "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
-   "url": "https://arxiv.org/abs/2612.28210v1",
-   "published": "2026-12-17",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-18T07:22:20Z"
   }
  ],
  "licences": {
@@ -21992,5 +21989,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "20cb0d116ad80d351b25e31934067f844454b7a1a0289d96f00222f18c833333"
+ "digest": "41cc8a1d52c632937ebc2012c5f088275256ee7a7940bb859e67b923b0e24700"
 }
