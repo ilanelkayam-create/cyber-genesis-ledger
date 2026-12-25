@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T10:57:37Z",
+ "generated": "2026-12-25T13:08:15Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,27 +10,20 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/3581",
-  "eprint:2026/3580",
-  "eprint:2026/3578",
-  "eprint:2026/3576",
-  "eprint:2026/3575",
-  "eprint:2026/3573",
-  "eprint:2026/3570",
-  "eprint:2026/3568",
-  "eprint:2026/3563",
-  "eprint:2026/3562",
-  "eprint:2026/3561"
+  "eprint:2026/3585",
+  "eprint:2026/3589",
+  "eprint:2026/3587",
+  "eprint:2026/3582"
  ],
- "new_count": 11,
+ "new_count": 4,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
-  "pqc": 155,
+  "pqc": 159,
   "mail": 42,
   "deepfake": 49,
   "detect": 55,
-  "supply": 404,
+  "supply": 400,
   "crypto": 101
  },
  "signals": {
@@ -9378,6 +9371,61 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3585",
+   "source": "eprint",
+   "title": "Birds of a Feather Fold Together",
+   "url": "https://eprint.iacr.org/2026/3585",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T13:08:15Z"
+  },
+  {
+   "id": "eprint:2026/3589",
+   "source": "eprint",
+   "title": "Iris: Asymmetric Two-Party ML-DSA Protocol",
+   "url": "https://eprint.iacr.org/2026/3589",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T13:08:15Z"
+  },
+  {
+   "id": "eprint:2026/3587",
+   "source": "eprint",
+   "title": "Implications of Anthropic's Quantum Advances to Noncyclotomic Binomial Field Lattices",
+   "url": "https://eprint.iacr.org/2026/3587",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T13:08:15Z"
+  },
+  {
+   "id": "eprint:2026/3582",
+   "source": "eprint",
+   "title": "$\\sqrt{N}$ Broadcast Encryption from LWE with Short Public and Secret Keys",
+   "url": "https://eprint.iacr.org/2026/3582",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T13:08:15Z"
+  },
+  {
+   "id": "eprint:2026/3388",
+   "source": "eprint",
+   "title": "Which Required Checks Can ACVP Detect? Mutation Analysis of the ML-KEM and ML-DSA Validation Vectors",
+   "url": "https://eprint.iacr.org/2026/3388",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T13:08:15Z"
+  },
   {
    "id": "eprint:2026/3369",
    "source": "eprint",
@@ -21906,93 +21954,6 @@
     "github.com/ollama/ollama"
    ],
    "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-95j2-w8x7-hm88",
-   "source": "ghsa",
-   "title": "Ollama Out-of-bounds Read",
-   "url": "https://github.com/advisories/GHSA-95j2-w8x7-hm88",
-   "published": "2024-10-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-39720",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-846m-99qv-67mg",
-   "source": "ghsa",
-   "title": "Ollama can extract members of a ZIP archive outside of the parent directory",
-   "url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
-   "published": "2024-08-29",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-45436",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-8hqg-whrw-pv92",
-   "source": "ghsa",
-   "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)",
-   "url": "https://github.com/advisories/GHSA-8hqg-whrw-pv92",
-   "published": "2024-05-31",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2024-37032",
-   "cwes": [],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-5jx5-hqx5-2vrj",
-   "source": "ghsa",
-   "title": "Ollama DNS rebinding vulnerability",
-   "url": "https://github.com/advisories/GHSA-5jx5-hqx5-2vrj",
-   "published": "2024-04-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-28224",
-   "cwes": [
-    "CWE-290",
-    "CWE-346",
-    "CWE-350"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "eprint:2026/3396",
-   "source": "eprint",
-   "title": "Short(er) Signatures from Diffie Hellman Assumptions",
-   "url": "https://eprint.iacr.org/2026/3396",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
   }
  ],
  "licences": {
@@ -22005,5 +21966,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ef6e507e6f228ddcf72a5eb5b8fcab368c91d93688766dfad9ecf831888cf07a"
+ "digest": "d89c357b6eaf66ae8a6d8e913622596fde61d846db9ddc81c4f7de3f5553e150"
 }
