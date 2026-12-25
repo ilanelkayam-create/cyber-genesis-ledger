@@ -1,33 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T07:26:52Z",
+ "generated": "2026-12-25T09:00:45Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "arxiv:2612.41419",
-  "arxiv:2612.41413",
-  "arxiv:2612.41093",
-  "arxiv:2612.40962",
-  "arxiv:2612.40408"
- ],
- "new_count": 5,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 107,
-  "dlp": 14,
-  "pqc": 157,
-  "mail": 41,
-  "deepfake": 45,
-  "detect": 56,
+  "guard": 105,
+  "dlp": 13,
+  "pqc": 155,
+  "mail": 42,
+  "deepfake": 48,
+  "detect": 55,
   "supply": 404,
-  "crypto": 102
+  "crypto": 103
  },
  "signals": {
   "ai_advisories": [
@@ -9374,6 +9366,102 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.16808",
+   "source": "arxiv",
+   "title": "QuHash: A Hash-Based Incremental Set Commitment",
+   "url": "https://arxiv.org/abs/2612.16808v1",
+   "published": "2026-12-10",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.16781",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
+   "url": "https://arxiv.org/abs/2612.16781v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.16739",
+   "source": "arxiv",
+   "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
+   "url": "https://arxiv.org/abs/2612.16739v1",
+   "published": "2026-12-10",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.17114",
+   "source": "arxiv",
+   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
+   "url": "https://arxiv.org/abs/2612.17114v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.17016",
+   "source": "arxiv",
+   "title": "SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.17016v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.16817",
+   "source": "arxiv",
+   "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
+   "url": "https://arxiv.org/abs/2612.16817v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "arxiv:2612.16558",
+   "source": "arxiv",
+   "title": "Efficient Phishing Website Detection with Typed Decision Models",
+   "url": "https://arxiv.org/abs/2612.16558v1",
+   "published": "2026-12-10",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
+  {
+   "id": "eprint:2026/3357",
+   "source": "eprint",
+   "title": "3T-DSS: Enabling Lattice-Based Homomorphic Signatures for Arithmetic Circuits with Standard Security and High Efficiency",
+   "url": "https://eprint.iacr.org/2026/3357",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T09:00:45Z"
+  },
   {
    "id": "arxiv:2612.41419",
    "source": "arxiv",
@@ -21894,98 +21982,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-20T10:47:11Z"
-  },
-  {
-   "id": "eprint:2026/3369",
-   "source": "eprint",
-   "title": "There Is No Tower to Climb: Approximate Fully Homomorphic Encryption over Root Subset Fields via RS-SIMD Encoding",
-   "url": "https://eprint.iacr.org/2026/3369",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T07:10:55Z"
-  },
-  {
-   "id": "eprint:2026/3367",
-   "source": "eprint",
-   "title": "Sub-One-Bit Distributed Garbling against a Dishonest Majority",
-   "url": "https://eprint.iacr.org/2026/3367",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T07:10:55Z"
-  },
-  {
-   "id": "eprint:2026/3366",
-   "source": "eprint",
-   "title": "PQ-WOMBAT: Post-Quantum Witness Encryption for Merkle Openings and Laconic OT",
-   "url": "https://eprint.iacr.org/2026/3366",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T07:10:55Z"
-  },
-  {
-   "id": "eprint:2026/3365",
-   "source": "eprint",
-   "title": "ALCHEMY: Modular Auto-Parallel GPU Compilation for Lattice-Based Cryptography",
-   "url": "https://eprint.iacr.org/2026/3365",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T07:10:55Z"
-  },
-  {
-   "id": "eprint:2026/423",
-   "source": "eprint",
-   "title": "Coppersmith's Method for Solving Modular Inversion Hidden Number Problem via Determinant-Based Elimination",
-   "url": "https://eprint.iacr.org/2026/423",
-   "published": "Mon, 02 Mar 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T05:49:34Z"
-  },
-  {
-   "id": "eprint:2026/3361",
-   "source": "eprint",
-   "title": "Cryptanalytic Extraction of Gated Recurrent LSTM Networks",
-   "url": "https://eprint.iacr.org/2026/3361",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "detect",
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T05:49:34Z"
-  },
-  {
-   "id": "arxiv:2612.16868",
-   "source": "arxiv",
-   "title": "Characterizing Malicious MCP Server Packages: Observable Signals and Security Scanner",
-   "url": "https://arxiv.org/abs/2612.16868v1",
-   "published": "2026-12-10",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-20T02:55:03Z"
-  },
-  {
-   "id": "arxiv:2612.16134",
-   "source": "arxiv",
-   "title": "SnapClaw: Enforcing Stepwise Least Privilege via Permission-Flow Control for Tool-Using LLM Agents",
-   "url": "https://arxiv.org/abs/2612.16134v1",
-   "published": "2026-12-10",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-20T01:14:42Z"
   }
  ],
  "licences": {
@@ -21998,5 +21994,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "caa1b3b4515514982dd717d354533db8447cafd541d1859e9775abdc00b7499f"
+ "digest": "a1c6c1fe3280f89207994fc48db8309bebab60fd4a5f93276639267f517b0e57"
 }
