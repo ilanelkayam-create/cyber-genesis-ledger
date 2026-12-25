@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T18:59:27Z",
+ "generated": "2026-12-25T20:52:14Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9366,6 +9366,97 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-q382-vc8q-7jhj",
+   "source": "ghsa",
+   "title": "Improper handling of null Unicode character when parsing JSON in github.com/modelcontextprotocol/go-sdk",
+   "url": "https://github.com/advisories/GHSA-q382-vc8q-7jhj",
+   "published": "2026-03-19",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-436",
+    "CWE-1395"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-25T20:52:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-wvj2-96wp-fq3f",
+   "source": "ghsa",
+   "title": "MCP Go SDK Vulnerable to Improper Handling of Case Sensitivity",
+   "url": "https://github.com/advisories/GHSA-wvj2-96wp-fq3f",
+   "published": "2026-02-26",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-27896",
+   "cwes": [
+    "CWE-178",
+    "CWE-436"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-25T20:52:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-f6mr-38g8-39rg",
+   "source": "ghsa",
+   "title": "Ollama Platform has missing authentication enabling attackers to perform model management operations",
+   "url": "https://github.com/advisories/GHSA-f6mr-38g8-39rg",
+   "published": "2025-12-18",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2025-63389",
+   "cwes": [
+    "CWE-284",
+    "CWE-306"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T20:52:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-93jv-pvg8-hf3v",
+   "source": "ghsa",
+   "title": "Ollama allows deletion of arbitrary files",
+   "url": "https://github.com/advisories/GHSA-93jv-pvg8-hf3v",
+   "published": "2025-08-07",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-44779",
+   "cwes": [
+    "CWE-20"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T20:52:14Z"
+  },
+  {
+   "id": "eprint:2026/3383",
+   "source": "eprint",
+   "title": "Broadcast Encryption from Plain Learning with Errors",
+   "url": "https://eprint.iacr.org/2026/3383",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T20:52:14Z"
+  },
   {
    "id": "ghsa:GHSA-x9hg-5q6g-q3jr",
    "source": "ghsa",
@@ -21857,94 +21948,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-x8qc-fggm-mpqg",
-   "source": "ghsa",
-   "title": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader",
-   "url": "https://github.com/advisories/GHSA-x8qc-fggm-mpqg",
-   "published": "2026-05-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-7482",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-x99g-8v8j-25j2",
-   "source": "ghsa",
-   "title": "Ollama is Vulnerable to Path Traversal",
-   "url": "https://github.com/advisories/GHSA-x99g-8v8j-25j2",
-   "published": "2026-04-26",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-7020",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-xw59-hvm2-8pj6",
-   "source": "ghsa",
-   "title": "DNS Rebinding Protection Disabled by Default in Model Context Protocol Go SDK for Servers Running on Localhost",
-   "url": "https://github.com/advisories/GHSA-xw59-hvm2-8pj6",
-   "published": "2026-04-01",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-34742",
-   "cwes": [
-    "CWE-1188"
-   ],
-   "packages": [
-    "github.com/modelcontextprotocol/go-sdk"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "eprint:2026/3252",
-   "source": "eprint",
-   "title": "Helper-Assisted Bloom Filters for Secret-Shared Feature Extraction in Privacy-Preserving Text Classification",
-   "url": "https://eprint.iacr.org/2026/3252",
-   "published": "Tue, 08 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-89xv-2j6f-qhc8",
-   "source": "ghsa",
-   "title": "Cross-Site Tool Execution for HTTP Servers without Authorizatrion in github.com/modelcontextprotocol/go-sdk",
-   "url": "https://github.com/advisories/GHSA-89xv-2j6f-qhc8",
-   "published": "2026-03-19",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-33252",
-   "cwes": [
-    "CWE-352"
-   ],
-   "packages": [
-    "github.com/modelcontextprotocol/go-sdk"
-   ],
-   "first_seen": "2026-12-20T17:06:01Z"
   }
  ],
  "licences": {
@@ -21957,5 +21960,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a0cda2d42ad6a9b4f228f7908bed3755102ee5a12cb847782efa567013249084"
+ "digest": "d6de1cffc9fcfb15f451e29f5e7d1d1a80b8763abfa60590db674d297ba57ae0"
 }
