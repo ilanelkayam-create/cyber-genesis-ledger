@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T09:00:45Z",
+ "generated": "2026-12-25T10:57:37Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,29 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3581",
+  "eprint:2026/3580",
+  "eprint:2026/3578",
+  "eprint:2026/3576",
+  "eprint:2026/3575",
+  "eprint:2026/3573",
+  "eprint:2026/3570",
+  "eprint:2026/3568",
+  "eprint:2026/3563",
+  "eprint:2026/3562",
+  "eprint:2026/3561"
+ ],
+ "new_count": 11,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
   "pqc": 155,
   "mail": 42,
-  "deepfake": 48,
+  "deepfake": 49,
   "detect": 55,
   "supply": 404,
-  "crypto": 103
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9378,139 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3369",
+   "source": "eprint",
+   "title": "There Is No Tower to Climb: Approximate Fully Homomorphic Encryption over Root Subset Fields via RS-SIMD Encoding",
+   "url": "https://eprint.iacr.org/2026/3369",
+   "published": "Mon, 14 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3581",
+   "source": "eprint",
+   "title": "Omelette: Hash-Based Aggregate Signatures without Polynomial Commitments",
+   "url": "https://eprint.iacr.org/2026/3581",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3580",
+   "source": "eprint",
+   "title": "Composable and Quantum-Secure Verifiable Random Functions",
+   "url": "https://eprint.iacr.org/2026/3580",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3578",
+   "source": "eprint",
+   "title": "Message-Private Homomorphic Lattice Encoding: Restricted Multiplication and Beyond",
+   "url": "https://eprint.iacr.org/2026/3578",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3576",
+   "source": "eprint",
+   "title": "Waltz: Three-Round Maliciously Secure Two-Party ML-DSA with the Exact FIPS 204 Law",
+   "url": "https://eprint.iacr.org/2026/3576",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3575",
+   "source": "eprint",
+   "title": "TruePix: Fast and Memory-Efficient Zero-Knowledge Authentication for Images and Videos",
+   "url": "https://eprint.iacr.org/2026/3575",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3573",
+   "source": "eprint",
+   "title": "Decomposed SIS and LWE are False for Quasi-Polynomial Moduli",
+   "url": "https://eprint.iacr.org/2026/3573",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3570",
+   "source": "eprint",
+   "title": "Gust: Rate-Shifting Polynomial Commitments from General Linear Codes",
+   "url": "https://eprint.iacr.org/2026/3570",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3568",
+   "source": "eprint",
+   "title": "Enumeration and Classification of Primitive Shortening Patterns in s-XOR Circuits",
+   "url": "https://eprint.iacr.org/2026/3568",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3563",
+   "source": "eprint",
+   "title": "Airlock: Maliciously Secure Two-Party Decapsulation for Unmodified ML-KEM",
+   "url": "https://eprint.iacr.org/2026/3563",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3562",
+   "source": "eprint",
+   "title": "Sieve: Honest-Majority Threshold ML-DSA via Oblivious Compaction of Rejection Checks",
+   "url": "https://eprint.iacr.org/2026/3562",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
+  {
+   "id": "eprint:2026/3561",
+   "source": "eprint",
+   "title": "zkDarkroom: Verifiable RAW Development, Multi-Hop Redaction, and Lossy Delivery for Photojournalism",
+   "url": "https://eprint.iacr.org/2026/3561",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T10:57:37Z"
+  },
   {
    "id": "arxiv:2612.16808",
    "source": "arxiv",
@@ -21848,140 +21993,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "eprint:2026/3392",
-   "source": "eprint",
-   "title": "Auditorus: Verifiable Functional Bootstrapping in Less Than a Second",
-   "url": "https://eprint.iacr.org/2026/3392",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3391",
-   "source": "eprint",
-   "title": "Resolving the Subspace Flatness Conjecture",
-   "url": "https://eprint.iacr.org/2026/3391",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3390",
-   "source": "eprint",
-   "title": "Efficient Elliptic-Curve Cryptography in R1CS over Almost Arbitrary Curves",
-   "url": "https://eprint.iacr.org/2026/3390",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3388",
-   "source": "eprint",
-   "title": "Which Required Checks Can ACVP Detect? Mutation Analysis of the ML-KEM and ML-DSA Validation Vectors",
-   "url": "https://eprint.iacr.org/2026/3388",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3387",
-   "source": "eprint",
-   "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
-   "url": "https://eprint.iacr.org/2026/3387",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3384",
-   "source": "eprint",
-   "title": "Measuring the Cost of Quantum-Resistant Key Establishment: ML-KEM-512 Compared with RSA-2048 and X25519",
-   "url": "https://eprint.iacr.org/2026/3384",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3383",
-   "source": "eprint",
-   "title": "Broadcast Encryption from Plain Learning with Errors",
-   "url": "https://eprint.iacr.org/2026/3383",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3380",
-   "source": "eprint",
-   "title": "QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback",
-   "url": "https://eprint.iacr.org/2026/3380",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3379",
-   "source": "eprint",
-   "title": "LiSTEn: Lattice-Based Silent Threshold Encryption from Programmable Secret Sharing",
-   "url": "https://eprint.iacr.org/2026/3379",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3378",
-   "source": "eprint",
-   "title": "AESpresso: Shorter VOLEitH-based Signatures from AES",
-   "url": "https://eprint.iacr.org/2026/3378",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T13:05:11Z"
-  },
-  {
-   "id": "eprint:2026/3374",
-   "source": "eprint",
-   "title": "Short Threshold Structure-Preserving Signatures for General Messages and Their Application to Issuer-Hiding Authentication",
-   "url": "https://eprint.iacr.org/2026/3374",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T10:47:11Z"
-  },
-  {
-   "id": "eprint:2026/3372",
-   "source": "eprint",
-   "title": "Coterie: Hidden-Target Broadcast",
-   "url": "https://eprint.iacr.org/2026/3372",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T10:47:11Z"
   }
  ],
  "licences": {
@@ -21994,5 +22005,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "a1c6c1fe3280f89207994fc48db8309bebab60fd4a5f93276639267f517b0e57"
+ "digest": "ef6e507e6f228ddcf72a5eb5b8fcab368c91d93688766dfad9ecf831888cf07a"
 }
