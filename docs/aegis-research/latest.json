@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T16:55:21Z",
+ "generated": "2026-12-25T18:59:27Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,7 +12,7 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 105,
+  "guard": 104,
   "dlp": 13,
   "pqc": 159,
   "mail": 42,
@@ -9366,6 +9366,82 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-x9hg-5q6g-q3jr",
+   "source": "ghsa",
+   "title": "Ollama vulnerable to Cross-Domain Token Exposure",
+   "url": "https://github.com/advisories/GHSA-x9hg-5q6g-q3jr",
+   "published": "2025-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2025-51471",
+   "cwes": [
+    "CWE-345"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T18:59:27Z"
+  },
+  {
+   "id": "ghsa:GHSA-wrh5-cmwx-q2qr",
+   "source": "ghsa",
+   "title": "Ollama Server Vulnerable to Denial of Service (DoS) Attack",
+   "url": "https://github.com/advisories/GHSA-wrh5-cmwx-q2qr",
+   "published": "2025-05-16",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2025-1975",
+   "cwes": [
+    "CWE-129"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T18:59:27Z"
+  },
+  {
+   "id": "ghsa:GHSA-p2wh-w96x-w232",
+   "source": "ghsa",
+   "title": "Ollama Denial of Service (DoS) via Null Pointer Dereference",
+   "url": "https://github.com/advisories/GHSA-p2wh-w96x-w232",
+   "published": "2025-03-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2025-0312",
+   "cwes": [
+    "CWE-476"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T18:59:27Z"
+  },
+  {
+   "id": "ghsa:GHSA-fccc-8m69-8r78",
+   "source": "ghsa",
+   "title": "Ollama Allocation of Resources Without Limits or Throttling vulnerability",
+   "url": "https://github.com/advisories/GHSA-fccc-8m69-8r78",
+   "published": "2025-03-20",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2025-0315",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T18:59:27Z"
+  },
   {
    "id": "ghsa:GHSA-9gcr-28rp-cc24",
    "source": "ghsa",
@@ -21869,86 +21945,6 @@
     "github.com/modelcontextprotocol/go-sdk"
    ],
    "first_seen": "2026-12-20T17:06:01Z"
-  },
-  {
-   "id": "ghsa:GHSA-q382-vc8q-7jhj",
-   "source": "ghsa",
-   "title": "Improper handling of null Unicode character when parsing JSON in github.com/modelcontextprotocol/go-sdk",
-   "url": "https://github.com/advisories/GHSA-q382-vc8q-7jhj",
-   "published": "2026-03-19",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-436",
-    "CWE-1395"
-   ],
-   "packages": [
-    "github.com/modelcontextprotocol/go-sdk"
-   ],
-   "first_seen": "2026-12-20T17:06:01Z"
-  },
-  {
-   "id": "ghsa:GHSA-wvj2-96wp-fq3f",
-   "source": "ghsa",
-   "title": "MCP Go SDK Vulnerable to Improper Handling of Case Sensitivity",
-   "url": "https://github.com/advisories/GHSA-wvj2-96wp-fq3f",
-   "published": "2026-02-26",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-27896",
-   "cwes": [
-    "CWE-178",
-    "CWE-436"
-   ],
-   "packages": [
-    "github.com/modelcontextprotocol/go-sdk"
-   ],
-   "first_seen": "2026-12-20T17:06:01Z"
-  },
-  {
-   "id": "ghsa:GHSA-f6mr-38g8-39rg",
-   "source": "ghsa",
-   "title": "Ollama Platform has missing authentication enabling attackers to perform model management operations",
-   "url": "https://github.com/advisories/GHSA-f6mr-38g8-39rg",
-   "published": "2025-12-18",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2025-63389",
-   "cwes": [
-    "CWE-284",
-    "CWE-306"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T17:06:01Z"
-  },
-  {
-   "id": "ghsa:GHSA-93jv-pvg8-hf3v",
-   "source": "ghsa",
-   "title": "Ollama allows deletion of arbitrary files",
-   "url": "https://github.com/advisories/GHSA-93jv-pvg8-hf3v",
-   "published": "2025-08-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-44779",
-   "cwes": [
-    "CWE-20"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T17:06:01Z"
   }
  ],
  "licences": {
@@ -21961,5 +21957,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "55341ec306dc71ef51ac1c43d253e6f1c1dbf54bbe94ea0285517b5577f9aff6"
+ "digest": "a0cda2d42ad6a9b4f228f7908bed3755102ee5a12cb847782efa567013249084"
 }
