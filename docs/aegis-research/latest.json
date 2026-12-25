@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T04:07:05Z",
+ "generated": "2026-12-25T05:10:04Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,21 +9,15 @@
   "eprint"
  ],
  "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-deepfake: HTTP 429",
+  "arxiv-mail: HTTP 429",
+  "arxiv-detect: HTTP 429",
+  "arxiv-supply: HTTP 429",
   "arxiv-crypto: HTTP 429"
  ],
- "new": [
-  "arxiv:2612.40649",
-  "arxiv:2612.40648",
-  "arxiv:2612.40402",
-  "arxiv:2612.40396",
-  "arxiv:2612.39801",
-  "arxiv:2612.41280",
-  "arxiv:2612.41225",
-  "arxiv:2612.41018",
-  "arxiv:2612.40263",
-  "arxiv:2612.40065"
- ],
- "new_count": 10,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
@@ -9379,6 +9373,37 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.14665",
+   "source": "arxiv",
+   "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
+   "url": "https://arxiv.org/abs/2612.14665v1",
+   "published": "2026-12-09",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T05:10:04Z"
+  },
+  {
+   "id": "ghsa:GHSA-r4wp-gg33-whwg",
+   "source": "ghsa",
+   "title": "Ollama Model Pull API server-side request forgery",
+   "url": "https://github.com/advisories/GHSA-r4wp-gg33-whwg",
+   "published": "2026-04-05",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-5530",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T05:10:04Z"
+  },
   {
    "id": "arxiv:2612.40649",
    "source": "arxiv",
@@ -21956,29 +21981,6 @@
    ],
    "query": "mail",
    "first_seen": "2026-12-19T13:00:28Z"
-  },
-  {
-   "id": "arxiv:2610.24784",
-   "source": "arxiv",
-   "title": "LLM Trojans that Increase Response Lengths and Cost",
-   "url": "https://arxiv.org/abs/2610.24784v2",
-   "published": "2026-10-17",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-19T10:47:09Z"
-  },
-  {
-   "id": "eprint:2026/3208",
-   "source": "eprint",
-   "title": "Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields",
-   "url": "https://eprint.iacr.org/2026/3208",
-   "published": "Fri, 04 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-19T08:53:16Z"
   }
  ],
  "licences": {
@@ -21991,5 +21993,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "efff6342cd750995827b2babace1cb927ceab635553c2f8266828d17eb55bea8"
+ "digest": "2abf97a823050dd110c44b9298a17e9c5ea5971bd2a41c7173eea5798db70756"
 }
