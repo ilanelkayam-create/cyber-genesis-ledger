@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T20:52:14Z",
+ "generated": "2026-12-25T22:51:02Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -12,12 +12,12 @@
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 104,
+  "guard": 105,
   "dlp": 13,
   "pqc": 159,
   "mail": 42,
   "deepfake": 49,
-  "detect": 55,
+  "detect": 54,
   "supply": 400,
   "crypto": 101
  },
@@ -9366,6 +9366,83 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-x8qc-fggm-mpqg",
+   "source": "ghsa",
+   "title": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader",
+   "url": "https://github.com/advisories/GHSA-x8qc-fggm-mpqg",
+   "published": "2026-05-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-7482",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T22:51:02Z"
+  },
+  {
+   "id": "ghsa:GHSA-x99g-8v8j-25j2",
+   "source": "ghsa",
+   "title": "Ollama is Vulnerable to Path Traversal",
+   "url": "https://github.com/advisories/GHSA-x99g-8v8j-25j2",
+   "published": "2026-04-26",
+   "engines": [
+    "supply"
+   ],
+   "severity": "low",
+   "cve": "CVE-2026-7020",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T22:51:02Z"
+  },
+  {
+   "id": "ghsa:GHSA-xw59-hvm2-8pj6",
+   "source": "ghsa",
+   "title": "DNS Rebinding Protection Disabled by Default in Model Context Protocol Go SDK for Servers Running on Localhost",
+   "url": "https://github.com/advisories/GHSA-xw59-hvm2-8pj6",
+   "published": "2026-04-01",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-34742",
+   "cwes": [
+    "CWE-1188"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-25T22:51:02Z"
+  },
+  {
+   "id": "ghsa:GHSA-89xv-2j6f-qhc8",
+   "source": "ghsa",
+   "title": "Cross-Site Tool Execution for HTTP Servers without Authorizatrion in github.com/modelcontextprotocol/go-sdk",
+   "url": "https://github.com/advisories/GHSA-89xv-2j6f-qhc8",
+   "published": "2026-03-19",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-33252",
+   "cwes": [
+    "CWE-352"
+   ],
+   "packages": [
+    "github.com/modelcontextprotocol/go-sdk"
+   ],
+   "first_seen": "2026-12-25T22:51:02Z"
+  },
   {
    "id": "ghsa:GHSA-q382-vc8q-7jhj",
    "source": "ghsa",
@@ -21871,83 +21948,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-725q-c4vp-q4cg",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-   "url": "https://github.com/advisories/GHSA-725q-c4vp-q4cg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-367"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-vhcw-f978-xjjg",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
-   "url": "https://github.com/advisories/GHSA-vhcw-f978-xjjg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-h5xr-fqvj-253p",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Stored DOM XSS via Resource Locator `cachedResultUrl`",
-   "url": "https://github.com/advisories/GHSA-h5xr-fqvj-253p",
-   "published": "2026-07-22",
-   "engines": [
-    "detect",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
-  },
-  {
-   "id": "ghsa:GHSA-88c4-pcqm-3r9p",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: GraphQL Node Bypasses \"Allowed HTTP Request Domains\" Restriction",
-   "url": "https://github.com/advisories/GHSA-88c4-pcqm-3r9p",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
   }
  ],
  "licences": {
@@ -21960,5 +21960,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d6de1cffc9fcfb15f451e29f5e7d1d1a80b8763abfa60590db674d297ba57ae0"
+ "digest": "d35eb172f4787c461862a4511409860c0f0d12f6479eee371b840709e5d696ea"
 }
