@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T03:03:03Z",
+ "generated": "2026-12-25T04:07:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,24 +9,29 @@
   "eprint"
  ],
  "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429",
-  "arxiv-crypto: TimeoutError"
+  "arxiv-crypto: HTTP 429"
  ],
  "new": [
-  "arxiv:2612.39974",
-  "arxiv:2612.40143",
-  "eprint:2026/1649"
+  "arxiv:2612.40649",
+  "arxiv:2612.40648",
+  "arxiv:2612.40402",
+  "arxiv:2612.40396",
+  "arxiv:2612.39801",
+  "arxiv:2612.41280",
+  "arxiv:2612.41225",
+  "arxiv:2612.41018",
+  "arxiv:2612.40263",
+  "arxiv:2612.40065"
  ],
- "new_count": 3,
+ "new_count": 10,
  "by_engine": {
-  "guard": 108,
-  "dlp": 15,
-  "pqc": 154,
+  "guard": 107,
+  "dlp": 14,
+  "pqc": 160,
   "mail": 42,
-  "deepfake": 48,
-  "detect": 56,
-  "supply": 404,
+  "deepfake": 47,
+  "detect": 55,
+  "supply": 402,
   "crypto": 98
  },
  "signals": {
@@ -9375,6 +9380,160 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.40649",
+   "source": "arxiv",
+   "title": "QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models",
+   "url": "https://arxiv.org/abs/2612.40649v1",
+   "published": "2026-12-24",
+   "engines": [
+    "guard",
+    "pqc"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.40648",
+   "source": "arxiv",
+   "title": "Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth",
+   "url": "https://arxiv.org/abs/2612.40648v1",
+   "published": "2026-12-24",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.40402",
+   "source": "arxiv",
+   "title": "TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report",
+   "url": "https://arxiv.org/abs/2612.40402v1",
+   "published": "2026-12-24",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.40396",
+   "source": "arxiv",
+   "title": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.40396v1",
+   "published": "2026-12-24",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.39801",
+   "source": "arxiv",
+   "title": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems",
+   "url": "https://arxiv.org/abs/2612.39801v1",
+   "published": "2026-12-23",
+   "engines": [
+    "guard",
+    "pqc"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.41280",
+   "source": "arxiv",
+   "title": "Shrinking the Exposure Envelope: Headless Data Mediation for Agentic Access in the Post-Quantum Era",
+   "url": "https://arxiv.org/abs/2612.41280v1",
+   "published": "2026-12-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.41225",
+   "source": "arxiv",
+   "title": "Post-quantum migration of a deployed quantum-computing web platform: key-storage repair, ML-DSA attestation and remote readiness measurement",
+   "url": "https://arxiv.org/abs/2612.41225v1",
+   "published": "2026-12-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.41018",
+   "source": "arxiv",
+   "title": "LPMGen: Generating Vectorized NTT-Based Polynomial Multipliers for Lattice Cryptography",
+   "url": "https://arxiv.org/abs/2612.41018v1",
+   "published": "2026-12-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.40263",
+   "source": "arxiv",
+   "title": "Don't Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography",
+   "url": "https://arxiv.org/abs/2612.40263v1",
+   "published": "2026-12-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.40065",
+   "source": "arxiv",
+   "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+   "url": "https://arxiv.org/abs/2612.40065v1",
+   "published": "2026-12-23",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "arxiv:2612.14013",
+   "source": "arxiv",
+   "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
+   "url": "https://arxiv.org/abs/2612.14013v1",
+   "published": "2026-12-08",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-gqch-g4w5-7qcw",
+   "source": "ghsa",
+   "title": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
+   "url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw",
+   "published": "2026-08-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69148",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-25T04:07:05Z"
+  },
+  {
    "id": "arxiv:2612.39974",
    "source": "arxiv",
    "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It",
@@ -9457,7 +9616,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "crypto",
+   "query": "pqc",
    "first_seen": "2026-12-24T11:05:07Z"
   },
   {
@@ -12771,7 +12930,7 @@
    "id": "arxiv:2612.01254",
    "source": "arxiv",
    "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-   "url": "https://arxiv.org/abs/2612.01254v1",
+   "url": "https://arxiv.org/abs/2612.01254v2",
    "published": "2026-12-01",
    "engines": [
     "mail"
@@ -21820,161 +21979,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-19T08:53:16Z"
-  },
-  {
-   "id": "arxiv:2612.15993",
-   "source": "arxiv",
-   "title": "A Geometric Lens on Cross-Corpus Transferability for Speech Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.15993v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-18T22:48:56Z"
-  },
-  {
-   "id": "arxiv:2612.15274",
-   "source": "arxiv",
-   "title": "Authorizing Agent Tool Calls on Clean Model State",
-   "url": "https://arxiv.org/abs/2612.15274v1",
-   "published": "2026-12-09",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T20:51:51Z"
-  },
-  {
-   "id": "arxiv:2612.15167",
-   "source": "arxiv",
-   "title": "Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents",
-   "url": "https://arxiv.org/abs/2612.15167v1",
-   "published": "2026-12-09",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T20:51:51Z"
-  },
-  {
-   "id": "arxiv:2612.15196",
-   "source": "arxiv",
-   "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
-   "url": "https://arxiv.org/abs/2612.15196v1",
-   "published": "2026-12-09",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-18T20:51:51Z"
-  },
-  {
-   "id": "arxiv:2612.15364",
-   "source": "arxiv",
-   "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
-   "url": "https://arxiv.org/abs/2612.15364v1",
-   "published": "2026-12-09",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-18T20:51:51Z"
-  },
-  {
-   "id": "kev:CVE-2026-144435",
-   "source": "kev",
-   "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
-   "published": "2026-12-09",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "vendor": "F5",
-   "product": "AI Guardrails and Red Team",
-   "ransomware": "Unknown",
-   "first_seen": "2026-12-18T20:51:51Z"
-  },
-  {
-   "id": "ghsa:GHSA-r4wp-gg33-whwg",
-   "source": "ghsa",
-   "title": "Ollama Model Pull API server-side request forgery",
-   "url": "https://github.com/advisories/GHSA-r4wp-gg33-whwg",
-   "published": "2026-04-05",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-5530",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-18T19:02:52Z"
-  },
-  {
-   "id": "eprint:2026/1708",
-   "source": "eprint",
-   "title": "Prepared Episodes for Short Online Hash Based Signatures",
-   "url": "https://eprint.iacr.org/2026/1708",
-   "published": "Mon, 17 Aug 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-18T19:02:52Z"
-  },
-  {
-   "id": "arxiv:2612.14330",
-   "source": "arxiv",
-   "title": "Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing",
-   "url": "https://arxiv.org/abs/2612.14330v1",
-   "published": "2026-12-09",
-   "engines": [
-    "detect",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T16:51:40Z"
-  },
-  {
-   "id": "arxiv:2612.14289",
-   "source": "arxiv",
-   "title": "Agentic AI Systems as Digital Insiders: The MA-STITM Framework for Multi-Agent Insider Threat Detection and Control",
-   "url": "https://arxiv.org/abs/2612.14289v1",
-   "published": "2026-12-09",
-   "engines": [
-    "dlp",
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T16:51:40Z"
-  },
-  {
-   "id": "arxiv:2612.14080",
-   "source": "arxiv",
-   "title": "GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests",
-   "url": "https://arxiv.org/abs/2612.14080v2",
-   "published": "2026-12-08",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-18T16:51:40Z"
-  },
-  {
-   "id": "arxiv:2612.14665",
-   "source": "arxiv",
-   "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
-   "url": "https://arxiv.org/abs/2612.14665v1",
-   "published": "2026-12-09",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-18T16:51:40Z"
   }
  ],
  "licences": {
@@ -21987,5 +21991,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "cd281dda517df2144824d1efa048e98b063374d1ae10da252045e5193dccd2f1"
+ "digest": "efff6342cd750995827b2babace1cb927ceab635553c2f8266828d17eb55bea8"
 }
