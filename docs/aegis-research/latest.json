@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-24T13:17:19Z",
+ "generated": "2026-12-25T03:03:03Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -8,18 +8,26 @@
   "kev",
   "eprint"
  ],
- "errors": [],
- "new": [],
- "new_count": 0,
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: HTTP 429",
+  "arxiv-crypto: TimeoutError"
+ ],
+ "new": [
+  "arxiv:2612.39974",
+  "arxiv:2612.40143",
+  "eprint:2026/1649"
+ ],
+ "new_count": 3,
  "by_engine": {
   "guard": 108,
   "dlp": 15,
   "pqc": 154,
   "mail": 42,
-  "deepfake": 47,
-  "detect": 55,
-  "supply": 405,
-  "crypto": 99
+  "deepfake": 48,
+  "detect": 56,
+  "supply": 404,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9374,41 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.39974",
+   "source": "arxiv",
+   "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It",
+   "url": "https://arxiv.org/abs/2612.39974v1",
+   "published": "2026-12-23",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-25T03:03:03Z"
+  },
+  {
+   "id": "arxiv:2612.40143",
+   "source": "arxiv",
+   "title": "LLM-Assisted Resource-Aware Online AutoML for IoT Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.40143v1",
+   "published": "2026-12-24",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-25T03:03:03Z"
+  },
+  {
+   "id": "eprint:2026/1649",
+   "source": "eprint",
+   "title": "Lattice-Based Rate-Limited Tokens in the Random Oracle Model",
+   "url": "https://eprint.iacr.org/2026/1649",
+   "published": "Mon, 10 Aug 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-25T03:03:03Z"
+  },
   {
    "id": "ghsa:GHSA-3pfc-79r8-p8r7",
    "source": "ghsa",
@@ -21932,49 +21975,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-18T16:51:40Z"
-  },
-  {
-   "id": "ghsa:GHSA-gqch-g4w5-7qcw",
-   "source": "ghsa",
-   "title": "MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id",
-   "url": "https://github.com/advisories/GHSA-gqch-g4w5-7qcw",
-   "published": "2026-08-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-69148",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-18T16:51:40Z"
-  },
-  {
-   "id": "arxiv:2612.14013",
-   "source": "arxiv",
-   "title": "Post-quantum cryptography (PQC) in higher education: quantum security awareness, threat perception and anxiety among campus IT and cybersecurity leaders",
-   "url": "https://arxiv.org/abs/2612.14013v1",
-   "published": "2026-12-08",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-18T14:58:25Z"
-  },
-  {
-   "id": "arxiv:2612.13805",
-   "source": "arxiv",
-   "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
-   "url": "https://arxiv.org/abs/2612.13805v2",
-   "published": "2026-12-08",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-18T14:58:25Z"
   }
  ],
  "licences": {
@@ -21987,5 +21987,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "4705c74183ca85af644e4922d4aeaab9d09ee47d76e8335e3d226fd768c9df7b"
+ "digest": "cd281dda517df2144824d1efa048e98b063374d1ae10da252045e5193dccd2f1"
 }
