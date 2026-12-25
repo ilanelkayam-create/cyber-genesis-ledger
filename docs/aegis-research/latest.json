@@ -1,32 +1,33 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T05:10:04Z",
+ "generated": "2026-12-25T07:26:52Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-deepfake: HTTP 429",
-  "arxiv-mail: HTTP 429",
-  "arxiv-detect: HTTP 429",
-  "arxiv-supply: HTTP 429",
-  "arxiv-crypto: HTTP 429"
+ "errors": [],
+ "new": [
+  "arxiv:2612.41419",
+  "arxiv:2612.41413",
+  "arxiv:2612.41093",
+  "arxiv:2612.40962",
+  "arxiv:2612.40408"
  ],
- "new": [],
- "new_count": 0,
+ "new_count": 5,
  "by_engine": {
   "guard": 107,
   "dlp": 14,
-  "pqc": 160,
-  "mail": 42,
-  "deepfake": 47,
-  "detect": 55,
-  "supply": 402,
-  "crypto": 98
+  "pqc": 157,
+  "mail": 41,
+  "deepfake": 45,
+  "detect": 56,
+  "supply": 404,
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9374,6 +9375,128 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.41419",
+   "source": "arxiv",
+   "title": "Classical Obfuscation of Quantum Channels",
+   "url": "https://arxiv.org/abs/2612.41419v1",
+   "published": "2026-12-24",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.41413",
+   "source": "arxiv",
+   "title": "A Privacy-Preserving Framework using Non-Interactive Proofs of Knowledge for End-to-End Secure Authentication in Open Banking",
+   "url": "https://arxiv.org/abs/2612.41413v1",
+   "published": "2026-12-24",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.15993",
+   "source": "arxiv",
+   "title": "A Geometric Lens on Cross-Corpus Transferability for Speech Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.15993v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.15196",
+   "source": "arxiv",
+   "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
+   "url": "https://arxiv.org/abs/2612.15196v1",
+   "published": "2026-12-09",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.15364",
+   "source": "arxiv",
+   "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+   "url": "https://arxiv.org/abs/2612.15364v1",
+   "published": "2026-12-09",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2610.24784",
+   "source": "arxiv",
+   "title": "LLM Trojans that Increase Response Lengths and Cost",
+   "url": "https://arxiv.org/abs/2610.24784v2",
+   "published": "2026-10-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.41093",
+   "source": "arxiv",
+   "title": "An AES Based Secured Off-Chain Storage Layer for Three Tier IoT Framework",
+   "url": "https://arxiv.org/abs/2612.41093v1",
+   "published": "2026-12-24",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.40962",
+   "source": "arxiv",
+   "title": "A Permissioned Blockchain-Based Decentralised Land Registry System Using Hyperledger Fabric and IPFS",
+   "url": "https://arxiv.org/abs/2612.40962v1",
+   "published": "2026-12-24",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.40408",
+   "source": "arxiv",
+   "title": "An Empirical Study of Blockchain Application Attacks",
+   "url": "https://arxiv.org/abs/2612.40408v1",
+   "published": "2026-12-24",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
+   "id": "arxiv:2612.13805",
+   "source": "arxiv",
+   "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+   "url": "https://arxiv.org/abs/2612.13805v2",
+   "published": "2026-12-08",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-25T07:26:52Z"
+  },
+  {
    "id": "arxiv:2612.14665",
    "source": "arxiv",
    "title": "pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures",
@@ -9641,7 +9764,7 @@
     "crypto",
     "pqc"
    ],
-   "query": "pqc",
+   "query": "crypto",
    "first_seen": "2026-12-24T11:05:07Z"
   },
   {
@@ -10478,8 +10601,8 @@
   {
    "id": "arxiv:2611.39610",
    "source": "arxiv",
-   "title": "Sunk Slippage Is Not a General Cost: A Structural Census of 901 DeFi Exploit Proofs-of-Concept",
-   "url": "https://arxiv.org/abs/2611.39610v1",
+   "title": "Auditing Fee Attribution in DeFi Exploit Profit Estimates: Historical Ledgers and a Structural Census of 901 Proofs of Concept",
+   "url": "https://arxiv.org/abs/2611.39610v2",
    "published": "2026-11-29",
    "engines": [
     "crypto"
@@ -13835,7 +13958,7 @@
    "id": "arxiv:2611.32755",
    "source": "arxiv",
    "title": "ReQOR: Operator-Discrepancy Subspace Repair for Quantization-Conditioned Backdoors in Large Language Models",
-   "url": "https://arxiv.org/abs/2611.32755v1",
+   "url": "https://arxiv.org/abs/2611.32755v2",
    "published": "2026-11-24",
    "engines": [
     "supply"
@@ -21863,124 +21986,6 @@
    ],
    "query": "guard",
    "first_seen": "2026-12-20T01:14:42Z"
-  },
-  {
-   "id": "eprint:2026/1903",
-   "source": "eprint",
-   "title": "Chosen-Block BAA Codes: Fast, Near the Gilbert–Varshamov Bound, and Field-Agnostic",
-   "url": "https://eprint.iacr.org/2026/1903",
-   "published": "Sun, 06 Sep 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T01:14:42Z"
-  },
-  {
-   "id": "eprint:2026/3357",
-   "source": "eprint",
-   "title": "3T-DSS: Enabling Lattice-Based Homomorphic Signatures for Arithmetic Circuits with Standard Security and High Efficiency",
-   "url": "https://eprint.iacr.org/2026/3357",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T01:14:42Z"
-  },
-  {
-   "id": "eprint:2026/3355",
-   "source": "eprint",
-   "title": "Randomizing One-More ISIS: From Polynomial-Time Attacks to LWE Hardness",
-   "url": "https://eprint.iacr.org/2026/3355",
-   "published": "Mon, 14 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T01:14:42Z"
-  },
-  {
-   "id": "arxiv:2612.16808",
-   "source": "arxiv",
-   "title": "QuHash: A Hash-Based Incremental Set Commitment",
-   "url": "https://arxiv.org/abs/2612.16808v1",
-   "published": "2026-12-10",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-19T22:45:19Z"
-  },
-  {
-   "id": "arxiv:2612.16781",
-   "source": "arxiv",
-   "title": "Post-quantum cryptography readiness in higher education: Institutional governance, barriers and external prompts",
-   "url": "https://arxiv.org/abs/2612.16781v1",
-   "published": "2026-12-10",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-19T20:49:00Z"
-  },
-  {
-   "id": "arxiv:2612.16739",
-   "source": "arxiv",
-   "title": "QEdgeChainDB: Efficient Post-Quantum Edge Ledgers for Resilient IoT Telemetry Through Signed Batching and Asynchronous Finalization",
-   "url": "https://arxiv.org/abs/2612.16739v1",
-   "published": "2026-12-10",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-19T18:55:02Z"
-  },
-  {
-   "id": "arxiv:2612.17114",
-   "source": "arxiv",
-   "title": "Disentangled Deepfake Source Verification: Unified Formulation and Hyperbolic Embedding Framework",
-   "url": "https://arxiv.org/abs/2612.17114v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-19T16:51:23Z"
-  },
-  {
-   "id": "arxiv:2612.17016",
-   "source": "arxiv",
-   "title": "SRDF: A Benchmark for Stereo Reconstruction Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.17016v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-19T15:46:49Z"
-  },
-  {
-   "id": "arxiv:2612.16817",
-   "source": "arxiv",
-   "title": "Off with Their Heads: A Head-Level Study of Speech SSL Spoof Detectors",
-   "url": "https://arxiv.org/abs/2612.16817v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-19T14:47:01Z"
-  },
-  {
-   "id": "arxiv:2612.16558",
-   "source": "arxiv",
-   "title": "Efficient Phishing Website Detection with Typed Decision Models",
-   "url": "https://arxiv.org/abs/2612.16558v1",
-   "published": "2026-12-10",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-19T13:00:28Z"
   }
  ],
  "licences": {
@@ -21993,5 +21998,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "2abf97a823050dd110c44b9298a17e9c5ea5971bd2a41c7173eea5798db70756"
+ "digest": "caa1b3b4515514982dd717d354533db8447cafd541d1859e9775abdc00b7499f"
 }
