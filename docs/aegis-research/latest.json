@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T13:08:15Z",
+ "generated": "2026-12-25T14:56:59Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,13 +9,8 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3585",
-  "eprint:2026/3589",
-  "eprint:2026/3587",
-  "eprint:2026/3582"
- ],
- "new_count": 4,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
@@ -9371,6 +9366,82 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-95j2-w8x7-hm88",
+   "source": "ghsa",
+   "title": "Ollama Out-of-bounds Read",
+   "url": "https://github.com/advisories/GHSA-95j2-w8x7-hm88",
+   "published": "2024-10-31",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-39720",
+   "cwes": [
+    "CWE-125"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T14:56:59Z"
+  },
+  {
+   "id": "ghsa:GHSA-846m-99qv-67mg",
+   "source": "ghsa",
+   "title": "Ollama can extract members of a ZIP archive outside of the parent directory",
+   "url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
+   "published": "2024-08-29",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-45436",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T14:56:59Z"
+  },
+  {
+   "id": "ghsa:GHSA-8hqg-whrw-pv92",
+   "source": "ghsa",
+   "title": "Ollama does not validate the format of the digest (sha256 with 64 hex digits)",
+   "url": "https://github.com/advisories/GHSA-8hqg-whrw-pv92",
+   "published": "2024-05-31",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2024-37032",
+   "cwes": [],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T14:56:59Z"
+  },
+  {
+   "id": "ghsa:GHSA-5jx5-hqx5-2vrj",
+   "source": "ghsa",
+   "title": "Ollama DNS rebinding vulnerability",
+   "url": "https://github.com/advisories/GHSA-5jx5-hqx5-2vrj",
+   "published": "2024-04-08",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2024-28224",
+   "cwes": [
+    "CWE-290",
+    "CWE-346",
+    "CWE-350"
+   ],
+   "packages": [
+    "github.com/ollama/ollama"
+   ],
+   "first_seen": "2026-12-25T14:56:59Z"
+  },
   {
    "id": "eprint:2026/3585",
    "source": "eprint",
@@ -21877,83 +21948,6 @@
     "github.com/ollama/ollama"
    ],
    "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-9gcr-28rp-cc24",
-   "source": "ghsa",
-   "title": "Ollama Divide By Zero vulnerability",
-   "url": "https://github.com/advisories/GHSA-9gcr-28rp-cc24",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-0317",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-2xf2-gjm6-g2c6",
-   "source": "ghsa",
-   "title": "Ollama Divide by Zero Vulnerability",
-   "url": "https://github.com/advisories/GHSA-2xf2-gjm6-g2c6",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-8063",
-   "cwes": [
-    "CWE-369"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-v464-r2r9-www7",
-   "source": "ghsa",
-   "title": "Ollama Vulnerable to Denial of Service (DoS) via Crafted GZIP",
-   "url": "https://github.com/advisories/GHSA-v464-r2r9-www7",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12886",
-   "cwes": [
-    "CWE-400",
-    "CWE-409"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
-  },
-  {
-   "id": "ghsa:GHSA-89qx-m49c-8crf",
-   "source": "ghsa",
-   "title": "Ollama Allows Out-of-Bounds Read",
-   "url": "https://github.com/advisories/GHSA-89qx-m49c-8crf",
-   "published": "2025-03-20",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2024-12055",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "github.com/ollama/ollama"
-   ],
-   "first_seen": "2026-12-20T14:58:21Z"
   }
  ],
  "licences": {
@@ -21966,5 +21960,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d89c357b6eaf66ae8a6d8e913622596fde61d846db9ddc81c4f7de3f5553e150"
+ "digest": "85dc00f313658d5096ba5d14cba0763917fad6d62b3123773b78a8696eb8f03b"
 }
