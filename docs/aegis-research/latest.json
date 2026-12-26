@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T03:58:53Z",
+ "generated": "2026-12-26T04:58:31Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -17,7 +17,7 @@
   "pqc": 159,
   "mail": 42,
   "deepfake": 49,
-  "detect": 53,
+  "detect": 54,
   "supply": 400,
   "crypto": 100
  },
@@ -9366,6 +9366,49 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-9wcp-9r3j-383q",
+   "source": "ghsa",
+   "title": "n8n: Stored DOM XSS via Resource Locator `cachedResultUrl`",
+   "url": "https://github.com/advisories/GHSA-9wcp-9r3j-383q",
+   "published": "2026-07-22",
+   "engines": [
+    "detect",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65592",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T04:58:31Z"
+  },
+  {
+   "id": "ghsa:GHSA-p3rg-hrf9-w9gj",
+   "source": "ghsa",
+   "title": "n8n: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
+   "url": "https://github.com/advisories/GHSA-p3rg-hrf9-w9gj",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-65597",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T04:58:31Z"
+  },
   {
    "id": "ghsa:GHSA-g3r5-9h93-4j2c",
    "source": "ghsa",
@@ -21900,48 +21943,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-q3j5-8vrg-4p9q",
-   "source": "ghsa",
-   "title": "n8n: Shared Credential Header Leak via HTTP Request Pagination Expression",
-   "url": "https://github.com/advisories/GHSA-q3j5-8vrg-4p9q",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59209",
-   "cwes": [
-    "CWE-200"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-9r8p-h6cc-6qhm",
-   "source": "ghsa",
-   "title": "n8n: Google Service Account Private Key Exposed in JWT Header",
-   "url": "https://github.com/advisories/GHSA-9r8p-h6cc-6qhm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65599",
-   "cwes": [
-    "CWE-312"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
   }
  ],
  "licences": {
@@ -21954,5 +21955,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "37afbe2bc8bdeb6641a8181313dbb9a599ed8cfd3fbaee9879bc2047ae39c5d7"
+ "digest": "6c4778535366707a0d555327d08cabd282295bb7bd3bf9ca973cd497113704a9"
 }
