@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T04:58:31Z",
+ "generated": "2026-12-26T07:16:06Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,23 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3612",
+  "eprint:2026/3610",
+  "eprint:2026/3607",
+  "eprint:2026/3605",
+  "eprint:2026/3601"
+ ],
+ "new_count": 5,
  "by_engine": {
-  "guard": 105,
+  "guard": 104,
   "dlp": 13,
-  "pqc": 159,
+  "pqc": 164,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 400,
-  "crypto": 100
+  "supply": 395,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9372,104 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-q3j5-8vrg-4p9q",
+   "source": "ghsa",
+   "title": "n8n: Shared Credential Header Leak via HTTP Request Pagination Expression",
+   "url": "https://github.com/advisories/GHSA-q3j5-8vrg-4p9q",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-59209",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "ghsa:GHSA-9r8p-h6cc-6qhm",
+   "source": "ghsa",
+   "title": "n8n: Google Service Account Private Key Exposed in JWT Header",
+   "url": "https://github.com/advisories/GHSA-9r8p-h6cc-6qhm",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-65599",
+   "cwes": [
+    "CWE-312"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "eprint:2026/3612",
+   "source": "eprint",
+   "title": "LPMGen: Generating Vectorized NTT-Based Polynomial Multipliers for Lattice Cryptography",
+   "url": "https://eprint.iacr.org/2026/3612",
+   "published": "Thu, 24 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "eprint:2026/3610",
+   "source": "eprint",
+   "title": "Compact SQIsign Verification for Post-Quantum Firmware Updates on Arm Cortex-M33 and Cortex-M4 Microcontrollers",
+   "url": "https://eprint.iacr.org/2026/3610",
+   "published": "Thu, 24 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "eprint:2026/3607",
+   "source": "eprint",
+   "title": "Implicit Certificates from Message-Recoverable FALCON",
+   "url": "https://eprint.iacr.org/2026/3607",
+   "published": "Thu, 24 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "eprint:2026/3605",
+   "source": "eprint",
+   "title": "Sugar QUASI: (t + g)-of-n Hash-Based Multisignatures",
+   "url": "https://eprint.iacr.org/2026/3605",
+   "published": "Thu, 24 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
+  {
+   "id": "eprint:2026/3601",
+   "source": "eprint",
+   "title": "Wavelet Scattering Transform for Correlation Power Analysis of ML-KEM Pair-Pointwise Multiplication under Temporal Countermeasures",
+   "url": "https://eprint.iacr.org/2026/3601",
+   "published": "Thu, 24 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T07:16:06Z"
+  },
   {
    "id": "ghsa:GHSA-9wcp-9r3j-383q",
    "source": "ghsa",
@@ -21797,152 +21901,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T22:57:15Z"
-  },
-  {
-   "id": "ghsa:GHSA-35q8-9mj6-wjmf",
-   "source": "ghsa",
-   "title": "n8n: SSO Instance-Role Provisioning Allows Privilege Escalation to Instance Owner",
-   "url": "https://github.com/advisories/GHSA-35q8-9mj6-wjmf",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65016",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T22:57:15Z"
-  },
-  {
-   "id": "ghsa:GHSA-pm35-fqvh-cq5g",
-   "source": "ghsa",
-   "title": "n8n: Legacy Expression Evaluator Sanitizer Bypass Leads to Authenticated Code Execution",
-   "url": "https://github.com/advisories/GHSA-pm35-fqvh-cq5g",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65591",
-   "cwes": [
-    "CWE-917"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T22:57:15Z"
-  },
-  {
-   "id": "ghsa:GHSA-9w78-79q7-r4fp",
-   "source": "ghsa",
-   "title": "n8n: Authenticated SSRF via Dynamic Node Parameters Endpoints Allows Internal Network Access",
-   "url": "https://github.com/advisories/GHSA-9w78-79q7-r4fp",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65593",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T22:57:15Z"
-  },
-  {
-   "id": "ghsa:GHSA-777w-rpr6-c52h",
-   "source": "ghsa",
-   "title": "n8n: Privilege Escalation and Code Execution via Full Public API Key Scope Assignment to Token Exchange JWTs",
-   "url": "https://github.com/advisories/GHSA-777w-rpr6-c52h",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65595",
-   "cwes": [
-    "CWE-269"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T22:57:15Z"
-  },
-  {
-   "id": "ghsa:GHSA-mq3m-f8x3-579w",
-   "source": "ghsa",
-   "title": "n8n: Cross-Issuer Token Exchange Account Binding via Subject-Only Identity Resolution",
-   "url": "https://github.com/advisories/GHSA-mq3m-f8x3-579w",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59208",
-   "cwes": [
-    "CWE-287",
-    "CWE-346"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-h44j-f5r5-ph73",
-   "source": "ghsa",
-   "title": "n8n: \"Allowed HTTP Request Domains\" Restriction Bypass via AI Agents MCP Connector",
-   "url": "https://github.com/advisories/GHSA-h44j-f5r5-ph73",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59207",
-   "cwes": [
-    "CWE-693"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-75qm-gp28-rcq9",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Workflow Credentials Leads to Unauthenticated User and Project Enumeration",
-   "url": "https://github.com/advisories/GHSA-75qm-gp28-rcq9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59206",
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
   }
  ],
  "licences": {
@@ -21955,5 +21913,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "6c4778535366707a0d555327d08cabd282295bb7bd3bf9ca973cd497113704a9"
+ "digest": "12c9d9e154706929b0933e90472777dcfc81f283a1cdccc6b80f45aeecfbd042"
 }
