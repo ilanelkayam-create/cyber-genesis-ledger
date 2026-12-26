@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T10:48:05Z",
+ "generated": "2026-12-26T13:03:20Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,19 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2024/2065"
+ ],
+ "new_count": 1,
  "by_engine": {
-  "guard": 104,
-  "dlp": 12,
-  "pqc": 164,
+  "guard": 105,
+  "dlp": 13,
+  "pqc": 165,
   "mail": 42,
-  "deepfake": 48,
+  "deepfake": 47,
   "detect": 54,
-  "supply": 397,
-  "crypto": 101
+  "supply": 396,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9368,129 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.29683",
+   "source": "arxiv",
+   "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+   "url": "https://arxiv.org/abs/2612.29683v1",
+   "published": "2026-12-17",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "arxiv:2612.29798",
+   "source": "arxiv",
+   "title": "Can a Callee Still Detect an AI Caller's Watermark? Speech Watermarks Through Telephony Codecs",
+   "url": "https://arxiv.org/abs/2612.29798v1",
+   "published": "2026-12-17",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "arxiv:2612.29739",
+   "source": "arxiv",
+   "title": "Capability-Preserving Payload Injection in Open-Weight LLMs: Vulnerability Characterization, Limits, and Defense",
+   "url": "https://arxiv.org/abs/2612.29739v1",
+   "published": "2026-12-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "arxiv:2612.29676",
+   "source": "arxiv",
+   "title": "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases",
+   "url": "https://arxiv.org/abs/2612.29676v1",
+   "published": "2026-12-17",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
+   "source": "ghsa",
+   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
+   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-73"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
+   "source": "ghsa",
+   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
+   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
+   "published": "2026-07-22",
+   "engines": [
+    "dlp",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
+   "source": "ghsa",
+   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
+   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
+  {
+   "id": "eprint:2024/2065",
+   "source": "eprint",
+   "title": "Partial Exposure Attacks Against a Family of RSA-like Cryptosystems",
+   "url": "https://eprint.iacr.org/2024/2065",
+   "published": "Mon, 23 Dec 2024",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T13:03:20Z"
+  },
   {
    "id": "ghsa:GHSA-gv7g-jm28-cr3m",
    "source": "ghsa",
@@ -21787,148 +21912,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "arxiv:2612.30652",
-   "source": "arxiv",
-   "title": "Not All Fakes Are Equal: Grading AI-Generated Image Detection by Content Sensitivity",
-   "url": "https://arxiv.org/abs/2612.30652v2",
-   "published": "2026-12-18",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "arxiv:2612.31308",
-   "source": "arxiv",
-   "title": "IoTAuth: A Secure and Scalable Framework for Decentralized IoT Authentication",
-   "url": "https://arxiv.org/abs/2612.31308v1",
-   "published": "2026-12-18",
-   "engines": [
-    "crypto",
-    "supply"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "arxiv:2612.30737",
-   "source": "arxiv",
-   "title": "Towards Achieving Incentive Guarantees for Proof-of-Stake BFT Consensus",
-   "url": "https://arxiv.org/abs/2612.30737v1",
-   "published": "2026-12-18",
-   "engines": [
-    "crypto",
-    "deepfake"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwmj-qg4v-cvg9",
-   "source": "ghsa",
-   "title": "n8n: MySQL v1 Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
-   "url": "https://github.com/advisories/GHSA-hwmj-qg4v-cvg9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59257",
-   "cwes": [
-    "CWE-89"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-jp7m-xcgx-57qm",
-   "source": "ghsa",
-   "title": "n8n: External Secrets Permission Bypass via Expression Parser Mismatch",
-   "url": "https://github.com/advisories/GHSA-jp7m-xcgx-57qm",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59259",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-pf2q-pxhf-hgmw",
-   "source": "ghsa",
-   "title": "n8n: Path-Confinement Bypass in computer-use search_files Allows Reading Files Outside the Base Directory",
-   "url": "https://github.com/advisories/GHSA-pf2q-pxhf-hgmw",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-hx4h-vr3m-45vh",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via VM Expression Engine Sandbox Escape Leads to Denial of Service",
-   "url": "https://github.com/advisories/GHSA-hx4h-vr3m-45vh",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
-   "source": "ghsa",
-   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
-   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-1321"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T04:09:51Z"
   }
  ],
  "licences": {
@@ -21941,5 +21924,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "109f2c00d7995689a5f373880f3ded778211f1d6003737d945431235c33ec310"
+ "digest": "ef1700cbf3f579dddfb5cfa5902c28e893d06b9a19fdeedd3e117adc2b99ce64"
 }
