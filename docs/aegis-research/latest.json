@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T13:03:20Z",
+ "generated": "2026-12-26T14:49:14Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,19 +9,17 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2024/2065"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 105,
+  "guard": 102,
   "dlp": 13,
-  "pqc": 165,
+  "pqc": 164,
   "mail": 42,
-  "deepfake": 47,
+  "deepfake": 49,
   "detect": 54,
-  "supply": 396,
-  "crypto": 99
+  "supply": 397,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9368,6 +9366,148 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.30652",
+   "source": "arxiv",
+   "title": "Not All Fakes Are Equal: Grading AI-Generated Image Detection by Content Sensitivity",
+   "url": "https://arxiv.org/abs/2612.30652v2",
+   "published": "2026-12-18",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "arxiv:2612.31308",
+   "source": "arxiv",
+   "title": "IoTAuth: A Secure and Scalable Framework for Decentralized IoT Authentication",
+   "url": "https://arxiv.org/abs/2612.31308v1",
+   "published": "2026-12-18",
+   "engines": [
+    "crypto",
+    "supply"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "arxiv:2612.30737",
+   "source": "arxiv",
+   "title": "Towards Achieving Incentive Guarantees for Proof-of-Stake BFT Consensus",
+   "url": "https://arxiv.org/abs/2612.30737v1",
+   "published": "2026-12-18",
+   "engines": [
+    "crypto",
+    "deepfake"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-hwmj-qg4v-cvg9",
+   "source": "ghsa",
+   "title": "n8n: MySQL v1 Node executeQuery Operation Allows SQL Injection via Unparameterized Expression Interpolation",
+   "url": "https://github.com/advisories/GHSA-hwmj-qg4v-cvg9",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59257",
+   "cwes": [
+    "CWE-89"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-jp7m-xcgx-57qm",
+   "source": "ghsa",
+   "title": "n8n: External Secrets Permission Bypass via Expression Parser Mismatch",
+   "url": "https://github.com/advisories/GHSA-jp7m-xcgx-57qm",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-59259",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-pf2q-pxhf-hgmw",
+   "source": "ghsa",
+   "title": "n8n: Path-Confinement Bypass in computer-use search_files Allows Reading Files Outside the Base Directory",
+   "url": "https://github.com/advisories/GHSA-pf2q-pxhf-hgmw",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-hx4h-vr3m-45vh",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via VM Expression Engine Sandbox Escape Leads to Denial of Service",
+   "url": "https://github.com/advisories/GHSA-hx4h-vr3m-45vh",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
+  {
+   "id": "ghsa:GHSA-xwx6-jjhv-84p8",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via Dot-Notation Field Names Leads To Instance-Wide Denial of Service",
+   "url": "https://github.com/advisories/GHSA-xwx6-jjhv-84p8",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T14:49:14Z"
+  },
   {
    "id": "arxiv:2612.29683",
    "source": "arxiv",
@@ -21776,142 +21916,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "ghsa:GHSA-q5xf-xhwf-cwqf",
-   "source": "ghsa",
-   "title": "n8n: Member-Level Users Can Execute Other Users' MCP Server Trigger Workflows via Missing OAuth Authorization Check",
-   "url": "https://github.com/advisories/GHSA-q5xf-xhwf-cwqf",
-   "published": "2026-07-22",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65594",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "ghsa:GHSA-fpg6-x68q-5793",
-   "source": "ghsa",
-   "title": "n8n: computer-use Shell Sandbox Not Enforced on Linux and Windows",
-   "url": "https://github.com/advisories/GHSA-fpg6-x68q-5793",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-65590",
-   "cwes": [
-    "CWE-78"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "ghsa:GHSA-w867-jm58-p9pv",
-   "source": "ghsa",
-   "title": "n8n: Authenticated Users Can Exhaust Temporary Disk Storage via Data-Table File Uploads",
-   "url": "https://github.com/advisories/GHSA-w867-jm58-p9pv",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-58661",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "ghsa:GHSA-2xgm-wc4g-5jvg",
-   "source": "ghsa",
-   "title": "n8n: Improper Authorization Allows Authenticated Users to Assign Workflows to Folders in Other Projects",
-   "url": "https://github.com/advisories/GHSA-2xgm-wc4g-5jvg",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59253",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "ghsa:GHSA-2434-3x6q-8r99",
-   "source": "ghsa",
-   "title": "n8n: External Secrets Accessible via Workflow Expressions Outside Credentials",
-   "url": "https://github.com/advisories/GHSA-2434-3x6q-8r99",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59254",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T06:15:28Z"
-  },
-  {
-   "id": "arxiv:2612.31188",
-   "source": "arxiv",
-   "title": "Reveal Only What Is Needed: A Consent Gateway for Sharing Financial Data with AI Agents in Open Finance",
-   "url": "https://arxiv.org/abs/2612.31188v1",
-   "published": "2026-12-18",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "arxiv:2612.30987",
-   "source": "arxiv",
-   "title": "One Calibration, Many Requests: Amortized Black-Box Multimodal Jailbreaking via Cross-Model Refusal Coordinates",
-   "url": "https://arxiv.org/abs/2612.30987v1",
-   "published": "2026-12-18",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-21T05:13:57Z"
-  },
-  {
-   "id": "arxiv:2612.30844",
-   "source": "arxiv",
-   "title": "Measured quantum attack kernels on superconducting processors: a pre-registered prediction study and its pairing with code-level cryptographic inventories",
-   "url": "https://arxiv.org/abs/2612.30844v2",
-   "published": "2026-12-18",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-21T05:13:57Z"
   }
  ],
  "licences": {
@@ -21924,5 +21928,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "ef1700cbf3f579dddfb5cfa5902c28e893d06b9a19fdeedd3e117adc2b99ce64"
+ "digest": "6dfea6f4fc0d657af4b4c25ebc7f367436e87baf51f72bb8899a22e1767eb0aa"
 }
