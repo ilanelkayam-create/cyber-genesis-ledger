@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-25T22:51:02Z",
+ "generated": "2026-12-26T01:19:42Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,17 +9,21 @@
   "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3597",
+  "eprint:2026/3596",
+  "eprint:2026/3591"
+ ],
+ "new_count": 3,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
-  "pqc": 159,
+  "pqc": 158,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 400,
-  "crypto": 101
+  "supply": 401,
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9370,77 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-725q-c4vp-q4cg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
+   "url": "https://github.com/advisories/GHSA-725q-c4vp-q4cg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-367"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T01:19:42Z"
+  },
+  {
+   "id": "ghsa:GHSA-vhcw-f978-xjjg",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: DOM-Based XSS via Unsandboxed iframe srcdoc in HTML Preview",
+   "url": "https://github.com/advisories/GHSA-vhcw-f978-xjjg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T01:19:42Z"
+  },
+  {
+   "id": "eprint:2026/3597",
+   "source": "eprint",
+   "title": "On Pseudorandom Correlation Functions for Vector-OLE from Random Oracles",
+   "url": "https://eprint.iacr.org/2026/3597",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T01:19:42Z"
+  },
+  {
+   "id": "eprint:2026/3596",
+   "source": "eprint",
+   "title": "Performance Analysis of Additional Signatures for Post-Quantum Cryptography",
+   "url": "https://eprint.iacr.org/2026/3596",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T01:19:42Z"
+  },
+  {
+   "id": "eprint:2026/3591",
+   "source": "eprint",
+   "title": "Binius64+1: Zero Knowledge and Straight-Line Extraction in the QROM, with Smaller Proofs",
+   "url": "https://eprint.iacr.org/2026/3591",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T01:19:42Z"
+  },
   {
    "id": "ghsa:GHSA-x8qc-fggm-mpqg",
    "source": "ghsa",
@@ -21884,70 +21959,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "eprint:2026/3403",
-   "source": "eprint",
-   "title": "COMFiZ: CORDIC-based Masked Fixed-point SamplerZ",
-   "url": "https://eprint.iacr.org/2026/3403",
-   "published": "Wed, 16 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "eprint:2026/3401",
-   "source": "eprint",
-   "title": "How Much Bitcoin Could a Quantum Computer Steal Without Being Noticed?",
-   "url": "https://eprint.iacr.org/2026/3401",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "eprint:2026/3400",
-   "source": "eprint",
-   "title": "Exponentially many swaps in LLL at 𝛿 = 1",
-   "url": "https://eprint.iacr.org/2026/3400",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "eprint:2026/3399",
-   "source": "eprint",
-   "title": "Beyond the Randomized-Basis: Split-Sieve Attacks on ML-DSA",
-   "url": "https://eprint.iacr.org/2026/3399",
-   "published": "Tue, 15 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-mhvh-gwhr-76pw",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Google Service Account Private Key Exposed in JWT Header",
-   "url": "https://github.com/advisories/GHSA-mhvh-gwhr-76pw",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-312"
-   ],
-   "packages": [
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T19:00:05Z"
   }
  ],
  "licences": {
@@ -21960,5 +21971,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "d35eb172f4787c461862a4511409860c0f0d12f6479eee371b840709e5d696ea"
+ "digest": "3984b25b506b1b635b9553cdffe076dd5646d844586253c88969f7635b260ec3"
 }
