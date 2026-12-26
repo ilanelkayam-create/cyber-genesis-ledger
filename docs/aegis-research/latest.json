@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T08:55:25Z",
+ "generated": "2026-12-26T10:48:05Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -13,12 +13,12 @@
  "new_count": 0,
  "by_engine": {
   "guard": 104,
-  "dlp": 13,
+  "dlp": 12,
   "pqc": 164,
   "mail": 42,
-  "deepfake": 49,
+  "deepfake": 48,
   "detect": 54,
-  "supply": 395,
+  "supply": 397,
   "crypto": 101
  },
  "signals": {
@@ -9366,6 +9366,153 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-gv7g-jm28-cr3m",
+   "source": "ghsa",
+   "title": "n8n: Expression sandbox escape via arrow-function bodies enabling command execution",
+   "url": "https://github.com/advisories/GHSA-gv7g-jm28-cr3m",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-2x35-3fw4-9jr4",
+   "source": "ghsa",
+   "title": "n8n: Send Email Node Arbitrary File Read and SSRF via Nodemailer Content-Object Type Confusion",
+   "url": "https://github.com/advisories/GHSA-2x35-3fw4-9jr4",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-200",
+    "CWE-843",
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-rcv6-pvrj-4xcg",
+   "source": "ghsa",
+   "title": "n8n: Authenticated code execution in the n8n Git node",
+   "url": "https://github.com/advisories/GHSA-rcv6-pvrj-4xcg",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-78"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-vhf8-cg2h-cg3p",
+   "source": "ghsa",
+   "title": "n8n: SSRF Protection Bypass via MCP Client Node",
+   "url": "https://github.com/advisories/GHSA-vhf8-cg2h-cg3p",
+   "published": "2026-07-22",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-gf29-4f56-r2jf",
+   "source": "ghsa",
+   "title": "n8n: Git Node fetch/pull/pushTags Operations Bypass Sandbox Path Restriction",
+   "url": "https://github.com/advisories/GHSA-gf29-4f56-r2jf",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-64xh-79j6-r5v8",
+   "source": "ghsa",
+   "title": "n8n: Bypass \"Allowed HTTP Request Domains\" Credential Restriction in Multiple AI and LLM Nodes",
+   "url": "https://github.com/advisories/GHSA-64xh-79j6-r5v8",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
+  {
+   "id": "ghsa:GHSA-8342-988q-86cr",
+   "source": "ghsa",
+   "title": "n8n: Account Takeover via Unverified Email Claim in Token Exchange Embed Login",
+   "url": "https://github.com/advisories/GHSA-8342-988q-86cr",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-345",
+    "CWE-863"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T10:48:05Z"
+  },
   {
    "id": "ghsa:GHSA-35q8-9mj6-wjmf",
    "source": "ghsa",
@@ -21782,118 +21929,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-21T04:09:51Z"
-  },
-  {
-   "id": "ghsa:GHSA-xmc9-4f2h-jf9c",
-   "source": "ghsa",
-   "title": "n8n: Edit Image Node Format Injection Allows Arbitrary File Write",
-   "url": "https://github.com/advisories/GHSA-xmc9-4f2h-jf9c",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T04:09:51Z"
-  },
-  {
-   "id": "ghsa:GHSA-cj9h-qx8g-pq2g",
-   "source": "ghsa",
-   "title": "n8n: Shared-Workflow Editor Can Exfiltrate Credentials via Inline Sub-Workflow JSON",
-   "url": "https://github.com/advisories/GHSA-cj9h-qx8g-pq2g",
-   "published": "2026-07-22",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T04:09:51Z"
-  },
-  {
-   "id": "ghsa:GHSA-6qc9-mqvw-jg7x",
-   "source": "ghsa",
-   "title": "n8n: Credential Authorization Bypass via Expression in HTTP Request Node `genericAuthType`",
-   "url": "https://github.com/advisories/GHSA-6qc9-mqvw-jg7x",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T04:09:51Z"
-  },
-  {
-   "id": "arxiv:2612.29683",
-   "source": "arxiv",
-   "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
-   "url": "https://arxiv.org/abs/2612.29683v1",
-   "published": "2026-12-17",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-21T03:05:13Z"
-  },
-  {
-   "id": "arxiv:2612.29798",
-   "source": "arxiv",
-   "title": "Can a Callee Still Detect an AI Caller's Watermark? Speech Watermarks Through Telephony Codecs",
-   "url": "https://arxiv.org/abs/2612.29798v1",
-   "published": "2026-12-17",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-21T03:05:13Z"
-  },
-  {
-   "id": "arxiv:2612.29739",
-   "source": "arxiv",
-   "title": "Capability-Preserving Payload Injection in Open-Weight LLMs: Vulnerability Characterization, Limits, and Defense",
-   "url": "https://arxiv.org/abs/2612.29739v1",
-   "published": "2026-12-17",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-21T03:05:13Z"
-  },
-  {
-   "id": "arxiv:2612.29676",
-   "source": "arxiv",
-   "title": "Newer Models, Same Mistakes: Measuring Package Hallucination Across Successive Language Model Releases",
-   "url": "https://arxiv.org/abs/2612.29676v1",
-   "published": "2026-12-17",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-21T03:05:13Z"
   }
  ],
  "licences": {
@@ -21906,5 +21941,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "20edc10e16d46eaab31094ea64c64fe28697f92a102e2a36dcf6a561d6271b0f"
+ "digest": "109f2c00d7995689a5f373880f3ded778211f1d6003737d945431235c33ec310"
 }
