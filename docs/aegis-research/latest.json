@@ -1,26 +1,24 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T20:49:48Z",
+ "generated": "2026-12-26T22:47:11Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [],
  "new_count": 0,
  "by_engine": {
   "guard": 104,
-  "dlp": 13,
-  "pqc": 166,
+  "dlp": 12,
+  "pqc": 165,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 393,
+  "supply": 394,
   "crypto": 101
  },
  "signals": {
@@ -9368,6 +9366,198 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-rwrp-9823-p2xq",
+   "source": "ghsa",
+   "title": "Flowise: Incomplete Credential Redaction Exposes Secrets via API",
+   "url": "https://github.com/advisories/GHSA-rwrp-9823-p2xq",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-fr6g-7cq8-fg82",
+   "source": "ghsa",
+   "title": "Flowise: Information Disclosure in GET /api/v1/upsert-history returns the entire server-wide upsert history",
+   "url": "https://github.com/advisories/GHSA-fr6g-7cq8-fg82",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70473",
+   "cwes": [
+    "CWE-200",
+    "CWE-202",
+    "CWE-862"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-chm3-vqcf-52rx",
+   "source": "ghsa",
+   "title": "Flowise: Cross-workspace credential IDOR in openai-assistants-vector-store",
+   "url": "https://github.com/advisories/GHSA-chm3-vqcf-52rx",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70472",
+   "cwes": [
+    "CWE-285",
+    "CWE-863"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-4j8x-x6v7-w9rq",
+   "source": "ghsa",
+   "title": "Flowise: RCE via CSVAgent csvFile data URI base64 segment is interpolated into Python source without validation",
+   "url": "https://github.com/advisories/GHSA-4j8x-x6v7-w9rq",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-69264",
+   "cwes": [
+    "CWE-94",
+    "CWE-95"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-88pr-878c-24wf",
+   "source": "ghsa",
+   "title": "Flowise: Authenticated arbitrary file write in the `S3 Directory` document loader via unsanitized S3 object keys",
+   "url": "https://github.com/advisories/GHSA-88pr-878c-24wf",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": null,
+   "cwes": [
+    "CWE-22",
+    "CWE-73"
+   ],
+   "packages": [
+    "flowise-components",
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-8r8h-6vcc-xhrv",
+   "source": "ghsa",
+   "title": "Flowise: RBAC Bypass Leading to Unauthorized Workspace Variables Disclosure",
+   "url": "https://github.com/advisories/GHSA-8r8h-6vcc-xhrv",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-70471",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-52fh-8v99-63c2",
+   "source": "ghsa",
+   "title": "Flowise: Pyodide validator Unicode homoglyph bypass leads to RCE",
+   "url": "https://github.com/advisories/GHSA-52fh-8v99-63c2",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "critical",
+   "cve": "CVE-2026-70470",
+   "cwes": [
+    "CWE-184"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-xc48-889x-5qmw",
+   "source": "ghsa",
+   "title": "Flowise: CVE-2025-8943 Patch Bypass: npm_config_yes bypasses MCP environment variable blocklist (Unauthenticated RCE)",
+   "url": "https://github.com/advisories/GHSA-xc48-889x-5qmw",
+   "published": "2026-08-04",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69263",
+   "cwes": [
+    "CWE-184"
+   ],
+   "packages": [
+    "flowise",
+    "flowise-components"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-p5w8-m249-4r4v",
+   "source": "ghsa",
+   "title": "Flowise: `DELETE /api/v1/chatflows/:id` does not validate resource type, allowing `agentflows:delete` and `chatflows:delete` to delete each other’s flow type",
+   "url": "https://github.com/advisories/GHSA-p5w8-m249-4r4v",
+   "published": "2026-08-04",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-69262",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "flowise"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
+  {
+   "id": "eprint:2026/3265",
+   "source": "eprint",
+   "title": "Where the Cycles Go: SLH-DSA Verification on ESP32 Microcontrollers and the Cost of the Hash Interface",
+   "url": "https://eprint.iacr.org/2026/3265",
+   "published": "Tue, 08 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T22:47:11Z"
+  },
   {
    "id": "ghsa:GHSA-x3hf-7cj6-3r4m",
    "source": "ghsa",
@@ -21704,186 +21894,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-21T13:21:25Z"
-  },
-  {
-   "id": "eprint:2026/3087",
-   "source": "eprint",
-   "title": "Chord Reduction: Efficient Enumeration in Practical Lattice Attacks",
-   "url": "https://eprint.iacr.org/2026/3087",
-   "published": "Fri, 27 Nov 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-21T13:21:25Z"
-  },
-  {
-   "id": "eprint:2026/1169",
-   "source": "eprint",
-   "title": "Isogeny-based Signatures with Randomizable Keys",
-   "url": "https://eprint.iacr.org/2026/1169",
-   "published": "Thu, 04 Jun 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-21T13:21:25Z"
-  },
-  {
-   "id": "ghsa:GHSA-7hgx-277f-7vmg",
-   "source": "ghsa",
-   "title": "n8n: Agent Workflow Tool Bypasses Sub-Workflow Caller Policy",
-   "url": "https://github.com/advisories/GHSA-7hgx-277f-7vmg",
-   "published": "2026-09-08",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86996",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-6j9g-8fxc-25hq",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: Flowise contains an unauthenticated sandbox escape",
-   "url": "https://github.com/advisories/GHSA-6j9g-8fxc-25hq",
-   "published": "2026-08-13",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": null,
-   "cwes": [
-    "CWE-78"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-qgvm-j2hm-6m38",
-   "source": "ghsa",
-   "title": "Flowise: Unauthenticated OAuth2 token refresh endpoint returns access tokens — enables token theft for any connected service",
-   "url": "https://github.com/advisories/GHSA-qgvm-j2hm-6m38",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-70478",
-   "cwes": [
-    "CWE-200"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-5xvg-pmgg-3mxr",
-   "source": "ghsa",
-   "title": "Flowise: CSV Agent Prompt Injection Remote Code Execution Vulnerability",
-   "url": "https://github.com/advisories/GHSA-5xvg-pmgg-3mxr",
-   "published": "2026-08-04",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-70477",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-gmmw-qg98-6j6p",
-   "source": "ghsa",
-   "title": "Flowise: Broken Access Control in Stripe Subscription Endpoints Allows Cross-Tenant Billing Manipulation",
-   "url": "https://github.com/advisories/GHSA-gmmw-qg98-6j6p",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70476",
-   "cwes": [
-    "CWE-284",
-    "CWE-639"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-8gj2-2cvc-6xx7",
-   "source": "ghsa",
-   "title": "Flowise: Unauthenticated Credential Abuse via Text-to-Speech Endpoint Allows Unauthorized Use of Private Chatflow TTS Credentials",
-   "url": "https://github.com/advisories/GHSA-8gj2-2cvc-6xx7",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": null,
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-fm2f-4339-4p2f",
-   "source": "ghsa",
-   "title": "Flowise: Missing Authorization on Execution Update Endpoint",
-   "url": "https://github.com/advisories/GHSA-fm2f-4339-4p2f",
-   "published": "2026-08-04",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70475",
-   "cwes": [
-    "CWE-862"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
-  },
-  {
-   "id": "ghsa:GHSA-wch5-xp77-fxg4",
-   "source": "ghsa",
-   "title": "Flowise: Cross-Workspace OAuth2 Credential Metadata Leak",
-   "url": "https://github.com/advisories/GHSA-wch5-xp77-fxg4",
-   "published": "2026-08-04",
-   "engines": [
-    "dlp",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-70474",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T11:03:14Z"
   }
  ],
  "licences": {
@@ -21896,5 +21906,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "80d3420d8914e90f1847eae932f6f3bb0552c26e84922bfdf32efcee8bc4fed1"
+ "digest": "dba76631b9532b2731d7bc1d94cf145e94e12f0bc0e080a801ce98d4ea28aa1a"
 }
