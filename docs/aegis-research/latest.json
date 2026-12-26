@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-26T01:19:42Z",
+ "generated": "2026-12-26T02:58:30Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,20 +9,16 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3597",
-  "eprint:2026/3596",
-  "eprint:2026/3591"
- ],
- "new_count": 3,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
-  "pqc": 158,
+  "pqc": 159,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 401,
+  "supply": 400,
   "crypto": 100
  },
  "signals": {
@@ -9370,6 +9366,36 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-mhvh-gwhr-76pw",
+   "source": "ghsa",
+   "title": "Duplicate Advisory: Google Service Account Private Key Exposed in JWT Header",
+   "url": "https://github.com/advisories/GHSA-mhvh-gwhr-76pw",
+   "published": "2026-07-22",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": null,
+   "cwes": [
+    "CWE-312"
+   ],
+   "packages": [
+    "n8n"
+   ],
+   "first_seen": "2026-12-26T02:58:30Z"
+  },
+  {
+   "id": "eprint:2026/3399",
+   "source": "eprint",
+   "title": "Beyond the Randomized-Basis: Split-Sieve Attacks on ML-DSA",
+   "url": "https://eprint.iacr.org/2026/3399",
+   "published": "Tue, 15 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-26T02:58:30Z"
+  },
   {
    "id": "ghsa:GHSA-725q-c4vp-q4cg",
    "source": "ghsa",
@@ -21918,47 +21944,6 @@
     "n8n"
    ],
    "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-g3r5-9h93-4j2c",
-   "source": "ghsa",
-   "title": "n8n: Race Condition in Git Clone Node Allows Authenticated Users to Achieve Remote Code Execution",
-   "url": "https://github.com/advisories/GHSA-g3r5-9h93-4j2c",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65598",
-   "cwes": [
-    "CWE-367"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
-  },
-  {
-   "id": "ghsa:GHSA-x5vx-c2c8-m3w9",
-   "source": "ghsa",
-   "title": "n8n: AI Agents Project Viewer Privilege Escalation via run_node_tool",
-   "url": "https://github.com/advisories/GHSA-x5vx-c2c8-m3w9",
-   "published": "2026-07-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-65015",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-20T21:05:29Z"
   }
  ],
  "licences": {
@@ -21971,5 +21956,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "3984b25b506b1b635b9553cdffe076dd5646d844586253c88969f7635b260ec3"
+ "digest": "140278f847008ed81d54c22a9d8da1e1a9d6250d2def5ea1cb84f1d1bf04abc2"
 }
