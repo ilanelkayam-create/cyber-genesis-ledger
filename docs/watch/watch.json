@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-27T18:45:56+00:00",
+ "checked_at": "2026-12-27T19:25:24+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -9,7 +9,7 @@
    "cisa-kev",
    "ncsc-uk",
    "cccs-ca",
-   "mitre-atlas",
+   "aiid",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -21,7 +21,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
+  "new_findings": 5,
   "issues": []
  },
  "rules": {
@@ -41,8 +41,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -55,8 +55,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -69,8 +69,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -83,8 +83,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -97,8 +97,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:02:55+00:00",
-   "last_attempt": "2026-12-27T18:02:55+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -139,8 +139,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -153,8 +153,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -167,8 +167,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -181,8 +181,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -195,8 +195,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -210,7 +210,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-24T05:17:16+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -223,8 +223,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -237,8 +237,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -251,8 +251,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -265,17 +265,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-27T18:45:56+00:00",
-   "last_attempt": "2026-12-27T18:45:56+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-27T19:25:24+00:00",
+   "last_attempt": "2026-12-27T19:25:24+00:00",
+   "last_status": "not modified",
    "errors": 0
   }
  ],
  "counts": {
   "alerts": 28,
   "confirmed_alerts": 3,
-  "watch": 33,
-  "findings": 80
+  "watch": 35,
+  "findings": 85
  },
  "events": [
   {
@@ -379,6 +379,29 @@
    "title": "AI-enabled attack — Finance and banking, China"
   },
   {
+   "key": "AI-enabled attack|any sector|Switzerland",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [
+    "Switzerland"
+   ],
+   "first": "2026-12-27T00:00:00+00:00",
+   "findings": [
+    "aiid:cf335a1a508d3b9f"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-27T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "26878151818b",
+   "title": "AI-enabled attack — Switzerland"
+  },
+  {
    "key": "AI-enabled attack|Healthcare|any country",
    "kinds": [
     "AI-enabled attack"
@@ -387,19 +410,100 @@
     "Healthcare"
    ],
    "countries": [],
-   "first": "2026-12-26T16:49:38+00:00",
+   "first": "2026-12-26T00:00:00+00:00",
    "findings": [
+    "aiid:94a7ff52ee4f23f0",
     "bleepingcomputer:d83bcec0872da022"
    ],
    "publishers": [
+    "AI Incident Database",
     "BleepingComputer"
    ],
    "last": "2026-12-26T16:49:38+00:00",
    "level": "watch",
    "official": false,
-   "confirmed": false,
-   "id": "e0a0a675a857",
+   "confirmed": true,
+   "id": "c11c437d4486",
    "title": "AI-enabled attack — Healthcare"
+  },
+  {
+   "key": "AI-enabled attack|Technology and SaaS|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "first": "2026-12-17T14:24:20+00:00",
+   "findings": [
+    "thehackernews:4c187f11e1840e05",
+    "securityaffairs:4fbe5d077feb72e5",
+    "cyberscoop:ae87e201ff622292",
+    "thehackernews:03e08597edede43f",
+    "bleepingcomputer:a975261c6ae60f38",
+    "bleepingcomputer:af18d1c017e4f059",
+    "aiid:7884ff89a57c7faa"
+   ],
+   "publishers": [
+    "The Hacker News",
+    "Security Affairs",
+    "CyberScoop",
+    "BleepingComputer",
+    "AI Incident Database"
+   ],
+   "last": "2026-12-26T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": true,
+   "id": "95989f351693",
+   "title": "AI-enabled attack — Technology and SaaS"
+  },
+  {
+   "key": "AI-enabled attack|any sector|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [],
+   "first": "2026-12-23T09:18:19+00:00",
+   "findings": [
+    "helpnetsecurity:4dcb31e620744499",
+    "aiid:529ae1318ab60d7e"
+   ],
+   "publishers": [
+    "Help Net Security",
+    "AI Incident Database"
+   ],
+   "last": "2026-12-26T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": true,
+   "id": "fabdf3137b1c",
+   "title": "AI-enabled attack — unnamed target"
+  },
+  {
+   "key": "AI-enabled attack|any sector|Australia",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [
+    "Australia"
+   ],
+   "first": "2026-12-26T00:00:00+00:00",
+   "findings": [
+    "aiid:bceac03b73bc51e6"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-26T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "4dd1d90dc992",
+   "title": "AI-enabled attack — Australia"
   },
   {
    "key": "AI-enabled attack|Healthcare|Singapore",
@@ -427,37 +531,6 @@
    "title": "AI-enabled attack — Healthcare, Singapore"
   },
   {
-   "key": "AI-enabled attack|Technology and SaaS|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Technology and SaaS"
-   ],
-   "countries": [],
-   "first": "2026-12-17T14:24:20+00:00",
-   "findings": [
-    "thehackernews:4c187f11e1840e05",
-    "securityaffairs:4fbe5d077feb72e5",
-    "cyberscoop:ae87e201ff622292",
-    "thehackernews:03e08597edede43f",
-    "bleepingcomputer:a975261c6ae60f38",
-    "bleepingcomputer:af18d1c017e4f059"
-   ],
-   "publishers": [
-    "The Hacker News",
-    "Security Affairs",
-    "CyberScoop",
-    "BleepingComputer"
-   ],
-   "last": "2026-12-24T13:02:50+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": true,
-   "id": "95989f351693",
-   "title": "AI-enabled attack — Technology and SaaS"
-  },
-  {
    "key": "AI-enabled attack|Manufacturing|European Union",
    "kinds": [
     "AI-enabled attack"
@@ -481,27 +554,6 @@
    "confirmed": false,
    "id": "e9da9e69d4a3",
    "title": "AI-enabled attack — Manufacturing, European Union"
-  },
-  {
-   "key": "AI-enabled attack|any sector|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [],
-   "countries": [],
-   "first": "2026-12-23T09:18:19+00:00",
-   "findings": [
-    "helpnetsecurity:4dcb31e620744499"
-   ],
-   "publishers": [
-    "Help Net Security"
-   ],
-   "last": "2026-12-23T09:18:19+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "fabdf3137b1c",
-   "title": "AI-enabled attack — unnamed target"
   },
   {
    "key": "AI-enabled attack|Education and research|any country",
@@ -1953,6 +2005,38 @@
    "actors": []
   },
   {
+   "id": "aiid:cf335a1a508d3b9f",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Deepfake voice fraud dupes Swiss businessman into transferring millions",
+   "url": "https://www.biometricupdate.com/202601/deepfake-voice-fraud-dupes-swiss-businessman-into-transferring-millions",
+   "published": "2026-12-27T00:00:00+00:00",
+   "retrieved": "2026-12-27T19:25:24+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "Deepfake",
+    "deepfake"
+   ],
+   "scale": [],
+   "industries": [],
+   "countries": [
+    "Switzerland"
+   ],
+   "country_codes": [
+    "CH"
+   ],
+   "actors": []
+  },
+  {
    "id": "bleepingcomputer:d83bcec0872da022",
    "source": "bleepingcomputer",
    "source_name": "BleepingComputer",
@@ -1979,6 +2063,125 @@
    ],
    "countries": [],
    "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:7884ff89a57c7faa",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Ivanti takes ITSM cloud offline after automated attack using AI tools",
+   "url": "https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/",
+   "published": "2026-12-26T00:00:00+00:00",
+   "retrieved": "2026-12-27T19:25:24+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "using AI tools"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:529ae1318ab60d7e",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Microsoft Details Agentic Attack Costs and Operational Failures",
+   "url": "https://www.unite.ai/microsoft-details-agentic-attack-costs-and-operational-failures/",
+   "published": "2026-12-26T00:00:00+00:00",
+   "retrieved": "2026-12-27T19:25:24+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "Agentic Attack"
+   ],
+   "scale": [
+    "hundreds of"
+   ],
+   "industries": [],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:94a7ff52ee4f23f0",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "published": "2026-12-26T00:00:00+00:00",
+   "retrieved": "2026-12-27T19:25:24+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Healthcare"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:bceac03b73bc51e6",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Coles breach believed to be Australia's first known AI-assisted hack, had wider impact than reported",
+   "url": "https://www.abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394",
+   "published": "2026-12-26T00:00:00+00:00",
+   "retrieved": "2026-12-27T19:25:24+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-assisted",
+    "used artificial intelligence"
+   ],
+   "scale": [],
+   "industries": [],
+   "countries": [
+    "Australia"
+   ],
+   "country_codes": [
+    "AU"
+   ],
    "actors": []
   },
   {
