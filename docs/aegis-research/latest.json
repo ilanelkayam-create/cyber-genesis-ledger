@@ -1,25 +1,27 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-27T07:15:03Z",
+ "generated": "2026-12-27T08:56:53Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 103,
+  "guard": 105,
   "dlp": 13,
-  "pqc": 166,
+  "pqc": 164,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 393,
-  "crypto": 101
+  "supply": 395,
+  "crypto": 100
  },
  "signals": {
   "ai_advisories": [
@@ -9366,6 +9368,185 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-j2c8-v969-8r5c",
+   "source": "ghsa",
+   "title": "Open WebUI: Sibling-Prefix Path Traversal via /cache/{path}",
+   "url": "https://github.com/advisories/GHSA-j2c8-v969-8r5c",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54014",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-v2qm-5wxj-qhj7",
+   "source": "ghsa",
+   "title": "Open WebUI: Stored XSS to Account Takeover via Model Profile Images",
+   "url": "https://github.com/advisories/GHSA-v2qm-5wxj-qhj7",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54013",
+   "cwes": [
+    "CWE-79",
+    "CWE-116",
+    "CWE-693"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-vjqm-6gcc-62cr",
+   "source": "ghsa",
+   "title": "Open WebUI: Forged model meta.knowledge allows cross-user file read and deletion",
+   "url": "https://github.com/advisories/GHSA-vjqm-6gcc-62cr",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54012",
+   "cwes": [
+    "CWE-284",
+    "CWE-285",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-v8qj-hxv7-mgvv",
+   "source": "ghsa",
+   "title": "Open WebUI: Stored XSS in Mermaid Markdown Preview",
+   "url": "https://github.com/advisories/GHSA-v8qj-hxv7-mgvv",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54011",
+   "cwes": [
+    "CWE-79"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-vrhc-3fr6-pc3c",
+   "source": "ghsa",
+   "title": "Open WebUI: Forged chat-file link allows cross-user file read and deletion",
+   "url": "https://github.com/advisories/GHSA-vrhc-3fr6-pc3c",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54010",
+   "cwes": [
+    "CWE-284",
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-wch8-mhj5-9frg",
+   "source": "ghsa",
+   "title": "Open WebUI: Cross-user file disclosure via /api/chat/completions image_url field",
+   "url": "https://github.com/advisories/GHSA-wch8-mhj5-9frg",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54009",
+   "cwes": [
+    "CWE-639"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-226f-f24g-524w",
+   "source": "ghsa",
+   "title": "Open WebUI: Redirect-Bypass SSRF in OAuth `_process_picture_url` (incomplete-fix sibling of CVE-2026-45401)",
+   "url": "https://github.com/advisories/GHSA-226f-f24g-524w",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54008",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-5wmf-76f4-cg47",
+   "source": "ghsa",
+   "title": "mcp-remote OAuth authorization-server metadata allows blind SSRF",
+   "url": "https://github.com/advisories/GHSA-5wmf-76f4-cg47",
+   "published": "2026-09-24",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-51995",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "mcp-remote"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
+  {
+   "id": "ghsa:GHSA-4gh6-j99c-x6g2",
+   "source": "ghsa",
+   "title": "mcp-remote: SSE bearer-token origin binding claim requires validity review",
+   "url": "https://github.com/advisories/GHSA-4gh6-j99c-x6g2",
+   "published": "2026-09-24",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-52001",
+   "cwes": [
+    "CWE-200"
+   ],
+   "packages": [
+    "mcp-remote"
+   ],
+   "first_seen": "2026-12-27T08:56:53Z"
+  },
   {
    "id": "ghsa:GHSA-237m-2qxv-ww7c",
    "source": "ghsa",
@@ -21724,166 +21905,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3420",
-   "source": "eprint",
-   "title": "When Can Bitcoin Be Broken? Hardware Requirements for Shor’s Algorithm on secp256k1",
-   "url": "https://eprint.iacr.org/2026/3420",
-   "published": "Wed, 16 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3419",
-   "source": "eprint",
-   "title": "An Easy-to-Analyse Key Schedule for Rijndael-256-256",
-   "url": "https://eprint.iacr.org/2026/3419",
-   "published": "Wed, 16 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-q5f3-5gj6-hmj7",
-   "source": "ghsa",
-   "title": "MLflow: DSPy non-pkl model loading bypasses the pickle deserialization control",
-   "url": "https://github.com/advisories/GHSA-q5f3-5gj6-hmj7",
-   "published": "2026-09-23",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-96775",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "mlflow"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-9rpj-v7hf-vv2w",
-   "source": "ghsa",
-   "title": "Open WebUI: Authenticated users can target arbitrary configured Ollama backends via unguarded url_idx path parameter",
-   "url": "https://github.com/advisories/GHSA-9rpj-v7hf-vv2w",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54021",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-p5cp-r7rg-qpxc",
-   "source": "ghsa",
-   "title": "Open WebUI: RAG ACL Bypass in Milvus Multitenancy Mode",
-   "url": "https://github.com/advisories/GHSA-p5cp-r7rg-qpxc",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54019",
-   "cwes": [
-    "CWE-862",
-    "CWE-943"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-jrfp-m64g-pcwv",
-   "source": "ghsa",
-   "title": "Open WebUI: SSRF Protection Bypass in Playwright Web Loader via HTTP Redirects",
-   "url": "https://github.com/advisories/GHSA-jrfp-m64g-pcwv",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54018",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-r2wg-2mcr-66rv",
-   "source": "ghsa",
-   "title": "Open WebUI: Path traversal / SSRF in terminal server proxy via encoded path traversal",
-   "url": "https://github.com/advisories/GHSA-r2wg-2mcr-66rv",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-54017",
-   "cwes": [
-    "CWE-22",
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-cx9v-4qj2-jrw6",
-   "source": "ghsa",
-   "title": "Open WebUI BOLA: `search_knowledge_files` Allows Unauthorized Knowledge Base File Enumeration",
-   "url": "https://github.com/advisories/GHSA-cx9v-4qj2-jrw6",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54016",
-   "cwes": [
-    "CWE-639",
-    "CWE-862"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
-  },
-  {
-   "id": "ghsa:GHSA-4r4w-2wgp-w7cj",
-   "source": "ghsa",
-   "title": "Open WebUI Prompt history IDOR: unbound history_id allows cross-prompt read and deletion",
-   "url": "https://github.com/advisories/GHSA-4r4w-2wgp-w7cj",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54015",
-   "cwes": [
-    "CWE-284",
-    "CWE-639"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-21T22:53:38Z"
   }
  ],
  "licences": {
@@ -21896,5 +21917,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "90bfb9670ae5cc38f37249506b3e8e6f5abe3a614e88d942fdb1f5788cd9951d"
+ "digest": "e68382c9b91d5c0d497f51c0820db226af36eafe1f84df621025a07ed4a33b1d"
 }
