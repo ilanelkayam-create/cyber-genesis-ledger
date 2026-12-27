@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-27T01:19:35Z",
+ "generated": "2026-12-27T03:00:23Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -9,24 +9,16 @@
   "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3640",
-  "eprint:2026/3637",
-  "eprint:2026/3635",
-  "eprint:2026/3634",
-  "eprint:2026/3627",
-  "eprint:2026/3625",
-  "eprint:2026/3624"
- ],
- "new_count": 7,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 105,
+  "guard": 98,
   "dlp": 13,
-  "pqc": 170,
+  "pqc": 171,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 389,
+  "supply": 388,
   "crypto": 102
  },
  "signals": {
@@ -9374,6 +9366,286 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-cqr2-h44g-v75v",
+   "source": "ghsa",
+   "title": "n8n: Cross-Tenant Project-Member PII Disclosure via Missing Per-Project Scope Check on Role Assignment Endpoints",
+   "url": "https://github.com/advisories/GHSA-cqr2-h44g-v75v",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86085",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-pq6c-vh67-xpm3",
+   "source": "ghsa",
+   "title": "n8n: Log Streaming Event Destinations Decrypt Generic-Auth Credentials Without Ownership Check",
+   "url": "https://github.com/advisories/GHSA-pq6c-vh67-xpm3",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86993",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-pf83-w3f9-8m37",
+   "source": "ghsa",
+   "title": "n8n: Disabled OIDC SSO Endpoints Remain Active and Issue Valid Sessions",
+   "url": "https://github.com/advisories/GHSA-pf83-w3f9-8m37",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86084",
+   "cwes": [
+    "CWE-288"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-5m98-cgcr-xx3q",
+   "source": "ghsa",
+   "title": "n8n: GitHub Trigger 422 Reuse Path Skips Webhook Secret Storage, Causing Signature Verification to Fail-Open",
+   "url": "https://github.com/advisories/GHSA-5m98-cgcr-xx3q",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86080",
+   "cwes": [
+    "CWE-347"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-f2cp-m7mv-8jpv",
+   "source": "ghsa",
+   "title": "n8n: Path Injection in Elasticsearch and ElasticSecurity Nodes via Unencoded Identifiers",
+   "url": "https://github.com/advisories/GHSA-f2cp-m7mv-8jpv",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86079",
+   "cwes": [
+    "CWE-22"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-679f-58pq-4v2c",
+   "source": "ghsa",
+   "title": "n8n: Prototype Pollution via Workflow Structure Summary Can Lead to Denial of Service",
+   "url": "https://github.com/advisories/GHSA-679f-58pq-4v2c",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86078",
+   "cwes": [
+    "CWE-1321"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-65xw-2v52-jhxc",
+   "source": "ghsa",
+   "title": "n8n: Cross-User Active Workflow ID and Lifecycle Event Disclosure via Missing userId Filter",
+   "url": "https://github.com/advisories/GHSA-65xw-2v52-jhxc",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86994",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-6xcw-7xm6-48c6",
+   "source": "ghsa",
+   "title": "n8n: Expression Sandbox Escape via Shared Builtin Tampering and Code-Printer Injection Leads to Code Execution",
+   "url": "https://github.com/advisories/GHSA-6xcw-7xm6-48c6",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-86083",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-35jj-42hp-8gmq",
+   "source": "ghsa",
+   "title": "n8n: Anonymous Approval-Gate Bypass via Reused resumeToken over the Chat WebSocket",
+   "url": "https://github.com/advisories/GHSA-35jj-42hp-8gmq",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-86077",
+   "cwes": [
+    "CWE-862"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-34ff-336r-5q23",
+   "source": "ghsa",
+   "title": "n8n: Domain-Restriction Bypass via Unguarded Model-Search Endpoint in OpenAI Chat Model Node",
+   "url": "https://github.com/advisories/GHSA-34ff-336r-5q23",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-86082",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-j535-v25q-vx3q",
+   "source": "ghsa",
+   "title": "n8n: Regular Expression Denial of Service in the Default Blocked-File-Pattern Match via a Git Node Clone Path",
+   "url": "https://github.com/advisories/GHSA-j535-v25q-vx3q",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-86081",
+   "cwes": [
+    "CWE-1333"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-hh89-3r9w-qj3j",
+   "source": "ghsa",
+   "title": "n8n: Unauthenticated Persistent Storage Exhaustion via OAuth Dynamic Client Registration Endpoint",
+   "url": "https://github.com/advisories/GHSA-hh89-3r9w-qj3j",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-86075",
+   "cwes": [
+    "CWE-770"
+   ],
+   "packages": [
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "ghsa:GHSA-hw8v-xxg5-vvvx",
+   "source": "ghsa",
+   "title": "n8n: Expression Sandbox Escape via Class-Field Sanitizer Rebinding Can Lead to Code Execution",
+   "url": "https://github.com/advisories/GHSA-hw8v-xxg5-vvvx",
+   "published": "2026-09-10",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-86076",
+   "cwes": [
+    "CWE-94"
+   ],
+   "packages": [
+    "n8n",
+    "n8n",
+    "n8n"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
+  {
+   "id": "eprint:2026/1340",
+   "source": "eprint",
+   "title": "Generalized Batched Decomposition Key-Switching for CKKS",
+   "url": "https://eprint.iacr.org/2026/1340",
+   "published": "Mon, 29 Jun 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-27T03:00:23Z"
+  },
   {
    "id": "ghsa:GHSA-7hgx-277f-7vmg",
    "source": "ghsa",
@@ -21554,299 +21826,6 @@
     "smolagents"
    ],
    "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-5xjx-9qx6-jcrv",
-   "source": "ghsa",
-   "title": "Claude Code: TOCTOU Race in Edit Tool Allows File Writes Outside the Workspace",
-   "url": "https://github.com/advisories/GHSA-5xjx-9qx6-jcrv",
-   "published": "2026-11-09",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-88968",
-   "cwes": [
-    "CWE-59",
-    "CWE-367"
-   ],
-   "packages": [
-    "@anthropic-ai/claude-code"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-f897-62hf-6gxq",
-   "source": "ghsa",
-   "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
-   "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
-   "published": "2026-10-27",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": null,
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk",
-    "@modelcontextprotocol/server",
-    "@modelcontextprotocol/node",
-    "@modelcontextprotocol/hono"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-46jr-4wx8-v453",
-   "source": "ghsa",
-   "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
-   "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
-   "published": "2026-10-20",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-111768",
-   "cwes": [
-    "CWE-770"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk",
-    "@modelcontextprotocol/server"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-rvq5-wwqv-78pq",
-   "source": "ghsa",
-   "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
-   "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq",
-   "published": "2026-10-20",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-111771",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk",
-    "@modelcontextprotocol/server",
-    "@modelcontextprotocol/express",
-    "@modelcontextprotocol/server-legacy"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-22jm-h49p-29qw",
-   "source": "ghsa",
-   "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
-   "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw",
-   "published": "2026-10-20",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-111767",
-   "cwes": [
-    "CWE-639",
-    "CWE-862"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-6prh-2h8m-c8cw",
-   "source": "ghsa",
-   "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
-   "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw",
-   "published": "2026-10-20",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-111769",
-   "cwes": [
-    "CWE-200"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk",
-    "@modelcontextprotocol/client"
-   ],
-   "first_seen": "2026-12-21T16:59:48Z"
-  },
-  {
-   "id": "ghsa:GHSA-pq7j-f95f-qfcv",
-   "source": "ghsa",
-   "title": "Claude Code: Plugin Hash Pin Bypass Allows Bypass of Hash Pinning",
-   "url": "https://github.com/advisories/GHSA-pq7j-f95f-qfcv",
-   "published": "2026-10-15",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-86063",
-   "cwes": [
-    "CWE-494",
-    "CWE-829"
-   ],
-   "packages": [
-    "@anthropic-ai/claude-code"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-w7x8-q2gp-5cgg",
-   "source": "ghsa",
-   "title": "Flowise Prompt Injection to RCE and SSRF via CSV/Airtable Agent Python Validator Bypass",
-   "url": "https://github.com/advisories/GHSA-w7x8-q2gp-5cgg",
-   "published": "2026-10-07",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-73487",
-   "cwes": [
-    "CWE-94"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-9gvv-qjj3-2p6g",
-   "source": "ghsa",
-   "title": "Flowise NodeVM sandbox escape via puppeteer allowlist - authenticated RCE and arbitrary file read via Chromium",
-   "url": "https://github.com/advisories/GHSA-9gvv-qjj3-2p6g",
-   "published": "2026-10-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": "CVE-2026-73483",
-   "cwes": [
-    "CWE-78"
-   ],
-   "packages": [
-    "flowise",
-    "flowise-components"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-6qxp-vccf-f47h",
-   "source": "ghsa",
-   "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
-   "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
-   "published": "2026-10-06",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-104850",
-   "cwes": [
-    "CWE-345",
-    "CWE-522"
-   ],
-   "packages": [
-    "@modelcontextprotocol/sdk",
-    "@modelcontextprotocol/client"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-mgrx-3hqw-485h",
-   "source": "ghsa",
-   "title": "Duplicate Advisory: INVITED users auto-promoted via SSO email match (invite-token bypass)",
-   "url": "https://github.com/advisories/GHSA-mgrx-3hqw-485h",
-   "published": "2026-09-26",
-   "engines": [
-    "supply"
-   ],
-   "severity": "critical",
-   "cve": null,
-   "cwes": [
-    "CWE-287"
-   ],
-   "packages": [
-    "flowise"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-cw9w-vv67-hf73",
-   "source": "ghsa",
-   "title": "n8n: Per-Resource OAuth Consent Bypass via Unbound Refresh Token Resource Substitution",
-   "url": "https://github.com/advisories/GHSA-cw9w-vv67-hf73",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86073",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-q5wm-mgqx-fv2f",
-   "source": "ghsa",
-   "title": "n8n: Instance AI Credential Setup Accepts Unvalidated Probe URL from Fetched Content",
-   "url": "https://github.com/advisories/GHSA-q5wm-mgqx-fv2f",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86074",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
-  },
-  {
-   "id": "ghsa:GHSA-qgpw-8g46-w95v",
-   "source": "ghsa",
-   "title": "n8n: Git Node branch.<name>.remote Config Key Bypasses Sandbox Path Restriction, Enabling Local Git Repository Read",
-   "url": "https://github.com/advisories/GHSA-qgpw-8g46-w95v",
-   "published": "2026-09-10",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-86995",
-   "cwes": [
-    "CWE-22",
-    "CWE-73"
-   ],
-   "packages": [
-    "n8n",
-    "n8n",
-    "n8n"
-   ],
-   "first_seen": "2026-12-21T15:04:54Z"
   }
  ],
  "licences": {
@@ -21859,5 +21838,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "9cfa921560d631e9ccbd4fc9470c5d9f129d6f2bf8f90dbe97451afb18f1c4a4"
+ "digest": "553d2e303c3ca98abccffea859ddb833fd952576a65e174b9db414d7a8122732"
 }
