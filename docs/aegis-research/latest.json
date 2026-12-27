@@ -1,6 +1,6 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-27T10:49:11Z",
+ "generated": "2026-12-27T16:50:53Z",
  "polled": [
   "arxiv",
   "ghsa",
@@ -10,7 +10,7 @@
  ],
  "errors": [],
  "new": [
-  "eprint:2026/1460"
+  "eprint:2026/3416"
  ],
  "new_count": 1,
  "by_engine": {
@@ -9368,6 +9368,17 @@
   ]
  },
  "items": [
+  {
+   "id": "eprint:2026/3416",
+   "source": "eprint",
+   "title": "Communication Limits and Privacy Guarantees for Secure Aggregation with Independent Pairwise Keys",
+   "url": "https://eprint.iacr.org/2026/3416",
+   "published": "Wed, 16 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-27T16:50:53Z"
+  },
   {
    "id": "ghsa:GHSA-q5f3-5gj6-hmj7",
    "source": "ghsa",
@@ -21953,17 +21964,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3442",
-   "source": "eprint",
-   "title": "Public-Key Somewhat Homomorphic Encryption from (Ring-)LPN and Linear Homomorphism",
-   "url": "https://eprint.iacr.org/2026/3442",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
   }
  ],
  "licences": {
@@ -21976,5 +21976,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "73bead4268de025cebfe5805e42c70b2e7aa43851c98e6c8cffadb9cf098dc05"
+ "digest": "7e229e526f689bbd83392a0124dafd172f656cc82606fea290ad42594e2b37bf"
 }
