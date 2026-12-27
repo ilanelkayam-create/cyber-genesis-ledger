@@ -1,27 +1,27 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-27T08:56:53Z",
+ "generated": "2026-12-27T10:49:11Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/1460"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 105,
   "dlp": 13,
-  "pqc": 164,
+  "pqc": 157,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 395,
-  "crypto": 100
+  "supply": 402,
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9368,6 +9368,154 @@
   ]
  },
  "items": [
+  {
+   "id": "ghsa:GHSA-q5f3-5gj6-hmj7",
+   "source": "ghsa",
+   "title": "MLflow: DSPy non-pkl model loading bypasses the pickle deserialization control",
+   "url": "https://github.com/advisories/GHSA-q5f3-5gj6-hmj7",
+   "published": "2026-09-23",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-96775",
+   "cwes": [
+    "CWE-502"
+   ],
+   "packages": [
+    "mlflow"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-9rpj-v7hf-vv2w",
+   "source": "ghsa",
+   "title": "Open WebUI: Authenticated users can target arbitrary configured Ollama backends via unguarded url_idx path parameter",
+   "url": "https://github.com/advisories/GHSA-9rpj-v7hf-vv2w",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54021",
+   "cwes": [
+    "CWE-863"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-p5cp-r7rg-qpxc",
+   "source": "ghsa",
+   "title": "Open WebUI: RAG ACL Bypass in Milvus Multitenancy Mode",
+   "url": "https://github.com/advisories/GHSA-p5cp-r7rg-qpxc",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54019",
+   "cwes": [
+    "CWE-862",
+    "CWE-943"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-jrfp-m64g-pcwv",
+   "source": "ghsa",
+   "title": "Open WebUI: SSRF Protection Bypass in Playwright Web Loader via HTTP Redirects",
+   "url": "https://github.com/advisories/GHSA-jrfp-m64g-pcwv",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54018",
+   "cwes": [
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-r2wg-2mcr-66rv",
+   "source": "ghsa",
+   "title": "Open WebUI: Path traversal / SSRF in terminal server proxy via encoded path traversal",
+   "url": "https://github.com/advisories/GHSA-r2wg-2mcr-66rv",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "high",
+   "cve": "CVE-2026-54017",
+   "cwes": [
+    "CWE-22",
+    "CWE-918"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-cx9v-4qj2-jrw6",
+   "source": "ghsa",
+   "title": "Open WebUI BOLA: `search_knowledge_files` Allows Unauthorized Knowledge Base File Enumeration",
+   "url": "https://github.com/advisories/GHSA-cx9v-4qj2-jrw6",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54016",
+   "cwes": [
+    "CWE-639",
+    "CWE-862"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "ghsa:GHSA-4r4w-2wgp-w7cj",
+   "source": "ghsa",
+   "title": "Open WebUI Prompt history IDOR: unbound history_id allows cross-prompt read and deletion",
+   "url": "https://github.com/advisories/GHSA-4r4w-2wgp-w7cj",
+   "published": "2026-06-17",
+   "engines": [
+    "supply"
+   ],
+   "severity": "medium",
+   "cve": "CVE-2026-54015",
+   "cwes": [
+    "CWE-284",
+    "CWE-639"
+   ],
+   "packages": [
+    "open-webui"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
+  {
+   "id": "eprint:2026/1460",
+   "source": "eprint",
+   "title": "Structural and Practical Cryptanalysis of GRAFHEN",
+   "url": "https://eprint.iacr.org/2026/1460",
+   "published": "Fri, 17 Jul 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2026-12-27T10:49:11Z"
+  },
   {
    "id": "ghsa:GHSA-j2c8-v969-8r5c",
    "source": "ghsa",
@@ -21816,95 +21964,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3440",
-   "source": "eprint",
-   "title": "Evaluating the Impact of Secret-Key Sparsity on LWE Key-Recovery Attacks at Kyber's Dimensions",
-   "url": "https://eprint.iacr.org/2026/3440",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3438",
-   "source": "eprint",
-   "title": "Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots",
-   "url": "https://eprint.iacr.org/2026/3438",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3433",
-   "source": "eprint",
-   "title": "Succinct Lattice-Based Polynomial Commitments with Straight-Line Extractability",
-   "url": "https://eprint.iacr.org/2026/3433",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3432",
-   "source": "eprint",
-   "title": "What About the Proxy? Malicious Proxies in PRE and Beyond",
-   "url": "https://eprint.iacr.org/2026/3432",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3431",
-   "source": "eprint",
-   "title": "Importable Anonymity: Broadcast Group-Uniform Credentials for Post-Quantum EUDIW",
-   "url": "https://eprint.iacr.org/2026/3431",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3428",
-   "source": "eprint",
-   "title": "Beyond Lattices on Embedded Devices: Faster HQC Multiplication on the ARM Cortex-M4",
-   "url": "https://eprint.iacr.org/2026/3428",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3423",
-   "source": "eprint",
-   "title": "Finite-Sample Lower Confidence Bounds on HQC Decryption Failure Rates via Multilevel Splitting",
-   "url": "https://eprint.iacr.org/2026/3423",
-   "published": "Thu, 17 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3421",
-   "source": "eprint",
-   "title": "Higher Moments and the Reconstruction of Hidden Integer Lattices",
-   "url": "https://eprint.iacr.org/2026/3421",
-   "published": "Wed, 16 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
   }
  ],
  "licences": {
@@ -21917,5 +21976,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "e68382c9b91d5c0d497f51c0820db226af36eafe1f84df621025a07ed4a33b1d"
+ "digest": "73bead4268de025cebfe5805e42c70b2e7aa43851c98e6c8cffadb9cf098dc05"
 }
