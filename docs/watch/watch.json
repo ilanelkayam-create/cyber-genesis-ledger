@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-29T09:24:49+00:00",
+ "checked_at": "2026-12-29T17:29:11+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -11,7 +11,6 @@
    "cccs-ca",
    "aiid",
    "mitre-atlas",
-   "gdelt",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -43,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -57,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -71,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 20 items",
    "errors": 0
   },
@@ -85,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -99,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -113,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -141,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -155,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -169,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -183,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -197,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -212,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-24T05:17:16+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -225,9 +224,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -239,9 +238,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -253,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -267,17 +266,17 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-29T09:24:49+00:00",
-   "last_attempt": "2026-12-29T09:24:49+00:00",
+   "last_ok": "2026-12-29T17:29:11+00:00",
+   "last_attempt": "2026-12-29T17:29:11+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 29,
+  "alerts": 27,
   "confirmed_alerts": 3,
   "watch": 35,
-  "findings": 86
+  "findings": 84
  },
  "events": [
   {
@@ -1806,56 +1805,6 @@
    "confirmed": false,
    "id": "2cd5cf6c43cc",
    "title": "AI-enabled attack — unnamed target"
-  },
-  {
-   "key": "AI-enabled attack|Government and public sector|United States",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [
-    "United States"
-   ],
-   "first": "2026-11-29T14:50:46+00:00",
-   "findings": [
-    "securityaffairs:6534b2237d3c7790"
-   ],
-   "publishers": [
-    "Security Affairs"
-   ],
-   "last": "2026-11-29T14:50:46+00:00",
-   "level": "alert",
-   "official": false,
-   "confirmed": false,
-   "id": "0995cf919ec2",
-   "title": "AI-enabled attack — Government and public sector, United States"
-  },
-  {
-   "key": "AI-enabled attack|Government and public sector|Australia",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [
-    "Australia"
-   ],
-   "first": "2026-11-29T13:33:48+00:00",
-   "findings": [
-    "securityaffairs:15940bc4214f6b9f"
-   ],
-   "publishers": [
-    "Security Affairs"
-   ],
-   "last": "2026-11-29T13:33:48+00:00",
-   "level": "alert",
-   "official": false,
-   "confirmed": false,
-   "id": "31904893f1d7",
-   "title": "AI-enabled attack — Government and public sector, Australia"
   }
  ],
  "findings": [
@@ -4751,94 +4700,6 @@
    "industries": [],
    "countries": [],
    "country_codes": [],
-   "actors": []
-  },
-  {
-   "id": "securityaffairs:6534b2237d3c7790",
-   "source": "securityaffairs",
-   "source_name": "Security Affairs",
-   "tier": "news",
-   "publisher": "Security Affairs",
-   "publisher_country": null,
-   "language": null,
-   "title": "SECURITY AFFAIRS MALWARE NEWSLETTER ROUND 124",
-   "url": "https://securityaffairs.com/204244/malware/security-affairs-malware-newsletter-round-124.html",
-   "published": "2026-11-29T14:50:46+00:00",
-   "retrieved": "2026-11-30T15:41:28+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "alert",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-Powered"
-   ],
-   "scale": [
-    "Large-Scale",
-    "Supply Chain Attack"
-   ],
-   "industries": [
-    "Government and public sector",
-    "Technology and SaaS"
-   ],
-   "countries": [
-    "United States"
-   ],
-   "country_codes": [
-    "US"
-   ],
-   "actors": []
-  },
-  {
-   "id": "securityaffairs:15940bc4214f6b9f",
-   "source": "securityaffairs",
-   "source_name": "Security Affairs",
-   "tier": "news",
-   "publisher": "Security Affairs",
-   "publisher_country": null,
-   "language": null,
-   "title": "Security Affairs newsletter Round 606 by Pierluigi Paganini – INTERNATIONAL EDITION",
-   "url": "https://securityaffairs.com/204231/security/security-affairs-newsletter-round-606-by-pierluigi-paganini-international-edition.html",
-   "published": "2026-11-29T13:33:48+00:00",
-   "retrieved": "2026-11-30T15:41:28+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "alert",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-Assisted"
-   ],
-   "scale": [
-    "$1 Million",
-    "22 Organizations",
-    "Massive",
-    "Nationwide"
-   ],
-   "industries": [
-    "Government and public sector",
-    "Manufacturing",
-    "Technology and SaaS",
-    "Transport and logistics"
-   ],
-   "countries": [
-    "Australia",
-    "European Union",
-    "Italy",
-    "Russia",
-    "Spain",
-    "Switzerland"
-   ],
-   "country_codes": [
-    "AU",
-    "EU",
-    "IT",
-    "RU",
-    "ES",
-    "CH"
-   ],
    "actors": []
   }
  ],
