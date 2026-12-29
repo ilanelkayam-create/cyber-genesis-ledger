@@ -1,30 +1,52 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-29T01:07:49Z",
+ "generated": "2026-12-29T08:23:34Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
- "errors": [
-  "arxiv-guard: HTTP 429",
-  "arxiv-pqc: HTTP 429"
+ "errors": [],
+ "new": [
+  "arxiv:2612.45073",
+  "arxiv:2612.44514",
+  "arxiv:2612.44404",
+  "arxiv:2612.44375",
+  "arxiv:2612.44367",
+  "arxiv:2612.44038",
+  "arxiv:2612.43636",
+  "arxiv:2612.43617",
+  "arxiv:2612.43355",
+  "arxiv:2612.43034",
+  "arxiv:2612.42606",
+  "arxiv:2612.41825",
+  "arxiv:2612.41719",
+  "arxiv:2612.41462",
+  "arxiv:2612.44897",
+  "arxiv:2612.44298",
+  "arxiv:2612.42945",
+  "arxiv:2612.41766",
+  "arxiv:2612.41458",
+  "arxiv:2612.41698",
+  "arxiv:2612.40385",
+  "arxiv:2612.41528",
+  "arxiv:2612.44823",
+  "arxiv:2612.42349",
+  "arxiv:2612.43375",
+  "arxiv:2611.35851"
  ],
- "new": [],
- "new_count": 0,
+ "new_count": 26,
  "by_engine": {
-  "guard": 106,
+  "guard": 120,
   "dlp": 13,
-  "pqc": 156,
-  "mail": 42,
-  "deepfake": 49,
-  "detect": 54,
-  "supply": 403,
-  "crypto": 98
+  "pqc": 154,
+  "mail": 43,
+  "deepfake": 51,
+  "detect": 56,
+  "supply": 386,
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9372,6 +9394,321 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.45073",
+   "source": "arxiv",
+   "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+   "url": "https://arxiv.org/abs/2612.45073v1",
+   "published": "2026-12-28",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44514",
+   "source": "arxiv",
+   "title": "Forged Proprioception: Measurement-Forgery Prompt Injection in Vision-Language-Action Policies",
+   "url": "https://arxiv.org/abs/2612.44514v1",
+   "published": "2026-12-28",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44404",
+   "source": "arxiv",
+   "title": "Do Language Models Reassess Safety When the Task Changes?",
+   "url": "https://arxiv.org/abs/2612.44404v1",
+   "published": "2026-12-28",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44375",
+   "source": "arxiv",
+   "title": "Grant Once, Revoke Everywhere: Cross-Application AI Agent Authorization via On-Chain Credentials",
+   "url": "https://arxiv.org/abs/2612.44375v1",
+   "published": "2026-12-28",
+   "engines": [
+    "crypto",
+    "guard"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44367",
+   "source": "arxiv",
+   "title": "Agentic AI in System-on-Chip Design and Verification: A Survey",
+   "url": "https://arxiv.org/abs/2612.44367v1",
+   "published": "2026-12-28",
+   "engines": [
+    "detect",
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44038",
+   "source": "arxiv",
+   "title": "Evolutionary Red Teaming of Open-Weight Chat Models: Effects of the Judge, Query Budget, Prompt Format and Repeated Sampling",
+   "url": "https://arxiv.org/abs/2612.44038v1",
+   "published": "2026-12-27",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.43636",
+   "source": "arxiv",
+   "title": "CalIF: Semantic Steering for Prompt Injection Security with Probabilistic Guarantees",
+   "url": "https://arxiv.org/abs/2612.43636v1",
+   "published": "2026-12-27",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.43617",
+   "source": "arxiv",
+   "title": "The Cost of Per-Group Thresholds for Prompt-Injection Detectors When the Attacker Chooses the Group",
+   "url": "https://arxiv.org/abs/2612.43617v1",
+   "published": "2026-12-27",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.43355",
+   "source": "arxiv",
+   "title": "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs",
+   "url": "https://arxiv.org/abs/2612.43355v1",
+   "published": "2026-12-27",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.43034",
+   "source": "arxiv",
+   "title": "Evaluating the Robustness of MCP Vulnerability Patches Against Tool-Poisoning Attacks",
+   "url": "https://arxiv.org/abs/2612.43034v1",
+   "published": "2026-12-26",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.42606",
+   "source": "arxiv",
+   "title": "SGuard: A Semantic Firewall for LLM Agents at the Network Gateway",
+   "url": "https://arxiv.org/abs/2612.42606v1",
+   "published": "2026-12-26",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41825",
+   "source": "arxiv",
+   "title": "Atomic Bilateral Flow Contracts and Offline-Attenuatable Capabilities for Cross-Domain Agent Workflows",
+   "url": "https://arxiv.org/abs/2612.41825v1",
+   "published": "2026-12-25",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41719",
+   "source": "arxiv",
+   "title": "Did My Injection Work? The Execution-Feedback Gap in Black-Box Indirect Prompt Injection",
+   "url": "https://arxiv.org/abs/2612.41719v1",
+   "published": "2026-12-25",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41462",
+   "source": "arxiv",
+   "title": "Say More (or Less): Balancing Utility and Security in Dual LLM Prompt Injection Defenses",
+   "url": "https://arxiv.org/abs/2612.41462v1",
+   "published": "2026-12-24",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44897",
+   "source": "arxiv",
+   "title": "The $L$-function as a one-way function: arithmetic and quantum approaches",
+   "url": "https://arxiv.org/abs/2612.44897v1",
+   "published": "2026-12-28",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44298",
+   "source": "arxiv",
+   "title": "A Note on One-Shot Signatures",
+   "url": "https://arxiv.org/abs/2612.44298v1",
+   "published": "2026-12-28",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.42945",
+   "source": "arxiv",
+   "title": "Beyond Hybrid TLS: Fail-Closed Post-Quantum Tunnels to Web Sites from an Unmodified Browser",
+   "url": "https://arxiv.org/abs/2612.42945v1",
+   "published": "2026-12-26",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41766",
+   "source": "arxiv",
+   "title": "Reconfigurable Keccak Implementation in 65nm for Post-Quantum Applications",
+   "url": "https://arxiv.org/abs/2612.41766v1",
+   "published": "2026-12-25",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41458",
+   "source": "arxiv",
+   "title": "Unconditionally Secure Authentication for AI Emergency Shutdown Commands",
+   "url": "https://arxiv.org/abs/2612.41458v1",
+   "published": "2026-12-23",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41698",
+   "source": "arxiv",
+   "title": "Lightweight Audio Deepfake Detection with Robust Cross-Dataset Generalization",
+   "url": "https://arxiv.org/abs/2612.41698v1",
+   "published": "2026-12-25",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.40385",
+   "source": "arxiv",
+   "title": "From Zero-Shot to Fine-Tuned: Speech-in-Noise Intelligibility Benefits Across Open-Source Voice-Cloning Systems",
+   "url": "https://arxiv.org/abs/2612.40385v1",
+   "published": "2026-12-24",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.41528",
+   "source": "arxiv",
+   "title": "Insights into AI-Generated Phishing Emails: Quality, Manipulation, and Evasion Strength",
+   "url": "https://arxiv.org/abs/2612.41528v1",
+   "published": "2026-12-23",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.44823",
+   "source": "arxiv",
+   "title": "TinyCAN-LLM: A Lightweight Language Model Framework for CAN Bus Intrusion Detection in Internet of Vehicles",
+   "url": "https://arxiv.org/abs/2612.44823v1",
+   "published": "2026-12-28",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.42349",
+   "source": "arxiv",
+   "title": "LLM-Based High-Precision Detection of Vulnerable Method APIs in Third-Party Libraries",
+   "url": "https://arxiv.org/abs/2612.42349v1",
+   "published": "2026-12-25",
+   "engines": [
+    "supply"
+   ],
+   "query": "supply",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2612.43375",
+   "source": "arxiv",
+   "title": "Inside Job: Stake Concentration and Validator-Associated Extraction on Solana",
+   "url": "https://arxiv.org/abs/2612.43375v1",
+   "published": "2026-12-27",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
+   "id": "arxiv:2611.35851",
+   "source": "arxiv",
+   "title": "Slow Cleanup, Fast Extraction: Persistent Permissions and Fund Activity during Recovery from Ethereum Authorization Incidents",
+   "url": "https://arxiv.org/abs/2611.35851v2",
+   "published": "2026-11-26",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2026-12-29T08:23:34Z"
+  },
+  {
    "id": "kev:CVE-2026-144435",
    "source": "kev",
    "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
@@ -13433,8 +13770,8 @@
   {
    "id": "arxiv:2612.40408",
    "source": "arxiv",
-   "title": "An Empirical Study of Blockchain Application Attacks",
-   "url": "https://arxiv.org/abs/2612.40408v1",
+   "title": "Demystifying Blockchain Application Attacks",
+   "url": "https://arxiv.org/abs/2612.40408v2",
    "published": "2026-12-24",
    "engines": [
     "crypto",
@@ -13490,7 +13827,7 @@
    "id": "arxiv:2612.40649",
    "source": "arxiv",
    "title": "QSPrompt: Quotient-Spectral Soft Prompt for Jailbreak Defense in Vision-Language Models",
-   "url": "https://arxiv.org/abs/2612.40649v1",
+   "url": "https://arxiv.org/abs/2612.40649v2",
    "published": "2026-12-24",
    "engines": [
     "guard",
@@ -17037,7 +17374,7 @@
    "id": "arxiv:2612.01254",
    "source": "arxiv",
    "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
-   "url": "https://arxiv.org/abs/2612.01254v2",
+   "url": "https://arxiv.org/abs/2612.01254v3",
    "published": "2026-12-01",
    "engines": [
     "mail"
@@ -19347,7 +19684,7 @@
    "id": "arxiv:2612.33042",
    "source": "arxiv",
    "title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
-   "url": "https://arxiv.org/abs/2612.33042v1",
+   "url": "https://arxiv.org/abs/2612.33042v2",
    "published": "2026-12-20",
    "engines": [
     "pqc"
@@ -21522,454 +21859,6 @@
     "open-webui"
    ],
    "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "eprint:2026/3469",
-   "source": "eprint",
-   "title": "Compact Adaptively-Secure Two-Round Lattice-based Threshold Signatures",
-   "url": "https://eprint.iacr.org/2026/3469",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "eprint:2026/3463",
-   "source": "eprint",
-   "title": "Constructing Extractable Polynomial Commitments with Sublinear Opening Time",
-   "url": "https://eprint.iacr.org/2026/3463",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "eprint:2026/3459",
-   "source": "eprint",
-   "title": "Logarithmic-Query Information-Theoretic PIR and Short-Key Full-Threshold Distributed Point Functions from PRGs",
-   "url": "https://eprint.iacr.org/2026/3459",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "eprint:2026/3457",
-   "source": "eprint",
-   "title": "Reusable-Input Two-Round MPC with Input-Succinct Communication from LWE",
-   "url": "https://eprint.iacr.org/2026/3457",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "eprint:2026/3456",
-   "source": "eprint",
-   "title": "Improved Statistically Private Re-Randomization over Cyclotomic Rings with an Application to ZK-SNARGs",
-   "url": "https://eprint.iacr.org/2026/3456",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T03:04:02Z"
-  },
-  {
-   "id": "ghsa:GHSA-28fh-3wp4-rx6v",
-   "source": "ghsa",
-   "title": "MLflow has authorization bypass through writable mlflow.artifactLocation trace tag",
-   "url": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
-   "published": "2026-12-11",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-150441",
-   "cwes": [
-    "CWE-639"
-   ],
-   "packages": [
-    "mlflow-skinny",
-    "mlflow"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-p9cj-vqc4-6qf6",
-   "source": "ghsa",
-   "title": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
-   "url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
-   "published": "2026-12-06",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-145808",
-   "cwes": [
-    "CWE-863"
-   ],
-   "packages": [
-    "transformers"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-4cx6-qfwr-9vfq",
-   "source": "ghsa",
-   "title": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
-   "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
-   "published": "2026-11-23",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-134825",
-   "cwes": [
-    "CWE-290"
-   ],
-   "packages": [
-    "gradio"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-mvx4-532p-xfm9",
-   "source": "ghsa",
-   "title": "Open WebUI: Scheduled automations continue after pending-user deactivation and stored model ACL revocation",
-   "url": "https://github.com/advisories/GHSA-mvx4-532p-xfm9",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-59226",
-   "cwes": [
-    "CWE-285",
-    "CWE-862",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-7rw5-9f7q-xj36",
-   "source": "ghsa",
-   "title": "Open WebUI: Account enumeration via observable login timing discrepancy",
-   "url": "https://github.com/advisories/GHSA-7rw5-9f7q-xj36",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-59218",
-   "cwes": [
-    "CWE-208"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-4r2p-27mh-5m22",
-   "source": "ghsa",
-   "title": "Open WebUI: Stored web worker XSS via Pyodide",
-   "url": "https://github.com/advisories/GHSA-4r2p-27mh-5m22",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-59214",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-p893-rvq9-2xf9",
-   "source": "ghsa",
-   "title": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
-   "url": "https://github.com/advisories/GHSA-p893-rvq9-2xf9",
-   "published": "2026-07-24",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-63632",
-   "cwes": [
-    "CWE-125"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-v2w2-w228-c444",
-   "source": "ghsa",
-   "title": "Keras: TorchModuleWrapper can deserialize unsafe PyTorch pickle data",
-   "url": "https://github.com/advisories/GHSA-v2w2-w228-c444",
-   "published": "2026-07-19",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-12484",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-58hv-7753-xmfq",
-   "source": "ghsa",
-   "title": "Keras: tar extraction permits symlink-based path traversal",
-   "url": "https://github.com/advisories/GHSA-58hv-7753-xmfq",
-   "published": "2026-07-14",
-   "engines": [
-    "supply"
-   ],
-   "severity": "low",
-   "cve": "CVE-2026-12482",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-jgx9-jr5x-mvpv",
-   "source": "ghsa",
-   "title": "Open WebUI has Blind Server Side Request Forgery in its Image Edit Functionality",
-   "url": "https://github.com/advisories/GHSA-jgx9-jr5x-mvpv",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-34225",
-   "cwes": [
-    "CWE-918"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-vjm7-m4xh-7wrc",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to Stored XSS via iFrame embeds in response messages",
-   "url": "https://github.com/advisories/GHSA-vjm7-m4xh-7wrc",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-26193",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-xc8p-9rr6-97r2",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to Stored XSS via iFrame in citations model",
-   "url": "https://github.com/advisories/GHSA-xc8p-9rr6-97r2",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-26192",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-9f4f-jv96-8766",
-   "source": "ghsa",
-   "title": "Open WebUI vulnerable to stored XSS via unescaped markdown token in MarkdownTokens.svelte leading to full account takeover and RCE via functions",
-   "url": "https://github.com/advisories/GHSA-9f4f-jv96-8766",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2025-46719",
-   "cwes": [
-    "CWE-79"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-8gh5-qqh8-hq3x",
-   "source": "ghsa",
-   "title": "Open WebUI allows limited stored XSS vila uploaded html file",
-   "url": "https://github.com/advisories/GHSA-8gh5-qqh8-hq3x",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2025-46571",
-   "cwes": [
-    "CWE-79",
-    "CWE-87"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-hwpq-hmq9-wj77",
-   "source": "ghsa",
-   "title": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
-   "url": "https://github.com/advisories/GHSA-hwpq-hmq9-wj77",
-   "published": "2026-07-07",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-44512",
-   "cwes": [
-    "CWE-476"
-   ],
-   "packages": [
-    "onnx"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-5gwj-m78q-7pq3",
-   "source": "ghsa",
-   "title": "Keras: Lambda deserialization can bypass safe mode and execute code",
-   "url": "https://github.com/advisories/GHSA-5gwj-m78q-7pq3",
-   "published": "2026-07-03",
-   "engines": [
-    "supply"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-12481",
-   "cwes": [
-    "CWE-502"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-26c4-7vv6-867j",
-   "source": "ghsa",
-   "title": "Keras: HDF5 virtual datasets can disclose local files",
-   "url": "https://github.com/advisories/GHSA-26c4-7vv6-867j",
-   "published": "2026-07-01",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12480",
-   "cwes": [
-    "CWE-73"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-gh82-f9x8-5frx",
-   "source": "ghsa",
-   "title": "Keras: DiskIOStore permits path traversal through crafted layer names",
-   "url": "https://github.com/advisories/GHSA-gh82-f9x8-5frx",
-   "published": "2026-06-22",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-12479",
-   "cwes": [
-    "CWE-22"
-   ],
-   "packages": [
-    "keras",
-    "keras"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "ghsa:GHSA-8788-j68r-3cgh",
-   "source": "ghsa",
-   "title": "Open WebUI: Any authenticated user can read other users' private notes via Socket.IO",
-   "url": "https://github.com/advisories/GHSA-8788-j68r-3cgh",
-   "published": "2026-06-17",
-   "engines": [
-    "supply"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2026-54022",
-   "cwes": [
-    "CWE-706",
-    "CWE-863"
-   ],
-   "packages": [
-    "open-webui"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3450",
-   "source": "eprint",
-   "title": "How Fast Can You Do the NTT of ML-DSA on ARM Cortex-M4?",
-   "url": "https://eprint.iacr.org/2026/3450",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3449",
-   "source": "eprint",
-   "title": "Tiercel: Three-Party Threshold Falcon with Distributed Key Generation and Key Derivation",
-   "url": "https://eprint.iacr.org/2026/3449",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
   }
  ],
  "licences": {
@@ -21982,5 +21871,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "c463f9f44ce74fed8d40fcf3be3b74d64d1415152d0e39af39ef9d99fd0f1c20"
+ "digest": "92040b0a27e17d57ed1cb5b39bf234f6baf2c0f5bd53c846440b5a4c542685c5"
 }
