@@ -1,27 +1,30 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2026-12-27T16:50:53Z",
+ "generated": "2026-12-29T01:07:49Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
- "errors": [],
- "new": [
-  "eprint:2026/3416"
+ "errors": [
+  "arxiv-guard: HTTP 429",
+  "arxiv-pqc: HTTP 429"
  ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
-  "guard": 105,
+  "guard": 106,
   "dlp": 13,
-  "pqc": 157,
+  "pqc": 156,
   "mail": 42,
   "deepfake": 49,
   "detect": 54,
-  "supply": 402,
-  "crypto": 99
+  "supply": 403,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -7920,7 +7923,7 @@
    }
   ],
   "openssh": {
-   "latest": "10.6"
+   "latest": "10.7"
   },
   "atlas": {
    "version": "5.6.0",
@@ -9368,6 +9371,21 @@
   ]
  },
  "items": [
+  {
+   "id": "kev:CVE-2026-144435",
+   "source": "kev",
+   "title": "CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
+   "published": "2026-12-09",
+   "engines": [
+    "guard",
+    "supply"
+   ],
+   "vendor": "F5",
+   "product": "AI Guardrails and Red Team",
+   "ransomware": "Unknown",
+   "first_seen": "2026-12-29T01:07:49Z"
+  },
   {
    "id": "eprint:2026/3416",
    "source": "eprint",
@@ -21952,18 +21970,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-22T01:22:47Z"
-  },
-  {
-   "id": "eprint:2026/3447",
-   "source": "eprint",
-   "title": "Galactic Algorithms Are Formalized Rube Goldberg Machines",
-   "url": "https://eprint.iacr.org/2026/3447",
-   "published": "Fri, 18 Dec 2026",
-   "engines": [
-    "crypto",
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T01:22:47Z"
   }
  ],
  "licences": {
@@ -21976,5 +21982,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "7e229e526f689bbd83392a0124dafd172f656cc82606fea290ad42594e2b37bf"
+ "digest": "c463f9f44ce74fed8d40fcf3be3b74d64d1415152d0e39af39ef9d99fd0f1c20"
 }
