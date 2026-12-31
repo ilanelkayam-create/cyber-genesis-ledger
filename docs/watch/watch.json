@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-31T03:54:39+00:00",
+ "checked_at": "2026-12-31T11:59:22+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,9 +182,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,8 +211,8 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
-   "last_status": "ok, 50 items",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_status": "blocked by robots.txt",
    "errors": 0
   },
   {
@@ -224,9 +224,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -238,9 +238,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,14 +266,14 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T03:54:39+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 28,
+  "alerts": 29,
   "confirmed_alerts": 3,
   "watch": 34,
   "findings": 84
@@ -301,6 +301,31 @@
    "confirmed": false,
    "id": "aed4a0e39bd2",
    "title": "AI-enabled attack — Russia"
+  },
+  {
+   "key": "AI-enabled attack|Finance and banking|European Union",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "European Union"
+   ],
+   "first": "2026-12-31T00:00:00+00:00",
+   "findings": [
+    "therecord:1774c090ff59e2f3"
+   ],
+   "publishers": [
+    "The Record (Recorded Future News)"
+   ],
+   "last": "2026-12-31T00:00:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "e9c67b44e8f8",
+   "title": "AI-enabled attack — Finance and banking, European Union"
   },
   {
    "key": "AI-enabled attack|any sector|any country",
@@ -1792,20 +1817,18 @@
    "countries": [
     "Canada"
    ],
-   "first": "2026-12-01T06:26:48+00:00",
+   "first": "2026-12-01T12:08:22+00:00",
    "findings": [
-    "thehackernews:32213a0307af4ca8",
     "securityaffairs:b5d69416747b44b5"
    ],
    "publishers": [
-    "The Hacker News",
     "Security Affairs"
    ],
    "last": "2026-12-01T12:08:22+00:00",
    "level": "watch",
    "official": false,
-   "confirmed": true,
-   "id": "bdf89bae94da",
+   "confirmed": false,
+   "id": "6dde358e6ba0",
    "title": "AI-enabled attack — Defense, Canada"
   }
  ],
@@ -1838,6 +1861,42 @@
    ],
    "country_codes": [
     "RU"
+   ],
+   "actors": []
+  },
+  {
+   "id": "therecord:1774c090ff59e2f3",
+   "source": "therecord",
+   "source_name": "The Record (Recorded Future News)",
+   "tier": "news",
+   "publisher": "The Record (Recorded Future News)",
+   "publisher_country": null,
+   "language": null,
+   "title": "European banks shut off online services as cyberattacks surge",
+   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+   "published": "2026-12-31T00:00:00+00:00",
+   "retrieved": "2026-12-31T11:59:22+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-enabled"
+   ],
+   "scale": [
+    "18 banks",
+    "widespread"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "European Union"
+   ],
+   "country_codes": [
+    "EU"
    ],
    "actors": []
   },
@@ -4668,41 +4727,6 @@
     "AI-enabled",
     "AI-powered",
     "using AI tools"
-   ],
-   "scale": [],
-   "industries": [
-    "Defense",
-    "Government and public sector"
-   ],
-   "countries": [
-    "Canada"
-   ],
-   "country_codes": [
-    "CA"
-   ],
-   "actors": []
-  },
-  {
-   "id": "thehackernews:32213a0307af4ca8",
-   "source": "thehackernews",
-   "source_name": "The Hacker News",
-   "tier": "news",
-   "publisher": "The Hacker News",
-   "publisher_country": null,
-   "language": null,
-   "title": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
-   "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
-   "published": "2026-12-01T06:26:48+00:00",
-   "retrieved": "2026-12-01T07:55:35+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "watch",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-Assisted",
-    "AI-enabled"
    ],
    "scale": [],
    "industries": [
