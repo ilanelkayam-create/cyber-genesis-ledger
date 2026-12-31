@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2026-12-31T11:59:22+00:00",
+ "checked_at": "2026-12-31T19:45:43+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -22,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 1,
+  "new_findings": 2,
   "issues": []
  },
  "rules": {
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,9 +56,9 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
-   "last_status": "not modified",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
+   "last_status": "ok, 73 items",
    "errors": 0
   },
   {
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   },
@@ -238,9 +238,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
-   "last_status": "ok, 10 items",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
+   "last_status": "not modified",
    "errors": 0
   },
   {
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,8 +266,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2026-12-31T11:59:22+00:00",
-   "last_attempt": "2026-12-31T11:59:22+00:00",
+   "last_ok": "2026-12-31T19:45:43+00:00",
+   "last_attempt": "2026-12-31T19:45:43+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
@@ -275,10 +275,35 @@
  "counts": {
   "alerts": 29,
   "confirmed_alerts": 3,
-  "watch": 34,
-  "findings": 84
+  "watch": 32,
+  "findings": 82
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Media and entertainment|Turkey",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Media and entertainment"
+   ],
+   "countries": [
+    "Turkey"
+   ],
+   "first": "2026-12-31T18:34:16+00:00",
+   "findings": [
+    "cyberscoop:f57c02e4fb2ec78e"
+   ],
+   "publishers": [
+    "CyberScoop"
+   ],
+   "last": "2026-12-31T18:34:16+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "4241d3a46d66",
+   "title": "AI-enabled attack — Media and entertainment, Turkey"
+  },
   {
    "key": "AI-enabled attack|any sector|Russia",
    "kinds": [
@@ -372,6 +397,31 @@
    "confirmed": false,
    "id": "6a70edfa2864",
    "title": "AI-enabled attack — Manufacturing, European Union"
+  },
+  {
+   "key": "AI-enabled attack|Finance and banking|Switzerland",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "Switzerland"
+   ],
+   "first": "2026-12-30T00:00:00+00:00",
+   "findings": [
+    "aiid:2321be644c3d3436"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2026-12-30T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "d4138ee6b68d",
+   "title": "AI-enabled attack — Finance and banking, Switzerland"
   },
   {
    "key": "Attack on AI system|Technology and SaaS|France",
@@ -1734,105 +1784,45 @@
    "confirmed": false,
    "id": "42d4ba42eb6f",
    "title": "AI-enabled attack — United States"
-  },
+  }
+ ],
+ "findings": [
   {
-   "key": "AI-enabled attack|Government and public sector|Canada",
+   "id": "cyberscoop:f57c02e4fb2ec78e",
+   "source": "cyberscoop",
+   "source_name": "CyberScoop",
+   "tier": "news",
+   "publisher": "CyberScoop",
+   "publisher_country": null,
+   "language": null,
+   "title": "First-known exploit chain against Apple’s iOS 27 has some unusual features",
+   "url": "https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/",
+   "published": "2026-12-31T18:34:16+00:00",
+   "retrieved": "2026-12-31T19:45:43+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
    "kinds": [
     "AI-enabled attack"
    ],
-   "industries": [
-    "Government and public sector"
+   "matched": [
+    "using artificial intelligence"
    ],
-   "countries": [
-    "Canada"
-   ],
-   "first": "2026-12-01T15:00:00+00:00",
-   "findings": [
-    "infosecurity-magazine:ee016d32fbe88742"
-   ],
-   "publishers": [
-    "Infosecurity Magazine"
-   ],
-   "last": "2026-12-01T15:00:00+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "06469342049c",
-   "title": "AI-enabled attack — Government and public sector, Canada"
-  },
-  {
-   "key": "AI-enabled attack|Government and public sector|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [],
-   "first": "2026-12-01T14:38:37+00:00",
-   "findings": [
-    "securityaffairs:aaf767c0090b9f72"
-   ],
-   "publishers": [
-    "Security Affairs"
-   ],
-   "last": "2026-12-01T14:38:37+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "4d9ef78a0e92",
-   "title": "AI-enabled attack — Government and public sector"
-  },
-  {
-   "key": "Attack on AI system|Media and entertainment|any country",
-   "kinds": [
-    "Attack on AI system"
+   "scale": [
+    "hundreds of",
+    "millions of"
    ],
    "industries": [
     "Media and entertainment"
    ],
-   "countries": [],
-   "first": "2026-12-01T12:36:27+00:00",
-   "findings": [
-    "thehackernews:b852217eb127e542"
-   ],
-   "publishers": [
-    "The Hacker News"
-   ],
-   "last": "2026-12-01T12:36:27+00:00",
-   "level": "alert",
-   "official": false,
-   "confirmed": false,
-   "id": "f6b53fc30b46",
-   "title": "Attack on AI system — Media and entertainment"
-  },
-  {
-   "key": "AI-enabled attack|Defense|Canada",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Defense"
-   ],
    "countries": [
-    "Canada"
+    "Turkey"
    ],
-   "first": "2026-12-01T12:08:22+00:00",
-   "findings": [
-    "securityaffairs:b5d69416747b44b5"
+   "country_codes": [
+    "TR"
    ],
-   "publishers": [
-    "Security Affairs"
-   ],
-   "last": "2026-12-01T12:08:22+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "6dde358e6ba0",
-   "title": "AI-enabled attack — Defense, Canada"
-  }
- ],
- "findings": [
+   "actors": []
+  },
   {
    "id": "thehackernews:2dc73d200a53e785",
    "source": "thehackernews",
@@ -1967,6 +1957,39 @@
    "country_codes": [
     "EU",
     "US"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:2321be644c3d3436",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details",
+   "url": "https://hacked.com/news/vaudoise-ai-agents-data-theft/",
+   "published": "2026-12-30T00:00:00+00:00",
+   "retrieved": "2026-12-31T19:45:43+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "used AI agents"
+   ],
+   "scale": [],
+   "industries": [
+    "Finance and banking"
+   ],
+   "countries": [
+    "Switzerland"
+   ],
+   "country_codes": [
+    "CH"
    ],
    "actors": []
   },
@@ -4607,137 +4630,6 @@
    ],
    "country_codes": [
     "US"
-   ],
-   "actors": []
-  },
-  {
-   "id": "infosecurity-magazine:ee016d32fbe88742",
-   "source": "infosecurity-magazine",
-   "source_name": "Infosecurity Magazine",
-   "tier": "news",
-   "publisher": "Infosecurity Magazine",
-   "publisher_country": null,
-   "language": null,
-   "title": "Canada Detects Suspected AI-Enabled Intrusions in Government Networks",
-   "url": "https://www.infosecurity-magazine.com/news/canada-government-ai-enabled/",
-   "published": "2026-12-01T15:00:00+00:00",
-   "retrieved": "2026-12-01T15:02:39+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "watch",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-Enabled",
-    "AI-enabled"
-   ],
-   "scale": [],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [
-    "Canada"
-   ],
-   "country_codes": [
-    "CA"
-   ],
-   "actors": []
-  },
-  {
-   "id": "securityaffairs:aaf767c0090b9f72",
-   "source": "securityaffairs",
-   "source_name": "Security Affairs",
-   "tier": "news",
-   "publisher": "Security Affairs",
-   "publisher_country": null,
-   "language": null,
-   "title": "U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog",
-   "url": "https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
-   "published": "2026-12-01T14:38:37+00:00",
-   "retrieved": "2026-12-01T15:02:39+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "watch",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-driven"
-   ],
-   "scale": [],
-   "industries": [
-    "Government and public sector"
-   ],
-   "countries": [],
-   "country_codes": [],
-   "actors": []
-  },
-  {
-   "id": "thehackernews:b852217eb127e542",
-   "source": "thehackernews",
-   "source_name": "The Hacker News",
-   "tier": "news",
-   "publisher": "The Hacker News",
-   "publisher_country": null,
-   "language": null,
-   "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
-   "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
-   "published": "2026-12-01T12:36:27+00:00",
-   "retrieved": "2026-12-01T15:02:39+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "alert",
-   "kinds": [
-    "Attack on AI system"
-   ],
-   "matched": [
-    "Hugging Face"
-   ],
-   "scale": [
-    "thousands of"
-   ],
-   "industries": [
-    "Media and entertainment",
-    "Technology and SaaS"
-   ],
-   "countries": [],
-   "country_codes": [],
-   "actors": []
-  },
-  {
-   "id": "securityaffairs:b5d69416747b44b5",
-   "source": "securityaffairs",
-   "source_name": "Security Affairs",
-   "tier": "news",
-   "publisher": "Security Affairs",
-   "publisher_country": null,
-   "language": null,
-   "title": "Canada Detects Intrusions Likely Driven by AI Tools",
-   "url": "https://securityaffairs.com/204416/hacking/canada-detects-intrusions-likely-driven-by-ai-tools.html",
-   "published": "2026-12-01T12:08:22+00:00",
-   "retrieved": "2026-12-01T12:54:36+00:00",
-   "licence": "metadata only: headline, link and date; article text not stored",
-   "licence_url": null,
-   "level": "watch",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "matched": [
-    "AI-enabled",
-    "AI-powered",
-    "using AI tools"
-   ],
-   "scale": [],
-   "industries": [
-    "Defense",
-    "Government and public sector"
-   ],
-   "countries": [
-    "Canada"
-   ],
-   "country_codes": [
-    "CA"
    ],
    "actors": []
   }
