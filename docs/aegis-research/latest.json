@@ -1,27 +1,35 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2027-01-01T00:44:58Z",
+ "generated": "2027-01-01T08:28:10Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "arxiv:2612.50113",
+  "arxiv:2612.50533",
+  "arxiv:2612.50981",
+  "arxiv:2612.50957",
+  "arxiv:2612.49781",
+  "arxiv:2612.49651",
+  "eprint:2026/3721",
+  "eprint:2026/3720",
+  "eprint:2026/3718"
+ ],
+ "new_count": 9,
  "by_engine": {
   "guard": 124,
-  "dlp": 15,
-  "pqc": 169,
-  "mail": 32,
-  "deepfake": 39,
-  "detect": 53,
+  "dlp": 14,
+  "pqc": 163,
+  "mail": 41,
+  "deepfake": 43,
+  "detect": 51,
   "supply": 389,
-  "crypto": 100
+  "crypto": 99
  },
  "signals": {
   "ai_advisories": [
@@ -9448,6 +9456,323 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.50113",
+   "source": "arxiv",
+   "title": "TrustContrast: A Minimal-Contrast Benchmark for Over-Refusal and Trust Boundaries in Multi-Agent LLM Systems",
+   "url": "https://arxiv.org/abs/2612.50113v1",
+   "published": "2026-12-31",
+   "engines": [
+    "guard",
+    "pqc"
+   ],
+   "query": "guard",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.50533",
+   "source": "arxiv",
+   "title": "Volent: A Sealed, Attestable VM Image for LLM Agents with a Single Audited Egress Gate and a Side-Effect Journal",
+   "url": "https://arxiv.org/abs/2612.50533v1",
+   "published": "2026-12-30",
+   "engines": [
+    "guard"
+   ],
+   "query": "guard",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.50981",
+   "source": "arxiv",
+   "title": "Which \"Post-Quantum\"? Measuring What Password Managers' Post-Quantum Claims Protect",
+   "url": "https://arxiv.org/abs/2612.50981v1",
+   "published": "2026-12-31",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.50957",
+   "source": "arxiv",
+   "title": "Comparing Hybrid KEM Combiners Across Component Pairs",
+   "url": "https://arxiv.org/abs/2612.50957v1",
+   "published": "2026-12-31",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.49781",
+   "source": "arxiv",
+   "title": "Cryptographic Engineering Last Exam (CELE): Benchmarking Cryptographic Reasoning and Agentic Execution in Foundation Models",
+   "url": "https://arxiv.org/abs/2612.49781v1",
+   "published": "2026-12-31",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.49651",
+   "source": "arxiv",
+   "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+   "url": "https://arxiv.org/abs/2612.49651v1",
+   "published": "2026-12-31",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.05590",
+   "source": "arxiv",
+   "title": "Unified Physical-Digital Face Security across Lossy Channels",
+   "url": "https://arxiv.org/abs/2612.05590v1",
+   "published": "2026-12-03",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.04027",
+   "source": "arxiv",
+   "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+   "url": "https://arxiv.org/abs/2612.04027v3",
+   "published": "2026-12-02",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.01865",
+   "source": "arxiv",
+   "title": "Exploiting Cross-Modal Coherence Shortcuts: Adversarial Attacks on Audio-Visual Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.01865v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake",
+    "pqc"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.01804",
+   "source": "arxiv",
+   "title": "Exploring Text-to-Speech as a Data Source for Speaker Diarization",
+   "url": "https://arxiv.org/abs/2612.01804v1",
+   "published": "2026-12-01",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2612.01254",
+   "source": "arxiv",
+   "title": "ScamWeb: A Multimodal Benchmark for Grounded Understanding of Cyber-enabled Fraud Webpages",
+   "url": "https://arxiv.org/abs/2612.01254v3",
+   "published": "2026-12-01",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.23683",
+   "source": "arxiv",
+   "title": "JEV vs. LLMs: A Comparative Analysis for Phishing Email Detection",
+   "url": "https://arxiv.org/abs/2611.23683v1",
+   "published": "2026-11-18",
+   "engines": [
+    "mail",
+    "pqc"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.22971",
+   "source": "arxiv",
+   "title": "SEAM: Computer-Use Agents Know the Harm Between Screens, and Commit It Anyway",
+   "url": "https://arxiv.org/abs/2611.22971v1",
+   "published": "2026-11-17",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.22761",
+   "source": "arxiv",
+   "title": "Network-Exposed Configuration Attacks on LLM-Controlled Social Robots",
+   "url": "https://arxiv.org/abs/2611.22761v1",
+   "published": "2026-11-17",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.14227",
+   "source": "arxiv",
+   "title": "Model-Based Authoring of SOC Simulation Exercises for Cybersecurity Education",
+   "url": "https://arxiv.org/abs/2611.14227v1",
+   "published": "2026-11-10",
+   "engines": [
+    "detect",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2610.31573",
+   "source": "arxiv",
+   "title": "Social-HUMINT: An LLM-Augmented Unified Framework for Measuring Social Media Exposure",
+   "url": "https://arxiv.org/abs/2610.31573v1",
+   "published": "2026-10-22",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2610.31404",
+   "source": "arxiv",
+   "title": "AgentPhishing: A Benchmark of LLM Email Agents Under Adaptive Attack",
+   "url": "https://arxiv.org/abs/2610.31404v1",
+   "published": "2026-10-22",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2610.30226",
+   "source": "arxiv",
+   "title": "PhishGen: Understanding LLM Capabilities in Automated Phishing Website Generation",
+   "url": "https://arxiv.org/abs/2610.30226v1",
+   "published": "2026-10-21",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2610.03124",
+   "source": "arxiv",
+   "title": "The Fragility of Trigger-Tag Mechanisms for Misuse Detection in Open-Weight LLMs",
+   "url": "https://arxiv.org/abs/2610.03124v1",
+   "published": "2026-10-02",
+   "engines": [
+    "mail",
+    "supply"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2609.30683",
+   "source": "arxiv",
+   "title": "A Large-Scale Empirical Study of Modern Phishing Email Content",
+   "url": "https://arxiv.org/abs/2609.30683v1",
+   "published": "2026-09-25",
+   "engines": [
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2609.29130",
+   "source": "arxiv",
+   "title": "ClaimMirage: When Self-Claims in Domain Names Change LLM Threat Judgments",
+   "url": "https://arxiv.org/abs/2609.29130v1",
+   "published": "2026-09-24",
+   "engines": [
+    "mail",
+    "pqc"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.34229",
+   "source": "arxiv",
+   "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
+   "url": "https://arxiv.org/abs/2611.34229v1",
+   "published": "2026-11-25",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "arxiv:2611.30453",
+   "source": "arxiv",
+   "title": "PLATRS: A Lattice-Based Linkable Accountable Ring Signature for Permissioned Blockchains",
+   "url": "https://arxiv.org/abs/2611.30453v1",
+   "published": "2026-11-23",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "query": "crypto",
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "eprint:2026/3721",
+   "source": "eprint",
+   "title": "Qlahoti: Faster Ideal-to-Isogeny Translation via Hurwitz GCDs",
+   "url": "https://eprint.iacr.org/2026/3721",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "eprint:2026/3720",
+   "source": "eprint",
+   "title": "Unifying and Improving Round-Based Geometric Differential-Linear Cryptanalysis",
+   "url": "https://eprint.iacr.org/2026/3720",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
+   "id": "eprint:2026/3718",
+   "source": "eprint",
+   "title": "Key Recovery from Noise Refreshing in Diamond iO",
+   "url": "https://eprint.iacr.org/2026/3718",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-01T08:28:10Z"
+  },
+  {
    "id": "arxiv:2609.04410",
    "source": "arxiv",
    "title": "Engineered Persuasion: Evaluating Personalized Pretexts in LLM-Generated Spear Phishing",
@@ -18597,7 +18922,7 @@
   {
    "id": "eprint:2026/3369",
    "source": "eprint",
-   "title": "There Is No Tower to Climb: Approximate Fully Homomorphic Encryption over Root Subset Fields via RS-SIMD Encoding",
+   "title": "Beyond the Cyclotomic Closure: Approximate Fully Homomorphic Encryption over Root-Subset Fields",
    "url": "https://eprint.iacr.org/2026/3369",
    "published": "Mon, 14 Dec 2026",
    "engines": [
@@ -21739,307 +22064,6 @@
    ],
    "query": "pqc",
    "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.17780",
-   "source": "arxiv",
-   "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
-   "url": "https://arxiv.org/abs/2612.17780v1",
-   "published": "2026-12-10",
-   "engines": [
-    "detect",
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.18270",
-   "source": "arxiv",
-   "title": "Continual Facial Deepfake Detection Using Relative Representations",
-   "url": "https://arxiv.org/abs/2612.18270v1",
-   "published": "2026-12-11",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.17579",
-   "source": "arxiv",
-   "title": "SMSPsych: Automated Multi-Label Mapping of Psychological Techniques and Factors in SMS Texts",
-   "url": "https://arxiv.org/abs/2612.17579v1",
-   "published": "2026-12-10",
-   "engines": [
-    "mail"
-   ],
-   "query": "mail",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.18032",
-   "source": "arxiv",
-   "title": "MalAgent: Explainable Fileless Malware Detection Without Labeled Training Data",
-   "url": "https://arxiv.org/abs/2612.18032v1",
-   "published": "2026-12-11",
-   "engines": [
-    "detect"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.17683",
-   "source": "arxiv",
-   "title": "Beyond Detection: How Reliable Are LLMs in Android Malware Analysis?",
-   "url": "https://arxiv.org/abs/2612.17683v1",
-   "published": "2026-12-10",
-   "engines": [
-    "detect",
-    "dlp"
-   ],
-   "query": "detect",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.05213",
-   "source": "arxiv",
-   "title": "From Binary to Source Code: Measuring LLMs Reverse Engineering Capabilities on Obfuscated Binaries",
-   "url": "https://arxiv.org/abs/2612.05213v1",
-   "published": "2026-12-03",
-   "engines": [
-    "guard",
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.18628",
-   "source": "arxiv",
-   "title": "ZOLTRAAK-SC: Adversarial Robustness of ML-Based Detection of Malicious Smart Contracts",
-   "url": "https://arxiv.org/abs/2612.18628v1",
-   "published": "2026-12-11",
-   "engines": [
-    "crypto",
-    "mail"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.02549",
-   "source": "arxiv",
-   "title": "Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams",
-   "url": "https://arxiv.org/abs/2612.02549v1",
-   "published": "2026-12-01",
-   "engines": [
-    "crypto",
-    "guard"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-22T22:50:54Z"
-  },
-  {
-   "id": "arxiv:2612.06106",
-   "source": "arxiv",
-   "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
-   "url": "https://arxiv.org/abs/2612.06106v1",
-   "published": "2026-12-03",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "arxiv:2612.18307",
-   "source": "arxiv",
-   "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
-   "url": "https://arxiv.org/abs/2612.18307v1",
-   "published": "2026-12-11",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3521",
-   "source": "eprint",
-   "title": "Inert Index-NFS: Single-Field Discrete Logarithms and a Kilobit Trapdoor in $\\mathbb{F}_{p^2}$",
-   "url": "https://eprint.iacr.org/2026/3521",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3549",
-   "source": "eprint",
-   "title": "A Forking Lemma for the Quantum Random Oracle Model",
-   "url": "https://eprint.iacr.org/2026/3549",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3547",
-   "source": "eprint",
-   "title": "EPOQUE: Efficient Witness Encryption for NP from Generalized Affine Determinant Programs Towards a Post-Quantum Era",
-   "url": "https://eprint.iacr.org/2026/3547",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3544",
-   "source": "eprint",
-   "title": "Reed-Solomon List Size Bounds Beyond the Johnson Radius and Shorter Proofs for Multilinear Polynomial Commitments",
-   "url": "https://eprint.iacr.org/2026/3544",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3543",
-   "source": "eprint",
-   "title": "Dovetail: Efficient Aggregation of ML-DSA Signatures",
-   "url": "https://eprint.iacr.org/2026/3543",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3534",
-   "source": "eprint",
-   "title": "Whiteout: Low-Overhead Statistical Zero Knowledge for Lattice-Based Succinct Arguments",
-   "url": "https://eprint.iacr.org/2026/3534",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3532",
-   "source": "eprint",
-   "title": "Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments",
-   "url": "https://eprint.iacr.org/2026/3532",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3531",
-   "source": "eprint",
-   "title": "An Intelligent Energy-Aware Hash Selection Framework Using SHA-256 and Ascon-Hash256 for Resource-Constrained IoT Devices",
-   "url": "https://eprint.iacr.org/2026/3531",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3528",
-   "source": "eprint",
-   "title": "Security Margins at Negligible Cost in FHE Bootstrapping with Sparse Secrets",
-   "url": "https://eprint.iacr.org/2026/3528",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3527",
-   "source": "eprint",
-   "title": "Clock Glitching based Fault Injection Attack on ML-KEM Key Generation",
-   "url": "https://eprint.iacr.org/2026/3527",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3518",
-   "source": "eprint",
-   "title": "When Delsarte meets Regev: a quantum algorithm for sampling dual points from Homogeneous spaces",
-   "url": "https://eprint.iacr.org/2026/3518",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3515",
-   "source": "eprint",
-   "title": "Rounding the Security in HAETAE’s Hyperball Sampler",
-   "url": "https://eprint.iacr.org/2026/3515",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3505",
-   "source": "eprint",
-   "title": "Cross-Correlation Attack on Rhyme Signature Scheme",
-   "url": "https://eprint.iacr.org/2026/3505",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3504",
-   "source": "eprint",
-   "title": "Solving Concealed ILWE by Graduated Non-Convexity",
-   "url": "https://eprint.iacr.org/2026/3504",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3502",
-   "source": "eprint",
-   "title": "Certified List Decoding for Compact Lattice KEMs",
-   "url": "https://eprint.iacr.org/2026/3502",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
-  },
-  {
-   "id": "eprint:2026/3501",
-   "source": "eprint",
-   "title": "HASE: Adaptive Erasure Decoding for HARE",
-   "url": "https://eprint.iacr.org/2026/3501",
-   "published": "Mon, 21 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-22T20:57:35Z"
   }
  ],
  "licences": {
@@ -22052,5 +22076,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "368211ff66e5732f8089ab54810e29aa1dc35b326b2cb16355b7443080cb1edc"
+ "digest": "4f007ba13043cb1cc164ac3303a5aea99193c626e8fd9b41d2a524b2b0a80904"
 }
