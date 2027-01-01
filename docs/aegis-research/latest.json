@@ -1,27 +1,25 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2027-01-01T17:30:30Z",
+ "generated": "2027-01-01T23:46:17Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
  "new": [],
  "new_count": 0,
  "by_engine": {
-  "guard": 121,
+  "guard": 119,
   "dlp": 14,
-  "pqc": 162,
-  "mail": 42,
-  "deepfake": 44,
-  "detect": 53,
+  "pqc": 164,
+  "mail": 43,
+  "deepfake": 42,
+  "detect": 54,
   "supply": 390,
-  "crypto": 101
+  "crypto": 102
  },
  "signals": {
   "ai_advisories": [
@@ -9448,6 +9446,67 @@
  },
  "items": [
   {
+   "id": "arxiv:2612.18453",
+   "source": "arxiv",
+   "title": "Removing the Last Trusted Server: Self-Hosted VPNs with Live Post-Quantum Rekeying Through NATs",
+   "url": "https://arxiv.org/abs/2612.18453v1",
+   "published": "2026-12-11",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2027-01-01T23:46:17Z"
+  },
+  {
+   "id": "arxiv:2612.18118",
+   "source": "arxiv",
+   "title": "PQ-DNS over QUIC: An Empirical Analysis",
+   "url": "https://arxiv.org/abs/2612.18118v1",
+   "published": "2026-12-11",
+   "engines": [
+    "pqc"
+   ],
+   "query": "pqc",
+   "first_seen": "2027-01-01T23:46:17Z"
+  },
+  {
+   "id": "arxiv:2612.18826",
+   "source": "arxiv",
+   "title": "Automated Brand Impersonation Detection through Proactive Domain Discovery and AI-Assisted Classification",
+   "url": "https://arxiv.org/abs/2612.18826v1",
+   "published": "2026-12-11",
+   "engines": [
+    "guard",
+    "mail"
+   ],
+   "query": "mail",
+   "first_seen": "2027-01-01T23:46:17Z"
+  },
+  {
+   "id": "arxiv:2612.19426",
+   "source": "arxiv",
+   "title": "ShellSleuth: A Pipeline and Dataset for Command Line Behavior Analysis",
+   "url": "https://arxiv.org/abs/2612.19426v1",
+   "published": "2026-12-11",
+   "engines": [
+    "detect"
+   ],
+   "query": "detect",
+   "first_seen": "2027-01-01T23:46:17Z"
+  },
+  {
+   "id": "arxiv:2612.19561",
+   "source": "arxiv",
+   "title": "Share the Indicators, Not the Victim: Revocably Anonymous CTI Sharing with DACTIE",
+   "url": "https://arxiv.org/abs/2612.19561v1",
+   "published": "2026-12-12",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2027-01-01T23:46:17Z"
+  },
+  {
    "id": "arxiv:2612.17780",
    "source": "arxiv",
    "title": "Localizing Post-Quantum TLS Authentication Overhead in TLS 1.3: An Empirical Study for Migration Readiness",
@@ -16965,7 +17024,7 @@
   {
    "id": "eprint:2026/3637",
    "source": "eprint",
-   "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
+   "title": "Eliminating Self-Target Assumptions with Linear Loss: Direct QROM Reductions to MLWE for Lattice Signatures",
    "url": "https://eprint.iacr.org/2026/3637",
    "published": "Fri, 25 Dec 2026",
    "engines": [
@@ -21999,66 +22058,6 @@
     "pqc"
    ],
    "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.19294",
-   "source": "arxiv",
-   "title": "Silent Miscompilation and Prompt Injection in LLM-Based Compiler Optimization: A Case Study",
-   "url": "https://arxiv.org/abs/2612.19294v1",
-   "published": "2026-12-11",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-23T01:24:14Z"
-  },
-  {
-   "id": "arxiv:2612.19281",
-   "source": "arxiv",
-   "title": "SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)",
-   "url": "https://arxiv.org/abs/2612.19281v1",
-   "published": "2026-12-11",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-23T01:24:14Z"
-  },
-  {
-   "id": "arxiv:2612.19208",
-   "source": "arxiv",
-   "title": "AttnShield: Detecting Prompt-Injection Attacks on Private LLM Inference",
-   "url": "https://arxiv.org/abs/2612.19208v1",
-   "published": "2026-12-11",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-23T01:24:14Z"
-  },
-  {
-   "id": "arxiv:2612.19530",
-   "source": "arxiv",
-   "title": "Two Views, One Truth: Dual Visual Representation for Video Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.19530v1",
-   "published": "2026-12-12",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-23T01:24:14Z"
-  },
-  {
-   "id": "arxiv:2612.19189",
-   "source": "arxiv",
-   "title": "One Detector Can Catch Them All: Unified On-device AI Audio Detection",
-   "url": "https://arxiv.org/abs/2612.19189v1",
-   "published": "2026-12-10",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-23T01:24:14Z"
   }
  ],
  "licences": {
@@ -22071,5 +22070,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "0a908e716ae5614460176e3c25b318dba8bd19b54fcbcc382a27365a78034c9b"
+ "digest": "5ee8184a0edaa6d0cf167ea062fadfadad9a2e177eb53998f83e234676ff6ab4"
 }
