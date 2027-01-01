@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2027-01-01T16:36:50+00:00",
+ "checked_at": "2027-01-01T22:27:20+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -22,7 +22,7 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 2,
+  "new_findings": 8,
   "issues": []
  },
  "rules": {
@@ -42,8 +42,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +56,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +70,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +84,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +98,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +112,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -140,8 +140,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +154,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +168,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +182,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +196,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +211,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +224,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,8 +238,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -252,8 +252,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,19 +266,44 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-01T16:36:50+00:00",
-   "last_attempt": "2027-01-01T16:36:50+00:00",
+   "last_ok": "2027-01-01T22:27:20+00:00",
+   "last_attempt": "2027-01-01T22:27:20+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 30,
+  "alerts": 32,
   "confirmed_alerts": 3,
-  "watch": 33,
-  "findings": 84
+  "watch": 36,
+  "findings": 92
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Healthcare|United Kingdom",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Healthcare"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "first": "2027-01-01T18:29:07+00:00",
+   "findings": [
+    "securityaffairs:8cbc0b8dd1b22399"
+   ],
+   "publishers": [
+    "Security Affairs"
+   ],
+   "last": "2027-01-01T18:29:07+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "ab3ecada4d93",
+   "title": "AI-enabled attack — Healthcare, United Kingdom"
+  },
   {
    "key": "AI-enabled attack|Government and public sector|any country",
    "kinds": [
@@ -326,6 +351,102 @@
    "confirmed": false,
    "id": "2541dfbf0154",
    "title": "AI-enabled attack — Education and research, European Union"
+  },
+  {
+   "key": "AI-enabled attack|any sector|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [],
+   "first": "2026-12-30T18:51:32+00:00",
+   "findings": [
+    "securityaffairs:72268f3fc4144256",
+    "aiid:9da86c52b4e073ee",
+    "aiid:b7a7158df8966ce5"
+   ],
+   "publishers": [
+    "Security Affairs",
+    "AI Incident Database"
+   ],
+   "last": "2027-01-01T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": true,
+   "id": "b42924fb9199",
+   "title": "AI-enabled attack — unnamed target"
+  },
+  {
+   "key": "AI-enabled attack|Technology and SaaS|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "first": "2026-12-31T00:00:00+00:00",
+   "findings": [
+    "aiid:d2e18bfa23e198a4",
+    "aiid:b711105d1189fc94"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2027-01-01T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "a5551ed8c9c7",
+   "title": "AI-enabled attack — Technology and SaaS"
+  },
+  {
+   "key": "AI-enabled attack|any sector|United Kingdom",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [],
+   "countries": [
+    "United Kingdom"
+   ],
+   "first": "2027-01-01T00:00:00+00:00",
+   "findings": [
+    "aiid:b774777af0b1cd0b"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2027-01-01T00:00:00+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "8bbcf2d27f67",
+   "title": "AI-enabled attack — United Kingdom"
+  },
+  {
+   "key": "AI-enabled attack|Government and public sector|United Kingdom",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "first": "2027-01-01T00:00:00+00:00",
+   "findings": [
+    "aiid:02d7d4eb82bef232"
+   ],
+   "publishers": [
+    "AI Incident Database"
+   ],
+   "last": "2027-01-01T00:00:00+00:00",
+   "level": "watch",
+   "official": false,
+   "confirmed": false,
+   "id": "863024f881a0",
+   "title": "AI-enabled attack — Government and public sector, United Kingdom"
   },
   {
    "key": "AI-enabled attack|Media and entertainment|Turkey",
@@ -401,25 +522,29 @@
    "title": "AI-enabled attack — Finance and banking, European Union"
   },
   {
-   "key": "AI-enabled attack|any sector|any country",
+   "key": "AI-enabled attack|Government and public sector|China",
    "kinds": [
     "AI-enabled attack"
    ],
-   "industries": [],
-   "countries": [],
-   "first": "2026-12-30T18:51:32+00:00",
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "China"
+   ],
+   "first": "2026-12-31T00:00:00+00:00",
    "findings": [
-    "securityaffairs:72268f3fc4144256"
+    "aiid:a09a1e1e2d1b48fd"
    ],
    "publishers": [
-    "Security Affairs"
+    "AI Incident Database"
    ],
-   "last": "2026-12-30T18:51:32+00:00",
+   "last": "2026-12-31T00:00:00+00:00",
    "level": "watch",
    "official": false,
    "confirmed": false,
-   "id": "b42924fb9199",
-   "title": "AI-enabled attack — unnamed target"
+   "id": "fa325f19e197",
+   "title": "AI-enabled attack — Government and public sector, China"
   },
   {
    "key": "AI-enabled attack|Manufacturing|European Union",
@@ -1836,6 +1961,41 @@
  ],
  "findings": [
   {
+   "id": "securityaffairs:8cbc0b8dd1b22399",
+   "source": "securityaffairs",
+   "source_name": "Security Affairs",
+   "tier": "news",
+   "publisher": "Security Affairs",
+   "publisher_country": null,
+   "language": null,
+   "title": "U.S. CISA adds Halo Service Solutions HaloPSA flaw to its Known Exploited Vulnerabilities catalog",
+   "url": "https://securityaffairs.com/207013/security/u-s-cisa-adds-halo-service-solutions-halopsa-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+   "published": "2027-01-01T18:29:07+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-driven"
+   ],
+   "scale": [
+    "widespread"
+   ],
+   "industries": [
+    "Healthcare"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_codes": [
+    "GB"
+   ],
+   "actors": []
+  },
+  {
    "id": "securityaffairs:78d64c4076508438",
    "source": "securityaffairs",
    "source_name": "Security Affairs",
@@ -1909,6 +2069,130 @@
     "NL",
     "SG"
    ],
+   "actors": []
+  },
+  {
+   "id": "aiid:b711105d1189fc94",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "AI hacking tool blamed for cyberattack on the DWP",
+   "url": "https://www.thetimes.com/uk/technology-uk/article/ai-hacking-tool-artex-cyberattack-dwp-2vz553nrr",
+   "published": "2027-01-01T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:b774777af0b1cd0b",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Universal credit online platform available again after DWP hack",
+   "url": "https://www.theguardian.com/technology/2026/dec/02/universal-credit-online-platform-dwp-hack-ai-cyber-attack",
+   "published": "2027-01-01T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-enabled"
+   ],
+   "scale": [
+    "millions of"
+   ],
+   "industries": [],
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_codes": [
+    "GB"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:02d7d4eb82bef232",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "UK PM Burnham says pensions department cyberattack enabled by AI tools",
+   "url": "https://www.reuters.com/world/uk/uk-pensions-department-deploys-extra-staff-cope-with-cyberattack-fallout-2026-11-30/",
+   "published": "2027-01-01T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "using artificial intelligence"
+   ],
+   "scale": [],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "United Kingdom"
+   ],
+   "country_codes": [
+    "GB"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:b7a7158df8966ce5",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "HelloFresh Confirms Hack Days After Leak Claims",
+   "url": "https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/",
+   "published": "2027-01-01T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "used artificial intelligence"
+   ],
+   "scale": [
+    "million of"
+   ],
+   "industries": [],
+   "countries": [],
+   "country_codes": [],
    "actors": []
   },
   {
@@ -2011,6 +2295,101 @@
    ],
    "country_codes": [
     "EU"
+   ],
+   "actors": []
+  },
+  {
+   "id": "aiid:d2e18bfa23e198a4",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "AI-Assisted Cybercrime Campaign Stole 737,793 Payment Card Numbers",
+   "url": "https://hackread.com/ai-cybercrime-campaign-stole-payment-card-numbers/",
+   "published": "2026-12-31T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-Assisted"
+   ],
+   "scale": [],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:9da86c52b4e073ee",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+   "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+   "published": "2026-12-31T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-enabled",
+    "agentic attack"
+   ],
+   "scale": [
+    "Hundreds of",
+    "thousands of"
+   ],
+   "industries": [],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "aiid:a09a1e1e2d1b48fd",
+   "source": "aiid",
+   "source_name": "AI Incident Database",
+   "tier": "database",
+   "publisher": "AI Incident Database",
+   "publisher_country": null,
+   "language": null,
+   "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
+   "url": "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/",
+   "published": "2026-12-31T00:00:00+00:00",
+   "retrieved": "2027-01-01T22:27:20+00:00",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://incidentdatabase.ai/terms-of-use/",
+   "level": "watch",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [],
+   "industries": [
+    "Government and public sector"
+   ],
+   "countries": [
+    "China",
+    "Spain"
+   ],
+   "country_codes": [
+    "CN",
+    "ES"
    ],
    "actors": []
   },
