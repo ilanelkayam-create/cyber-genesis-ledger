@@ -7,9 +7,10 @@
   "first_anchored_at": "2026-12-23T07:05:23Z",
   "note_sha256": "330f5d9bdad9ebe0ac1528d9080056c69e39898c26261a80452fafad538b4da3",
   "ots": {
-    "checked_at": "2026-12-23T07:05:29Z",
-    "ots_sha256": "f2ae6de26df7450f6af05dab3ca85c239b83d67327b47b38c7e84bbb75db12f3",
-    "status": "pending",
+    "checked_at": "2027-01-01T15:07:27Z",
+    "completed_at": "2027-01-01T15:07:27Z",
+    "ots_sha256": "c2460fe52e3741aa95f1046ad67db5a975bc9f61579be0e81bb74e48b56bae50",
+    "status": "complete",
     "submitted_at": "2026-12-23T07:05:25Z"
   },
   "root": "sha256:796414068d6d9ce4524088ce2f342d9cdd21dbcc75a94244a7ec733799f52fda",

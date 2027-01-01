@@ -74,7 +74,7 @@
   ]
  },
  "ambiguity_rate": 0.0,
- "as_of": "2026-12-23T07:04:58Z",
+ "as_of": "2027-01-01T15:07:04Z",
  "backtests": [
   {
    "data_end": "2026-12-05",
@@ -677,7 +677,7 @@
   }
  ],
  "chain": {
-  "day": 26,
+  "day": 35,
   "first_external_anchor": "2026-11-28T15:38:49Z",
   "genesis_at": "2026-11-27T22:19:48.000061Z",
   "genesis_hash": "176b6ab4ce8666476a819bd8828ce74043f4a1f1189382acbe45b9fdf360755c",
@@ -1524,8 +1524,8 @@
   {
    "anchored_at": "2026-12-23T07:05:23Z",
    "archive": null,
-   "bitcoin": "pending",
-   "bitcoin_completed_at": null,
+   "bitcoin": "complete",
+   "bitcoin_completed_at": "2027-01-01T15:07:27Z",
    "files": {
     "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000028.json",
     "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000028/digicert.tsr",
@@ -1550,26 +1550,56 @@
      "status": "complete"
     }
    }
+  },
+  {
+   "anchored_at": "2027-01-01T15:07:21Z",
+   "archive": null,
+   "bitcoin": "pending",
+   "bitcoin_completed_at": null,
+   "files": {
+    "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000029.json",
+    "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000029/digicert.tsr",
+    "freetsa": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000029/freetsa.tsr",
+    "note": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/anchors/000029/note.txt",
+    "ots": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000029/note.txt.ots"
+   },
+   "key_id": "svc.ledger-job.checkpoint.2026q4",
+   "note_sha256": "5e7bd3ff1fb877a97c6319664800d0a4dae7a5daed29d7e351639d29326e24da",
+   "prev_tree_size": 29468,
+   "root": "sha256:fc4025e88453e34aff9495ccb990082c9dc90363ba8a5043297c934fe11230ab",
+   "seq": 29,
+   "signed_at": "2027-01-01T15:07:04Z",
+   "tree_size": 30370,
+   "tsa": {
+    "digicert": {
+     "gen_time": "2027-01-01T15:07:24Z",
+     "status": "complete"
+    },
+    "freetsa": {
+     "gen_time": null,
+     "status": "complete"
+    }
+   }
   }
  ],
  "counts": {
   "annulled": 0,
-  "checkpoints": 28,
-  "checkpoints_bitcoin_confirmed": 27,
+  "checkpoints": 29,
+  "checkpoints_bitcoin_confirmed": 28,
   "commitment_batches": 0,
   "committed_unrevealed": 0,
   "corrections": 0,
-  "events": 29468,
-  "forecasts": 658,
+  "events": 30370,
+  "forecasts": 782,
   "forecasts_by_series": {
-   "baseline": 329,
-   "platform": 329
+   "baseline": 391,
+   "platform": 391
   },
   "private_commitments": 0,
-  "questions": 329,
-  "resolved": 115,
-  "revealed": 658,
-  "scored": 115
+  "questions": 391,
+  "resolved": 185,
+  "revealed": 782,
+  "scored": 185
  },
  "evaluation_points": [
   {
@@ -1583,42 +1613,42 @@
  ],
  "families": [
   {
-   "baseline_mean": 0.1794,
+   "baseline_mean": 0.23008,
    "family": "Binary",
-   "n": 11,
-   "platform_better": 3,
-   "platform_mean": 0.174538,
+   "n": 19,
+   "platform_better": 6,
+   "platform_mean": 0.192694,
    "ready_for_E1": true,
    "rule": "Brier",
-   "skill": 0.0271
+   "skill": 0.1625
   },
   {
-   "baseline_mean": 3.575454,
+   "baseline_mean": 11.779725,
    "family": "Count",
-   "n": 21,
-   "platform_better": 11,
-   "platform_mean": 3.507612,
+   "n": 41,
+   "platform_better": 27,
+   "platform_mean": 6.886252,
    "ready_for_E1": true,
    "rule": "CRPS",
-   "skill": 0.019
+   "skill": 0.4154
   },
   {
-   "baseline_mean": 1880.53923,
+   "baseline_mean": 1710.980072,
    "family": "Quantity",
-   "n": 82,
-   "platform_better": 66,
-   "platform_mean": 750.162917,
+   "n": 124,
+   "platform_better": 96,
+   "platform_mean": 582.521307,
    "ready_for_E1": true,
    "rule": "CRPS",
-   "skill": 0.6011
+   "skill": 0.6595
   }
  ],
- "first_resolution_due": "2026-12-24T00:00:00Z",
+ "first_resolution_due": "2027-01-02T00:00:00Z",
  "format": "cg-track-record@1",
  "lock_in": {
   "anchored_after_close": 2,
-  "anchored_before_close": 656,
-  "forecasts_checked": 658,
+  "anchored_before_close": 780,
+  "forecasts_checked": 782,
   "issued_after_close": 2,
   "max_lead_days": 181.6,
   "median_lead_days": 6.7,
@@ -1627,196 +1657,306 @@
  },
  "next_resolutions": [
   {
-   "closes_at": "2026-12-22T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p01-2026-12-23",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-23?"
-  },
-  {
-   "closes_at": "2026-12-22T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p1-2026-12-23",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-23?"
-  },
-  {
-   "closes_at": "2026-12-22T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p5-2026-12-23",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-23?"
-  },
-  {
-   "closes_at": "2026-12-22T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p9-2026-12-23",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-23?"
-  },
-  {
-   "closes_at": "2026-12-22T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-epss-daily-total-2026-12-23",
-   "source": "first-epss",
-   "title": "How many CVEs will the EPSS daily file dated 2026-12-23 score?"
-  },
-  {
-   "closes_at": "2026-12-21T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-kev-additions-day-2026-12-21",
+   "closes_at": "2026-12-30T00:00:00Z",
+   "resolves_at": "2027-01-02T00:00:00Z",
+   "slug": "d1-kev-additions-day-2026-12-30",
    "source": "cisa-kev",
-   "title": "How many vulnerabilities will CISA add to the KEV catalog on Monday 21 December 2026?"
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Wednesday 30 December 2026?"
   },
   {
-   "closes_at": "2026-12-21T00:00:00Z",
-   "resolves_at": "2026-12-24T00:00:00Z",
-   "slug": "d1-kev-any-day-2026-12-21",
+   "closes_at": "2026-12-30T00:00:00Z",
+   "resolves_at": "2027-01-02T00:00:00Z",
+   "slug": "d1-kev-any-day-2026-12-30",
    "source": "cisa-kev",
-   "title": "Will CISA add at least one vulnerability to the KEV catalog on Monday 21 December 2026?"
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Wednesday 30 December 2026?"
   },
   {
-   "closes_at": "2026-12-23T00:00:00Z",
-   "resolves_at": "2026-12-25T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p01-2026-12-24",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-24?"
+   "closes_at": "2026-12-01T00:00:00Z",
+   "resolves_at": "2027-01-03T00:00:00Z",
+   "slug": "d1-kev-additions-2026-12",
+   "source": "cisa-kev",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog in December 2026?"
   },
   {
-   "closes_at": "2026-12-23T00:00:00Z",
-   "resolves_at": "2026-12-25T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p1-2026-12-24",
-   "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-24?"
+   "closes_at": "2026-12-01T00:00:00Z",
+   "resolves_at": "2027-01-03T00:00:00Z",
+   "slug": "d1-kev-share-ransomware-2026-12",
+   "source": "cisa-kev",
+   "title": "What share of KEV additions in December 2026 will be marked as known to be used in ransomware campaigns?"
   },
   {
-   "closes_at": "2026-12-23T00:00:00Z",
-   "resolves_at": "2026-12-25T00:00:00Z",
-   "slug": "d1-epss-daily-ge-0p5-2026-12-24",
+   "closes_at": "2027-01-02T00:00:00Z",
+   "resolves_at": "2027-01-04T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p01-2027-01-03",
    "source": "first-epss",
-   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-24?"
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2027-01-03?"
+  },
+  {
+   "closes_at": "2027-01-02T00:00:00Z",
+   "resolves_at": "2027-01-04T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p1-2027-01-03",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2027-01-03?"
+  },
+  {
+   "closes_at": "2027-01-02T00:00:00Z",
+   "resolves_at": "2027-01-04T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p5-2027-01-03",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2027-01-03?"
+  },
+  {
+   "closes_at": "2027-01-02T00:00:00Z",
+   "resolves_at": "2027-01-04T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p9-2027-01-03",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2027-01-03?"
+  },
+  {
+   "closes_at": "2027-01-02T00:00:00Z",
+   "resolves_at": "2027-01-04T00:00:00Z",
+   "slug": "d1-epss-daily-total-2027-01-03",
+   "source": "first-epss",
+   "title": "How many CVEs will the EPSS daily file dated 2027-01-03 score?"
+  },
+  {
+   "closes_at": "2027-01-03T00:00:00Z",
+   "resolves_at": "2027-01-05T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p01-2027-01-04",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2027-01-04?"
   }
  ],
  "question_families": [
   {
-   "baseline_mean": 1574.665845,
+   "baseline_mean": 1246.795574,
    "family": "epss-daily-ge-0p01",
-   "median_lead_hours": 135.9,
-   "n": 13,
-   "platform_better": 13,
-   "platform_mean": 441.685858,
+   "median_lead_hours": 136.2,
+   "n": 21,
+   "platform_better": 21,
+   "platform_mean": 410.766136,
    "rule": "CRPS",
-   "skill": 0.7195
+   "skill": 0.6705
   },
   {
-   "baseline_mean": 1044.175179,
+   "baseline_mean": 784.231077,
    "family": "epss-daily-ge-0p1",
-   "median_lead_hours": 135.9,
-   "n": 22,
+   "median_lead_hours": 136.3,
+   "n": 30,
    "platform_better": 8,
-   "platform_mean": 1352.503464,
+   "platform_mean": 1015.186573,
    "rule": "CRPS",
-   "skill": -0.2953
+   "skill": -0.2945
   },
   {
-   "baseline_mean": 216.278011,
+   "baseline_mean": 148.660239,
    "family": "epss-daily-ge-0p5",
-   "median_lead_hours": 135.9,
-   "n": 13,
-   "platform_better": 13,
-   "platform_mean": 79.646376,
+   "median_lead_hours": 136.2,
+   "n": 21,
+   "platform_better": 17,
+   "platform_mean": 64.687838,
    "rule": "CRPS",
-   "skill": 0.6317
+   "skill": 0.5649
   },
   {
-   "baseline_mean": 64.177407,
+   "baseline_mean": 46.226109,
    "family": "epss-daily-ge-0p9",
-   "median_lead_hours": 135.9,
-   "n": 13,
-   "platform_better": 13,
-   "platform_mean": 31.414679,
+   "median_lead_hours": 136.2,
+   "n": 21,
+   "platform_better": 21,
+   "platform_mean": 24.986254,
    "rule": "CRPS",
-   "skill": 0.5105
+   "skill": 0.4595
   },
   {
-   "baseline_mean": 4758.810975,
+   "baseline_mean": 4323.599616,
    "family": "epss-daily-total",
-   "median_lead_hours": 135.9,
-   "n": 13,
-   "platform_better": 13,
-   "platform_mean": 1154.285226,
+   "median_lead_hours": 136.2,
+   "n": 21,
+   "platform_better": 21,
+   "platform_mean": 898.605884,
    "rule": "CRPS",
-   "skill": 0.7574
+   "skill": 0.7922
   },
   {
-   "baseline_mean": 752.351202,
+   "baseline_mean": 672.717627,
    "family": "epss-ge-0p1 (dated file)",
-   "median_lead_hours": 260.3,
-   "n": 4,
-   "platform_better": 2,
-   "platform_mean": 692.526346,
+   "median_lead_hours": 344.3,
+   "n": 5,
+   "platform_better": 3,
+   "platform_mean": 572.604985,
    "rule": "CRPS",
-   "skill": 0.0795
+   "skill": 0.1488
   },
   {
-   "baseline_mean": 10560.459748,
+   "baseline_mean": 12840.019233,
    "family": "epss-scored-total (dated file)",
-   "median_lead_hours": 260.3,
-   "n": 4,
-   "platform_better": 4,
-   "platform_mean": 1699.189955,
+   "median_lead_hours": 344.3,
+   "n": 5,
+   "platform_better": 5,
+   "platform_mean": 1906.810328,
    "rule": "CRPS",
-   "skill": 0.8391
+   "skill": 0.8515
   },
   {
-   "baseline_mean": 11.41212,
-   "family": "kev-additions (week)",
-   "median_lead_hours": 200.3,
-   "n": 3,
-   "platform_better": 2,
-   "platform_mean": 10.464772,
-   "rule": "CRPS",
-   "skill": 0.083
-  },
-  {
-   "baseline_mean": 0.359172,
-   "family": "kev-additions (week) \u2265 threshold",
-   "median_lead_hours": 200.3,
-   "n": 3,
-   "platform_better": 2,
-   "platform_mean": 0.260664,
-   "rule": "Brier",
-   "skill": 0.2743
-  },
-  {
-   "baseline_mean": 2.673856,
-   "family": "kev-additions-day",
-   "median_lead_hours": 159.6,
-   "n": 15,
-   "platform_better": 7,
-   "platform_mean": 2.766221,
-   "rule": "CRPS",
-   "skill": -0.0345
-  },
-  {
-   "baseline_mean": 0.111986,
-   "family": "kev-any-day",
-   "median_lead_hours": 148.2,
-   "n": 8,
+   "baseline_mean": 168.014802,
+   "family": "ghsa-week-all (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
    "platform_better": 1,
-   "platform_mean": 0.14224,
-   "rule": "Brier",
-   "skill": -0.2702
+   "platform_mean": 87.247524,
+   "rule": "CRPS",
+   "skill": 0.4807
   },
   {
-   "baseline_mean": 0.24678,
-   "family": "kev-ransomware-known (week)",
-   "median_lead_hours": 184.8,
-   "n": 3,
-   "platform_better": 2,
-   "platform_mean": 0.257409,
+   "baseline_mean": 21.257188,
+   "family": "ghsa-week-composer (week)",
+   "median_lead_hours": 64.1,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 5.337018,
    "rule": "CRPS",
-   "skill": -0.0431
+   "skill": 0.7489
+  },
+  {
+   "baseline_mean": 14.054249,
+   "family": "ghsa-week-critical (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 5.562586,
+   "rule": "CRPS",
+   "skill": 0.6042
+  },
+  {
+   "baseline_mean": 35.172731,
+   "family": "ghsa-week-go (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 16.485649,
+   "rule": "CRPS",
+   "skill": 0.5313
+  },
+  {
+   "baseline_mean": 62.80279,
+   "family": "ghsa-week-high (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 33.856662,
+   "rule": "CRPS",
+   "skill": 0.4609
+  },
+  {
+   "baseline_mean": 4.407189,
+   "family": "ghsa-week-maven (week)",
+   "median_lead_hours": 64.1,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 2.594102,
+   "rule": "CRPS",
+   "skill": 0.4114
+  },
+  {
+   "baseline_mean": 41.730621,
+   "family": "ghsa-week-npm (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 15.415278,
+   "rule": "CRPS",
+   "skill": 0.6306
+  },
+  {
+   "baseline_mean": 6.036895,
+   "family": "ghsa-week-nuget (week)",
+   "median_lead_hours": 64.1,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 3.564463,
+   "rule": "CRPS",
+   "skill": 0.4096
+  },
+  {
+   "baseline_mean": 35.631454,
+   "family": "ghsa-week-pip (week)",
+   "median_lead_hours": 64.2,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 26.732288,
+   "rule": "CRPS",
+   "skill": 0.2498
+  },
+  {
+   "baseline_mean": 3.087847,
+   "family": "ghsa-week-rubygems (week)",
+   "median_lead_hours": 64.1,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 2.350109,
+   "rule": "CRPS",
+   "skill": 0.2389
+  },
+  {
+   "baseline_mean": 7.489949,
+   "family": "ghsa-week-rust (week)",
+   "median_lead_hours": 64.1,
+   "n": 1,
+   "platform_better": 1,
+   "platform_mean": 2.004564,
+   "rule": "CRPS",
+   "skill": 0.7324
+  },
+  {
+   "baseline_mean": 8.701948,
+   "family": "kev-additions (week)",
+   "median_lead_hours": 284.3,
+   "n": 4,
+   "platform_better": 2,
+   "platform_mean": 8.091085,
+   "rule": "CRPS",
+   "skill": 0.0702
+  },
+  {
+   "baseline_mean": 0.291372,
+   "family": "kev-additions (week) \u2265 threshold",
+   "median_lead_hours": 284.3,
+   "n": 4,
+   "platform_better": 2,
+   "platform_mean": 0.250864,
+   "rule": "Brier",
+   "skill": 0.139
+  },
+  {
+   "baseline_mean": 2.160417,
+   "family": "kev-additions-day",
+   "median_lead_hours": 160.1,
+   "n": 22,
+   "platform_better": 11,
+   "platform_mean": 2.182467,
+   "rule": "CRPS",
+   "skill": -0.0102
+  },
+  {
+   "baseline_mean": 0.213736,
+   "family": "kev-any-day",
+   "median_lead_hours": 160.1,
+   "n": 15,
+   "platform_better": 4,
+   "platform_mean": 0.177182,
+   "rule": "Brier",
+   "skill": 0.171
+  },
+  {
+   "baseline_mean": 0.23651,
+   "family": "kev-ransomware-known (week)",
+   "median_lead_hours": 268.8,
+   "n": 4,
+   "platform_better": 3,
+   "platform_mean": 0.20187,
+   "rule": "CRPS",
+   "skill": 0.1465
   }
  ],
  "repository": "ilanelkayam-create/cyber-genesis-ledger",
@@ -5252,6 +5392,2106 @@
    "slug": "d1-epss-daily-ge-0p9-2026-12-22",
    "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-22?",
    "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 433425.0,
+   "resolved_at": "2027-01-01T14:52:20Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 5004.72858,
+     "lead_hours": 137.1,
+     "log": 13.29851,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 685.914233,
+     "lead_hours": 137.1,
+     "log": 8.467075,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-23",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-23 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:20Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-14T08:25:23Z",
+     "crps": 1.044297,
+     "lead_hours": 159.7,
+     "log": 1.765624,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-14T08:25:23Z",
+     "crps": 0.280977,
+     "lead_hours": 159.7,
+     "log": 0.583564,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-21",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Monday 21 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:20Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-14T08:25:23Z",
+     "brier": 0.687075,
+     "lead_hours": 159.7,
+     "log": 1.765507,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-14T08:25:23Z",
+     "brier": 0.195452,
+     "lead_hours": 159.7,
+     "log": 0.583576,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-21",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Monday 21 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 874.0,
+   "resolved_at": "2027-01-01T14:52:21Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 16.821686,
+     "lead_hours": 137.1,
+     "log": 5.191594,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 12.829854,
+     "lead_hours": 137.1,
+     "log": 4.924452,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-23",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-23?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4506.0,
+   "resolved_at": "2027-01-01T14:52:21Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 38.615964,
+     "lead_hours": 137.1,
+     "log": 6.022739,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 36.964203,
+     "lead_hours": 137.1,
+     "log": 5.981854,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-23",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-23?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17958.0,
+   "resolved_at": "2027-01-01T14:52:22Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 68.35561,
+     "lead_hours": 137.1,
+     "log": 6.589157,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 85.752473,
+     "lead_hours": 137.1,
+     "log": 6.824061,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-23",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-23?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 152988.0,
+   "resolved_at": "2027-01-01T14:52:23Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 536.633067,
+     "lead_hours": 137.1,
+     "log": 8.559174,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 293.331944,
+     "lead_hours": 137.1,
+     "log": 7.926152,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-23",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-23?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-01T14:52:23Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-15T08:01:13Z",
+     "brier": 0.029275,
+     "lead_hours": 160.1,
+     "log": 0.187656,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-15T08:01:13Z",
+     "brier": 0.052578,
+     "lead_hours": 160.1,
+     "log": 0.260456,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-22",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Tuesday 22 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4507.0,
+   "resolved_at": "2027-01-01T14:52:24Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 38.538342,
+     "lead_hours": 137.1,
+     "log": 6.022148,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 36.933906,
+     "lead_hours": 137.1,
+     "log": 5.981614,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-24",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-24?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 874.0,
+   "resolved_at": "2027-01-01T14:52:24Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 16.738132,
+     "lead_hours": 137.1,
+     "log": 5.190131,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 12.895238,
+     "lead_hours": 137.1,
+     "log": 4.925945,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-24",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-24?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 2.0,
+   "resolved_at": "2027-01-01T14:52:24Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-15T08:01:13Z",
+     "crps": 0.332743,
+     "lead_hours": 160.1,
+     "log": 1.321762,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-15T08:01:13Z",
+     "crps": 0.430291,
+     "lead_hours": 160.1,
+     "log": 1.598402,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-22",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Tuesday 22 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153051.0,
+   "resolved_at": "2027-01-01T14:52:24Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 455.512656,
+     "lead_hours": 137.1,
+     "log": 8.215572,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 270.828097,
+     "lead_hours": 137.1,
+     "log": 7.898556,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-24",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-24?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17962.0,
+   "resolved_at": "2027-01-01T14:52:25Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 68.059199,
+     "lead_hours": 137.1,
+     "log": 6.587871,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 85.821243,
+     "lead_hours": 137.1,
+     "log": 6.824296,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-24",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-24?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 434025.0,
+   "resolved_at": "2027-01-01T14:52:25Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 4525.643492,
+     "lead_hours": 137.1,
+     "log": 12.552772,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 438.5197,
+     "lead_hours": 137.1,
+     "log": 8.220938,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-24",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-24 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-01T14:52:26Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "brier": 0.030206,
+     "lead_hours": 161.1,
+     "log": 0.190918,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "brier": 0.1024,
+     "lead_hours": 161.1,
+     "log": 0.385662,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-23",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Wednesday 23 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 434330.0,
+   "resolved_at": "2027-01-01T14:52:26Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 3809.185462,
+     "lead_hours": 137.1,
+     "log": 11.668806,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 305.04149,
+     "lead_hours": 137.1,
+     "log": 8.089166,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-25",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-25 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17966.0,
+   "resolved_at": "2027-01-01T14:52:26Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 68.112976,
+     "lead_hours": 137.1,
+     "log": 6.588104,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 85.830757,
+     "lead_hours": 137.1,
+     "log": 6.824329,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-25",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-25?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4508.0,
+   "resolved_at": "2027-01-01T14:52:27Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 38.483488,
+     "lead_hours": 137.1,
+     "log": 6.021299,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 36.926331,
+     "lead_hours": 137.1,
+     "log": 5.981554,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-25",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-25?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 873.0,
+   "resolved_at": "2027-01-01T14:52:27Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 16.73256,
+     "lead_hours": 137.1,
+     "log": 5.190034,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 12.94607,
+     "lead_hours": 137.1,
+     "log": 4.927106,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-25",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-25?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153221.0,
+   "resolved_at": "2027-01-01T14:52:27Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 510.400001,
+     "lead_hours": 137.1,
+     "log": 8.447412,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 284.78418,
+     "lead_hours": 137.1,
+     "log": 7.91564,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-25",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-25?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 4.0,
+   "resolved_at": "2027-01-01T14:52:27Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 1.62177,
+     "lead_hours": 161.1,
+     "log": 2.68959,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-16T06:59:41Z",
+     "crps": 1.615591,
+     "lead_hours": 161.1,
+     "log": 2.706873,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-23",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Wednesday 23 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:27Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 1.30308,
+     "lead_hours": 161.1,
+     "log": 2.09375,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "crps": 0.415867,
+     "lead_hours": 161.1,
+     "log": 0.818533,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-24",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Thursday 24 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153682.0,
+   "resolved_at": "2027-01-01T14:52:28Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 967.868199,
+     "lead_hours": 137.2,
+     "log": 10.786003,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 482.974003,
+     "lead_hours": 137.2,
+     "log": 8.168987,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-26",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-26?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:28Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "brier": 0.768778,
+     "lead_hours": 161.1,
+     "log": 2.093946,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-17T07:02:02Z",
+     "brier": 0.312369,
+     "lead_hours": 161.1,
+     "log": 0.818484,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-24",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Thursday 24 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 881.0,
+   "resolved_at": "2027-01-01T14:52:28Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 17.088786,
+     "lead_hours": 137.2,
+     "log": 5.196276,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 12.94607,
+     "lead_hours": 137.2,
+     "log": 4.927106,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-26",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-26?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4518.0,
+   "resolved_at": "2027-01-01T14:52:28Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 39.017196,
+     "lead_hours": 137.2,
+     "log": 6.025374,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 37.229202,
+     "lead_hours": 137.2,
+     "log": 5.983957,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-26",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-26?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17993.0,
+   "resolved_at": "2027-01-01T14:52:29Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 70.227648,
+     "lead_hours": 137.2,
+     "log": 6.597293,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 85.955778,
+     "lead_hours": 137.2,
+     "log": 6.824756,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-26",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-26?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 434534.0,
+   "resolved_at": "2027-01-01T14:52:29Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 3217.578962,
+     "lead_hours": 137.2,
+     "log": 10.946827,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-19T07:00:35Z",
+     "crps": 442.892131,
+     "lead_hours": 137.2,
+     "log": 8.225351,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-26",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-26 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:29Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 1.30308,
+     "lead_hours": 161.1,
+     "log": 2.09375,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "crps": 0.62112,
+     "lead_hours": 161.1,
+     "log": 1.139518,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-25",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Friday 25 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:29Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "brier": 0.768778,
+     "lead_hours": 161.1,
+     "log": 2.093946,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-18T07:01:16Z",
+     "brier": 0.4624,
+     "lead_hours": 161.1,
+     "log": 1.139434,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-25",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Friday 25 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 434798.0,
+   "resolved_at": "2027-01-01T14:52:30Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 2948.641969,
+     "lead_hours": 137.1,
+     "log": 10.62462,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 570.849491,
+     "lead_hours": 137.1,
+     "log": 8.357331,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-27",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-27 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153727.0,
+   "resolved_at": "2027-01-01T14:52:30Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 795.804126,
+     "lead_hours": 137.1,
+     "log": 9.728028,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 395.465645,
+     "lead_hours": 137.1,
+     "log": 8.054605,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-27",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-27?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4517.0,
+   "resolved_at": "2027-01-01T14:52:30Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 38.871711,
+     "lead_hours": 137.1,
+     "log": 6.024263,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 43.571137,
+     "lead_hours": 137.1,
+     "log": 6.144245,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-27",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-27?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17997.0,
+   "resolved_at": "2027-01-01T14:52:31Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 70.602822,
+     "lead_hours": 137.1,
+     "log": 6.598926,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 88.903514,
+     "lead_hours": 137.1,
+     "log": 6.857949,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-27",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-27?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 882.0,
+   "resolved_at": "2027-01-01T14:52:31Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 17.183284,
+     "lead_hours": 137.1,
+     "log": 5.197934,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-20T06:56:35Z",
+     "crps": 16.084172,
+     "lead_hours": 137.1,
+     "log": 5.144071,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-27",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-27?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:31Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 6.036895,
+     "lead_hours": 64.1,
+     "log": 7.576991,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 3.564463,
+     "lead_hours": 64.1,
+     "log": 1.884762,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-nuget-2026-w51",
+   "title": "How many reviewed GitHub security advisories for .NET (NuGet) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 435181.0,
+   "resolved_at": "2027-01-01T14:52:32Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 21958.257171,
+     "lead_hours": 680.3,
+     "log": 36.063806,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 2737.291817,
+     "lead_hours": 680.3,
+     "log": 9.835111,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-scored-total-2026-12-28",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-28 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17996.0,
+   "resolved_at": "2027-01-01T14:52:32Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 354.183331,
+     "lead_hours": 680.3,
+     "log": 13.009395,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 92.91954,
+     "lead_hours": 680.3,
+     "log": 6.451655,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-ge-0p1-2026-12-28",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-28?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 36.0,
+   "resolved_at": "2027-01-01T14:52:34Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 168.014802,
+     "lead_hours": 64.2,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 87.247524,
+     "lead_hours": 64.2,
+     "log": 6.458531,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-all-2026-w51",
+   "title": "How many reviewed GitHub security advisories will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 5.0,
+   "resolved_at": "2027-01-01T14:52:35Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 14.054249,
+     "lead_hours": 64.2,
+     "log": 11.081143,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 5.562586,
+     "lead_hours": 64.2,
+     "log": 3.292953,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-critical-2026-w51",
+   "title": "How many reviewed GitHub security advisories rated critical will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 17.0,
+   "resolved_at": "2027-01-01T14:52:37Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 62.80279,
+     "lead_hours": 64.2,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 33.856662,
+     "lead_hours": 64.2,
+     "log": 5.388351,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-high-2026-w51",
+   "title": "How many reviewed GitHub security advisories rated high will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 17.0,
+   "resolved_at": "2027-01-01T14:52:39Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 41.730621,
+     "lead_hours": 64.2,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 15.415278,
+     "lead_hours": 64.2,
+     "log": 4.294564,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-npm-2026-w51",
+   "title": "How many reviewed GitHub security advisories for npm packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 5.0,
+   "resolved_at": "2027-01-01T14:52:41Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 35.631454,
+     "lead_hours": 64.2,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 26.732288,
+     "lead_hours": 64.2,
+     "log": 5.278162,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-pip-2026-w51",
+   "title": "How many reviewed GitHub security advisories for Python (pip) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 2.0,
+   "resolved_at": "2027-01-01T14:52:43Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 35.172731,
+     "lead_hours": 64.2,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 16.485649,
+     "lead_hours": 64.2,
+     "log": 4.638055,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-go-2026-w51",
+   "title": "How many reviewed GitHub security advisories for Go modules will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 3.0,
+   "resolved_at": "2027-01-01T14:52:45Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 21.257188,
+     "lead_hours": 64.1,
+     "log": 13.815511,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 5.337018,
+     "lead_hours": 64.1,
+     "log": 3.007711,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-composer-2026-w51",
+   "title": "How many reviewed GitHub security advisories for PHP (Composer) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 8.0,
+   "resolved_at": "2027-01-01T14:52:47Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 4.407189,
+     "lead_hours": 64.1,
+     "log": 3.69419,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 2.594102,
+     "lead_hours": 64.1,
+     "log": 3.464498,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-maven-2026-w51",
+   "title": "How many reviewed GitHub security advisories for Java (Maven) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-01T14:52:49Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 7.489949,
+     "lead_hours": 64.1,
+     "log": 7.957577,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 2.004564,
+     "lead_hours": 64.1,
+     "log": 2.103413,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-rust-2026-w51",
+   "title": "How many reviewed GitHub security advisories for Rust (crates) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:51Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 3.087847,
+     "lead_hours": 64.1,
+     "log": 4.230769,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-11T07:57:47Z",
+     "crps": 2.350109,
+     "lead_hours": 64.1,
+     "log": 1.407136,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-ghsa-week-rubygems-2026-w51",
+   "title": "How many reviewed GitHub security advisories for Ruby (gems) packages will be published in the week of 14 December 2026 (Monday to Sunday, UTC)?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 435181.0,
+   "resolved_at": "2027-01-01T14:52:52Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 2953.951847,
+     "lead_hours": 136.7,
+     "log": 10.638914,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 567.008806,
+     "lead_hours": 136.7,
+     "log": 8.329552,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-28",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-28 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153771.0,
+   "resolved_at": "2027-01-01T14:52:52Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 801.326866,
+     "lead_hours": 136.7,
+     "log": 9.752136,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 398.252923,
+     "lead_hours": 136.7,
+     "log": 8.058186,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-28",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-28?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17996.0,
+   "resolved_at": "2027-01-01T14:52:52Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 70.602822,
+     "lead_hours": 136.7,
+     "log": 6.598926,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 89.462582,
+     "lead_hours": 136.7,
+     "log": 6.864246,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-28",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-28?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4518.0,
+   "resolved_at": "2027-01-01T14:52:53Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 39.017196,
+     "lead_hours": 136.7,
+     "log": 6.025374,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 43.889617,
+     "lead_hours": 136.7,
+     "log": 6.150557,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-28",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-28?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 883.0,
+   "resolved_at": "2027-01-01T14:52:53Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 17.405428,
+     "lead_hours": 136.7,
+     "log": 5.201835,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 16.224376,
+     "lead_hours": 136.7,
+     "log": 5.146651,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-28",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-28?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17998.0,
+   "resolved_at": "2027-01-01T14:52:53Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 70.475038,
+     "lead_hours": 137.0,
+     "log": 6.59837,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 89.50643,
+     "lead_hours": 137.0,
+     "log": 6.86513,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-29",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-29?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4518.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 39.017196,
+     "lead_hours": 137.0,
+     "log": 6.025374,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 43.846924,
+     "lead_hours": 137.0,
+     "log": 6.15027,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-29",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-29?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 883.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 17.288838,
+     "lead_hours": 137.0,
+     "log": 5.199787,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 16.148447,
+     "lead_hours": 137.0,
+     "log": 5.145253,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-29",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-29?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-11-29T07:20:23Z",
+     "crps": 0.205698,
+     "lead_hours": 520.8,
+     "log": 0.576923,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-11-29T07:20:23Z",
+     "crps": 0.035253,
+     "lead_hours": 520.8,
+     "log": 0.182441,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-ransomware-known-2026-w52",
+   "title": "How many KEV additions in the week of 21 December 2026 will be marked as known to be used in ransomware campaigns?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 0.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "brier": 0.087972,
+     "lead_hours": 536.3,
+     "log": 0.35183,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "brier": 0.221464,
+     "lead_hours": 536.3,
+     "log": 0.636011,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-2026-w52-ge-8",
+   "title": "Will CISA add at least 8 vulnerabilities to the KEV catalog in the week of 21 December 2026 (Monday to Sunday)?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 6.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 0.571432,
+     "lead_hours": 536.3,
+     "log": 1.835413,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-11-28T15:49:38Z",
+     "crps": 0.970023,
+     "lead_hours": 536.3,
+     "log": 2.135829,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-2026-w52",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog in the week of 21 December 2026 (Monday to Sunday)?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 435683.0,
+   "resolved_at": "2027-01-01T14:52:54Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 3080.630986,
+     "lead_hours": 137.0,
+     "log": 10.751717,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 491.336993,
+     "lead_hours": 137.0,
+     "log": 8.24495,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-29",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-29 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153853.0,
+   "resolved_at": "2027-01-01T14:52:55Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 813.923665,
+     "lead_hours": 137.0,
+     "log": 9.830788,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 384.322477,
+     "lead_hours": 137.0,
+     "log": 8.04033,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-29",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-29?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 436592.0,
+   "resolved_at": "2027-01-01T14:52:55Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 3390.687961,
+     "lead_hours": 137.0,
+     "log": 11.115424,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 363.452783,
+     "lead_hours": 137.0,
+     "log": 8.106918,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-total-2026-12-30",
+   "title": "How many CVEs will the EPSS daily file dated 2026-12-30 score?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 17980.0,
+   "resolved_at": "2027-01-01T14:52:55Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 68.64225,
+     "lead_hours": 137.0,
+     "log": 6.590401,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 89.288191,
+     "lead_hours": 137.0,
+     "log": 6.864414,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p1-2026-12-30",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2026-12-30?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 4516.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 38.689779,
+     "lead_hours": 137.0,
+     "log": 6.022874,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 43.680383,
+     "lead_hours": 137.0,
+     "log": 6.149153,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p5-2026-12-30",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2026-12-30?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 883.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 17.183284,
+     "lead_hours": 137.0,
+     "log": 5.197934,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 16.246275,
+     "lead_hours": 137.0,
+     "log": 5.154228,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p9-2026-12-30",
+   "title": "How many CVEs will have an EPSS score of 0.9 or more in the EPSS daily file dated 2026-12-30?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "brier": 0.01221,
+     "lead_hours": 160.7,
+     "log": 0.117096,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "brier": 0.345626,
+     "lead_hours": 160.7,
+     "log": 0.886489,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-28",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Monday 28 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 3.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 0.562961,
+     "lead_hours": 160.7,
+     "log": 1.625253,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-21T07:25:27Z",
+     "crps": 1.720968,
+     "lead_hours": 160.7,
+     "log": 2.963052,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-28",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Monday 28 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Quantity",
+   "method": "auto",
+   "outcome": 153975.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 830.582486,
+     "lead_hours": 137.0,
+     "log": 9.919926,
+     "value_kind": "normal",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 374.213439,
+     "lead_hours": 137.0,
+     "log": 8.027436,
+     "value_kind": "normal",
+     "version": 1
+    }
+   },
+   "slug": "d1-epss-daily-ge-0p01-2026-12-30",
+   "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2026-12-30?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "brier": 0.01383,
+     "lead_hours": 161.0,
+     "log": 0.12511,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "brier": 0.048974,
+     "lead_hours": 161.0,
+     "log": 0.250129,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-29",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Tuesday 29 December 2026?",
+   "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 4.0,
+   "resolved_at": "2027-01-01T14:52:56Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 1.253414,
+     "lead_hours": 161.0,
+     "log": 2.274287,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-22T07:06:18Z",
+     "crps": 1.436141,
+     "lead_hours": 161.0,
+     "log": 2.501945,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-29",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Tuesday 29 December 2026?",
+   "winner": "baseline"
   }
  ],
  "timeline": [
@@ -5470,6 +7710,78 @@
    "forecasts": 658,
    "questions": 329,
    "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-24",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-25",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-26",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-27",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-28",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-29",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-30",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 28,
+   "date": "2026-12-31",
+   "events": 29468,
+   "forecasts": 658,
+   "questions": 329,
+   "resolved": 115
+  },
+  {
+   "checkpoints": 29,
+   "date": "2027-01-01",
+   "events": 30370,
+   "forecasts": 782,
+   "questions": 391,
+   "resolved": 185
   }
  ]
 }
