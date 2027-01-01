@@ -1,7 +1,9 @@
 {
   "archive": {
-    "reason": "ledger page not public yet (CG_PUBLIC_LEDGER_URL unset)",
-    "status": "skipped"
+    "at": "2027-01-01T23:34:14Z",
+    "http": 200,
+    "snapshot": "https://web.archive.org/web/20270101233408/https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000028.json",
+    "status": "complete"
   },
   "checkpoint_seq": 28,
   "first_anchored_at": "2026-12-23T07:05:23Z",
