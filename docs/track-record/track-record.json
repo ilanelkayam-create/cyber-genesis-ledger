@@ -74,7 +74,7 @@
   ]
  },
  "ambiguity_rate": 0.0,
- "as_of": "2027-01-01T15:07:04Z",
+ "as_of": "2027-01-02T13:36:47Z",
  "backtests": [
   {
    "data_end": "2026-12-05",
@@ -677,7 +677,7 @@
   }
  ],
  "chain": {
-  "day": 35,
+  "day": 36,
   "first_external_anchor": "2026-11-28T15:38:49Z",
   "genesis_at": "2026-11-27T22:19:48.000061Z",
   "genesis_hash": "176b6ab4ce8666476a819bd8828ce74043f4a1f1189382acbe45b9fdf360755c",
@@ -1580,26 +1580,56 @@
      "status": "complete"
     }
    }
+  },
+  {
+   "anchored_at": "2027-01-02T13:37:10Z",
+   "archive": null,
+   "bitcoin": "pending",
+   "bitcoin_completed_at": null,
+   "files": {
+    "checkpoint": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/checkpoints/000030.json",
+    "digicert": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000030/digicert.tsr",
+    "freetsa": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000030/freetsa.tsr",
+    "note": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/blob/main/ledger/anchors/000030/note.txt",
+    "ots": "https://github.com/ilanelkayam-create/cyber-genesis-ledger/raw/main/ledger/anchors/000030/note.txt.ots"
+   },
+   "key_id": "svc.ledger-job.checkpoint.2026q4",
+   "note_sha256": "10c45ed50d67ff212f6c812c54a4f2f71510fe5c68abfb417ecd73d5ea717d8c",
+   "prev_tree_size": 30370,
+   "root": "sha256:cdddae67ec850040c0b149cff0a64b165cb75a7447d79e96fe23f5d53d65b52c",
+   "seq": 30,
+   "signed_at": "2027-01-02T13:36:47Z",
+   "tree_size": 30787,
+   "tsa": {
+    "digicert": {
+     "gen_time": "2027-01-02T13:37:12Z",
+     "status": "complete"
+    },
+    "freetsa": {
+     "gen_time": null,
+     "status": "complete"
+    }
+   }
   }
  ],
  "counts": {
   "annulled": 0,
-  "checkpoints": 29,
+  "checkpoints": 30,
   "checkpoints_bitcoin_confirmed": 29,
   "commitment_batches": 0,
   "committed_unrevealed": 0,
   "corrections": 0,
-  "events": 30370,
-  "forecasts": 782,
+  "events": 30787,
+  "forecasts": 792,
   "forecasts_by_series": {
-   "baseline": 391,
-   "platform": 391
+   "baseline": 396,
+   "platform": 396
   },
   "private_commitments": 0,
-  "questions": 391,
-  "resolved": 185,
-  "revealed": 782,
-  "scored": 185
+  "questions": 396,
+  "resolved": 187,
+  "revealed": 792,
+  "scored": 187
  },
  "evaluation_points": [
   {
@@ -1613,24 +1643,24 @@
  ],
  "families": [
   {
-   "baseline_mean": 0.23008,
+   "baseline_mean": 0.219226,
    "family": "Binary",
-   "n": 19,
+   "n": 20,
    "platform_better": 6,
-   "platform_mean": 0.192694,
+   "platform_mean": 0.189963,
    "ready_for_E1": true,
    "rule": "Brier",
-   "skill": 0.1625
+   "skill": 0.1335
   },
   {
-   "baseline_mean": 11.779725,
+   "baseline_mean": 11.618849,
    "family": "Count",
-   "n": 41,
-   "platform_better": 27,
-   "platform_mean": 6.886252,
+   "n": 42,
+   "platform_better": 28,
+   "platform_mean": 6.828984,
    "ready_for_E1": true,
    "rule": "CRPS",
-   "skill": 0.4154
+   "skill": 0.4122
   },
   {
    "baseline_mean": 1710.980072,
@@ -1643,12 +1673,12 @@
    "skill": 0.6595
   }
  ],
- "first_resolution_due": "2027-01-02T00:00:00Z",
+ "first_resolution_due": "2027-01-03T00:00:00Z",
  "format": "cg-track-record@1",
  "lock_in": {
   "anchored_after_close": 2,
-  "anchored_before_close": 780,
-  "forecasts_checked": 782,
+  "anchored_before_close": 790,
+  "forecasts_checked": 792,
   "issued_after_close": 2,
   "max_lead_days": 181.6,
   "median_lead_days": 6.7,
@@ -1656,20 +1686,6 @@
   "not_yet_anchored": 0
  },
  "next_resolutions": [
-  {
-   "closes_at": "2026-12-30T00:00:00Z",
-   "resolves_at": "2027-01-02T00:00:00Z",
-   "slug": "d1-kev-additions-day-2026-12-30",
-   "source": "cisa-kev",
-   "title": "How many vulnerabilities will CISA add to the KEV catalog on Wednesday 30 December 2026?"
-  },
-  {
-   "closes_at": "2026-12-30T00:00:00Z",
-   "resolves_at": "2027-01-02T00:00:00Z",
-   "slug": "d1-kev-any-day-2026-12-30",
-   "source": "cisa-kev",
-   "title": "Will CISA add at least one vulnerability to the KEV catalog on Wednesday 30 December 2026?"
-  },
   {
    "closes_at": "2026-12-01T00:00:00Z",
    "resolves_at": "2027-01-03T00:00:00Z",
@@ -1725,6 +1741,20 @@
    "slug": "d1-epss-daily-ge-0p01-2027-01-04",
    "source": "first-epss",
    "title": "How many CVEs will have an EPSS score of 0.01 or more in the EPSS daily file dated 2027-01-04?"
+  },
+  {
+   "closes_at": "2027-01-03T00:00:00Z",
+   "resolves_at": "2027-01-05T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p1-2027-01-04",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.1 or more in the EPSS daily file dated 2027-01-04?"
+  },
+  {
+   "closes_at": "2027-01-03T00:00:00Z",
+   "resolves_at": "2027-01-05T00:00:00Z",
+   "slug": "d1-epss-daily-ge-0p5-2027-01-04",
+   "source": "first-epss",
+   "title": "How many CVEs will have an EPSS score of 0.5 or more in the EPSS daily file dated 2027-01-04?"
   }
  ],
  "question_families": [
@@ -1929,24 +1959,24 @@
    "skill": 0.139
   },
   {
-   "baseline_mean": 2.160417,
+   "baseline_mean": 2.284874,
    "family": "kev-additions-day",
-   "median_lead_hours": 160.1,
-   "n": 22,
-   "platform_better": 11,
-   "platform_mean": 2.182467,
+   "median_lead_hours": 160.2,
+   "n": 23,
+   "platform_better": 12,
+   "platform_mean": 2.282404,
    "rule": "CRPS",
-   "skill": -0.0102
+   "skill": 0.0011
   },
   {
-   "baseline_mean": 0.213736,
+   "baseline_mean": 0.20119,
    "family": "kev-any-day",
    "median_lead_hours": 160.1,
-   "n": 15,
+   "n": 16,
    "platform_better": 4,
-   "platform_mean": 0.177182,
+   "platform_mean": 0.174738,
    "rule": "Brier",
-   "skill": 0.171
+   "skill": 0.1315
   },
   {
    "baseline_mean": 0.23651,
@@ -7492,6 +7522,66 @@
    "slug": "d1-kev-additions-day-2026-12-29",
    "title": "How many vulnerabilities will CISA add to the KEV catalog on Tuesday 29 December 2026?",
    "winner": "baseline"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Count",
+   "method": "auto",
+   "outcome": 8.0,
+   "resolved_at": "2027-01-02T13:29:35Z",
+   "rule": "crps",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 5.022926,
+     "lead_hours": 161.0,
+     "log": 6.571783,
+     "value_kind": "count_pmf",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "crps": 4.481013,
+     "lead_hours": 161.0,
+     "log": 3.95001,
+     "value_kind": "count_pmf",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-additions-day-2026-12-30",
+   "title": "How many vulnerabilities will CISA add to the KEV catalog on Wednesday 30 December 2026?",
+   "winner": "platform"
+  },
+  {
+   "ambiguous": false,
+   "corrected": false,
+   "family": "Binary",
+   "method": "auto",
+   "outcome": 1.0,
+   "resolved_at": "2027-01-02T13:29:35Z",
+   "rule": "brier",
+   "series": {
+    "baseline": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "brier": 0.012996,
+     "lead_hours": 161.0,
+     "log": 0.121038,
+     "value_kind": "probability",
+     "version": 1
+    },
+    "platform": {
+     "anchored_at": "2026-12-23T07:05:23Z",
+     "brier": 0.138087,
+     "lead_hours": 161.0,
+     "log": 0.464578,
+     "value_kind": "probability",
+     "version": 1
+    }
+   },
+   "slug": "d1-kev-any-day-2026-12-30",
+   "title": "Will CISA add at least one vulnerability to the KEV catalog on Wednesday 30 December 2026?",
+   "winner": "baseline"
   }
  ],
  "timeline": [
@@ -7782,6 +7872,14 @@
    "forecasts": 782,
    "questions": 391,
    "resolved": 185
+  },
+  {
+   "checkpoints": 30,
+   "date": "2027-01-02",
+   "events": 30787,
+   "forecasts": 792,
+   "questions": 396,
+   "resolved": 187
   }
  ]
 }
