@@ -1,27 +1,23 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2027-01-02T06:33:20Z",
+ "generated": "2027-01-02T14:36:02Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint",
-  "openssh",
-  "atlas"
+  "eprint"
  ],
  "errors": [],
- "new": [
-  "eprint:2026/3555"
- ],
- "new_count": 1,
+ "new": [],
+ "new_count": 0,
  "by_engine": {
   "guard": 119,
   "dlp": 14,
-  "pqc": 163,
+  "pqc": 164,
   "mail": 43,
-  "deepfake": 44,
-  "detect": 54,
+  "deepfake": 43,
+  "detect": 53,
   "supply": 390,
   "crypto": 101
  },
@@ -9449,6 +9445,29 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2611.41377",
+   "source": "arxiv",
+   "title": "When the Peg Breaks: Measuring and Containing Stablecoin Depeg Contagion in DeFi Systems",
+   "url": "https://arxiv.org/abs/2611.41377v3",
+   "published": "2026-11-30",
+   "engines": [
+    "crypto"
+   ],
+   "query": "crypto",
+   "first_seen": "2027-01-02T14:36:02Z"
+  },
+  {
+   "id": "eprint:2026/3552",
+   "source": "eprint",
+   "title": "Incrementally Verifiable Computation in the Random Oracle Model",
+   "url": "https://eprint.iacr.org/2026/3552",
+   "published": "Tue, 22 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T14:36:02Z"
+  },
   {
    "id": "arxiv:2612.19530",
    "source": "arxiv",
@@ -22038,31 +22057,6 @@
    ],
    "query": "deepfake",
    "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.20156",
-   "source": "arxiv",
-   "title": "Irodori-TTS v5 Technical Report",
-   "url": "https://arxiv.org/abs/2612.20156v1",
-   "published": "2026-12-12",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.20305",
-   "source": "arxiv",
-   "title": "A Lightweight Blockchain-Assisted Trust-Aware Federated Learning Framework for IoT Intrusion Detection",
-   "url": "https://arxiv.org/abs/2612.20305v1",
-   "published": "2026-12-12",
-   "engines": [
-    "crypto",
-    "detect"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-23T03:01:28Z"
   }
  ],
  "licences": {
@@ -22075,5 +22069,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "f011614bb39c2f07791115187ad1894111808cf0b3ce5d31f2938f79387eb71b"
+ "digest": "8bd972c64030d8d599497b34508be6f132511ab9d36411177577692224874af5"
 }
