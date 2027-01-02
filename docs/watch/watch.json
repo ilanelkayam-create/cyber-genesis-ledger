@@ -1,7 +1,7 @@
 {
  "about": "Automatic check for large AI-enabled or quantum-related attacks on a named industry or country. Findings are keyword matches on public headlines and advisories, not verified analysis. Each row links its source; article text is not stored.",
  "cadence": "every 5 minutes (GitHub Actions minimum; runs can start late under load); each source is polled no more often than its own interval",
- "checked_at": "2027-01-02T09:53:22+00:00",
+ "checked_at": "2027-01-02T16:47:23+00:00",
  "rules_version": 2,
  "run": {
   "polled": [
@@ -11,6 +11,7 @@
    "cccs-ca",
    "aiid",
    "mitre-atlas",
+   "gdelt",
    "bleepingcomputer",
    "therecord",
    "thehackernews",
@@ -22,8 +23,10 @@
    "infosecurity-magazine",
    "securityaffairs"
   ],
-  "new_findings": 0,
-  "issues": []
+  "new_findings": 2,
+  "issues": [
+   "opened #6"
+  ]
  },
  "rules": {
   "alert": "AI-or-quantum attack + scale phrase + named industry or country",
@@ -42,8 +45,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 30 items",
    "errors": 0
   },
@@ -56,8 +59,8 @@
    "licence": "U.S. Government work (public domain), CISA website terms",
    "licence_url": "https://www.cisa.gov/privacy-policy",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -70,8 +73,8 @@
    "licence": "Open Government Licence v3.0",
    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -84,8 +87,8 @@
    "licence": "Government of Canada terms (link and headline only)",
    "licence_url": "https://www.cyber.gc.ca/en/terms-conditions",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -98,8 +101,8 @@
    "licence": "CC BY-SA 4.0",
    "licence_url": "https://incidentdatabase.ai/terms-of-use/",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 100 items",
    "errors": 0
   },
@@ -112,8 +115,8 @@
    "licence": "Apache-2.0 (ATLAS data), (c) The MITRE Corporation",
    "licence_url": "https://github.com/mitre-atlas/atlas-data/blob/main/LICENSE",
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -127,9 +130,9 @@
    "licence_url": "https://www.gdeltproject.org/about.html#termsofuse",
    "storage": "metadata",
    "last_ok": null,
-   "last_attempt": "2027-01-01T08:03:40+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "HTTP 429, retry after 3600s",
-   "errors": 29
+   "errors": 30
   },
   {
    "key": "bleepingcomputer",
@@ -140,8 +143,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 15 items",
    "errors": 0
   },
@@ -154,8 +157,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 5 items",
    "errors": 0
   },
@@ -168,8 +171,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -182,8 +185,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -196,8 +199,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 50 items",
    "errors": 0
   },
@@ -211,7 +214,7 @@
    "licence_url": null,
    "storage": "metadata",
    "last_ok": "2026-12-31T03:54:39+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "blocked by robots.txt",
    "errors": 0
   },
@@ -224,8 +227,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "not modified",
    "errors": 0
   },
@@ -238,9 +241,9 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
-   "last_status": "not modified",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
+   "last_status": "ok, 10 items",
    "errors": 0
   },
   {
@@ -252,8 +255,8 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 250 items",
    "errors": 0
   },
@@ -266,19 +269,71 @@
    "licence": "metadata only: headline, link and date; article text not stored",
    "licence_url": null,
    "storage": "metadata",
-   "last_ok": "2027-01-02T09:53:22+00:00",
-   "last_attempt": "2027-01-02T09:53:22+00:00",
+   "last_ok": "2027-01-02T16:47:23+00:00",
+   "last_attempt": "2027-01-02T16:47:23+00:00",
    "last_status": "ok, 10 items",
    "errors": 0
   }
  ],
  "counts": {
-  "alerts": 32,
-  "confirmed_alerts": 3,
-  "watch": 36,
-  "findings": 92
+  "alerts": 34,
+  "confirmed_alerts": 4,
+  "watch": 35,
+  "findings": 94
  },
  "events": [
+  {
+   "key": "AI-enabled attack|Technology and SaaS|any country",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "first": "2026-12-31T00:00:00+00:00",
+   "findings": [
+    "aiid:d2e18bfa23e198a4",
+    "aiid:b711105d1189fc94",
+    "bleepingcomputer:fd4f80496c7dace7"
+   ],
+   "publishers": [
+    "AI Incident Database",
+    "BleepingComputer"
+   ],
+   "last": "2027-01-02T15:11:21+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": true,
+   "id": "a5551ed8c9c7",
+   "title": "AI-enabled attack — Technology and SaaS",
+   "issue": 6
+  },
+  {
+   "key": "AI-enabled attack|Energy and utilities|Italy",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "industries": [
+    "Energy and utilities"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "first": "2027-01-02T10:51:51+00:00",
+   "findings": [
+    "securityaffairs:3eb2a16064a9daec"
+   ],
+   "publishers": [
+    "Security Affairs"
+   ],
+   "last": "2027-01-02T10:51:51+00:00",
+   "level": "alert",
+   "official": false,
+   "confirmed": false,
+   "id": "5fd02ff1356b",
+   "title": "AI-enabled attack — Energy and utilities, Italy"
+  },
   {
    "key": "AI-enabled attack|Healthcare|United Kingdom",
    "kinds": [
@@ -375,30 +430,6 @@
    "confirmed": true,
    "id": "b42924fb9199",
    "title": "AI-enabled attack — unnamed target"
-  },
-  {
-   "key": "AI-enabled attack|Technology and SaaS|any country",
-   "kinds": [
-    "AI-enabled attack"
-   ],
-   "industries": [
-    "Technology and SaaS"
-   ],
-   "countries": [],
-   "first": "2026-12-31T00:00:00+00:00",
-   "findings": [
-    "aiid:d2e18bfa23e198a4",
-    "aiid:b711105d1189fc94"
-   ],
-   "publishers": [
-    "AI Incident Database"
-   ],
-   "last": "2027-01-01T00:00:00+00:00",
-   "level": "watch",
-   "official": false,
-   "confirmed": false,
-   "id": "a5551ed8c9c7",
-   "title": "AI-enabled attack — Technology and SaaS"
   },
   {
    "key": "AI-enabled attack|any sector|United Kingdom",
@@ -1960,6 +1991,76 @@
   }
  ],
  "findings": [
+  {
+   "id": "bleepingcomputer:fd4f80496c7dace7",
+   "source": "bleepingcomputer",
+   "source_name": "BleepingComputer",
+   "tier": "news",
+   "publisher": "BleepingComputer",
+   "publisher_country": null,
+   "language": null,
+   "title": "The biggest cybersecurity and cyberattack stories of 2026",
+   "url": "https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/",
+   "published": "2027-01-02T15:11:21+00:00",
+   "retrieved": "2027-01-02T16:47:23+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-powered"
+   ],
+   "scale": [
+    "supply-chain attack",
+    "widespread"
+   ],
+   "industries": [
+    "Technology and SaaS"
+   ],
+   "countries": [],
+   "country_codes": [],
+   "actors": []
+  },
+  {
+   "id": "securityaffairs:3eb2a16064a9daec",
+   "source": "securityaffairs",
+   "source_name": "Security Affairs",
+   "tier": "news",
+   "publisher": "Security Affairs",
+   "publisher_country": null,
+   "language": null,
+   "title": "Italian Utility A2A Confirms Data Theft After AI-Assisted Cyberattack, Italian Customers Face Fraud Risks",
+   "url": "https://securityaffairs.com/207064/data-breach/italian-utility-a2a-confirms-data-theft-after-ai-assisted-cyberattack-italian-customers-face-fraud-risks.html",
+   "published": "2027-01-02T10:51:51+00:00",
+   "retrieved": "2027-01-02T16:47:23+00:00",
+   "licence": "metadata only: headline, link and date; article text not stored",
+   "licence_url": null,
+   "level": "alert",
+   "kinds": [
+    "AI-enabled attack"
+   ],
+   "matched": [
+    "AI-Assisted",
+    "AI-assisted",
+    "used artificial intelligence"
+   ],
+   "scale": [
+    "wave of"
+   ],
+   "industries": [
+    "Energy and utilities",
+    "Finance and banking"
+   ],
+   "countries": [
+    "Italy"
+   ],
+   "country_codes": [
+    "IT"
+   ],
+   "actors": []
+  },
   {
    "id": "securityaffairs:8cbc0b8dd1b22399",
    "source": "securityaffairs",
