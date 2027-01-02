@@ -1,25 +1,38 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2027-01-02T14:36:02Z",
+ "generated": "2027-01-02T20:05:55Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2027/001",
+  "eprint:2026/3740",
+  "eprint:2026/3739",
+  "eprint:2026/3737",
+  "eprint:2026/3736",
+  "eprint:2026/3734",
+  "eprint:2026/3733",
+  "eprint:2026/3731",
+  "eprint:2026/3729",
+  "eprint:2026/3726"
+ ],
+ "new_count": 10,
  "by_engine": {
-  "guard": 119,
+  "guard": 118,
   "dlp": 14,
-  "pqc": 164,
+  "pqc": 171,
   "mail": 43,
-  "deepfake": 43,
-  "detect": 53,
-  "supply": 390,
-  "crypto": 101
+  "deepfake": 42,
+  "detect": 54,
+  "supply": 389,
+  "crypto": 98
  },
  "signals": {
   "ai_advisories": [
@@ -9445,6 +9458,142 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.20156",
+   "source": "arxiv",
+   "title": "Irodori-TTS v5 Technical Report",
+   "url": "https://arxiv.org/abs/2612.20156v1",
+   "published": "2026-12-12",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "arxiv:2612.20305",
+   "source": "arxiv",
+   "title": "A Lightweight Blockchain-Assisted Trust-Aware Federated Learning Framework for IoT Intrusion Detection",
+   "url": "https://arxiv.org/abs/2612.20305v1",
+   "published": "2026-12-12",
+   "engines": [
+    "crypto",
+    "detect"
+   ],
+   "query": "crypto",
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2027/001",
+   "source": "eprint",
+   "title": "High-Rate Oblivious Key-Value Stores with Short Random Bands and a Shared Pool",
+   "url": "https://eprint.iacr.org/2027/001",
+   "published": "Fri, 01 Jan 2027",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3740",
+   "source": "eprint",
+   "title": "Regularity over Arbitrary Moduli in Power-of-Two Cyclotomic Rings",
+   "url": "https://eprint.iacr.org/2026/3740",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3739",
+   "source": "eprint",
+   "title": "Succinct Public-Coin Arguments for NP from Any Exponentially Hard One-Way Function",
+   "url": "https://eprint.iacr.org/2026/3739",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3737",
+   "source": "eprint",
+   "title": "Hash-Based Post-Quantum Anonymous Credentials for Arbitrary Predicates with Efficient Revocation",
+   "url": "https://eprint.iacr.org/2026/3737",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "crypto",
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3736",
+   "source": "eprint",
+   "title": "Cryptographic Success Is Not Policy Compliance: Provider Fallback and Policy Cutover in Java JCA/JCE Post-Quantum Transitions",
+   "url": "https://eprint.iacr.org/2026/3736",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3734",
+   "source": "eprint",
+   "title": "QlapotiX: A Faster Norm Equation Solver for Isogeny-Based Cryptography",
+   "url": "https://eprint.iacr.org/2026/3734",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3733",
+   "source": "eprint",
+   "title": "Memory-Optimized QR-UOV Implementations on Cortex-M3, M4 and M7",
+   "url": "https://eprint.iacr.org/2026/3733",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3731",
+   "source": "eprint",
+   "title": "Measuring Signed Enrollment in Three-Tier Hybrid X.509 Certificate Chains",
+   "url": "https://eprint.iacr.org/2026/3731",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3729",
+   "source": "eprint",
+   "title": "Depth-Optimized Quantum Arithmetic over Binary Fields with Applications to Binary ECDLP",
+   "url": "https://eprint.iacr.org/2026/3729",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
+  {
+   "id": "eprint:2026/3726",
+   "source": "eprint",
+   "title": "Breaking the Speed–Memory Barrier for HQC on Arm Cortex-M4",
+   "url": "https://eprint.iacr.org/2026/3726",
+   "published": "Thu, 31 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T20:05:55Z"
+  },
   {
    "id": "arxiv:2611.41377",
    "source": "arxiv",
@@ -21897,166 +22046,6 @@
     "github.com/ethereum/go-ethereum"
    ],
    "first_seen": "2026-12-23T05:05:09Z"
-  },
-  {
-   "id": "arxiv:2612.37007",
-   "source": "arxiv",
-   "title": "S3C2 Summit 2026-02: Industry Secure Supply Chain Summit",
-   "url": "https://arxiv.org/abs/2612.37007v1",
-   "published": "2026-12-22",
-   "engines": [
-    "supply"
-   ],
-   "query": "supply",
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "arxiv:2612.21078",
-   "source": "arxiv",
-   "title": "Beyond Cash: Financial Primitives from Signature-Capable Quantum Money",
-   "url": "https://arxiv.org/abs/2612.21078v1",
-   "published": "2026-12-13",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "ghsa:GHSA-v592-xf75-856p",
-   "source": "ghsa",
-   "title": "Erroneous Proof of Work calculation in geth",
-   "url": "https://github.com/advisories/GHSA-v592-xf75-856p",
-   "published": "2021-06-29",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "medium",
-   "cve": "CVE-2020-26240",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "ghsa:GHSA-qr2j-wrhx-4829",
-   "source": "ghsa",
-   "title": "Go Ethereum Improper Input Validation",
-   "url": "https://github.com/advisories/GHSA-qr2j-wrhx-4829",
-   "published": "2021-05-18",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2018-16733",
-   "packages": [
-    "github.com/ethereum/go-ethereum"
-   ],
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "ghsa:GHSA-429q-fhh4-r6hj",
-   "source": "ghsa",
-   "title": "Anchor: `InterfaceAccount` allows account substitution between unexpected types",
-   "url": "https://github.com/advisories/GHSA-429q-fhh4-r6hj",
-   "published": "2026-05-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": null,
-   "packages": [
-    "anchor-lang"
-   ],
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "ghsa:GHSA-c6rc-8jpp-2fgc",
-   "source": "ghsa",
-   "title": "Anchor: Program<'info, System> is not properly validated",
-   "url": "https://github.com/advisories/GHSA-c6rc-8jpp-2fgc",
-   "published": "2026-05-13",
-   "engines": [
-    "crypto"
-   ],
-   "severity": "high",
-   "cve": "CVE-2026-45137",
-   "packages": [
-    "anchor-lang"
-   ],
-   "first_seen": "2026-12-23T04:05:06Z"
-  },
-  {
-   "id": "arxiv:2612.35728",
-   "source": "arxiv",
-   "title": "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems",
-   "url": "https://arxiv.org/abs/2612.35728v1",
-   "published": "2026-12-21",
-   "engines": [
-    "guard"
-   ],
-   "query": "guard",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.35590",
-   "source": "arxiv",
-   "title": "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools",
-   "url": "https://arxiv.org/abs/2612.35590v1",
-   "published": "2026-12-21",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.20473",
-   "source": "arxiv",
-   "title": "Chinese NGCC Algorithms: The First Week of AI Cryptanalysis",
-   "url": "https://arxiv.org/abs/2612.20473v1",
-   "published": "2026-12-13",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.20304",
-   "source": "arxiv",
-   "title": "A Learning-Based Perspective on the Computational Cost of Post-Quantum Cryptanalysis",
-   "url": "https://arxiv.org/abs/2612.20304v1",
-   "published": "2026-12-12",
-   "engines": [
-    "pqc"
-   ],
-   "query": "pqc",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.35993",
-   "source": "arxiv",
-   "title": "One Free Knob: Sampling Temperature as an Untested Axis in Speech Deepfake Detection",
-   "url": "https://arxiv.org/abs/2612.35993v1",
-   "published": "2026-12-21",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2612.20888",
-   "source": "arxiv",
-   "title": "ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks?",
-   "url": "https://arxiv.org/abs/2612.20888v2",
-   "published": "2026-12-13",
-   "engines": [
-    "deepfake"
-   ],
-   "query": "deepfake",
-   "first_seen": "2026-12-23T03:01:28Z"
   }
  ],
  "licences": {
@@ -22069,5 +22058,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "8bd972c64030d8d599497b34508be6f132511ab9d36411177577692224874af5"
+ "digest": "4a78d73e39c6df260c4011fb8e95c010e6b055e4a8dafadf8be69e8095e810a6"
 }
