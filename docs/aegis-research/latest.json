@@ -1,25 +1,29 @@
 {
  "schema": "cg-aegis-research-v1",
- "generated": "2027-01-01T23:46:17Z",
+ "generated": "2027-01-02T06:33:20Z",
  "polled": [
   "arxiv",
   "ghsa",
   "ghsa_crypto",
   "kev",
-  "eprint"
+  "eprint",
+  "openssh",
+  "atlas"
  ],
  "errors": [],
- "new": [],
- "new_count": 0,
+ "new": [
+  "eprint:2026/3555"
+ ],
+ "new_count": 1,
  "by_engine": {
   "guard": 119,
   "dlp": 14,
-  "pqc": 164,
+  "pqc": 163,
   "mail": 43,
-  "deepfake": 42,
+  "deepfake": 44,
   "detect": 54,
   "supply": 390,
-  "crypto": 102
+  "crypto": 101
  },
  "signals": {
   "ai_advisories": [
@@ -9445,6 +9449,41 @@
   ]
  },
  "items": [
+  {
+   "id": "arxiv:2612.19530",
+   "source": "arxiv",
+   "title": "Two Views, One Truth: Dual Visual Representation for Video Deepfake Detection",
+   "url": "https://arxiv.org/abs/2612.19530v1",
+   "published": "2026-12-12",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-02T06:33:20Z"
+  },
+  {
+   "id": "arxiv:2612.19189",
+   "source": "arxiv",
+   "title": "One Detector Can Catch Them All: Unified On-device AI Audio Detection",
+   "url": "https://arxiv.org/abs/2612.19189v1",
+   "published": "2026-12-10",
+   "engines": [
+    "deepfake"
+   ],
+   "query": "deepfake",
+   "first_seen": "2027-01-02T06:33:20Z"
+  },
+  {
+   "id": "eprint:2026/3555",
+   "source": "eprint",
+   "title": "Succinct and Adaptive Attribute-Based Encryption for Circuits from Learning with Errors and Witness Encryption",
+   "url": "https://eprint.iacr.org/2026/3555",
+   "published": "Wed, 23 Dec 2026",
+   "engines": [
+    "pqc"
+   ],
+   "first_seen": "2027-01-02T06:33:20Z"
+  },
   {
    "id": "arxiv:2612.18453",
    "source": "arxiv",
@@ -22024,40 +22063,6 @@
    ],
    "query": "crypto",
    "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "arxiv:2611.41377",
-   "source": "arxiv",
-   "title": "When the Peg Breaks: Measuring and Containing Stablecoin Depeg Contagion in DeFi Systems",
-   "url": "https://arxiv.org/abs/2611.41377v3",
-   "published": "2026-11-30",
-   "engines": [
-    "crypto"
-   ],
-   "query": "crypto",
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "eprint:2026/3552",
-   "source": "eprint",
-   "title": "Incrementally Verifiable Computation in the Random Oracle Model",
-   "url": "https://eprint.iacr.org/2026/3552",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-23T03:01:28Z"
-  },
-  {
-   "id": "eprint:2026/3551",
-   "source": "eprint",
-   "title": "One-Way Equivocable Encodings: Shorter Standard-Model Signatures from DDH and LWE without Lattice Trapdoors",
-   "url": "https://eprint.iacr.org/2026/3551",
-   "published": "Tue, 22 Dec 2026",
-   "engines": [
-    "pqc"
-   ],
-   "first_seen": "2026-12-23T03:01:28Z"
   }
  ],
  "licences": {
@@ -22070,5 +22075,5 @@
   "atlas": "Apache-2.0"
  },
  "note": "Automatic keyword classification of research metadata; not verified analysis.",
- "digest": "5ee8184a0edaa6d0cf167ea062fadfadad9a2e177eb53998f83e234676ff6ab4"
+ "digest": "f011614bb39c2f07791115187ad1894111808cf0b3ce5d31f2938f79387eb71b"
 }
